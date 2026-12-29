@@ -1,0 +1,18 @@
+flexDive incluye estos componentes de otros autores / flexDive includes these third-party components:
+
+- NVIDIA Parakeet TDT 0.6B v3 (oído / speech recognition). CC BY 4.0. Exportado a ONNX por sherpa-onnx.
+  https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3 · https://creativecommons.org/licenses/by/4.0/
+- WeSpeaker CAM++ LM, VoxCeleb (quién habla / speaker recognition). CC BY 4.0. Exportado por sherpa-onnx.
+  https://github.com/wenet-e2e/wespeaker · https://creativecommons.org/licenses/by/4.0/
+- Supertonic 3, Supertone Inc. (voz / speech synthesis). Modelo: OpenRAIL-M, con condiciones de uso que también obligan a
+  quien lo recibe. Código: MIT (datos\voz\natural\LICENSE).
+  https://huggingface.co/Supertone/supertonic-3
+- Whisper small, OpenAI (MIT) y whisper.cpp / ggml (MIT). https://github.com/ggml-org/whisper.cpp
+- Silero VAD v5 (MIT). https://github.com/snakers4/silero-vad
+- sherpa-onnx (Apache 2.0). https://github.com/k2-fsa/sherpa-onnx
+- ONNX Runtime, Microsoft (MIT). https://github.com/microsoft/onnxruntime
+- miniaudio, David Reid (sonido / sound). Dominio público o MIT-0. https://miniaud.io
+- Slint (interfaz / user interface), con su licencia GPL-3.0 / under its GPL-3.0 license. https://slint.dev
+- Las bibliotecas de Rust de Cargo.lock, cada una con su licencia / The Rust libraries in Cargo.lock, each under its own license.
+
+flexDive: AGPL-3.0-only, (C) 2026 ailoviot. Código / source code: https://github.com/ailoviot/flexdive

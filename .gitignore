@@ -1,1 +1,6 @@
 target/
+compilado/
+oido/whisper.cpp/
+boca/sherpa/
+datos/
+__pycache__/

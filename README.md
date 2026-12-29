@@ -1,43 +1,74 @@
-<p align="center"><img src="crates/app/assets/flexdive.svg" width="128" alt="Logo de flexDive: una mantarraya plegada en forma de cursor"></p>
+<p align="center"><img src="crates/app/assets/flexdive.svg" width="120" alt="flexDive logo: a folded manta ray shaped like a cursor"></p>
 <h1 align="center">flexDive</h1>
-<p align="center">Un asistente de escritorio al que le hablas y hace las cosas en tu computador.</p>
+<p align="center"><b>Talk to your computer. It does the work.</b></p>
+<p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
 
-Abre programas, escribe, busca, pone música y dibuja mientras le hablas. Hecho en Rust, con [Slint](https://slint.dev) para las ventanas.
+flexDive is a voice assistant for your desktop. You say what you want in your own words, and it uses your mouse, your keyboard and your own apps to do it, in front of you.
 
-- **Le hablas normal.** Atiende al oír su nombre, puedes interrumpirlo y entiende 30 idiomas.
-- **Escucha en tu equipo.** El audio del micrófono no sale del computador.
-- **Con la IA que elijas.** Claude, OpenAI, Gemini, DeepSeek y otras, con tu suscripción o tu clave. Lo sencillo lo hace sin IA.
-- **Lo frenas cuando quieras.** Esc dos veces y suelta el ratón y el teclado.
+> "Open YouTube and play some jazz" · "Close that tab" · "Draw a house with a tree" · "Search for flights to Cartagena"
 
-## Estado
+## What makes it different
 
-| Sistema | Hoy |
+| | |
 |---|---|
-| Windows 11 | Se usa a diario |
-| Linux (X11 y GNOME con Wayland) | Funciona en escritorios de prueba; falta KDE y un equipo físico |
-| macOS (Apple Silicon) | Compila y pasa las pruebas; todavía no maneja programas |
+| **Your voice stays home** | Speech is turned into text on your computer. The audio is never uploaded or stored. |
+| **You pick the AI** | Use a subscription or your own key: Claude, Codex, Gemini, DeepSeek and others. If one runs out of quota, another one takes over. |
+| **Simple things are instant** | "Pause", "volume up" or "open Paint" are solved on your computer, without AI. |
+| **You stay in charge** | It is told to ask before sending, buying, paying, publishing or deleting. Press Esc twice, or say "stop", and it lets go. |
+| **Speaks your language** | The interface and the listening work in 30 languages. It answers aloud in 28; Chinese and Maltese get written answers. |
 
-En desarrollo. Todavía no hay un instalador para descargar.
+**What does leave your computer:** when a request needs AI, the text of your request and a screenshot go to the AI provider you chose. If you turn on the optional Fish Audio voice, the text it reads aloud goes there.
 
-## Cómo está hecho
+## Architecture
 
-| Carpeta | Qué hace |
+![flexDive architecture](docs/arquitectura.en.svg)
+
+1. **Ears** turn your voice into text and work out who is talking.
+2. **Core** decides whether it was a command. If it is simple, it goes straight to the hands.
+3. **Brain** asks your AI when some thinking is needed, and gets back the steps.
+4. **Hands** carry out the steps in your apps and log each one.
+5. **Voice** tells you how it went.
+
+The core knows nothing about Windows, Linux or any AI provider, so it can be tested on its own. Whatever depends on the system lives in `windows/`, `linux/` or `otros/` ("others") folders, and a test fails if it leaks out.
+
+## Status
+
+| System | Today |
 |---|---|
-| `crates/nucleo` | Decide qué se pidió, en cada idioma, sin depender del sistema |
-| `crates/cerebro` | Habla con las IA |
-| `crates/manos` | Ventanas, botones, ratón, teclado y programas |
-| `crates/voz` | Micrófono, eco y altavoz |
-| `crates/plataforma` | Lo que cada sistema resuelve a su manera: red, claves, procesos |
-| `crates/app` | La cápsula, los ajustes y la bienvenida |
+| Windows 11 | Used every day |
+| Linux (X11, and GNOME on Wayland) | Works on test desktops. KDE and physical machines are pending |
+| macOS (Apple Silicon) | Builds and passes the tests. It cannot control apps yet |
 
-Lo propio de cada sistema vive en carpetas `windows/`, `linux/` y `otros/`; una prueba falla si se sale de ahí. Los motores de voz no están en este repositorio.
+There is no installer to download yet.
+
+## Build it
+
+You need [Rust](https://rustup.rs). This builds the app and the hands, and runs the tests:
 
 ```
+cargo build --release -p flexdive -p manos --bins
 cargo test -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive --lib --bins --tests
 ```
 
-## Licencia
+<details>
+<summary><b>Add listening and the natural voice</b></summary>
 
-**Código a la vista, no libre.** Puedes leerlo; para cualquier otro uso hace falta permiso por escrito. Ver [LICENSE](LICENSE).
+The three speech engines are in C++ and are built with CMake. Each `CMakeLists.txt` starts with its own commands. Their libraries and models are not in this repository:
 
-*Source available for viewing only. All rights reserved.*
+| Folder | Program | Put this in place first |
+|---|---|---|
+| `oido` | `oido`: Whisper and voice detection | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 1.8.3 in `oido/whisper.cpp` |
+| `escucha` | `escucha`: fast listening and speaker recognition | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) 2.0.4 in `boca/sherpa` |
+| `boca` | `boca`: natural voice | the same sherpa-onnx |
+
+Put the programs next to `flexdive`, and the models in `datos/voz`. The expected names are in [`rutas.rs`](crates/app/src/rutas.rs), and where each model comes from is in [TERCEROS.txt](TERCEROS.txt).
+
+</details>
+
+## License
+
+flexDive is **open source** under the [GNU AGPL v3](LICENSE). You can use it, study it, change it and share it, also at work. In return, if you distribute it or offer a modified version over a network, you must share your source code under the same license and keep the author's credit.
+
+**Want to put it in a closed product?** That needs a [paid commercial license](LICENSING.md). It is what supports the project.
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). The code and its comments are written in Spanish.

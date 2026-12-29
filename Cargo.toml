@@ -6,7 +6,7 @@ members = ["crates/nucleo", "crates/plataforma", "crates/manos", "crates/cerebro
 edition = "2024"
 version = "0.1.0"
 publish = false
-license = "Propietaria"
+license = "AGPL-3.0-only"
 
 [workspace.dependencies]
 nucleo = { path = "crates/nucleo" }

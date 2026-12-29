@@ -1,10 +1,9 @@
-# flexDive en un Mac de verdad: compila y pasa las pruebas. Gasta minutos del plan gratis (en Mac cuentan por 10): solo a mano
-# o al subir a la rama «mac».
+# flexDive en un Mac de verdad: compila y pasa las pruebas al subir a «main», o a mano.
 name: mac
 on:
   workflow_dispatch:
   push:
-    branches: [mac]
+    branches: [main]
 permissions:
   contents: read
 concurrency:
