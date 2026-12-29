@@ -91,7 +91,7 @@ Los tres motores de voz están en C++ y se compilan con CMake. Cada `CMakeLists.
 
 | Carpeta | Programa | Antes, poner en su sitio |
 |---|---|---|
-| `oido` | `oido`: Whisper y detector de voz | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 1.8.3 en `oido/whisper.cpp` |
+| `oido` | `oido`: Whisper y detector de voz | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 1.8.3 en `oido/whisper.cpp`, con `oido/whisper.patch` aplicado |
 | `escucha` | `escucha`: oído rápido y quién habla | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) 2.0.4 en `boca/sherpa` |
 | `boca` | `boca`: voz natural | el mismo sherpa-onnx |
 

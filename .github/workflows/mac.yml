@@ -6,12 +6,15 @@ on:
       donde:
         description: Qué Mac (macos-15, macos-26)
         default: macos-15
+      solo:
+        description: Solo una parte (pruebas, aplicacion); vacío, todo
+        default: ""
   push:
     branches: [main]
 permissions:
   contents: read
 concurrency:
-  group: mac-${{ github.ref }}-${{ inputs.donde }}
+  group: mac-${{ github.ref }}-${{ inputs.donde }}-${{ inputs.solo }}
   cancel-in-progress: true
 env:
   CARGO_TERM_COLOR: never
@@ -19,6 +22,7 @@ env:
 jobs:
   # Los tres motores de voz con los modelos de la versión publicada, y la aplicación entera (.app y .dmg).
   aplicacion:
+    if: inputs.solo != 'pruebas'
     runs-on: ${{ inputs.donde || 'macos-15' }}
     timeout-minutes: 30
     steps:
@@ -76,6 +80,7 @@ jobs:
           path: fotos-app/
           if-no-files-found: ignore
   pruebas:
+    if: inputs.solo != 'aplicacion'
     runs-on: ${{ inputs.donde || 'macos-15' }}
     timeout-minutes: 30
     steps:

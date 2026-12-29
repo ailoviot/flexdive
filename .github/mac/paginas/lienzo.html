@@ -1,3 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>Lienzo - Prueba</title><style>body{margin:0;background:#fff}canvas{display:block}</style><canvas id=c></canvas>
-<script>const c=document.getElementById('c'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;x.lineWidth=5;x.lineCap='round';let a=null;
-c.onpointerdown=e=>{a=[e.clientX,e.clientY]};onpointerup=()=>{a=null};c.onpointermove=e=>{if(!a)return;for(const p of e.getCoalescedEvents?.()||[e]){x.beginPath();x.moveTo(...a);a=[p.clientX,p.clientY];x.lineTo(...a);x.stroke()}}</script>
+<script>const c=document.getElementById('c'),x=c.getContext('2d');let a=null,n=[0,0,0];
+const medir=()=>{c.width=innerWidth;c.height=innerHeight;x.lineWidth=5;x.lineCap='round'};medir();onresize=medir;
+const cuenta=i=>{n[i]++;document.title='Lienzo - Prueba '+n.join('/')+' '+c.width+'x'+c.height};
+c.onpointerdown=e=>{cuenta(0);a=[e.clientX,e.clientY]};onpointerup=()=>{cuenta(2);a=null};
+c.onpointermove=e=>{if(!a)return;cuenta(1);const v=e.getCoalescedEvents?.()||[];for(const p of v.length?v:[e]){x.beginPath();x.moveTo(...a);a=[p.clientX,p.clientY];x.lineTo(...a);x.stroke()}}</script>

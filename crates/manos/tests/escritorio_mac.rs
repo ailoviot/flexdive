@@ -147,9 +147,21 @@ fn b_navegador() {
     foto("clic");
 
     let t = Instant::now();
-    assert_eq!(navegador::cerrar("dos").unwrap(), 1);
-    println!("  cerrar una de detrás: {} ms", t.elapsed().as_millis());
+    let cerradas = navegador::cerrar("dos").unwrap();
+    println!("  cerrar una de detrás: {cerradas} en {} ms", t.elapsed().as_millis());
     let quedan = titulos();
+    if cerradas != 1 {
+        foto("sin-cerrar");
+        let mut faltan: Vec<(usize, ax::Elemento)> = ventanas::elemento(sistema::ventana_activa().unwrap().id as u32).map(|v| (0, v)).into_iter().collect();
+        while let Some((hondo, e)) = faltan.pop() {
+            let Some(v) = e.ver() else { continue };
+            if v.papel != "AXWebArea" && hondo < 9 {
+                println!("  {}{} {} «{}»", " ".repeat(hondo * 2), v.papel, v.subpapel, e.texto("AXTitle").or_else(|| e.texto("AXDescription")).unwrap_or_default());
+                faltan.extend(e.varios("AXChildren").into_iter().rev().map(|h| (hondo + 1, h)));
+            }
+        }
+        panic!("no la contó como cerrada: {quedan:?}");
+    }
     assert!(quedan.len() == antes - 1 && quedan.iter().any(|(t, si)| t.contains("Tres") && *si), "{quedan:?}");
 }
 
@@ -160,7 +172,8 @@ fn d_dibujo() {
     let url = format!("http://lienzo.localhost:{}/lienzo.html", std::env::var("PUERTO").unwrap());
     println!("  {}", sistema::abrir(&url, None).unwrap());
     let v = esperar("ventana", 40, || sistema::ventanas().into_iter().find(|v| v.titulo.contains("Lienzo")));
-    let (x0, y0) = sistema::punto_en(v.id).unwrap();
+    let m = ventanas::una(v.id as u32).unwrap().marco;
+    let (x0, y0) = ((m.0 + m.2) / 2, (m.1 + m.3) / 2);
     sistema::esperar_quieta(5_000).unwrap();
     let antes = sistema::captura_cruda().unwrap();
     let vuelta: Vec<(i32, i32)> = (0..=48).map(|i| f64::from(i) / 48.0 * std::f64::consts::TAU).map(|a| (x0 + (90.0 * a.cos()) as i32, y0 + (90.0 * a.sin()) as i32)).collect();
@@ -169,6 +182,7 @@ fn d_dibujo() {
     println!("  círculo: {} ms", t.elapsed().as_millis());
     std::thread::sleep(Duration::from_millis(600));
     foto("circulo");
+    println!("  la página vio: {:?}", sistema::ventanas().into_iter().find(|v| v.titulo.contains("Lienzo")).map(|v| v.titulo));
     let despues = sistema::captura_cruda().unwrap();
     let cambio = |x: i32, y: i32| {
         (-6..=6).any(|dx| (-6..=6).any(|dy| {

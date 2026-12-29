@@ -91,7 +91,7 @@ The three speech engines are in C++ and are built with CMake. Each `CMakeLists.t
 
 | Folder | Program | Put this in place first |
 |---|---|---|
-| `oido` | `oido`: Whisper and voice detection | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 1.8.3 in `oido/whisper.cpp` |
+| `oido` | `oido`: Whisper and voice detection | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 1.8.3 in `oido/whisper.cpp`, with `oido/whisper.patch` applied |
 | `escucha` | `escucha`: fast listening and speaker recognition | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) 2.0.4 in `boca/sherpa` |
 | `boca` | `boca`: natural voice | the same sherpa-onnx |
 
