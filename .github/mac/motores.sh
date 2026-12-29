@@ -16,6 +16,7 @@ cp c-api.h "$raiz/boca/sherpa/"
 if [ ! -d "$raiz/oido/whisper.cpp" ]; then
   git clone -q --depth 1 -b v1.8.3 https://github.com/ggml-org/whisper.cpp "$raiz/oido/whisper.cpp"
   [ "$(git -C "$raiz/oido/whisper.cpp" rev-parse HEAD)" = 2eeeba56e9edd762b4b38467bab96c2517163158 ] || { echo "whisper.cpp no es la versión esperada"; exit 1; }
+  patch -s -d "$raiz/oido/whisper.cpp" -p1 < "$raiz/oido/whisper.patch"
 fi
 cd "$raiz"; export MACOSX_DEPLOYMENT_TARGET=12.0
 falla=0
