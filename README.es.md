@@ -8,13 +8,35 @@ flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con 
 
 > «Abre YouTube y pon algo de jazz» · «Cierra esa pestaña» · «Dibuja una casa con un árbol» · «Busca vuelos a Cartagena»
 
+## Míralo trabajar
+
+**Se lo dices y lo hace en tus programas.** Dos órdenes por voz en Windows 11: abrir Paint lo resuelve en tu computador, y la casa la imagina la IA. A velocidad real, con un corte entre las dos órdenes.
+
+![flexDive abre Paint y dibuja una casa con un árbol a partir de dos órdenes por voz](docs/windows.gif)
+
+<sub>Las voces de la prueba son sintéticas. El texto de abajo lo añadimos nosotros, porque el GIF no tiene sonido.</sub>
+
+**Le hablas en el idioma que quieras.** Cuatro órdenes en inglés, español, francés y alemán, sin cambiar ningún ajuste y sin IA. Grabado en Linux (GNOME) con la versión en desarrollo, a velocidad real; aquí las órdenes van escritas, y también puedes decirlas.
+
+![flexDive dibuja un círculo, una estrella, un triángulo y un corazón con órdenes en cuatro idiomas](docs/linux.gif)
+
+**La interfaz también cambia de idioma.** Hay 30, y se cambia con un toque:
+
+![Los ajustes de flexDive en once idiomas](docs/idiomas.gif)
+
+**Piensa con la IA que tú elijas.** Con una suscripción que ya pagas (izquierda) o con la clave de un proveedor (derecha). La clave se pega una vez y no se vuelve a mostrar.
+
+![Ajustes de IA: con tu suscripción o con tu clave](docs/ia.png)
+
+<sub>Las pantallas de ajustes son las del programa, con datos de ejemplo.</sub>
+
 ## Instalar
 
 | Tu sistema | Descarga | Ten en cuenta |
 |---|---|---|
 | **Windows** 10 u 11 | **[flexDive-Windows.exe](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows.exe)** (0,8 GB) | Se usa a diario en Windows 11; en Windows 10 no se ha probado |
 | **Linux** | **[flexDive-Linux.tar.xz](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux.tar.xz)** (0,9 GB) | Primera versión. Ubuntu 24.04, Debian 13, Fedora 40 o más nuevos |
-| **Mac** | Todavía no | Compila, pero allí aún no oye ni maneja programas. [Mira las versiones](https://github.com/ailoviot/flexdive/releases) |
+| **Mac** | Todavía no | En camino: ya maneja programas y entiende la voz en un Mac de prueba, pero falta el instalador. [Mira las versiones](https://github.com/ailoviot/flexdive/releases) |
 
 El oído y la voz ya vienen dentro: no hay que descargar nada más. Necesitas un PC de 64 bits con AVX2 (Intel desde 2013, AMD desde 2015), 2,5 GB libres en el disco y, mejor, 8 GB de memoria.
 
@@ -73,7 +95,7 @@ El núcleo no sabe nada de Windows, de Linux ni de ninguna IA, así que se prueb
 |---|---|
 | Windows 11 | Se usa a diario |
 | Linux (X11, y GNOME con Wayland) | Funciona en escritorios de prueba. Faltan KDE y equipos físicos |
-| macOS (Apple Silicon) | Compila y pasa las pruebas. Todavía no maneja programas |
+| macOS (Apple Silicon) | En un Mac de prueba (macOS 15) maneja TextEdit y Safari, y los motores de voz entienden y hablan. Faltan el instalador y probar el micrófono en un Mac físico |
 
 ## Compilarlo
 
