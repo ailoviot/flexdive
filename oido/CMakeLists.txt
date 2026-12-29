@@ -13,6 +13,11 @@ set(WHISPER_BUILD_SERVER OFF CACHE BOOL "" FORCE)
 # Para cualquier PC con AVX2 (Intel desde 2013, AMD desde 2015), no solo para el que compila.
 set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
 set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
+if(APPLE)
+    # Todos los Mac con chip de Apple (M1 en adelante). En el procesador, como en los demás sistemas.
+    set(GGML_METAL OFF CACHE BOOL "" FORCE)
+    set(GGML_CPU_ARM_ARCH "armv8.2-a+dotprod+fp16" CACHE STRING "" FORCE)
+endif()
 # Sin la consola de MSVC aparte: runtime estático.
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 

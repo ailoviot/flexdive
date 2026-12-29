@@ -17,7 +17,9 @@ const LEER: &str = r"function run() {
   const t = (x) => { try { const v = ObjC.unwrap(x); return v === undefined ? null : v; } catch (e) { return null; } };
   const quien = R.localNowPlayingPlayerPath, cosa = R.localNowPlayingItem;
   if (!quien.js && !t(quien.client.displayName)) return '{}';
-  const d = cosa.nowPlayingInfo;
+  // Sin nada puesto no hay de qué preguntar.
+  const d = cosa ? cosa.nowPlayingInfo : undefined;
+  if (!d || !d.valueForKey) return '{}';
   const v = (n) => t(d.valueForKey('kMRMediaRemoteNowPlayingInfo' + n));
   return JSON.stringify({ app: t(quien.client.displayName), id: t(quien.client.bundleIdentifier), titulo: v('Title'),
     artista: v('Artist'), ritmo: v('PlaybackRate'), dura: v('Duration'), va: t(cosa.metadata.calculatedPlaybackPosition) });

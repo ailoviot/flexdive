@@ -73,12 +73,15 @@ struct Referencia {
     captura: Option<Captura>,
     de: Option<String>,
     revisada: Instant,
+    /// Ya llegó algo distinto de silencio. Sin el permiso de grabar el sonido del sistema, macOS no avisa: solo da silencio, y
+    /// flexDive se contestaría a sí misma.
+    fiable: bool,
 }
 
 impl Referencia {
     fn abrir(elegida: &str) -> Referencia {
         let elegida = elegida.trim().to_string();
-        Referencia { captura: Captura::de_la_salida(&elegida, HZ as u32), de: en_uso(&elegida), elegida, revisada: Instant::now() }
+        Referencia { captura: Captura::de_la_salida(&elegida, HZ as u32), de: en_uso(&elegida), elegida, revisada: Instant::now(), fiable: !cfg!(target_os = "macos") }
     }
 
     /// Da a `f` lo que haya sonado. Falso mientras no se pueda saber.
@@ -86,14 +89,17 @@ impl Referencia {
         if self.revisada.elapsed() > REVISAR_SALIDA {
             let ahora = en_uso(&self.elegida);
             if ahora != self.de || self.captura.is_none() {
-                *self = Referencia::abrir(&self.elegida);
+                *self = Referencia { fiable: self.fiable, ..Referencia::abrir(&self.elegida) };
             }
             self.revisada = Instant::now();
         }
         while let Some(c) = &mut self.captura {
             match c.leer(v, 0) {
-                Some(0) => return Ok(true),
-                Some(n) => f(&v[..n])?,
+                Some(0) => return Ok(self.fiable),
+                Some(n) => {
+                    self.fiable |= v[..n].iter().any(|x| *x != 0.0);
+                    f(&v[..n])?;
+                }
                 None => self.captura = None,
             }
         }
@@ -245,7 +251,7 @@ mod pruebas {
         // Estaba en otra salida, que ya no se usa: lo nota y pasa a la buena.
         let vieja = || Instant::now().checked_sub(REVISAR_SALIDA * 2).unwrap();
         for captura in [Captura::de_la_salida("Sala", HZ as u32), None] {
-            assert!(oye(&mut Referencia { elegida: "Otra".into(), captura, de: Some("Sala".into()), revisada: vieja() }));
+            assert!(oye(&mut Referencia { elegida: "Otra".into(), captura, de: Some("Sala".into()), revisada: vieja(), fiable: true }));
         }
     }
 }

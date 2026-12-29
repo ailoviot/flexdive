@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       donde:
-        description: Qué Mac (macos-14, macos-15, macos-26)
+        description: Qué Mac (macos-15, macos-26)
         default: macos-15
   push:
     branches: [main]
@@ -17,6 +17,33 @@ env:
   CARGO_TERM_COLOR: never
   CARGO_INCREMENTAL: 0
 jobs:
+  # Los tres motores de voz, con los modelos de la versión publicada.
+  voz:
+    runs-on: ${{ inputs.donde || 'macos-15' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: modelos
+          key: modelos-v0.1.0
+      - name: Compilar los motores
+        run: bash .github/mac/motores.sh motores
+      - name: Traer los modelos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d modelos/natural ] && exit 0
+          gh release download v0.1.0 -R ailoviot/flexdive -p flexDive-Linux.tar.xz
+          echo "dab86b0b6eeff93301fba717e8d3c48e779d823f300dacd9c5fc64d2016a4cc8  flexDive-Linux.tar.xz" | shasum -a 256 -c -
+          mkdir modelos && tar xf flexDive-Linux.tar.xz -C modelos --strip-components 3 flexDive/datos/voz && rm flexDive-Linux.tar.xz
+      - name: Hablar y entender
+        run: ls modelos && python3 .github/mac/probar_motores.py motores modelos
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: motores-${{ inputs.donde || 'macos-15' }}
+          path: motores/
   pruebas:
     runs-on: ${{ inputs.donde || 'macos-15' }}
     timeout-minutes: 30
@@ -35,7 +62,9 @@ jobs:
       - name: Compilar
         run: cargo test --locked -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive --lib --bins --tests --no-run && cargo build --locked -p flexdive -p manos --bins
       - name: Pruebas
-        run: cargo test --locked -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive --no-fail-fast --lib --bins --tests
+        env:
+          FLEXDIVE_ESCRITORIO_DE_PRUEBA: "1"
+        run: cargo test --locked -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive --no-fail-fast --lib --bins --tests -- --show-output
       - name: Manos con programas reales
         if: success() || failure()
         run: bash .github/mac/escritorio.sh

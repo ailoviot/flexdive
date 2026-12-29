@@ -3,7 +3,11 @@
 # le da a la prueba, sin preguntar, los permisos que en un Mac tuyo solo puedes dar tú.
 [ "$GITHUB_ACTIONS" = true ] || { echo "solo en GitHub"; exit 1; }
 cd "$(dirname "$0")/../.."; mkdir -p fotos app/datos
-P=$(find target/debug/deps -name 'escritorio_mac-*' -type f -perm -u+x | head -1); P=$PWD/$P
+P=$(cargo test --locked -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive --lib --bins --tests --no-run --message-format=json 2>/dev/null |
+  python3 -c 'import json,sys
+for l in sys.stdin:
+    if l.startswith("{") and (d := json.loads(l)).get("executable") and d["target"]["name"] == "escritorio_mac": print(d["executable"])' | tail -1)
+[ -x "$P" ] || { echo "no encuentro la prueba de escritorio"; exit 1; }
 cp target/debug/{flexdive,manos} app/
 printf 'idioma = "es"\nasistente = "Luna"\nnombre_elegido = true\natajo = "ctrl+alt+espacio"\n[voz]\nhablar = false\natento_al_nombre = false\n' > app/datos/flexdive.toml
 permiso() {
@@ -22,7 +26,8 @@ python3 -m http.server $PUERTO --bind 127.0.0.1 --directory .github/mac/paginas 
 mal=0
 for n in ${PRUEBAS:-a_ b_ d_ e_ f_}; do
   echo "== $n"; mkdir -p fotos/$n
-  FLEXDIVE_FOTOS=$PWD/fotos/$n perl -e 'alarm 100; exec @ARGV' "$P" --ignored --test-threads=1 --nocapture $n || mal=1
+  FLEXDIVE_FOTOS=$PWD/fotos/$n perl -e 'alarm 100; exec @ARGV' "$P" --ignored --test-threads=1 --nocapture $n | tee fotos/$n/salida.txt; [ ${PIPESTATUS[0]} = 0 ] || mal=1
+  grep -qE "test result: ok\. [1-9]" fotos/$n/salida.txt || { echo "$n: no se ejecutó o falló"; mal=1; }
 done
 echo "-- registro"; tail -25 app/datos/registro-de-acciones.txt
-kill $W; exit $mal
+ls -R fotos | grep -c png; kill $W; exit $mal

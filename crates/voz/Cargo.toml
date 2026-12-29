@@ -19,6 +19,10 @@ cc = "1.15"
 [target.'cfg(not(windows))'.dependencies]
 sonora = "0.3.0"
 
+# Poner en pausa la voz del sistema.
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+
 [target.'cfg(windows)'.dependencies]
 # El macro `implement` (búfer COM de la cancelación de eco) lo pide con este nombre.
 windows-core = "0.101.0"

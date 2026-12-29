@@ -1470,7 +1470,12 @@ mod pruebas_de_planes {
         }
         assert!(apertura_prohibida("chrome", Some("--remote-debugging-port=9222")).is_some());
         assert_eq!(apertura_prohibida("chrome", Some("--incognito youtube.com")), None);
-        assert!(validar_plan(&[paso("teclas", Some("win+r"))], &AJUSTES_PLAN).unwrap_err().contains("Ejecutar"));
+        // En Mac es Cmd+R: recargar la página.
+        if cfg!(target_os = "macos") {
+            assert!(validar_plan(&[paso("teclas", Some("win+r"))], &AJUSTES_PLAN).is_ok());
+        } else {
+            assert!(validar_plan(&[paso("teclas", Some("win+r"))], &AJUSTES_PLAN).unwrap_err().contains("Ejecutar"));
+        }
         assert!(validar_plan(&[paso("teclas", Some("win+d"))], &AJUSTES_PLAN).is_ok());
         assert!(validar_plan(&[paso("abrir", Some("powershell"))], &AJUSTES_PLAN).is_err());
     }

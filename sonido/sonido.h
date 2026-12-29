@@ -30,7 +30,7 @@ void sonido_altavoz_cerrar(sonido_altavoz *a);
 /* El micrófono del sistema, mono y a `hz`. */
 sonido_microfono *sonido_microfono_abrir(uint32_t hz);
 /* Lo que está sonando por una salida (la del sistema si está vacía o ya no está), mono y a `hz`: sirve para restar el eco.
- * Solo con PulseAudio o PipeWire; si no se puede, nulo. Se lee y se cierra como un micrófono. */
+ * Con PulseAudio, PipeWire o macOS 14.2 (ahí, todo lo que suena, sea cual sea la salida); si no se puede, nulo. Se lee y se cierra como un micrófono. */
 sonido_microfono *sonido_eco_abrir(const char *salida, uint32_t hz);
 /* Espera hasta `espera_ms` y copia lo que haya (0 si no llegó nada; -1 si se cortó). */
 int32_t sonido_microfono_leer(sonido_microfono *m, float *muestras, int32_t caben, int32_t espera_ms);
