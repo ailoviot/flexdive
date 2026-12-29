@@ -16,7 +16,7 @@ flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con 
 
 <sub>Las voces de la prueba son sintéticas. El texto de abajo lo añadimos nosotros, porque el GIF no tiene sonido.</sub>
 
-**Le hablas en el idioma que quieras.** Cuatro órdenes en inglés, español, francés y alemán, sin cambiar ningún ajuste y sin IA. Grabado en Linux (GNOME) con la versión en desarrollo, a velocidad real; aquí las órdenes van escritas, y también puedes decirlas.
+**Le hablas en el idioma que quieras.** Cuatro órdenes en inglés, español, francés y alemán, sin cambiar ningún ajuste y sin IA. Grabado en Linux (GNOME), a velocidad real; aquí las órdenes van escritas, y también puedes decirlas.
 
 ![flexDive dibuja un círculo, una estrella, un triángulo y un corazón con órdenes en cuatro idiomas](docs/linux.gif)
 
