@@ -1,6 +1,5 @@
-<!doctype html><meta charset="utf-8"><title>Lienzo - Prueba</title><style>body{margin:0;background:#fff}canvas{display:block}</style><canvas id=c></canvas>
-<script>const c=document.getElementById('c'),x=c.getContext('2d');let a=null,n=[0,0,0];
-const medir=()=>{c.width=innerWidth;c.height=innerHeight;x.lineWidth=5;x.lineCap='round'};medir();onresize=medir;
-const cuenta=i=>{n[i]++;document.title='Lienzo - Prueba '+n.join('/')+' '+c.width+'x'+c.height};
-c.onpointerdown=e=>{cuenta(0);a=[e.clientX,e.clientY]};onpointerup=()=>{cuenta(2);a=null};
-c.onpointermove=e=>{if(!a)return;cuenta(1);const v=e.getCoalescedEvents?.()||[];for(const p of v.length?v:[e]){x.beginPath();x.moveTo(...a);a=[p.clientX,p.clientY];x.lineTo(...a);x.stroke()}}</script>
+<!doctype html><meta charset="utf-8"><title>Lienzo - Prueba</title><style>body{margin:0;background:#fff}svg{display:block;width:100vw;height:100vh}</style>
+<svg id=s><polyline id=l fill=none stroke=black stroke-width=5 stroke-linecap=round /></svg>
+<script>let a=false,p=[],n=[0,0,0];const cuenta=i=>{n[i]++;document.title='Lienzo - Prueba '+n.join('/')};
+const punto=e=>{p.push(e.clientX+','+e.clientY);l.setAttribute('points',p.join(' '))};
+s.onpointerdown=e=>{cuenta(0);a=true;p=[];punto(e)};onpointerup=()=>{cuenta(2);a=false};s.onpointermove=e=>{if(a){cuenta(1);punto(e)}}</script>

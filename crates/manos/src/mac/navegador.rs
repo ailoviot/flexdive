@@ -103,12 +103,16 @@ impl Pestana {
         self.el.ver().map(|v| nombre(&v))
     }
 
-    /// Pulsa su botón de cerrar, si es el único que enseña (los demás silencian o fijan).
+    /// Pulsa su botón de cerrar, si es el único que enseña (los demás silencian o fijan). Safari contesta con un error aunque la
+    /// cierre, porque el botón desaparece al pulsarlo: si se cerró lo dice quien cuenta las que quedan. Repetirlo por otro camino
+    /// cerraría la siguiente.
     pub fn cerrar(&self, _lector: &Lector) -> bool {
         if self.es_la_ventana() {
             return false;
         }
         let botones: Vec<Elemento> = self.el.varios("AXChildren").into_iter().filter(|b| b.texto("AXRole").as_deref() == Some("AXButton")).collect();
-        matches!(&botones[..], [uno] if uno.hacer("AXPress"))
+        let [uno] = &botones[..] else { return false };
+        uno.hacer("AXPress");
+        true
     }
 }
