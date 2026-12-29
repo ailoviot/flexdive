@@ -52,6 +52,7 @@ fn leer(filtro: Option<&str>) -> Lectura {
 /// TextEdit con un documento nuevo: al abrirlo solo puede pedir que elijas uno.
 fn editor() -> Ventana {
     println!("  {}", sistema::abrir("TextEdit", None).unwrap());
+    let t = Instant::now();
     esperar("TextEdit delante", 20, || {
         let v = sistema::ventana_de("TextEdit").or_else(|| {
             // Sin ventana, o con la de elegir archivo: Cmd+N crea uno.
@@ -60,8 +61,11 @@ fn editor() -> Ventana {
         if v.as_ref().is_some_and(|v| sistema::leer_interfaz(&sistema::marco_principal(4_000).unwrap(), None, 50).is_ok_and(|l| l.titulo == v.titulo && l.elementos.iter().any(|e| e.tipo == "Edit"))) {
             return v;
         }
-        let _ = sistema::pulsar(&[Tecla::Ctrl, Tecla::Caracter('n')], 1);
-        std::thread::sleep(Duration::from_millis(900));
+        // Tarda en abrir la suya: solo si no llega.
+        if t.elapsed() > Duration::from_secs(4) {
+            let _ = sistema::pulsar(&[Tecla::Ctrl, Tecla::Caracter('n')], 1);
+            std::thread::sleep(Duration::from_millis(900));
+        }
         None
     })
 }
@@ -226,6 +230,13 @@ fn f_capsula() {
     sistema::desplazar((m.0 + m.2) / 2, m.1 + 12, 1).unwrap();
     std::thread::sleep(Duration::from_millis(700));
     foto("capsula-encima");
+    let zona = (m.0, m.1, (m.2 - m.0) as u32, (m.3 - m.1) as u32);
+    let t = Instant::now();
+    let (con, sin) = (ventanas::pantalla_sin(&[], zona).unwrap(), ventanas::pantalla_sin(&[v.id], zona).unwrap());
+    let distintos = con.3.chunks(4).zip(sin.3.chunks(4)).filter(|(a, b)| a != b).count();
+    println!("  sin la cápsula cambian {distintos} píxeles de {} ({} ms las dos)", con.3.len() / 4, t.elapsed().as_millis());
+    // La esquina de la ventana es transparente: ahí se ve lo de detrás.
+    assert!(distintos > 5_000 && con.3[..3] == sin.3[..3], "{:?} {:?}", &con.3[..4], &sin.3[..4]);
     sistema::enfocar(editor.id).unwrap();
     // La tecla Control de verdad: las manos la cambian por Cmd.
     let mut e = Enigo::new(&Settings::default()).unwrap();

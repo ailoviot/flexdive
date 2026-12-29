@@ -11,18 +11,21 @@ for l in sys.stdin:
 cp target/debug/{flexdive,manos} app/
 printf 'idioma = "es"\nasistente = "Luna"\nnombre_elegido = true\natajo = "ctrl+alt+espacio"\n[voz]\nhablar = false\natento_al_nombre = false\n' > app/datos/flexdive.toml
 permiso() {
-  for s in kTCCServiceAccessibility kTCCServiceScreenCapture kTCCServicePostEvent kTCCServiceListenEvent; do
+  for s in kTCCServiceAccessibility kTCCServiceScreenCapture kTCCServicePostEvent kTCCServiceListenEvent kTCCServiceAudioCapture kTCCServiceMicrophone; do
     for b in "/Library/Application Support/com.apple.TCC/TCC.db" "$HOME/Library/Application Support/com.apple.TCC/TCC.db"; do
       sudo sqlite3 "$b" "INSERT OR REPLACE INTO access (service,client,client_type,auth_value,auth_reason,auth_version,indirect_object_identifier,flags,last_modified) VALUES ('$s','$1',1,2,4,1,'UNUSED',0,strftime('%s','now'));" 2>&1 | head -1
     done
   done
 }
+# Los avisos salen a nombre del programa de GitHub que lanza esto.
+for a in $(ps -axo comm | grep -E 'hosted-compute-agent|Runner\.(Worker|Listener)|provisioner' | sort -u | tr ' ' '?'); do permiso "$a"; done
 permiso "$P"; permiso "$PWD/app/flexdive"; permiso "$PWD/app/manos"
 sw_vers; csrutil status
 # Que TextEdit empiece con un documento y no eligiendo un archivo.
 defaults write com.apple.TextEdit NSShowAppCentricOpenPanelInsteadOfUntitledFile -bool false
 export FLEXDIVE_ESCRITORIO_DE_PRUEBA=1 FLEXDIVE_TECLADO_PRUEBA=1 PUERTO=8765 FLEXDIVE_FOTOS=$PWD/fotos FLEXDIVE_APP=$PWD/app/flexdive
 python3 -m http.server $PUERTO --bind 127.0.0.1 --directory .github/mac/paginas >/dev/null 2>&1 & W=$!
+echo "127.0.0.1 uno.localhost dos.localhost lienzo.localhost" | sudo tee -a /etc/hosts >/dev/null
 mal=0
 for n in ${PRUEBAS:-a_ b_ d_ e_ f_}; do
   echo "== $n"; mkdir -p fotos/$n

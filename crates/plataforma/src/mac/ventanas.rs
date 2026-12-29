@@ -1,5 +1,6 @@
 //! Las ventanas de la pantalla: su orden, su sitio y su dueño las da el sistema; su título y sus botones, Accesibilidad.
 
+use std::ffi::c_void;
 use std::path::PathBuf;
 
 use core_foundation::array::CFArray;
@@ -8,8 +9,9 @@ use core_foundation::dictionary::CFDictionary;
 use core_foundation::string::CFString;
 use core_graphics::event::CGEvent;
 use core_graphics::event_source::{CGEventSource, CGEventSourceStateID};
+use core_graphics::geometry::{CGPoint, CGRect, CGSize};
 use core_graphics::window::{
-    CGWindowListOption, copy_window_info, kCGNullWindowID, kCGWindowListExcludeDesktopElements, kCGWindowListOptionAll,
+    CGWindowListOption, copy_window_info, create_image_from_array, kCGWindowImageDefault, kCGNullWindowID, kCGWindowListExcludeDesktopElements, kCGWindowListOptionAll,
     kCGWindowListOptionIncludingWindow, kCGWindowListOptionOnScreenOnly,
 };
 
@@ -26,6 +28,8 @@ pub struct Ventana {
     pub capa: i64,
     pub marco: Bordes,
     pub a_la_vista: bool,
+    /// Pidió no salir en las capturas.
+    pub reservada: bool,
 }
 
 type Ficha = CFDictionary<CFString, CFType>;
@@ -45,6 +49,7 @@ fn leer(d: &Ficha) -> Option<Ventana> {
         capa: numero("kCGWindowLayer")? as i64,
         marco: (x.round() as i32, y.round() as i32, (x + w).round() as i32, (y + h).round() as i32),
         a_la_vista: dato("kCGWindowIsOnscreen").as_ref().and_then(ax::si).unwrap_or(false),
+        reservada: numero("kCGWindowSharingState") == Some(0.0),
     })
 }
 
@@ -70,6 +75,18 @@ pub fn una(id: u32) -> Option<Ventana> {
         return None;
     }
     pedir(kCGWindowListOptionIncludingWindow, id).into_iter().find(|v| v.id == id)
+}
+
+/// La pantalla sin esas ventanas: ancho, alto, bytes por fila y píxeles (azul, verde, rojo, nada). Desde macOS 15 el sistema
+/// ya no quita solo las que piden no salir.
+pub fn pantalla_sin(fuera: &[u32], (x, y, w, h): (i32, i32, u32, u32)) -> Option<(u32, u32, usize, Vec<u8>)> {
+    let zona = CGRect::new(&CGPoint::new(x.into(), y.into()), &CGSize::new(w.into(), h.into()));
+    // Con el escritorio, de delante a atrás. La lista lleva los números tal cual, no punteros a nada.
+    let dentro: Vec<_> =
+        pedir(kCGWindowListOptionOnScreenOnly, kCGNullWindowID).iter().filter(|v| !fuera.contains(&v.id)).map(|v| v.id as usize as *const c_void).collect();
+    let lista: CFArray = CFArray::from_copyable(&dentro).into_untyped();
+    let img = create_image_from_array(zona, lista, kCGWindowImageDefault)?;
+    (img.bits_per_pixel() == 32).then(|| (img.width() as u32, img.height() as u32, img.bytes_per_row(), img.data().bytes().to_vec()))
 }
 
 /// Preguntarle a Accesibilidad por uno mismo desde el hilo de la interfaz lo dejaría esperándose.

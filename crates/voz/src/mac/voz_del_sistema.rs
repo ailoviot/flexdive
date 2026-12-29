@@ -42,7 +42,8 @@ fn leer_lista(texto: &str) -> Vec<VozDisponible> {
 
 /// «[[…]]» son órdenes para el sintetizador, no texto.
 fn sin_ordenes(texto: &str) -> String {
-    texto.replace("[[", "[ [")
+    let mut antes = ' ';
+    texto.chars().filter(|c| !(std::mem::replace(&mut antes, *c) == '[' && *c == '[')).collect()
 }
 
 pub fn voces() -> Result<Vec<VozDisponible>> {

@@ -19,6 +19,10 @@ serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 windows = "0.101.0"
 
+# softbuffer 0.4.8 con un solo cambio, en `src/backends/cg.rs`: en Mac no tira la transparencia.
+[patch.crates-io]
+softbuffer = { path = "vendor/softbuffer" }
+
 [profile.release]
 opt-level = 3
 lto = true
