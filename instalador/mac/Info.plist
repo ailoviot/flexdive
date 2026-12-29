@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>io.github.ailoviot.flexdive</string>
+  <key>CFBundleName</key><string>flexDive</string>
+  <key>CFBundleDisplayName</key><string>flexDive</string>
+  <key>CFBundleExecutable</key><string>flexdive</string>
+  <key>CFBundleIconFile</key><string>flexDive</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleVersion</key><string>@VERSION@</string>
+  <key>CFBundleShortVersionString</key><string>@VERSION@</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleLocalizations</key><array><string>en</string><string>es</string></array>
+  <key>LSMinimumSystemVersion</key><string>@MINIMO@</string>
+  <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+  <key>LSUIElement</key><true/>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSMicrophoneUsageDescription</key><string>flexDive listens to what you ask. Your voice is turned into text on this Mac.</string>
+  <key>NSAudioCaptureUsageDescription</key><string>flexDive subtracts what your Mac is playing from the microphone, so it does not hear itself. Nothing is recorded.</string>
+  <key>NSAppleEventsUsageDescription</key><string>flexDive controls your apps when you ask it to.</string>
+</dict>
+</plist>

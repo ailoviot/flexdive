@@ -67,21 +67,23 @@ fn todos_los_sistemas_tienen_la_misma_cara() {
         if !otros.is_dir() {
             continue;
         }
-        // Donde Linux tiene su propia carpeta, vale la misma regla; ahí puede haber además archivos solo suyos.
-        let linux = c.join("src/linux");
-        let (mut archivos, mut de_linux) = (Vec::new(), Vec::new());
+        // Donde Linux o Mac tienen su propia carpeta, vale la misma regla; ahí puede haber además archivos solo suyos.
+        let propias = [c.join("src/linux"), c.join("src/mac")];
+        let mut archivos = Vec::new();
         fuentes(&otros, &mut archivos);
-        if linux.is_dir() {
-            fuentes(&linux, &mut de_linux);
+        let mut suyos = Vec::new();
+        for p in propias.iter().filter(|p| p.is_dir()) {
+            let mut v = Vec::new();
+            fuentes(p, &mut v);
+            suyos.extend(v.into_iter().map(|a| (a.clone(), de_windows.join(a.strip_prefix(p).expect("dentro")))));
         }
         let parejas = archivos.iter().map(|a| (a.clone(), de_windows.join(a.strip_prefix(&otros).expect("dentro"))));
-        let de_linux = de_linux.iter().map(|a| (a.clone(), de_windows.join(a.strip_prefix(&linux).expect("dentro"))));
-        for (a, pareja) in parejas.chain(de_linux.filter(|(a, p)| p.is_file() && !a.ends_with("mod.rs"))) {
+        for (a, pareja) in parejas.chain(suyos.into_iter().filter(|(a, p)| p.is_file() && !a.ends_with("mod.rs"))) {
             let (aqui, alla) = (cara(&a), cara(&pareja));
             // Lo que usa solo la propia carpeta de Windows no hace falta en los demás.
             let internas = ["fn buscar", "fn nombres", "fn indice_microfono", "fn numero_waveout"];
-            // Linux puede tener de más (lo de Wayland): si el código común lo usara, Windows no compilaría. De menos, nunca.
-            let de_mas = |n: &&String| a.starts_with(&linux) && aqui.contains(*n);
+            // Pueden tener de más (lo de Wayland): si el código común lo usara, Windows no compilaría. De menos, nunca.
+            let de_mas = |n: &&String| propias.iter().any(|p| a.starts_with(p)) && aqui.contains(*n);
             let distinto: Vec<_> = aqui.symmetric_difference(&alla).filter(|n| !de_mas(n)).filter(|n| !internas.contains(&n.as_str())).cloned().collect();
             if !distinto.is_empty() {
                 mal.push(format!("{}: {}", a.display(), distinto.join(", ")));

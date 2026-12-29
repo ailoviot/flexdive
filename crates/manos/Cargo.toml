@@ -26,6 +26,11 @@ futures-util = { version = "0.3", default-features = false, features = ["std"] }
 libc = "0.2"
 zbus = "5.19.0"
 
+# Mac: la hora de la persona y el nombre de los programas en su idioma.
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSFileManager", "NSString"] }
+
 [target.'cfg(windows)'.dependencies]
 uiautomation = "0.26.0"
 windows = { workspace = true, features = [

@@ -18,6 +18,9 @@ pub fn sin_boton_en_la_barra(a: WindowAttributes) -> WindowAttributes {
     a.with_skip_taskbar(true)
 }
 
+/// Aquí el sistema no le pone sombra a una ventana sin marco.
+pub fn sin_sombra_del_sistema(_w: &Window) {}
+
 pub fn con_boton_en_la_barra(w: &Window) {
     w.set_skip_taskbar(false);
 }
@@ -59,6 +62,11 @@ pub fn con_el_foco() -> Option<isize> {
 
 /// Aquí el aviso de «perdió el teclado» siempre es cierto.
 pub fn sigue_con_el_teclado(_id: isize) -> bool {
+    false
+}
+
+/// Aquí el teclado se toma a la primera.
+pub fn falta_el_teclado(_id: isize) -> bool {
     false
 }
 

@@ -310,18 +310,19 @@ pub fn falta_decir_que(orden: &str) -> bool {
 
 // ───────────── lo simple, sin IA (español, inglés, portugués, francés, italiano y alemán) ─────────────
 
+/// En alemán el color concuerda («ein rotes Herz», «einen roten Kreis»): van todas sus formas.
 const COLORES: &[(Color, &[&str])] = &[
-    ([0, 0, 0], &["negro", "negra", "black", "preto", "preta", "noir", "noire", "nero", "nera", "schwarz"]),
-    ([127, 127, 127], &["gris", "gray", "grey", "cinza", "grigio", "grigia", "grau"]),
-    ([237, 28, 36], &["rojo", "roja", "red", "vermelho", "vermelha", "rouge", "rosso", "rossa", "rot"]),
+    ([0, 0, 0], &["negro", "negra", "black", "preto", "preta", "noir", "noire", "nero", "nera", "schwarz", "schwarze", "schwarzer", "schwarzes", "schwarzen"]),
+    ([127, 127, 127], &["gris", "gray", "grey", "cinza", "grigio", "grigia", "grau", "graue", "grauer", "graues", "grauen"]),
+    ([237, 28, 36], &["rojo", "roja", "red", "vermelho", "vermelha", "rouge", "rosso", "rossa", "rot", "rote", "roter", "rotes", "roten"]),
     ([255, 127, 39], &["naranja", "anaranjado", "orange", "laranja", "arancione"]),
-    ([255, 242, 0], &["amarillo", "amarilla", "yellow", "amarelo", "amarela", "jaune", "giallo", "gialla", "gelb"]),
-    ([34, 177, 76], &["verde", "green", "vert", "verte", "grun"]),
+    ([255, 242, 0], &["amarillo", "amarilla", "yellow", "amarelo", "amarela", "jaune", "giallo", "gialla", "gelb", "gelbe", "gelber", "gelbes", "gelben"]),
+    ([34, 177, 76], &["verde", "green", "vert", "verte", "grun", "grune", "gruner", "grunes", "grunen"]),
     ([0, 162, 232], &["celeste", "turquesa", "turquoise"]),
-    ([63, 72, 204], &["azul", "blue", "bleu", "bleue", "blu", "blau"]),
+    ([63, 72, 204], &["azul", "blue", "bleu", "bleue", "blu", "blau", "blaue", "blauer", "blaues", "blauen"]),
     ([163, 73, 164], &["morado", "morada", "purpura", "violeta", "purple", "violet", "roxo", "roxa", "viola", "lila"]),
-    ([255, 255, 255], &["blanco", "blanca", "white", "branco", "branca", "blanc", "blanche", "bianco", "bianca", "weiss"]),
-    ([185, 122, 87], &["marron", "cafe", "brown", "marrom", "marrone", "braun"]),
+    ([255, 255, 255], &["blanco", "blanca", "white", "branco", "branca", "blanc", "blanche", "bianco", "bianca", "weiss", "weisse", "weisser", "weisses", "weissen"]),
+    ([185, 122, 87], &["marron", "cafe", "brown", "marrom", "marrone", "braun", "braune", "brauner", "braunes", "braunen"]),
     ([255, 145, 190], &["rosa", "rosado", "rosada", "pink", "rose"]),
     ([255, 201, 14], &["dorado", "dorada", "gold", "dourado", "dore", "dorato"]),
 ];
@@ -355,13 +356,13 @@ const MOLDES: &[(Molde, &[&str])] = &[
     (Molde::Linea, &["linea", "line", "linha", "ligne", "linie"]),
 ];
 
-const GRANDE: &[&str] = &["grande", "big", "large", "grand", "gross", "grosser", "grosses", "grossen"];
-const PEQUENO: &[&str] = &["pequeno", "pequena", "pequeño", "pequeña", "small", "little", "petit", "petite", "piccolo", "piccola", "klein", "kleiner", "kleines", "kleinen"];
+const GRANDE: &[&str] = &["grande", "big", "large", "grand", "gross", "grosse", "grosser", "grosses", "grossen"];
+const PEQUENO: &[&str] = &["pequeno", "pequena", "pequeño", "pequeña", "small", "little", "petit", "petite", "piccolo", "piccola", "klein", "kleine", "kleiner", "kleines", "kleinen"];
 const IZQUIERDA: &[&str] = &["izquierda", "left", "esquerda", "gauche", "sinistra", "links", "linken"];
 const DERECHA: &[&str] = &["derecha", "right", "direita", "droite", "destra", "rechts", "rechten"];
 const ARRIBA: &[&str] = &["arriba", "top", "cima", "haut", "oben"];
 const ABAJO: &[&str] = &["abajo", "bottom", "baixo", "bas", "basso", "unten"];
-const RELLENO: &[&str] = &["relleno", "rellena", "filled", "solid", "preenchido", "preenchida", "rempli", "remplie", "pieno", "piena", "gefullt", "gefulltes", "gefullten"];
+const RELLENO: &[&str] = &["relleno", "rellena", "filled", "solid", "preenchido", "preenchida", "rempli", "remplie", "pieno", "piena", "gefullt", "gefullte", "gefullter", "gefulltes", "gefullten"];
 /// Pedir que lo ya dibujado cambie de color.
 const COLOREAR: &[&str] = &[
     "rellenalo", "rellenala", "rellena", "rellenar", "rellenes", "pintalo", "pintala", "coloreala", "colorealo", "ponlo", "ponla", "hazlo", "hazla",
@@ -480,6 +481,34 @@ pub fn retoque(orden: &str, escena: &[Figura]) -> Option<Vec<Figura>> {
 #[cfg(test)]
 mod pruebas {
     use super::*;
+
+    #[test]
+    fn lo_que_sale_en_la_documentacion_va_sin_ia() {
+        for orden in [
+            "draw a blue circle on the left",
+            "dibuja una estrella amarilla",
+            "dessine un triangle vert a droite",
+            "zeichne ein kleines rotes Herz",
+            "disegna un cerchio rosso a sinistra",
+            "desenha uma estrela azul",
+            "draw a green triangle on the right",
+            "dibuja un corazón amarillo pequeño",
+        ] {
+            assert!(suelta(orden).is_some(), "{orden}");
+        }
+    }
+
+    #[test]
+    fn el_color_aleman_concuerda() {
+        for (orden, color) in [
+            ("zeichne ein rotes Herz", [237, 28, 36]),
+            ("Zeichne einen grünen Kreis links", [34, 177, 76]),
+            ("zeichne eine große blaue Linie", [63, 72, 204]),
+            ("zeichne ein weißes Quadrat", [255, 255, 255]),
+        ] {
+            assert_eq!(suelta(orden).map(|f| f.color), Some(color), "{orden}");
+        }
+    }
 
     #[test]
     fn lo_que_dijo_el_26_12_sale_sin_ia() {

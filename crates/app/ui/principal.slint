@@ -247,7 +247,7 @@ export component Principal inherits Window {
     no-frame: true;
     always-on-top: true;
     background: transparent;
-    default-font-family: Tema.fuente;
+    default-font-family: root.idioma == 9 ? Tema.fuente-china : Tema.fuente;
 
     in property <int> modo;
     in property <int> fase;

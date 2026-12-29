@@ -1,21 +1,88 @@
-# flexDive en un Mac de verdad: compila y pasa las pruebas al subir a «main», o a mano.
+# flexDive en un Mac de verdad: compila, pasa las pruebas y usa programas reales. Al subir a «main», o a mano.
 name: mac
 on:
   workflow_dispatch:
+    inputs:
+      donde:
+        description: Qué Mac (macos-15, macos-26)
+        default: macos-15
+      solo:
+        description: Solo una parte (pruebas, aplicacion); vacío, todo
+        default: ""
   push:
     branches: [main]
 permissions:
   contents: read
 concurrency:
-  group: mac
+  group: mac-${{ github.ref }}-${{ inputs.donde }}-${{ inputs.solo }}
   cancel-in-progress: true
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: 0
 jobs:
+  # Los tres motores de voz con los modelos de la versión publicada, y la aplicación entera (.app y .dmg).
+  aplicacion:
+    if: inputs.solo != 'pruebas'
+    runs-on: ${{ inputs.donde || 'macos-15' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            modelos
+            licencias-base
+          key: modelos-v0.1.0-2
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: app-${{ inputs.donde || 'macos-15' }}-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+          restore-keys: |
+            app-${{ inputs.donde || 'macos-15' }}-${{ hashFiles('Cargo.lock') }}-
+      - name: Compilar los motores
+        run: bash .github/mac/motores.sh motores
+      - name: Traer los modelos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d modelos/natural ] && exit 0
+          gh release download v0.1.0 -R ailoviot/flexdive -p flexDive-Linux.tar.xz
+          echo "dab86b0b6eeff93301fba717e8d3c48e779d823f300dacd9c5fc64d2016a4cc8  flexDive-Linux.tar.xz" | shasum -a 256 -c -
+          mkdir modelos licencias-base && tar xf flexDive-Linux.tar.xz -C modelos --strip-components 3 flexDive/datos/voz
+          tar xf flexDive-Linux.tar.xz -C licencias-base --strip-components 2 flexDive/licencias && rm flexDive-Linux.tar.xz
+      - name: Hablar y entender
+        run: ls modelos && python3 .github/mac/probar_motores.py motores modelos
+      - name: Compilar flexDive
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "12.0"
+        run: rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1 && cargo build --locked --release -p flexdive -p manos --bins
+      - name: Armar la aplicación
+        run: |
+          cargo metadata --locked --format-version 1 --filter-platform aarch64-apple-darwin > metadatos.json
+          python3 instalador/licencias.py metadatos.json licencias-base licencias-mac
+          bash instalador/mac/armar.sh target/release motores modelos licencias-mac listo
+      - name: Abrirla
+        timeout-minutes: 5
+        run: bash .github/mac/probar_app.sh listo/flexDive-Mac.dmg
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: flexDive-Mac-${{ inputs.donde || 'macos-15' }}
+          path: listo/flexDive-Mac.dmg
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-${{ inputs.donde || 'macos-15' }}
+          path: fotos-app/
+          if-no-files-found: ignore
   pruebas:
-    runs-on: macos-15
-    timeout-minutes: 25
-    env:
-      CARGO_TERM_COLOR: never
-      CARGO_INCREMENTAL: 0
+    if: inputs.solo != 'aplicacion'
+    runs-on: ${{ inputs.donde || 'macos-15' }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -23,7 +90,24 @@ jobs:
           path: |
             ~/.cargo/registry
             target
-          key: mac-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
-          restore-keys: mac-${{ hashFiles('Cargo.lock') }}-
+          key: mac-${{ inputs.donde || 'macos-15' }}-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+          restore-keys: |
+            mac-${{ inputs.donde || 'macos-15' }}-${{ hashFiles('Cargo.lock') }}-
+            mac-
       - run: rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1
-      - run: cargo test --locked -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive --no-fail-fast --lib --bins --tests
+      - name: Compilar
+        run: cargo test --locked -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive --lib --bins --tests --no-run && cargo build --locked -p flexdive -p manos --bins
+      - name: Pruebas
+        env:
+          FLEXDIVE_ESCRITORIO_DE_PRUEBA: "1"
+        run: cargo test --locked -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive --no-fail-fast --lib --bins --tests -- --show-output
+      - name: Manos con programas reales
+        timeout-minutes: 10
+        if: success() || failure()
+        run: bash .github/mac/escritorio.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fotos-${{ inputs.donde || 'macos-15' }}
+          path: fotos/
+          if-no-files-found: ignore

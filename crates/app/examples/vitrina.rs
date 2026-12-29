@@ -39,7 +39,11 @@ fn avanzar(ms: u64) {
 }
 
 /// Fondo de prueba: a la izquierda una ventana clara con renglones, a la derecha un escritorio oscuro.
+/// Con `VITRINA_LISO`, un azul de noche parejo: para las fotos de la documentación.
 fn fondo(ancho: u32, alto: u32) -> RgbaImage {
+    if std::env::var_os("VITRINA_LISO").is_some() {
+        return RgbaImage::from_pixel(ancho, alto, Rgba([14, 26, 48, 255]));
+    }
     RgbaImage::from_fn(ancho, alto, |x, y| {
         if x < ancho / 2 {
             let renglon = (y / 14) % 3 == 1 && x > 30 && x < ancho / 2 - 30 - (y * 7 % 90);
@@ -395,8 +399,8 @@ fn main() {
     p.set_nombre("Luna".into());
     p.set_voz(2);
     // Dos salidas de sonido, como en el PC del usuario: la tele por HDMI (la de Windows) y los altavoces.
-    p.set_salida_windows("LG TV".into());
-    p.set_salidas(std::rc::Rc::new(slint::VecModel::from(vec![slint::SharedString::from("LG TV"), "Altavoces".into()])).into());
+    p.set_salida_windows("TV".into());
+    p.set_salidas(std::rc::Rc::new(slint::VecModel::from(vec![slint::SharedString::from("TV"), "Altavoces".into()])).into());
     p.set_salida(0);
     p.set_sonando(-1);
     p.set_forma(0);

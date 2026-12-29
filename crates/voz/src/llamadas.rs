@@ -3,6 +3,8 @@
 
 const DE_LLAMADAS: &[&str] = &[
     "teams", "zoom", "discord", "skype", "webex", "slack", "whatsapp", "telegram", "msedge", "chrome", "chromium", "firefox", "brave", "opera",
+    // En Mac: FaceTime y Safari graban con un programa aparte del sistema.
+    "facetime", "avconference", "safari", "webkit",
 ];
 
 /// El programa de llamadas que tiene abierto el micrófono, si hay alguno. (Tarda unos milisegundos: en otro hilo.)

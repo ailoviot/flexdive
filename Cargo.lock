@@ -723,7 +723,7 @@ dependencies = [
 
 [[package]]
 name = "cerebro"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "base64",
@@ -1443,13 +1443,15 @@ dependencies = [
 
 [[package]]
 name = "flexdive"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "cerebro",
  "image",
  "manos",
  "nucleo",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
  "plataforma",
  "serde_json",
  "slint",
@@ -2889,7 +2891,7 @@ dependencies = [
 
 [[package]]
 name = "manos"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "base64",
@@ -2898,6 +2900,7 @@ dependencies = [
  "image",
  "libc",
  "nucleo",
+ "objc2-foundation 0.3.2",
  "plataforma",
  "rmcp",
  "schemars",
@@ -3106,7 +3109,7 @@ dependencies = [
 
 [[package]]
 name = "nucleo"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -3826,12 +3829,16 @@ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
 
 [[package]]
 name = "plataforma"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "arboard",
+ "core-foundation 0.10.1",
+ "core-graphics 0.25.0",
+ "libc",
  "rustls",
  "rustls-native-certs",
+ "security-framework",
  "serde",
  "serde_json",
  "windows 0.101.0",
@@ -4851,8 +4858,6 @@ dependencies = [
 [[package]]
 name = "softbuffer"
 version = "0.4.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aac18da81ebbf05109ab275b157c22a653bb3c12cf884450179942f81bcbf6c3"
 dependencies = [
  "as-raw-xcb-connection",
  "bytemuck",
@@ -5647,10 +5652,11 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "voz"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "cc",
+ "libc",
  "nucleo",
  "plataforma",
  "serde_json",

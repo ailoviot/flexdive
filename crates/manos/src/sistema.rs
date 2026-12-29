@@ -18,7 +18,7 @@ use image::imageops::FilterType;
 use plataforma::procesos::ejecutable;
 
 use crate::dominio::{
-    DetectorEsc, Elemento, Huella, Marco, Programa, Tecla, direccion_web, elegir_programa, es_boton_no_guardar,
+    DetectorEsc, Elemento, Huella, Marco, Programa, Tecla, atajo_en_mac, direccion_web, elegir_programa, es_boton_no_guardar,
     grosor_de_raya, grosor_mediano, pincel_demasiado_fino, punto_de_rueda, rayas_con_pincel, rayas_de_relleno, recortar, simplificar,
 };
 use crate::so::escritorio::CUADRO_US;
@@ -420,6 +420,8 @@ const NAVEGADORES: &[&str] = &[
     "chrome", "msedge", "firefox", "brave", "opera", "vivaldi", "arc", "iexplore",
     // Como se llaman en Linux.
     "chromium", "chromium browser", "firefox bin", "firefox esr", "vivaldi bin", "librewolf", "epiphany",
+    // Y en Mac.
+    "safari", "google chrome", "microsoft edge", "brave browser", "zen", "orion", "duckduckgo",
 ];
 
 /// ¿Es la ventana de un navegador?
@@ -667,8 +669,8 @@ pub fn programas() -> Vec<Programa> {
 }
 
 fn buscar_en_inicio(nombre: &str) -> Result<()> {
+    pulsar(&[Tecla::Win], 1)?;
     let mut e = teclado()?;
-    e.key(Key::Meta, Direction::Click).map_err(|e| anyhow!("{e}"))?;
     thread::sleep(Duration::from_millis(800));
     exigir_permiso()?;
     e.text(nombre).map_err(|e| anyhow!("{e}"))?;
@@ -840,7 +842,8 @@ fn tecla_real(t: Tecla) -> Key {
 /// Pulsa una combinación: mantiene los modificadores, toca la última tecla y suelta en orden inverso.
 pub fn pulsar(combinacion: &[Tecla], veces: u32) -> Result<()> {
     exigir_permiso()?;
-    let Some((ultima, modificadores)) = combinacion.split_last() else { bail!("combinación vacía") };
+    let aqui = if cfg!(target_os = "macos") { atajo_en_mac(combinacion) } else { combinacion.to_vec() };
+    let Some((ultima, modificadores)) = aqui.split_last() else { bail!("combinación vacía") };
     let mut e = teclado()?;
     for _ in 0..veces.max(1) {
         exigir_permiso()?;

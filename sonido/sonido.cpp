@@ -20,6 +20,10 @@
 #define MINIAUDIO_IMPLEMENTATION
 #include "miniaudio.h"
 
+#ifdef __APPLE__
+#include "mac.h"
+#endif
+
 namespace {
 
 // Trozos cortos: se calla y se pausa sin que se note la demora.
@@ -97,8 +101,18 @@ struct sonido_microfono {
     std::deque<float> cola;
     size_t tope = 0;
     bool parado = false;
+#ifdef __APPLE__
+    // Para el eco, en vez de `d`.
+    mac_eco *toma = nullptr;
+    ma_data_converter a_hz;
+    bool convierte = false;
+#endif
     ~sonido_microfono() {
         if (abierto) ma_device_uninit(&d);
+#ifdef __APPLE__
+        if (toma) mac_eco_cerrar(toma);
+        if (convierte) ma_data_converter_uninit(&a_hz, nullptr);
+#endif
     }
 };
 
@@ -116,9 +130,7 @@ static void sonar(ma_device *d, void *salida, const void *, ma_uint32 cuadros) {
         a->por_salir -= std::min<ma_uint64>(a->por_salir, cuadros);
 }
 
-static void oir(ma_device *d, void *, const void *entrada, ma_uint32 cuadros) {
-    auto *m = static_cast<sonido_microfono *>(d->pUserData);
-    auto *e = static_cast<const float *>(entrada);
+static void guardar(sonido_microfono *m, const float *e, ma_uint64 cuadros) {
     {
         std::lock_guard<std::mutex> g(m->m);
         m->cola.insert(m->cola.end(), e, e + cuadros);
@@ -127,6 +139,23 @@ static void oir(ma_device *d, void *, const void *entrada, ma_uint32 cuadros) {
     }
     m->hay.notify_one();
 }
+
+static void oir(ma_device *d, void *, const void *entrada, ma_uint32 cuadros) {
+    guardar(static_cast<sonido_microfono *>(d->pUserData), static_cast<const float *>(entrada), cuadros);
+}
+
+#ifdef __APPLE__
+static void oir_mac(void *dato, const float *muestras, uint32_t cuantas) {
+    auto *m = static_cast<sonido_microfono *>(dato);
+    float sale[1024];
+    for (ma_uint64 i = 0; i < cuantas;) {
+        ma_uint64 entran = cuantas - i, salen = 1024;
+        if (ma_data_converter_process_pcm_frames(&m->a_hz, muestras + i, &entran, sale, &salen) != MA_SUCCESS || (entran == 0 && salen == 0)) return;
+        guardar(m, sale, salen);
+        i += entran;
+    }
+}
+#endif
 
 static void aviso_altavoz(const ma_device_notification *n) {
     if (n->type == ma_device_notification_type_stopped) static_cast<sonido_altavoz *>(n->pDevice->pUserData)->parado = true;
@@ -239,7 +268,23 @@ static sonido_microfono *abrir_captura(uint32_t hz, bool eco, const char *salida
 
 sonido_microfono *sonido_microfono_abrir(uint32_t hz) { return abrir_captura(hz, false, nullptr); }
 
+#ifdef __APPLE__
+sonido_microfono *sonido_eco_abrir(const char *, uint32_t hz) try {
+    auto m = std::make_unique<sonido_microfono>();
+    m->tope = static_cast<size_t>(hz) * 5;
+    uint32_t suyos = 0;
+    m->toma = mac_eco_abrir(&suyos);
+    if (!m->toma) return nullptr;
+    const auto cfg = ma_data_converter_config_init(ma_format_f32, ma_format_f32, 1, 1, suyos, hz);
+    m->convierte = ma_data_converter_init(&cfg, nullptr, &m->a_hz) == MA_SUCCESS;
+    if (!m->convierte || !mac_eco_empezar(m->toma, oir_mac, m.get())) return nullptr;
+    return m.release();
+} catch (...) {
+    return nullptr;
+}
+#else
 sonido_microfono *sonido_eco_abrir(const char *salida, uint32_t hz) { return abrir_captura(hz, true, salida); }
+#endif
 
 int32_t sonido_microfono_leer(sonido_microfono *m, float *muestras, int32_t caben, int32_t espera_ms) {
     std::unique_lock<std::mutex> g(m->m);

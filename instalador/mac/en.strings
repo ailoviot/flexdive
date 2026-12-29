@@ -1,0 +1,3 @@
+NSMicrophoneUsageDescription = "flexDive listens to what you ask. Your voice is turned into text on this Mac.";
+NSAudioCaptureUsageDescription = "flexDive subtracts what your Mac is playing from the microphone, so it does not hear itself. Nothing is recorded.";
+NSAppleEventsUsageDescription = "flexDive controls your apps when you ask it to.";

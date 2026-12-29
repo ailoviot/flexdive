@@ -5,6 +5,7 @@ import { BotonTexto } from "piezas.slint";
 
 export component VentanaDibujo inherits Window {
     in property <image> hoja;
+    in property <int> idioma;
     // Hay algo dibujado que no se ha guardado.
     in property <bool> por-guardar;
     // Quisiste cerrar con un dibujo sin guardar.
@@ -19,7 +20,7 @@ export component VentanaDibujo inherits Window {
     title: @tr("Dibujo");
     icon: @image-url("../assets/flexdive.png");
     background: Tema.panel;
-    default-font-family: Tema.fuente;
+    default-font-family: root.idioma == 9 ? Tema.fuente-china : Tema.fuente;
     preferred-width: 1120px;
     preferred-height: 584px;
     min-width: 420px;

@@ -20,7 +20,8 @@ pub fn para(config: &Config) -> String {
 ms-settings: (ms-settings:sound, ms-settings:display, ms-settings:bluetooth, ms-settings:network-wifi, \
 ms-settings:windowsupdate, ms-settings:apps-volume…), sin navegar por los menús. "
     } else if cfg!(target_os = "macos") {
-        "El PC es un Mac: los atajos llevan Cmd (win) donde en Windows va Ctrl, y no hay Paint ni direcciones ms-settings: \
+        "El PC es un Mac: escribe los atajos con cmd («cmd+s», «cmd+w»), los menús de cada programa están en la barra de arriba y \
+salen en leer_interfaz, los ajustes se abren como un programa más (Ajustes del Sistema), y no hay Paint ni direcciones ms-settings: \
 dibujar pinta en la ventana de dibujo de flexDive (Ctrl+S la guarda). "
     } else {
         "El PC usa Linux: sus ajustes se abren como un programa más (Configuración), y no hay Paint ni direcciones ms-settings: \

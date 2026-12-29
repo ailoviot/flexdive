@@ -79,6 +79,7 @@ pub fn centrar(v: &slint::Window, ui: &Principal, ancho: f32, alto: f32) {
 /// Al frente, con el teclado y con su botón en la barra de tareas (la cápsula no lo tiene: se le quitó al crearla).
 pub fn al_frente(v: &slint::Window) {
     v.with_winit_window(|w| {
+        so::sin_sombra_del_sistema(w);
         so::con_boton_en_la_barra(w);
         w.focus_window();
     });
@@ -100,6 +101,7 @@ pub fn comportamiento(ui: &Principal, modo: Modo, permiso: bool) {
     let atraviesan = modo == Modo::Punto || (modo == Modo::Estado && !permiso);
     ui.window().with_winit_window(|w| {
         let _ = w.set_cursor_hittest(!atraviesan);
+        so::sin_sombra_del_sistema(w);
     });
     // winit recalcula los estilos al cambiar lo anterior: este va después.
     if let Some(id) = identificador(ui) {
@@ -132,6 +134,11 @@ pub fn sigue_con_el_teclado(ui: &Principal) -> bool {
     identificador(ui).is_some_and(so::sigue_con_el_teclado)
 }
 
+/// Se pidió el teclado y no llegó: hay que volver a pedirlo.
+pub fn falta_el_teclado(ui: &Principal) -> bool {
+    identificador(ui).is_some_and(so::falta_el_teclado)
+}
+
 /// Devuelve el foco a una ventana (la de la persona, al enviar una orden).
 pub fn devolver_foco(id: isize) {
     so::devolver_foco(id);
@@ -139,6 +146,8 @@ pub fn devolver_foco(id: isize) {
 
 /// Oculta la ventana de las capturas de pantalla (así el cerebro no la ve ni la toca).
 pub fn oculta_en_capturas(ui: &Principal, si: bool) {
+    // Para grabar un vídeo de flexDive: que se vea también mientras trabaja.
+    let si = si && std::env::var_os("FLEXDIVE_GRABANDO").is_none();
     ui.window().with_winit_window(|w| w.set_content_protected(si));
 }
 

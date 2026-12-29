@@ -19,7 +19,7 @@ def bibliotecas(metadatos):
     """Los textos de cada biblioteca de Rust, sin repetir los iguales; las que no traen el suyo dicen cuál es y de quién."""
     textos, sin = collections.defaultdict(list), []
     for p in sorted(json.loads(leer(metadatos))["packages"], key=lambda p: p["name"]):
-        if not p["source"]:
+        if not p["source"] and "vendor" not in Path(p["manifest_path"]).parts:
             continue  # las propias
         nombre, carpeta = f'{p["name"]} {p["version"]}', Path(p["manifest_path"]).parent
         suyos = sorted(a for a in carpeta.iterdir() if a.is_file() and a.name.upper().startswith(("LICEN", "COPYING", "NOTICE", "UNLICENSE", "COPYRIGHT")))

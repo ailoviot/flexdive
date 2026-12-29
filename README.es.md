@@ -16,9 +16,13 @@ flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con 
 
 <sub>Las voces de la prueba son sintéticas. El texto de abajo lo añadimos nosotros, porque el GIF no tiene sonido.</sub>
 
-**Le hablas en el idioma que quieras.** Cuatro órdenes en inglés, español, francés y alemán, sin cambiar ningún ajuste y sin IA. Grabado en Linux (GNOME) con la versión en desarrollo, a velocidad real; aquí las órdenes van escritas, y también puedes decirlas.
+**Le hablas en el idioma que quieras.** Cuatro órdenes en inglés, español, francés y alemán, sin cambiar ningún ajuste y sin IA. Grabado en Linux (GNOME), a velocidad real; aquí las órdenes van escritas, y también puedes decirlas.
 
 ![flexDive dibuja un círculo, una estrella, un triángulo y un corazón con órdenes en cuatro idiomas](docs/linux.gif)
+
+**En el Mac, igual.** Italiano, portugués, inglés y español en un Mac de prueba de GitHub, a velocidad real. Quitamos el segundo en que avisa que ese Mac no tenía instalado el oído.
+
+![flexDive dibuja cuatro figuras en macOS con órdenes en cuatro idiomas](docs/mac.gif)
 
 **La interfaz también cambia de idioma.** Hay 30, y se cambia con un toque:
 
@@ -36,7 +40,7 @@ flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con 
 |---|---|---|
 | **Windows** 10 u 11 | **[flexDive-Windows.exe](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows.exe)** (0,8 GB) | Se usa a diario en Windows 11; en Windows 10 no se ha probado |
 | **Linux** | **[flexDive-Linux.tar.xz](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux.tar.xz)** (0,9 GB) | Primera versión. Ubuntu 24.04, Debian 13, Fedora 40 o más nuevos |
-| **Mac** | Todavía no | En camino: ya maneja programas y entiende la voz en un Mac de prueba, pero falta el instalador. [Mira las versiones](https://github.com/ailoviot/flexdive/releases) |
+| **Mac** | Todavía no | En camino: ya se instala, maneja programas y entiende la voz en un Mac de prueba, pero falta probarlo en uno físico. [Mira las versiones](https://github.com/ailoviot/flexdive/releases) |
 
 El oído y la voz ya vienen dentro: no hay que descargar nada más. Necesitas un PC de 64 bits con AVX2 (Intel desde 2013, AMD desde 2015), 2,5 GB libres en el disco y, mejor, 8 GB de memoria.
 
@@ -87,7 +91,7 @@ Después busca flexDive en tus aplicaciones. No usa `sudo`, y si falta una bibli
 4. Las **manos** hacen los pasos en tus programas y anotan cada uno.
 5. La **voz** te cuenta cómo quedó.
 
-El núcleo no sabe nada de Windows, de Linux ni de ninguna IA, así que se prueba solo. Lo que depende del sistema vive en carpetas `windows/`, `linux/` u `otros/`, y una prueba falla si se sale de ahí.
+El núcleo no sabe nada de Windows, de Linux ni de ninguna IA, así que se prueba solo. Lo que depende del sistema vive en carpetas `windows/`, `linux/`, `mac/` u `otros/`, y una prueba falla si se sale de ahí.
 
 ## Estado
 
@@ -95,7 +99,7 @@ El núcleo no sabe nada de Windows, de Linux ni de ninguna IA, así que se prueb
 |---|---|
 | Windows 11 | Se usa a diario |
 | Linux (X11, y GNOME con Wayland) | Funciona en escritorios de prueba. Faltan KDE y equipos físicos |
-| macOS (Apple Silicon) | En un Mac de prueba (macOS 15) maneja TextEdit y Safari, y los motores de voz entienden y hablan. Faltan el instalador y probar el micrófono en un Mac físico |
+| macOS (Apple Silicon) | En un Mac de prueba (macOS 15) maneja TextEdit y Safari, y los motores de voz entienden y hablan. La aplicación se instala y abre. Falta probar el micrófono y los permisos en un Mac físico |
 
 ## Compilarlo
 
@@ -113,7 +117,7 @@ Los tres motores de voz están en C++ y se compilan con CMake. Cada `CMakeLists.
 
 | Carpeta | Programa | Antes, poner en su sitio |
 |---|---|---|
-| `oido` | `oido`: Whisper y detector de voz | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 1.8.3 en `oido/whisper.cpp` |
+| `oido` | `oido`: Whisper y detector de voz | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 1.8.3 en `oido/whisper.cpp`, con `oido/whisper.patch` aplicado |
 | `escucha` | `escucha`: oído rápido y quién habla | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) 2.0.4 en `boca/sherpa` |
 | `boca` | `boca`: voz natural | el mismo sherpa-onnx |
 

@@ -87,6 +87,12 @@ fn sobre_la_capsula(x: i32, y: i32) -> Option<(f32, f32)> {
     (lx >= c[0] && lx <= c[2] && ly >= c[1] && ly <= c[3]).then_some((lx, ly))
 }
 
+/// Cuántos píxeles hay en cada punto de la pantalla.
+#[cfg(target_os = "macos")]
+pub fn escala() -> f32 {
+    ESCALA.load(Ordering::SeqCst) as f32 / 1000.0
+}
+
 /// ¿Ese punto de la pantalla cae sobre la cápsula?
 #[cfg(target_os = "linux")]
 pub fn encima(x: i32, y: i32) -> bool {

@@ -275,7 +275,7 @@ pub const OPENCODE_POR_DEFECTO: &str = "opencode/deepseek-v4.1-flash-free";
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Servicio {
     pub nombre: &'static str,
-    /// Dirección base (la de `/chat/completions`); vacía en «Otro».
+    /// Dirección base (la de `/chat/completions`); vacía en «URL».
     pub url: &'static str,
     /// Dónde se consigue la clave (o se descarga el programa, si corre en este PC).
     pub pagina: &'static str,
@@ -287,7 +287,7 @@ const fn servicio(nombre: &'static str, url: &'static str, pagina: &'static str,
     Servicio { nombre, url, pagina, local }
 }
 
-/// Los servicios del panel; el último, «Otro», deja escribir cualquier dirección.
+/// Los servicios del panel; el último, «URL» (se entiende en los 30 idiomas), deja escribir cualquier dirección.
 pub const SERVICIOS: [Servicio; 11] = [
     servicio("OpenAI", "https://api.openai.com/v1", "https://platform.openai.com/api-keys", false),
     servicio("Gemini", "https://generativelanguage.googleapis.com/v1beta/openai", "https://aistudio.google.com/apikey", false),
@@ -299,7 +299,7 @@ pub const SERVICIOS: [Servicio; 11] = [
     servicio("Anthropic", "https://api.anthropic.com/v1", "https://console.anthropic.com/settings/keys", false),
     servicio("Ollama", "http://127.0.0.1:11434/v1", "https://ollama.com/download", true),
     servicio("LM Studio", "http://127.0.0.1:1234/v1", "https://lmstudio.ai", true),
-    servicio("Otro", "", "", false),
+    servicio("URL", "", "", false),
 ];
 
 /// La dirección sin barra final ni `/chat/completions` (por si la pegaste entera).
@@ -308,7 +308,7 @@ pub fn url_limpia(url: &str) -> String {
     u.strip_suffix("/chat/completions").unwrap_or(u).trim_end_matches('/').to_string()
 }
 
-/// La dirección guardada, como posición en [`SERVICIOS`] (una que no es de la lista es «Otro»).
+/// La dirección guardada, como posición en [`SERVICIOS`] (una que no es de la lista es «URL»).
 pub fn indice_de_servicio(url: &str) -> usize {
     let u = url_limpia(url).to_lowercase();
     SERVICIOS.iter().position(|s| !s.url.is_empty() && s.url == u).unwrap_or(SERVICIOS.len() - 1)

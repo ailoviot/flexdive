@@ -11,6 +11,8 @@ pub mod gnome;
 pub mod instancia;
 #[cfg(target_os = "linux")]
 mod llavero;
+#[cfg(target_os = "macos")]
+pub mod mac;
 pub mod portapapeles;
 pub mod procesos;
 pub mod red;
@@ -26,10 +28,12 @@ mod so;
 mod so;
 
 /// Deja el escritorio listo para las manos y el atajo. `true`: hace falta que la persona vuelva a entrar en su sesión una
-/// vez (GNOME con Wayland, por la extensión).
+/// vez (GNOME con Wayland, por la extensión). En Mac pide los permisos que falten.
 pub fn preparar_escritorio() -> anyhow::Result<bool> {
     #[cfg(target_os = "linux")]
     return gnome::instalar().map(|e| e == Some(gnome::Estado::FaltaVolverAEntrar));
+    #[cfg(target_os = "macos")]
+    mac::pedir_permisos();
     #[cfg(not(target_os = "linux"))]
     Ok(false)
 }
