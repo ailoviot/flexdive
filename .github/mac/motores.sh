@@ -11,7 +11,8 @@ S=sherpa-onnx-v2.0.4-osx-arm64-shared-lib
 bajar https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/$S.tar.bz2 9a4eed2cc5315d1de1edd5bba8c826605f1c2e319410c50c900f1b5df172751c sherpa.tar.bz2
 tar xjf sherpa.tar.bz2; mkdir -p "$raiz/boca/sherpa/osx-arm64"
 cp -a $S/lib/*.dylib "$raiz/boca/sherpa/osx-arm64/"; cp -a $S/lib/*.dylib "$listo/"
-find $S -name c-api.h -exec cp {} "$raiz/boca/sherpa/" \;
+bajar https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/v2.0.4/sherpa-onnx/c-api/c-api.h 584fab7e0a2e5efc2655fcf181f5949bf2fb506fbec0994c042cdf57b3ed277b c-api.h
+cp c-api.h "$raiz/boca/sherpa/"
 if [ ! -d "$raiz/oido/whisper.cpp" ]; then
   git clone -q --depth 1 -b v1.8.3 https://github.com/ggml-org/whisper.cpp "$raiz/oido/whisper.cpp"
   [ "$(git -C "$raiz/oido/whisper.cpp" rev-parse HEAD)" = 2eeeba56e9edd762b4b38467bab96c2517163158 ] || { echo "whisper.cpp no es la versión esperada"; exit 1; }

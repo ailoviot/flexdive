@@ -29,7 +29,9 @@ echo "127.0.0.1 uno.localhost dos.localhost lienzo.localhost" | sudo tee -a /etc
 mal=0
 for n in ${PRUEBAS:-a_ b_ d_ e_ f_}; do
   echo "== $n"; mkdir -p fotos/$n
-  FLEXDIVE_FOTOS=$PWD/fotos/$n perl -e 'alarm 100; exec @ARGV' "$P" --ignored --test-threads=1 --nocapture $n | tee fotos/$n/salida.txt; [ ${PIPESTATUS[0]} = 0 ] || mal=1
+  FLEXDIVE_FOTOS=$PWD/fotos/$n perl -e 'alarm 100; exec @ARGV' "$P" --ignored --test-threads=1 --nocapture $n > fotos/$n/salida.txt 2>&1 || mal=1
+  # Si la prueba falló a mitad, la cápsula queda abierta.
+  pkill -x flexdive; cat fotos/$n/salida.txt
   grep -qE "test result: ok\. [1-9]" fotos/$n/salida.txt || { echo "$n: no se ejecutó o falló"; mal=1; }
 done
 echo "-- registro"; tail -25 app/datos/registro-de-acciones.txt

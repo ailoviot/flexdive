@@ -60,6 +60,7 @@ jobs:
           python3 instalador/licencias.py metadatos.json licencias-base licencias-mac
           bash instalador/mac/armar.sh target/release motores modelos licencias-mac listo
       - name: Abrirla
+        timeout-minutes: 5
         run: bash .github/mac/probar_app.sh listo/flexDive-Mac.dmg
       - uses: actions/upload-artifact@v4
         if: success()
@@ -96,6 +97,7 @@ jobs:
           FLEXDIVE_ESCRITORIO_DE_PRUEBA: "1"
         run: cargo test --locked -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive --no-fail-fast --lib --bins --tests -- --show-output
       - name: Manos con programas reales
+        timeout-minutes: 10
         if: success() || failure()
         run: bash .github/mac/escritorio.sh
       - uses: actions/upload-artifact@v4
