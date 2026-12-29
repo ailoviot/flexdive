@@ -16,7 +16,7 @@ flexDive is a voice assistant for your desktop. You say what you want in your ow
 
 <sub>The voice in the test is synthetic. We added the text at the bottom, because a GIF has no sound.</sub>
 
-**Speak to it in any language you like.** Four commands in English, Spanish, French and German, with no setting changed and no AI. Recorded on Linux (GNOME) in real time; the commands are typed here, and you can say them too.
+**Speak to it in any language you like.** Four commands in English, Spanish, French and German, with no setting changed and no AI. Recorded on Linux (GNOME) with the development version, in real time; the commands are typed here, and you can say them too.
 
 ![flexDive draws a circle, a star, a triangle and a heart from commands in four languages](docs/linux.gif)
 
