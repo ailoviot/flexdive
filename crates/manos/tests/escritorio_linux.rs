@@ -338,3 +338,30 @@ fn z_dibujo() {
     let _ = proceso.kill();
     let _ = proceso.wait();
 }
+
+/// Para la documentación: órdenes en cuatro idiomas, escritas letra a letra en la cápsula. Se graba con `grabar.sh`.
+#[test]
+#[ignore]
+fn y_muestra() {
+    aqui();
+    let app = std::path::PathBuf::from(std::env::var_os("FLEXDIVE_APP").expect("FLEXDIVE_APP"));
+    let mut proceso = std::process::Command::new(&app).current_dir(app.parent().unwrap()).spawn().unwrap();
+    let x = plataforma::x11::x11().unwrap();
+    let w = esperar("cápsula", 30, || x.ventanas().into_iter().find(|w| x.clase(*w).0.contains("flexdive") || x.titulo(*w).starts_with("flexDive")));
+    std::thread::sleep(Duration::from_secs(2));
+    let ordenes = ["dibuja una estrella amarilla", "draw a blue circle", "dessine un triangle vert", "zeichne ein rotes Herz"];
+    for que in std::env::var("ORDENES").ok().map_or(ordenes.map(String::from).to_vec(), |o| o.split('|').map(String::from).collect()) {
+        sistema::pulsar(&[Tecla::Ctrl, Tecla::Alt, Tecla::Espacio], 1).unwrap();
+        esperar("la cápsula abierta", 3, || x.recibe_las_teclas(w).then_some(()));
+        std::thread::sleep(Duration::from_millis(400));
+        for c in que.chars() {
+            sistema::escribir(&c.to_string()).unwrap();
+            std::thread::sleep(Duration::from_millis(45));
+        }
+        std::thread::sleep(Duration::from_millis(500));
+        sistema::pulsar(&[Tecla::Enter], 1).unwrap();
+        std::thread::sleep(Duration::from_millis(3_000));
+    }
+    let _ = proceso.kill();
+    let _ = proceso.wait();
+}
