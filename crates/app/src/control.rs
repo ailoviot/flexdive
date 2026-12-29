@@ -1430,9 +1430,25 @@ impl Controlador {
         self.poner_modo(Modo::Entrada);
         self.calentar();
         ventana::enfocar(&self.ui);
+        self.asegurar_teclado(0);
         self.pintar();
         if self.config.voz.escuchar_con_atajo {
             self.empezar_conversacion();
+        }
+    }
+
+    /// La cápsula recién abierta tiene que recibir lo que escribes: si el teclado no llegó, lo pide otra vez.
+    fn asegurar_teclado(&mut self, intento: u32) {
+        const CADA: Duration = Duration::from_millis(60);
+        const INTENTOS: u32 = 10;
+        if intento > 0 {
+            if self.modo != Modo::Entrada || !ventana::falta_el_teclado(&self.ui) {
+                return;
+            }
+            ventana::enfocar(&self.ui);
+        }
+        if intento < INTENTOS {
+            Timer::single_shot(CADA, move || con_control(move |c| c.asegurar_teclado(intento + 1)));
         }
     }
 

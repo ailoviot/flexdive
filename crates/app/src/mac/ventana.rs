@@ -2,7 +2,7 @@ use objc2::MainThreadMarker;
 use objc2_app_kit::{NSScreen, NSView};
 use plataforma::mac::ventanas;
 use slint::winit_030::WinitWindowAccessor;
-use slint::winit_030::winit::platform::macos::{ActivationPolicy, EventLoopBuilderExtMacOS};
+use slint::winit_030::winit::platform::macos::{ActivationPolicy, EventLoopBuilderExtMacOS, WindowExtMacOS};
 use slint::winit_030::winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use slint::winit_030::winit::window::{Window, WindowAttributes};
 
@@ -19,6 +19,13 @@ pub fn sin_icono_en_el_dock(b: slint::BackendSelector) -> slint::BackendSelector
 /// Aquí lo decide el programa entero, no cada ventana (`sin_icono_en_el_dock`).
 pub fn sin_boton_en_la_barra(a: WindowAttributes) -> WindowAttributes {
     a
+}
+
+/// La sombra ya la dibuja la interfaz; la de Mac se queda con la forma que tenía la cápsula antes de encogerse.
+pub fn sin_sombra_del_sistema(w: &Window) {
+    if !w.is_decorated() && w.has_shadow() {
+        w.set_has_shadow(false);
+    }
 }
 
 pub fn con_boton_en_la_barra(_w: &Window) {}
@@ -50,6 +57,11 @@ pub fn con_el_foco() -> Option<isize> {
 
 /// Aquí el aviso de «perdió el teclado» siempre es cierto.
 pub fn sigue_con_el_teclado(_id: isize) -> bool {
+    false
+}
+
+/// Aquí el teclado se toma a la primera.
+pub fn falta_el_teclado(_id: isize) -> bool {
     false
 }
 

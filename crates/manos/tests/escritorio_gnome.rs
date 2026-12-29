@@ -261,6 +261,49 @@ fn m_solo_para_flexdive() {
     mide("captura entera", &|| drop(sistema::captura_cruda().unwrap()));
 }
 
+/// Con «Actividades» encima (así empieza la sesión), el atajo abre la cápsula y lo que escribes le llega.
+#[test]
+#[ignore]
+fn l_atajo_desde_actividades() {
+    aqui();
+    let (g, x) = (gnome().unwrap(), x11().unwrap());
+    let persona = Persona::nueva();
+    persona.lleva_el_raton(900, 660);
+    let (_, mut proceso) = app();
+    esperar("cápsula", 20, || g.ventanas().into_iter().find(|v| v.proceso == proceso.id()));
+    let w = esperar("en XWayland", 3, || x.ventanas().into_iter().find(|w| x.titulo(*w).starts_with("flexDive")));
+    pausa(4_000);
+    let mut perdidas = 0;
+    for vuelta in 0..12 {
+        if vuelta > 0 {
+            persona.teclas(&[0xffeb]);
+            pausa(900);
+        }
+        persona.teclas(&[0xffe3, 0xffe9, 0x20]);
+        pausa(600);
+        // Abierta mide 680 de ancho; plegada, 300.
+        let abierta = || g.ventanas().into_iter().any(|v| v.proceso == proceso.id() && v.marco.2 - v.marco.0 > 500);
+        let (se_abrio, activa, foco) = (abierta(), g.activa().is_some_and(|v| v.proceso == proceso.id()), x.recibe_las_teclas(w));
+        persona.teclas(&[ESC]);
+        let inicio = Instant::now();
+        while abierta() && inicio.elapsed() < Duration::from_millis(900) {
+            pausa(20);
+        }
+        let llego = !abierta();
+        println!("  {vuelta}: abierta {se_abrio}, activa {activa}, foco de X {foco}, le llega {llego} ({} ms)", inicio.elapsed().as_millis());
+        if !(se_abrio && llego) {
+            perdidas += 1;
+            // Se cierra con el atajo para la vuelta siguiente.
+            persona.teclas(&[0xffe3, 0xffe9, 0x20]);
+            pausa(500);
+        }
+        pausa(300);
+    }
+    let _ = proceso.kill();
+    let _ = proceso.wait();
+    assert_eq!(perdidas, 0, "veces que no le llegó el teclado");
+}
+
 /// Para la documentación (`grabar.sh`): cuatro idiomas seguidos, sin tocar ningún ajuste. Escribe «una persona», letra a letra.
 #[test]
 #[ignore]
