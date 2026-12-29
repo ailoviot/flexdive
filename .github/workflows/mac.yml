@@ -1,21 +1,25 @@
-# flexDive en un Mac de verdad: compila y pasa las pruebas al subir a «main», o a mano.
+# flexDive en un Mac de verdad: compila, pasa las pruebas y usa programas reales. Al subir a «main», o a mano.
 name: mac
 on:
   workflow_dispatch:
+    inputs:
+      donde:
+        description: Qué Mac (macos-14, macos-15, macos-26)
+        default: macos-15
   push:
     branches: [main]
 permissions:
   contents: read
 concurrency:
-  group: mac
+  group: mac-${{ github.ref }}-${{ inputs.donde }}
   cancel-in-progress: true
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: 0
 jobs:
   pruebas:
-    runs-on: macos-15
-    timeout-minutes: 25
-    env:
-      CARGO_TERM_COLOR: never
-      CARGO_INCREMENTAL: 0
+    runs-on: ${{ inputs.donde || 'macos-15' }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -23,7 +27,21 @@ jobs:
           path: |
             ~/.cargo/registry
             target
-          key: mac-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
-          restore-keys: mac-${{ hashFiles('Cargo.lock') }}-
+          key: mac-${{ inputs.donde || 'macos-15' }}-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+          restore-keys: |
+            mac-${{ inputs.donde || 'macos-15' }}-${{ hashFiles('Cargo.lock') }}-
+            mac-
       - run: rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1
-      - run: cargo test --locked -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive --no-fail-fast --lib --bins --tests
+      - name: Compilar
+        run: cargo test --locked -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive --lib --bins --tests --no-run && cargo build --locked -p flexdive -p manos --bins
+      - name: Pruebas
+        run: cargo test --locked -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive --no-fail-fast --lib --bins --tests
+      - name: Manos con programas reales
+        if: success() || failure()
+        run: bash .github/mac/escritorio.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fotos-${{ inputs.donde || 'macos-15' }}
+          path: fotos/
+          if-no-files-found: ignore

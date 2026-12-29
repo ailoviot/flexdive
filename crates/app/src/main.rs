@@ -12,11 +12,14 @@ mod rutas;
 mod ventana;
 
 // Lo propio de cada sistema operativo, con la misma cara.
-#[cfg(not(any(windows, target_os = "linux")))]
+#[cfg(not(any(windows, target_os = "linux", target_os = "macos")))]
 #[path = "otros/mod.rs"]
 mod so;
 #[cfg(target_os = "linux")]
 #[path = "linux/mod.rs"]
+mod so;
+#[cfg(target_os = "macos")]
+#[path = "mac/mod.rs"]
 mod so;
 #[cfg(windows)]
 #[path = "windows/mod.rs"]
@@ -54,6 +57,8 @@ fn main() -> Result<()> {
         .with_winit_window_attributes_hook(so::ventana::sin_boton_en_la_barra);
     #[cfg(target_os = "linux")]
     let pantalla = so::ventana::por_x11(pantalla);
+    #[cfg(target_os = "macos")]
+    let pantalla = so::ventana::sin_icono_en_el_dock(pantalla);
     pantalla.select()?;
 
     let ui = Principal::new()?;

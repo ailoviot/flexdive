@@ -22,11 +22,14 @@ pub mod tinta;
 pub mod trabajo;
 pub mod youtube;
 
-#[cfg(not(any(windows, target_os = "linux")))]
+#[cfg(not(any(windows, target_os = "linux", target_os = "macos")))]
 #[path = "otros/mod.rs"]
 mod so;
 #[cfg(target_os = "linux")]
 #[path = "linux/mod.rs"]
+mod so;
+#[cfg(target_os = "macos")]
+#[path = "mac/mod.rs"]
 mod so;
 #[cfg(windows)]
 #[path = "windows/mod.rs"]

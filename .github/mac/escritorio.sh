@@ -1,0 +1,28 @@
+#!/bin/bash
+# Las manos y la cápsula con TextEdit y Safari, en el Mac de prueba de GitHub (se borra al terminar). Nunca en el de una persona:
+# le da a la prueba, sin preguntar, los permisos que en un Mac tuyo solo puedes dar tú.
+[ "$GITHUB_ACTIONS" = true ] || { echo "solo en GitHub"; exit 1; }
+cd "$(dirname "$0")/../.."; mkdir -p fotos app/datos
+P=$(find target/debug/deps -name 'escritorio_mac-*' -type f -perm -u+x | head -1); P=$PWD/$P
+cp target/debug/{flexdive,manos} app/
+printf 'idioma = "es"\nasistente = "Luna"\nnombre_elegido = true\natajo = "ctrl+alt+espacio"\n[voz]\nhablar = false\natento_al_nombre = false\n' > app/datos/flexdive.toml
+permiso() {
+  for s in kTCCServiceAccessibility kTCCServiceScreenCapture kTCCServicePostEvent kTCCServiceListenEvent; do
+    for b in "/Library/Application Support/com.apple.TCC/TCC.db" "$HOME/Library/Application Support/com.apple.TCC/TCC.db"; do
+      sudo sqlite3 "$b" "INSERT OR REPLACE INTO access (service,client,client_type,auth_value,auth_reason,auth_version,indirect_object_identifier,flags,last_modified) VALUES ('$s','$1',1,2,4,1,'UNUSED',0,strftime('%s','now'));" 2>&1 | head -1
+    done
+  done
+}
+permiso "$P"; permiso "$PWD/app/flexdive"; permiso "$PWD/app/manos"
+sw_vers; csrutil status
+# Que TextEdit empiece con un documento y no eligiendo un archivo.
+defaults write com.apple.TextEdit NSShowAppCentricOpenPanelInsteadOfUntitledFile -bool false
+export FLEXDIVE_ESCRITORIO_DE_PRUEBA=1 FLEXDIVE_TECLADO_PRUEBA=1 PUERTO=8765 FLEXDIVE_FOTOS=$PWD/fotos FLEXDIVE_APP=$PWD/app/flexdive
+python3 -m http.server $PUERTO --bind 127.0.0.1 --directory .github/mac/paginas >/dev/null 2>&1 & W=$!
+mal=0
+for n in ${PRUEBAS:-a_ b_ d_ e_ f_}; do
+  echo "== $n"; mkdir -p fotos/$n
+  FLEXDIVE_FOTOS=$PWD/fotos/$n perl -e 'alarm 100; exec @ARGV' "$P" --ignored --test-threads=1 --nocapture $n || mal=1
+done
+echo "-- registro"; tail -25 app/datos/registro-de-acciones.txt
+kill $W; exit $mal

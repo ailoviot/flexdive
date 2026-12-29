@@ -1,4 +1,4 @@
-//! En Linux, en el llavero del escritorio. Donde no hay (y en macOS, por ahora), en un archivo que solo puede leer la
+//! En Linux, en el llavero del escritorio; en Mac, en tu Llavero. Donde no hay, en un archivo que solo puede leer la
 //! persona, en su carpeta de datos: la misma protección que las variables de usuario de Windows.
 
 use std::collections::{BTreeMap, HashMap};
@@ -31,6 +31,8 @@ pub fn borrar(nombre: &str) -> Result<()> {
     if let Some(l) = crate::llavero::Llavero::abrir() {
         l.borrar(nombre)?;
     }
+    #[cfg(target_os = "macos")]
+    llavero_de_mac::borrar(nombre)?;
     Archivo::de_la_persona()?.cambiar(nombre, None)?;
     recordar(nombre, None);
     Ok(())
@@ -53,6 +55,11 @@ pub fn leer(nombre: &str) -> Option<String> {
             Ok(Leida::Cerrado) | Err(_) => return None,
         }
     }
+    #[cfg(target_os = "macos")]
+    if let Some(v) = llavero_de_mac::leer(nombre) {
+        recordar(nombre, Some(&v));
+        return Some(v);
+    }
     let v = Archivo::de_la_persona().ok().and_then(|a| a.todas().remove(nombre));
     recordar(nombre, v.as_deref());
     v
@@ -74,9 +81,40 @@ fn en_el_llavero(nombre: &str, valor: &str) -> Result<bool> {
     Ok(true)
 }
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "macos")]
+fn en_el_llavero(nombre: &str, valor: &str) -> Result<bool> {
+    llavero_de_mac::guardar(nombre, valor)?;
+    let _ = Archivo::de_la_persona().and_then(|a| a.cambiar(nombre, None));
+    Ok(true)
+}
+
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
 fn en_el_llavero(_nombre: &str, _valor: &str) -> Result<bool> {
     Ok(false)
+}
+
+#[cfg(target_os = "macos")]
+mod llavero_de_mac {
+    use anyhow::{Context, Result};
+    use security_framework::passwords::{delete_generic_password, get_generic_password, set_generic_password};
+
+    const SERVICIO: &str = "flexDive";
+    const NO_ESTA: i32 = -25300;
+
+    pub fn guardar(nombre: &str, valor: &str) -> Result<()> {
+        set_generic_password(SERVICIO, nombre, valor.as_bytes()).context("tu Llavero no dejó guardar la clave")
+    }
+
+    pub fn borrar(nombre: &str) -> Result<()> {
+        match delete_generic_password(SERVICIO, nombre) {
+            Err(e) if e.code() != NO_ESTA => Err(e).context("tu Llavero no dejó borrar la clave"),
+            _ => Ok(()),
+        }
+    }
+
+    pub fn leer(nombre: &str) -> Option<String> {
+        String::from_utf8(get_generic_password(SERVICIO, nombre).ok()?).ok()
+    }
 }
 
 struct Archivo(PathBuf);

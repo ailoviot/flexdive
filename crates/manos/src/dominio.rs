@@ -35,9 +35,9 @@ impl Tecla {
         let n = nombre.trim().to_lowercase();
         let t = match n.as_str() {
             "ctrl" | "control" => Tecla::Ctrl,
-            "alt" => Tecla::Alt,
+            "alt" | "option" | "opcion" | "opción" => Tecla::Alt,
             "shift" | "mayus" | "mayús" | "mayusculas" => Tecla::Mayus,
-            "win" | "windows" | "super" | "meta" => Tecla::Win,
+            "win" | "windows" | "super" | "meta" | "cmd" | "command" | "comando" => Tecla::Win,
             "enter" | "intro" | "return" | "entrar" => Tecla::Enter,
             "esc" | "escape" => Tecla::Esc,
             "tab" | "tabulador" => Tecla::Tab,
@@ -90,6 +90,43 @@ pub fn parsear_combinacion(texto: &str) -> Result<Vec<Tecla>, String> {
         }
     }
     Ok(teclas)
+}
+
+/// El mismo atajo en Mac: las recetas y los modelos piensan en los de Windows. Cmd va como `Win`. Sirve también para el que
+/// ya viene escrito a la manera de Mac («cmd+s»).
+pub fn atajo_en_mac(c: &[Tecla]) -> Vec<Tecla> {
+    use Tecla::{Abajo, Alt, Arriba, Caracter, Ctrl, Derecha, Espacio, F, Fin, Inicio, Izquierda, Tab, Win};
+    let suyo = |t: &[Tecla]| t.to_vec();
+    match c {
+        // La tecla Windows sola abre el buscador de programas: aquí, Spotlight.
+        [Win] => return suyo(&[Win, Espacio]),
+        [Alt, F(4)] => return suyo(&[Win, Caracter('w')]),
+        [Alt, Tab] => return suyo(&[Win, Tab]),
+        [Alt, Caracter('d')] => return suyo(&[Win, Caracter('l')]),
+        [Alt, t @ (Izquierda | Derecha)] => return suyo(&[Win, *t]),
+        [F(5)] => return suyo(&[Win, Caracter('r')]),
+        [F(11)] => return suyo(&[Ctrl, Win, Caracter('f')]),
+        _ => {}
+    }
+    let Some((ultima, antes)) = c.split_last() else { return Vec::new() };
+    // Cambiar de pestaña es igual en los tres sistemas; y quien ya pide Cmd sabe lo que quiere.
+    if *ultima == Tab || antes.contains(&Win) {
+        return suyo(c);
+    }
+    let con_ctrl = antes.contains(&Ctrl);
+    let mut v: Vec<Tecla> = antes.iter().map(|t| if *t == Ctrl { Win } else { *t }).collect();
+    // Principio y fin de la línea o, con Ctrl, del documento.
+    v.push(match ultima {
+        Inicio if con_ctrl => Arriba,
+        Fin if con_ctrl => Abajo,
+        Inicio => Izquierda,
+        Fin => Derecha,
+        t => *t,
+    });
+    if matches!(ultima, Inicio | Fin) && !con_ctrl {
+        v.insert(0, Win);
+    }
+    v
 }
 
 /// El marco en el que el cerebro ve la pantalla: la captura reducida. Todas las coordenadas
@@ -768,16 +805,21 @@ const CONSOLAS: &[&str] = &[
     "powershell", "powershell_ise", "pwsh", "cmd", "command prompt", "simbolo del sistema", "windows powershell", "terminal", "windows terminal",
     "wt", "conhost", "wsl", "bash", "git bash", "sh", "mshta", "wscript", "cscript", "regsvr32", "rundll32", "regedit", "editor del registro",
     "msiexec", "schtasks", "certutil", "bitsadmin", "msbuild", "installutil", "wmic",
+    // En Mac y Linux.
+    "zsh", "osascript", "iterm", "iterm2", "editor de scripts", "script editor", "automator", "gnome terminal", "konsole", "xterm", "xfce4 terminal",
 ];
 /// Archivos que al abrirse se ejecutan.
 const EJECUTAN: &[&str] = &[
     "ps1", "psm1", "bat", "cmd", "vbs", "vbe", "js", "jse", "wsf", "wsh", "hta", "msi", "msp", "reg", "scr", "com", "pif", "cpl", "lnk", "url", "jar", "iso", "vhd", "vhdx",
+    // En Mac y Linux.
+    "sh", "command", "tool", "terminal", "scpt", "scptd", "applescript", "workflow", "pkg", "mpkg", "dmg", "desktop", "run", "appimage",
 ];
 
 /// «Ejecutar» y el menú de administrador son otra puerta a lo mismo.
 pub fn teclas_prohibidas(teclas: &[Tecla]) -> Option<&'static str> {
     let letra = |c: char| teclas.iter().any(|t| matches!(t, Tecla::Caracter(x) if x.eq_ignore_ascii_case(&c)));
-    (teclas.contains(&Tecla::Win) && (letra('r') || letra('x')))
+    // En Mac son recargar la página y cortar.
+    (!cfg!(target_os = "macos") && teclas.contains(&Tecla::Win) && (letra('r') || letra('x')))
         .then_some("no uso «Ejecutar» ni el menú de administrador de Windows: abre los programas con abrir")
 }
 
@@ -796,11 +838,11 @@ pub fn apertura_prohibida(objetivo: &str, argumentos: Option<&str>) -> Option<St
         return Some("no abro archivos de otra máquina ni direcciones «file:»".into());
     }
     let nombre = minus.rsplit(['\\', '/']).next().unwrap_or(&minus).trim();
-    let sin_exe = nombre.strip_suffix(".exe").unwrap_or(nombre);
+    let sin_exe = nombre.strip_suffix(".exe").or_else(|| nombre.strip_suffix(".app")).unwrap_or(nombre);
     if CONSOLAS.contains(&plano(sin_exe).as_str()) || CONSOLAS.contains(&sin_exe) {
         return Some(format!("no abro «{o}»: con eso se ejecuta cualquier cosa. Si la persona lo quiere, que diga «abre {o}»"));
     }
-    let es_archivo = minus.contains('\\') || minus.get(1..2) == Some(":") || !minus.contains('/');
+    let es_archivo = minus.contains('\\') || minus.get(1..2) == Some(":") || minus.starts_with(['/', '~', '.']) || !minus.contains('/');
     let extension = nombre.rsplit_once('.').map_or("", |(_, e)| e);
     // «x.com» es una web salvo que venga con su ruta.
     let ambigua = extension == "com" && !minus.contains('\\');
@@ -808,7 +850,8 @@ pub fn apertura_prohibida(objetivo: &str, argumentos: Option<&str>) -> Option<St
         return Some(format!("no abro «{o}»: ese archivo ejecuta órdenes. Que lo abra la persona"));
     }
     // Lo descargado no se ejecuta solo.
-    if extension == "exe" && ["\\downloads\\", "\\descargas\\", "\\temp\\"].iter().any(|c| minus.contains(c)) {
+    let ruta = minus.replace('/', "\\");
+    if ["exe", "app"].contains(&extension) && ["\\downloads\\", "\\descargas\\", "\\temp\\", "\\tmp\\"].iter().any(|c| ruta.contains(c)) {
         return Some(format!("no abro «{o}»: es un programa descargado. Que lo abra la persona"));
     }
     let args = argumentos.unwrap_or("").to_lowercase();
@@ -1155,6 +1198,28 @@ mod pruebas {
     #[test]
     fn combinaciones_mal_escritas() {
         assert!(parsear_combinacion("ctrl+").is_err());
+        assert_eq!(parsear_combinacion("cmd+shift+4").unwrap(), vec![Tecla::Win, Tecla::Mayus, Tecla::Caracter('4')]);
+    }
+
+    #[test]
+    fn los_atajos_de_windows_en_mac() {
+        for (pc, mac) in [
+            ("ctrl+s", "cmd+s"), ("ctrl+shift+t", "cmd+shift+t"), ("cmd+s", "cmd+s"), ("alt+f4", "cmd+w"), ("alt+tab", "cmd+tab"),
+            ("ctrl+tab", "ctrl+tab"), ("f5", "cmd+r"), ("win", "cmd+espacio"), ("alt+izquierda", "cmd+izquierda"), ("inicio", "cmd+izquierda"),
+            ("shift+fin", "cmd+shift+derecha"), ("ctrl+fin", "cmd+abajo"), ("enter", "enter"), ("k", "k"), ("alt+d", "cmd+l"),
+        ] {
+            assert_eq!(atajo_en_mac(&parsear_combinacion(pc).unwrap()), parsear_combinacion(mac).unwrap(), "{pc}");
+        }
+    }
+
+    #[test]
+    fn en_mac_y_linux_tampoco_se_ejecutan_ordenes() {
+        for o in ["/tmp/x.command", "~/Downloads/Cosa.app", "./x.sh", "/System/Applications/Utilities/Terminal.app", "iTerm", "/home/a/Descargas/x.desktop", "Script Editor"] {
+            assert!(apertura_prohibida(o, None).is_some(), "{o}");
+        }
+        for o in ["/Applications/Safari.app", "github.com/x/run.sh", "/home/a/foto.png", "TextEdit"] {
+            assert_eq!(apertura_prohibida(o, None), None, "{o}");
+        }
         assert!(parsear_combinacion("a+b").is_err());
         assert!(parsear_combinacion("l+ctrl").is_err());
         assert!(parsear_combinacion("teletransporte").is_err());

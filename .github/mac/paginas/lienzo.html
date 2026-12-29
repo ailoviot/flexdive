@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><title>Lienzo - Prueba</title><style>body{margin:0;background:#fff}canvas{display:block}</style><canvas id=c></canvas>
+<script>const c=document.getElementById('c'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;x.lineWidth=5;x.lineCap='round';let a=null;
+c.onpointerdown=e=>{a=[e.clientX,e.clientY]};onpointerup=()=>{a=null};c.onpointermove=e=>{if(!a)return;for(const p of e.getCoalescedEvents?.()||[e]){x.beginPath();x.moveTo(...a);a=[p.clientX,p.clientY];x.lineTo(...a);x.stroke()}}</script>
