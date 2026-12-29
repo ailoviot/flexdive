@@ -14,8 +14,10 @@
 //! - `ajustes`: lo que se elige en el panel de ajustes, traducido a la configuración.
 //! - `modelos`: qué modelo conviene por defecto entre los de un proveedor (ve, usa herramientas, rápido y barato).
 //! - `relevo`: quién sigue con la orden cuando un modelo se queda sin cupo.
+//! - `actualizacion`: qué versión nueva hay y si le sirve a esta copia.
 //! - `agentes`: los agentes que piensan con tu suscripción (ChatGPT con Codex, Gemini con Antigravity…).
 
+pub mod actualizacion;
 pub mod agentes;
 pub mod ajustes;
 pub mod atencion;

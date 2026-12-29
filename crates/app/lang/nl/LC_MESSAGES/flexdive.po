@@ -581,3 +581,39 @@ msgstr "Opgeslagen in {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Opslaan is niet gelukt: {}"
+
+msgid "Versión {}"
+msgstr "Versie {}"
+
+msgid "Buscando…"
+msgstr "Zoeken…"
+
+msgid "Es la más reciente."
+msgstr "Dit is de nieuwste."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "{} is uit: {} MB. Je instellingen blijven bewaard."
+
+msgid "Descargando: {} %"
+msgstr "Downloaden: {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Installeren: hij opent vanzelf weer."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Het lukte niet. Probeer het zo nog eens."
+
+msgid "Actualizar"
+msgstr "Bijwerken"
+
+msgid "Buscar ahora"
+msgstr "Nu zoeken"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Nieuwe versies melden"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Kijkt één keer per dag, zonder iets van jou te versturen."
+
+msgid "Versión"
+msgstr "Versie"

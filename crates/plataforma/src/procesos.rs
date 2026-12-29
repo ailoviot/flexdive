@@ -1,7 +1,7 @@
 //! Arrancar otros programas: sin ventana de consola, atados a flexDive y con el nombre que tienen en cada sistema.
 
 use std::path::{Path, PathBuf};
-use std::process::{Child, Command};
+use std::process::{Child, Command, Stdio};
 
 /// Cómo se ve un programa de consola al arrancarlo.
 pub trait Consola {
@@ -27,6 +27,17 @@ impl Consola for Command {
 /// Lo que ese programa abra para la persona no entra y sigue abierto.
 pub fn atar_a_flexdive(hijo: &Child) {
     crate::so::procesos::atar_a_flexdive(hijo);
+}
+
+/// Abre otra vez flexDive, suelto de este proceso. La copia nueva espera a que esta se cierre (`instancia`).
+pub fn reabrir(programa: &Path) -> std::io::Result<()> {
+    let mut c = crate::so::procesos::para_reabrir(programa);
+    c.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).spawn().map(|_| ())
+}
+
+/// En «Aplicaciones instaladas» de Windows sale la versión de ahora, no la del instalador.
+pub fn anotar_version(carpeta: &Path, version: &str) {
+    crate::so::procesos::anotar_version(carpeta, version);
 }
 
 /// Cómo se llama el archivo de un programa: «manos» → «manos.exe» en Windows.

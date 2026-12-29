@@ -581,3 +581,39 @@ msgstr "Saglabāts: {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Neizdevās saglabāt: {}"
+
+msgid "Versión {}"
+msgstr "Versija {}"
+
+msgid "Buscando…"
+msgstr "Meklē…"
+
+msgid "Es la más reciente."
+msgstr "Šī ir jaunākā."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "Iznākusi {}: {} MB. Jūsu iestatījumi paliek."
+
+msgid "Descargando: {} %"
+msgstr "Lejupielādē: {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Instalē: atvērsies no jauna pati."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Neizdevās. Pēc brīža mēģiniet vēlreiz."
+
+msgid "Actualizar"
+msgstr "Atjaunināt"
+
+msgid "Buscar ahora"
+msgstr "Meklēt tagad"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Paziņot par jaunām versijām"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Pārbauda reizi dienā, nesūtot neko no jūsu datiem."
+
+msgid "Versión"
+msgstr "Versija"

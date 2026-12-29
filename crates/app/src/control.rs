@@ -31,6 +31,7 @@ use crate::raton::{self, Raton};
 use crate::rutas::Rutas;
 use crate::ventana::{self, Modo};
 
+mod actualizacion;
 mod dibujo;
 mod gestos;
 mod ia;
@@ -268,6 +269,8 @@ pub struct Controlador {
     pedido_el_nombre: Option<Instant>,
     /// Quién sigue si el modelo se queda sin cupo.
     relevador: relevo::Relevador,
+    /// La versión nueva, si salió una.
+    actualizacion: actualizacion::Actualizacion,
 }
 
 /// Con tanta voz seguida ya no es alguien pidiéndole algo: es la tele o una charla (una frase se corta a los 20 s).
@@ -703,6 +706,7 @@ impl Controlador {
             bienvenida_cerrada: false,
             salidas: Vec::new(),
             relevador: relevo::Relevador::default(),
+            actualizacion: actualizacion::Actualizacion::default(),
         };
         c.poner_cerebro();
         c.boca.al_avisar(|m| manos::sistema::anotar("VOZ", &m));
@@ -751,6 +755,7 @@ impl Controlador {
         self.conectar_preferencias();
         self.conectar_ia();
         self.conectar_suscripcion();
+        self.conectar_actualizacion();
     }
 
     /// Ya con la ventana en pantalla: la deja como un punto arriba, registra el atajo y, si hace falta, avisa.
@@ -770,6 +775,11 @@ impl Controlador {
         }
         // Tus clics llegan a la cápsula aunque deje pasar los de las manos.
         raton::vigilar(|r| enviar(move |c| c.del_raton(r)));
+        if let Some(aviso) = self.recien_actualizada()
+            && self.nota.is_none()
+        {
+            self.nota = Some((Quien::Asistente, aviso));
+        }
         // Sin una IA todavía, la bienvenida va primero igual: al terminar lleva a elegirla.
         if self.nota.is_none() && self.config.nombre_elegido {
             if let Err(e) = &self.cerebro {
@@ -815,6 +825,7 @@ impl Controlador {
                 c.mirar_pantalla_completa();
                 c.cerebro_al_dia();
                 c.vigilar_cerebro();
+                c.revisar_version_a_su_hora();
             })
         });
     }

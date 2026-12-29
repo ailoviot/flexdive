@@ -236,6 +236,7 @@ impl Controlador {
             self.llenar_salidas();
         }
         let p = self.preferencias();
+        let pestana = self.seccion_por_version(pestana);
         if pestana >= 0 {
             p.set_pestana(pestana);
         }
@@ -307,6 +308,7 @@ impl Controlador {
         p.set_atento_al_nombre(self.config.voz.atento_al_nombre);
         p.set_sin_nombre(self.config.voz.sin_nombre);
         self.mostrar_voces();
+        self.mostrar_version();
         self.llenar_ia();
     }
 

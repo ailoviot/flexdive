@@ -581,3 +581,39 @@ msgstr "Enregistré dans {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Impossible de l'enregistrer : {}"
+
+msgid "Versión {}"
+msgstr "Version {}"
+
+msgid "Buscando…"
+msgstr "Recherche…"
+
+msgid "Es la más reciente."
+msgstr "C'est la plus récente."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "La {} est sortie : {} Mo. Vos réglages sont conservés."
+
+msgid "Descargando: {} %"
+msgstr "Téléchargement : {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Installation : l'application se rouvre toute seule."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Cela n'a pas marché. Réessayez dans un instant."
+
+msgid "Actualizar"
+msgstr "Mettre à jour"
+
+msgid "Buscar ahora"
+msgstr "Rechercher"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Signaler les nouvelles versions"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Vérifié une fois par jour, sans rien envoyer de vous."
+
+msgid "Versión"
+msgstr "Version"

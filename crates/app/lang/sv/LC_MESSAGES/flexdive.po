@@ -581,3 +581,39 @@ msgstr "Sparat i {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Det gick inte att spara: {}"
+
+msgid "Versión {}"
+msgstr "Version {}"
+
+msgid "Buscando…"
+msgstr "Söker…"
+
+msgid "Es la más reciente."
+msgstr "Det här är den senaste."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "{} är ute: {} MB. Dina inställningar behålls."
+
+msgid "Descargando: {} %"
+msgstr "Laddar ner: {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Installerar: den öppnas igen av sig själv."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Det gick inte. Försök igen om en stund."
+
+msgid "Actualizar"
+msgstr "Uppdatera"
+
+msgid "Buscar ahora"
+msgstr "Sök nu"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Meddela om nya versioner"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Kollar en gång om dagen utan att skicka något om dig."
+
+msgid "Versión"
+msgstr "Version"

@@ -11,6 +11,7 @@ anyhow.workspace = true
 serde_json.workspace = true
 
 [target.'cfg(windows)'.dependencies]
+ring = "0.17.14"
 windows = { workspace = true, features = [
     "Win32_Foundation",
     "Win32_Networking_WinHttp",
@@ -26,6 +27,7 @@ windows = { workspace = true, features = [
 # En Windows el cifrado lo pone WinHTTP. Aquí va dentro del programa, con los certificados de confianza del sistema.
 [target.'cfg(not(windows))'.dependencies]
 rustls = { version = "0.23.49", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std", "tls12"] }
+aws-lc-rs = { version = "1.20", default-features = false }
 rustls-native-certs = "0.8.5"
 arboard = { version = "3.7.0", default-features = false }
 

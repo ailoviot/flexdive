@@ -581,3 +581,39 @@ msgstr "Salvo em {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Não consegui salvar: {}"
+
+msgid "Versión {}"
+msgstr "Versão {}"
+
+msgid "Buscando…"
+msgstr "Procurando…"
+
+msgid "Es la más reciente."
+msgstr "É a mais recente."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "Saiu a {}: {} MB. Suas configurações são mantidas."
+
+msgid "Descargando: {} %"
+msgstr "Baixando: {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Instalando: ele reabre sozinho."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Não deu certo. Tente de novo em instantes."
+
+msgid "Actualizar"
+msgstr "Atualizar"
+
+msgid "Buscar ahora"
+msgstr "Procurar agora"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Avisar sobre novas versões"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Verifica uma vez por dia, sem enviar nada seu."
+
+msgid "Versión"
+msgstr "Versão"

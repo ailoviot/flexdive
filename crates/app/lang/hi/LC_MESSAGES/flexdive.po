@@ -581,3 +581,39 @@ msgstr "{} में सहेजा गया"
 
 msgid "No pude guardarlo: {}"
 msgstr "सहेजा नहीं जा सका: {}"
+
+msgid "Versión {}"
+msgstr "संस्करण {}"
+
+msgid "Buscando…"
+msgstr "खोज रहा है…"
+
+msgid "Es la más reciente."
+msgstr "यह सबसे नया है।"
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "संस्करण {} आ गया: {} MB। आपकी सेटिंग्स बनी रहेंगी।"
+
+msgid "Descargando: {} %"
+msgstr "डाउनलोड: {}%"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "इंस्टॉल हो रहा है: यह अपने आप फिर खुलेगा।"
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "नहीं हो पाया। थोड़ी देर में फिर कोशिश करें।"
+
+msgid "Actualizar"
+msgstr "अपडेट करें"
+
+msgid "Buscar ahora"
+msgstr "अभी खोजें"
+
+msgid "Avisar de versiones nuevas"
+msgstr "नए संस्करण की सूचना दें"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "दिन में एक बार देखता है, आपका कुछ भी भेजे बिना।"
+
+msgid "Versión"
+msgstr "संस्करण"

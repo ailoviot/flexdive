@@ -581,3 +581,39 @@ msgstr "Gemt i {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Kunne ikke gemme: {}"
+
+msgid "Versión {}"
+msgstr "Version {}"
+
+msgid "Buscando…"
+msgstr "Søger…"
+
+msgid "Es la más reciente."
+msgstr "Det er den nyeste."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "{} er ude: {} MB. Dine indstillinger bevares."
+
+msgid "Descargando: {} %"
+msgstr "Henter: {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Installerer: den åbner igen af sig selv."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Det lykkedes ikke. Prøv igen om lidt."
+
+msgid "Actualizar"
+msgstr "Opdater"
+
+msgid "Buscar ahora"
+msgstr "Søg nu"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Giv besked om nye versioner"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Tjekkes én gang om dagen uden at sende noget om dig."
+
+msgid "Versión"
+msgstr "Version"

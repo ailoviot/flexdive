@@ -20,7 +20,7 @@ export struct ModeloIA {
 
 export global Preferencias {
     in-out property <bool> abierto;
-    // 0 voz · 1 asistente · 2 idioma · 3 general · 4 IA (va segunda en el menú)
+    // 0 voz · 1 asistente · 2 idioma · 3 general · 4 IA (va tercera en el menú) · 5 versión
     in-out property <int> pestana;
     // La bienvenida de la primera vez: 0 idioma · 1 nombre · 2 voz.
     in-out property <bool> bienvenida;
@@ -60,6 +60,15 @@ export global Preferencias {
     in property <int> voces-conocidas;
     in property <int> voz-aprendida;
     in property <int> para-conocerla: 3;
+
+    // ───── Versiones nuevas ─────
+    in property <string> version;
+    // 0 nada · 1 buscando · 2 al día · 3 hay una nueva · 4 descargando (`avance-version` = %) · 5 instalando · 6 no se pudo
+    in property <int> estado-version;
+    in property <string> version-nueva;
+    in property <int> megas-version;
+    in property <int> avance-version;
+    in property <bool> avisar-versiones: true;
 
     // ───── IA: quién piensa ─────
     // 0 = tu suscripción (Claude, Codex, Antigravity…) · 1 = OpenCode · 2 = un servicio con tu clave.
@@ -131,6 +140,9 @@ export global Preferencias {
     callback alternar-sin-nombre();
     callback alternar-solo-conocidas();
     callback olvidar-voces();
+    // Buscar, instalar o reintentar, según `estado-version`.
+    callback accion-version();
+    callback alternar-avisar-versiones();
     callback pagina-fish();
     callback elegir-cerebro(int);
     callback elegir-servicio(int);

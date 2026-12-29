@@ -581,3 +581,39 @@ msgstr "Gespeichert in {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Speichern nicht möglich: {}"
+
+msgid "Versión {}"
+msgstr "Version {}"
+
+msgid "Buscando…"
+msgstr "Suche…"
+
+msgid "Es la más reciente."
+msgstr "Das ist die neueste."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "Version {} ist da: {} MB. Deine Einstellungen bleiben."
+
+msgid "Descargando: {} %"
+msgstr "Lädt: {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Wird installiert und öffnet sich wieder von selbst."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Das hat nicht geklappt. Versuch es gleich noch einmal."
+
+msgid "Actualizar"
+msgstr "Aktualisieren"
+
+msgid "Buscar ahora"
+msgstr "Jetzt suchen"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Neue Versionen melden"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Wird einmal am Tag geprüft, ohne etwas von dir zu senden."
+
+msgid "Versión"
+msgstr "Version"

@@ -581,3 +581,39 @@ msgstr "已保存到 {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "无法保存：{}"
+
+msgid "Versión {}"
+msgstr "版本 {}"
+
+msgid "Buscando…"
+msgstr "正在检查…"
+
+msgid "Es la más reciente."
+msgstr "已是最新版本。"
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "{} 已发布：{} MB。你的设置会保留。"
+
+msgid "Descargando: {} %"
+msgstr "正在下载：{}%"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "正在安装：会自动重新打开。"
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "没有成功。请稍后再试。"
+
+msgid "Actualizar"
+msgstr "更新"
+
+msgid "Buscar ahora"
+msgstr "立即检查"
+
+msgid "Avisar de versiones nuevas"
+msgstr "有新版本时通知我"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "每天检查一次，不会发送你的任何信息。"
+
+msgid "Versión"
+msgstr "版本"

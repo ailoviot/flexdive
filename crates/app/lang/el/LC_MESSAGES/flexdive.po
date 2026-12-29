@@ -581,3 +581,39 @@ msgstr "Αποθηκεύτηκε στο {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Δεν αποθηκεύτηκε: {}"
+
+msgid "Versión {}"
+msgstr "Έκδοση {}"
+
+msgid "Buscando…"
+msgstr "Αναζήτηση…"
+
+msgid "Es la más reciente."
+msgstr "Είναι η πιο πρόσφατη."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "Βγήκε η {}: {} MB. Οι ρυθμίσεις σας διατηρούνται."
+
+msgid "Descargando: {} %"
+msgstr "Λήψη: {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Εγκατάσταση: ανοίγει ξανά μόνο του."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Δεν τα κατάφερε. Δοκιμάστε ξανά σε λίγο."
+
+msgid "Actualizar"
+msgstr "Ενημέρωση"
+
+msgid "Buscar ahora"
+msgstr "Έλεγχος τώρα"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Ειδοποίηση για νέες εκδόσεις"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Ελέγχει μία φορά την ημέρα, χωρίς να στέλνει τίποτα δικό σας."
+
+msgid "Versión"
+msgstr "Έκδοση"

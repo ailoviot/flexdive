@@ -32,5 +32,6 @@ codesign --force --sign - "$app"; codesign --verify --deep --strict "$app"
 
 ln -s /Applications "$t/Applications"; rm -rf "$i"
 hdiutil create -quiet -volname flexDive -srcfolder "$t" -format ULFO -ov "$salida/flexDive-Mac.dmg"
+python3 "$raiz/instalador/actualizacion.py" "$c" Resources/voz "$salida/flexDive-Mac-actualizacion.tar.gz"
 rm -rf "$salida/flexDive.app"; mv "$app" "$salida/"; rm -rf "$t"
 echo "macOS $minimo o más nuevo"; du -sh "$salida"/*; shasum -a 256 "$salida/flexDive-Mac.dmg"

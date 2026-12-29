@@ -838,6 +838,43 @@ component PestanaIdioma inherits VerticalLayout {
     }
 }
 
+// Qué versión es, si salió otra y el botón que la pone.
+component PestanaVersion inherits VerticalLayout {
+    spacing: 8px;
+    alignment: start;
+    Grupo {
+        Fila {
+            trazo: Trazos.rayo;
+            titulo: @tr("Versión {}", Preferencias.version);
+            detalle: Preferencias.estado-version == 1 ? @tr("Buscando…")
+                : Preferencias.estado-version == 2 ? @tr("Es la más reciente.")
+                : Preferencias.estado-version == 3 ? @tr("Ya salió la {}: {} MB. Conserva tu configuración.", Preferencias.version-nueva, Preferencias.megas-version)
+                : Preferencias.estado-version == 4 ? @tr("Descargando: {} %", Preferencias.avance-version)
+                : Preferencias.estado-version == 5 ? @tr("Instalando: se vuelve a abrir sola.")
+                : Preferencias.estado-version == 6 ? @tr("No se pudo. Vuelve a intentarlo en un momento.")
+                : "";
+            if Preferencias.estado-version != 1 && Preferencias.estado-version != 4 && Preferencias.estado-version != 5: BotonTexto {
+                principal: Preferencias.estado-version == 3;
+                texto: Preferencias.estado-version == 3 ? @tr("Actualizar")
+                    : Preferencias.estado-version == 6 ? @tr("Reintentar")
+                    : @tr("Buscar ahora");
+                pulsado => { Preferencias.accion-version(); }
+            }
+        }
+        Fila {
+            trazo: Trazos.dialogo;
+            titulo: @tr("Avisar de versiones nuevas");
+            separador: false;
+            Interruptor {
+                etiqueta: @tr("Avisar de versiones nuevas");
+                activo: Preferencias.avisar-versiones;
+                cambiado => { Preferencias.alternar-avisar-versiones(); }
+            }
+        }
+    }
+    Pista { text: @tr("Lo mira una vez al día, sin enviar nada tuyo."); }
+}
+
 component PestanaGeneral inherits VerticalLayout {
     in property <bool> voz-activa;
     callback alternar-voz();
@@ -953,7 +990,7 @@ export component PanelAjustes inherits Rectangle {
     callback salir();
     callback arrastrar();
 
-    property <[string]> titulos: [@tr("Voz"), @tr("Asistente"), @tr("Idioma"), @tr("General"), @tr("IA")];
+    property <[string]> titulos: [@tr("Voz"), @tr("Asistente"), @tr("Idioma"), @tr("General"), @tr("IA"), @tr("Versión")];
 
     border-radius: 12px;
     clip: true;
@@ -1058,6 +1095,12 @@ export component PanelAjustes inherits Rectangle {
                         elegida: Preferencias.pestana == 3;
                         pulsada => { Preferencias.pestana = 3; }
                     }
+                    Seccion {
+                        texto: root.titulos[5];
+                        trazo: Trazos.rayo;
+                        elegida: Preferencias.pestana == 5;
+                        pulsada => { Preferencias.pestana = 5; }
+                    }
                     Rectangle { vertical-stretch: 1; }
                     HorizontalLayout {
                         spacing: 4px;
@@ -1151,6 +1194,10 @@ export component PanelAjustes inherits Rectangle {
                         height: parent.height;
                         idioma: root.idioma;
                         elegir-idioma(i) => { root.elegir-idioma(i); }
+                    }
+                    if Preferencias.pestana == 5: PestanaVersion {
+                        width: parent.width;
+                        height: parent.height;
                     }
                     if Preferencias.pestana == 3: PestanaGeneral {
                         width: parent.width;

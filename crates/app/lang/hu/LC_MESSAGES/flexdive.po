@@ -581,3 +581,39 @@ msgstr "Mentve ide: {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Nem sikerült menteni: {}"
+
+msgid "Versión {}"
+msgstr "{} verzió"
+
+msgid "Buscando…"
+msgstr "Keresés…"
+
+msgid "Es la más reciente."
+msgstr "Ez a legújabb."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "Megjelent a {}: {} MB. A beállításaid megmaradnak."
+
+msgid "Descargando: {} %"
+msgstr "Letöltés: {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Telepítés: magától újra megnyílik."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Nem sikerült. Próbáld újra egy kicsit később."
+
+msgid "Actualizar"
+msgstr "Frissítés"
+
+msgid "Buscar ahora"
+msgstr "Keresés most"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Értesítés új verziókról"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Naponta egyszer ellenőrzi, és semmit sem küld el rólad."
+
+msgid "Versión"
+msgstr "Verzió"

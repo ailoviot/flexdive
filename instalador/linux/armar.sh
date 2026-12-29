@@ -17,5 +17,5 @@ paquetes=$(for a in flexdive manos oido escucha boca; do LD_LIBRARY_PATH="$d" ld
 tr -d '\r' < "$aqui/instalar.sh" | sed "s/@PAQUETES@/$paquetes libx11-6 libxcursor1 libxi6 libxkbcommon0 libxkbcommon-x11-0 libpulse0/" > "$d/instalar.sh"
 chmod 755 "$d"/{flexdive,manos,oido,escucha,boca,instalar.sh}; find "$d" -type f ! -perm -u+x -exec chmod 644 {} +
 if LC_ALL=C grep -rlaE '/home/[a-z]+/|Users[\\/]+User' "$d"/{flexdive,manos,oido,escucha,boca}; then echo "aviso: esos programas llevan una ruta de quien los compiló"; fi
-tar -C "$t" --owner=0 --group=0 -cf - flexDive | xz -T5 -1 > "$6"; rm -r "$t"
+tar -C "$t" --owner=0 --group=0 -cf - flexDive | xz -T5 -1 > "$6"; python3 "$raiz/instalador/actualizacion.py" "$d" datos/voz "$(dirname "$6")/flexDive-Linux-actualizacion.tar.gz"; rm -r "$t"
 echo "paquetes: $paquetes"; ls -la "$6"
