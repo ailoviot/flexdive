@@ -581,3 +581,39 @@ msgstr "{}에 저장했어요"
 
 msgid "No pude guardarlo: {}"
 msgstr "저장하지 못했어요: {}"
+
+msgid "Versión {}"
+msgstr "버전 {}"
+
+msgid "Buscando…"
+msgstr "확인 중…"
+
+msgid "Es la más reciente."
+msgstr "최신 버전이에요."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "{} 버전이 나왔어요: {} MB. 설정은 그대로 유지돼요."
+
+msgid "Descargando: {} %"
+msgstr "다운로드 중: {}%"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "설치 중: 저절로 다시 열려요."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "잘 안 됐어요. 잠시 후 다시 해 보세요."
+
+msgid "Actualizar"
+msgstr "업데이트"
+
+msgid "Buscar ahora"
+msgstr "지금 확인"
+
+msgid "Avisar de versiones nuevas"
+msgstr "새 버전 알려 주기"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "하루에 한 번만 확인하고, 내 정보는 아무것도 보내지 않아요."
+
+msgid "Versión"
+msgstr "버전"

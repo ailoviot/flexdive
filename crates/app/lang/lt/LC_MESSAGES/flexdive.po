@@ -581,3 +581,39 @@ msgstr "Įrašyta: {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Nepavyko įrašyti: {}"
+
+msgid "Versión {}"
+msgstr "Versija {}"
+
+msgid "Buscando…"
+msgstr "Ieškoma…"
+
+msgid "Es la más reciente."
+msgstr "Tai naujausia."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "Išleista {}: {} MB. Jūsų nustatymai išlieka."
+
+msgid "Descargando: {} %"
+msgstr "Atsisiunčiama: {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Diegiama: atsidarys pati iš naujo."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Nepavyko. Pabandykite dar kartą po akimirkos."
+
+msgid "Actualizar"
+msgstr "Atnaujinti"
+
+msgid "Buscar ahora"
+msgstr "Ieškoti dabar"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Pranešti apie naujas versijas"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Tikrina kartą per dieną, nieko jūsų nesiųsdama."
+
+msgid "Versión"
+msgstr "Versija"

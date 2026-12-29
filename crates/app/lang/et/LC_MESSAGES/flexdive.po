@@ -581,3 +581,39 @@ msgstr "Salvestatud: {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Salvestamine ebaõnnestus: {}"
+
+msgid "Versión {}"
+msgstr "Versioon {}"
+
+msgid "Buscando…"
+msgstr "Otsin…"
+
+msgid "Es la más reciente."
+msgstr "See on uusim."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "Ilmus {}: {} MB. Sinu seaded jäävad alles."
+
+msgid "Descargando: {} %"
+msgstr "Allalaadimine: {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Paigaldan: avaneb ise uuesti."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Ei õnnestunud. Proovi hetke pärast uuesti."
+
+msgid "Actualizar"
+msgstr "Uuenda"
+
+msgid "Buscar ahora"
+msgstr "Otsi kohe"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Teata uutest versioonidest"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Kontrollib kord päevas ega saada midagi sinu kohta."
+
+msgid "Versión"
+msgstr "Versioon"

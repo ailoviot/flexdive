@@ -7,16 +7,13 @@
 //! - Lo instalado queda descrito en `instalado.json`: así el cerebro sabe qué arrancar sin preguntar a internet.
 
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
-use std::thread;
-use std::time::{Duration, Instant};
+use std::process::Command;
 
 use nucleo::agentes::{self, Distribucion, Instalado};
-use plataforma::procesos::{self, Consola, buscar_node, del_sistema};
+use plataforma::procesos::{self, buscar_node};
 use serde_json::Value;
 
-/// Lo más que se espera a una instalación (npm con un paquete grande y una conexión lenta).
-const LIMITE: Duration = Duration::from_secs(15 * 60);
+use crate::descargas::{descargar, descomprimir, esperar, traer};
 
 /// Cómo va la instalación, para mostrarlo en la pestaña IA.
 pub enum Paso {
@@ -87,148 +84,6 @@ pub fn comando(i: &Instalado) -> Result<(PathBuf, Vec<String>, Vec<(String, Stri
     }
 }
 
-/// Baja `url` sin `curl`, que Linux no siempre trae: por la conexión de flexDive (sigue redirecciones y usa el proxy).
-fn bajar(url: &str, tope: Duration, al_llegar: &mut dyn FnMut(&[u8])) -> Result<(), String> {
-    use plataforma::red::{Cliente, Corte};
-    let mal = |e: anyhow::Error| format!("no pude traer {url}: {e}");
-    let c = Cliente::nuevo(url).map_err(mal)?;
-    let d = c.direccion();
-    let ruta = if d.consulta.is_empty() { d.ruta.clone() } else { format!("{}?{}", d.ruta, d.consulta) };
-    let (inicio, mut tarde) = (Instant::now(), false);
-    c.get_trozos(&ruta, "", &Corte::default(), None, |t| {
-        al_llegar(t);
-        tarde = inicio.elapsed() > tope;
-        !tarde
-    })
-    .map_err(mal)?;
-    if tarde { Err("la descarga tardó demasiado".into()) } else { Ok(()) }
-}
-
-/// Una página o un archivo pequeño, con el `curl` del sistema (sigue redirecciones; tope de 30 s).
-fn traer(url: &str) -> Result<Vec<u8>, String> {
-    if !cfg!(windows) {
-        let mut datos = Vec::new();
-        bajar(url, Duration::from_secs(30), &mut |t| datos.extend_from_slice(t))?;
-        return Ok(datos);
-    }
-    let salida = Command::new(del_sistema("curl"))
-        .args(["-sSL", "--fail", "--max-time", "30", url])
-        .sin_ventana()
-        .output()
-        .map_err(|e| format!("no pude usar curl: {e}"))?;
-    if !salida.status.success() {
-        return Err(format!("no pude traer {url}: {}", String::from_utf8_lossy(&salida.stderr).trim()));
-    }
-    Ok(salida.stdout)
-}
-
-/// El tamaño de una descarga en megas, si el servidor lo dice (sin bajarla).
-fn tamano(url: &str) -> Option<f64> {
-    let salida = Command::new(del_sistema("curl"))
-        .args(["-sIL", "--max-time", "15", url])
-        .sin_ventana()
-        .output()
-        .ok()?;
-    let texto = String::from_utf8_lossy(&salida.stdout);
-    // Con redirecciones vienen varias cabeceras: vale la última.
-    texto
-        .lines()
-        .filter_map(|l| {
-            let (k, v) = l.split_once(':')?;
-            k.trim().eq_ignore_ascii_case("content-length").then(|| v.trim().parse::<f64>().ok()).flatten()
-        })
-        .last()
-        .filter(|b| *b > 0.0)
-        .map(|b| b / 1_048_576.0)
-}
-
-/// Baja `url` a `destino` contando los megas mientras llegan.
-fn descargar(url: &str, destino: &Path, avance: &dyn Fn(Paso)) -> Result<(), String> {
-    if !cfg!(windows) {
-        let mut f = std::fs::File::create(destino).map_err(|e| e.to_string())?;
-        let (mut bien, mut bytes, mut dicho) = (Ok(()), 0usize, Instant::now());
-        bajar(url, LIMITE, &mut |t| {
-            if bien.is_ok() {
-                bien = std::io::Write::write_all(&mut f, t);
-            }
-            bytes += t.len();
-            if dicho.elapsed() > Duration::from_millis(400) {
-                dicho = Instant::now();
-                avance(Paso::Descargando { megas: bytes as f64 / 1_048_576.0, total: None });
-            }
-        })?;
-        return bien.map_err(|e| e.to_string());
-    }
-    let total = tamano(url);
-    let mut hijo = Command::new(del_sistema("curl"))
-        .args(["-sSL", "--fail", "--retry", "2", "-o"])
-        .arg(destino)
-        .arg(url)
-        .stdout(Stdio::null())
-        .stderr(Stdio::piped())
-        .sin_ventana()
-        .spawn()
-        .map_err(|e| format!("no pude usar curl: {e}"))?;
-    let inicio = Instant::now();
-    loop {
-        if let Some(estado) = hijo.try_wait().map_err(|e| e.to_string())? {
-            if !estado.success() {
-                let mut error = String::new();
-                if let Some(mut e) = hijo.stderr.take() {
-                    let _ = std::io::Read::read_to_string(&mut e, &mut error);
-                }
-                return Err(format!("la descarga falló: {}", error.trim()));
-            }
-            return Ok(());
-        }
-        if inicio.elapsed() > LIMITE {
-            let _ = hijo.kill();
-            return Err("la descarga tardó demasiado".into());
-        }
-        let megas = std::fs::metadata(destino).map(|m| m.len() as f64 / 1_048_576.0).unwrap_or(0.0);
-        avance(Paso::Descargando { megas, total });
-        thread::sleep(Duration::from_millis(400));
-    }
-}
-
-/// Corre un programa sin ventana hasta que termina, avisando los segundos que lleva.
-fn esperar(mut c: Command, que: &str, avance: &dyn Fn(Paso)) -> Result<(), String> {
-    let mut hijo = c
-        .stdout(Stdio::null())
-        .stderr(Stdio::piped())
-        .sin_ventana()
-        .spawn()
-        .map_err(|e| format!("no pude usar {que}: {e}"))?;
-    // El error se lee mientras corre (si no, un error largo llenaría la tubería y lo trabaría).
-    let errores = hijo.stderr.take();
-    let lector = thread::spawn(move || {
-        let mut t = String::new();
-        if let Some(mut e) = errores {
-            let _ = std::io::Read::read_to_string(&mut e, &mut t);
-        }
-        t
-    });
-    let inicio = Instant::now();
-    loop {
-        if let Some(estado) = hijo.try_wait().map_err(|e| e.to_string())? {
-            let error = lector.join().unwrap_or_default();
-            if estado.success() {
-                return Ok(());
-            }
-            let ultima = error.lines().rev().map(str::trim).find(|l| !l.is_empty()).unwrap_or("sin detalle").to_string();
-            return Err(format!("{que} falló: {ultima}"));
-        }
-        if inicio.elapsed() > LIMITE {
-            let _ = hijo.kill();
-            return Err(format!("{que} tardó demasiado"));
-        }
-        if que == "npm" {
-            avance(Paso::Npm { segundos: inicio.elapsed().as_secs() });
-        }
-        thread::sleep(Duration::from_millis(500));
-    }
-}
-
 /// Instala la última versión de un agente (o la deja como está si ya es esa) y dice cómo arrancarlo. Bloquea:
 /// llamarlo en su propio hilo.
 pub fn instalar(base: &Path, id: &str, avance: &dyn Fn(Paso)) -> Result<Instalado, Fallo> {
@@ -251,7 +106,7 @@ pub fn instalar(base: &Path, id: &str, avance: &dyn Fn(Paso)) -> Result<Instalad
             let comprimido = agentes::es_comprimido(&archivo);
             // Un .exe suelto se guarda con el nombre con que el registro lo arranca.
             let destino = if comprimido { carpeta_agente.join(&archivo) } else { dir.join(&relativo) };
-            descargar(&url, &destino, avance)?;
+            descargar(&url, &destino, &|megas, total| avance(Paso::Descargando { megas, total }))?;
             if let Some(esperado) = esperado {
                 avance(Paso::Verificando);
                 let real = procesos::sha256(&destino)?;
@@ -262,9 +117,7 @@ pub fn instalar(base: &Path, id: &str, avance: &dyn Fn(Paso)) -> Result<Instalad
             }
             if comprimido {
                 avance(Paso::Descomprimiendo);
-                let mut c = Command::new(del_sistema("tar"));
-                c.arg("-xf").arg(&destino).arg("-C").arg(&dir);
-                let r = esperar(c, "tar", avance);
+                let r = descomprimir(&destino, &dir);
                 let _ = std::fs::remove_file(&destino);
                 r?;
             }
@@ -294,7 +147,7 @@ pub fn instalar(base: &Path, id: &str, avance: &dyn Fn(Paso)) -> Result<Instalad
                 .args(["--no-audit", "--no-fund", "--no-update-notifier", "--loglevel=error", "--omit=dev"])
                 .arg(&paquete)
                 .current_dir(&dir);
-            esperar(c, "npm", avance)?;
+            esperar(c, "npm", &|segundos| avance(Paso::Npm { segundos }))?;
             let nombre = agentes::nombre_de_paquete(&paquete);
             let carpeta_paquete = nombre.split('/').fold(dir.join("node_modules"), |r, parte| r.join(parte));
             let pj: Value = std::fs::read(carpeta_paquete.join("package.json"))

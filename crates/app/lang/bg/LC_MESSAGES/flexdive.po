@@ -581,3 +581,39 @@ msgstr "Запазено в {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Не успях да я запазя: {}"
+
+msgid "Versión {}"
+msgstr "Версия {}"
+
+msgid "Buscando…"
+msgstr "Търсене…"
+
+msgid "Es la más reciente."
+msgstr "Това е най-новата."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "Излезе {}: {} МБ. Настройките ви се запазват."
+
+msgid "Descargando: {} %"
+msgstr "Изтегляне: {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Инсталиране: отваря се отново само."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Не се получи. Опитайте пак след малко."
+
+msgid "Actualizar"
+msgstr "Обновяване"
+
+msgid "Buscar ahora"
+msgstr "Провери сега"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Съобщавай за нови версии"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Проверява веднъж на ден, без да изпраща нищо ваше."
+
+msgid "Versión"
+msgstr "Версия"

@@ -581,3 +581,39 @@ msgstr "Spremljeno u {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Nisam uspio spremiti: {}"
+
+msgid "Versión {}"
+msgstr "Verzija {}"
+
+msgid "Buscando…"
+msgstr "Tražim…"
+
+msgid "Es la más reciente."
+msgstr "Ovo je najnovija."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "Izašla je {}: {} MB. Vaše postavke ostaju."
+
+msgid "Descargando: {} %"
+msgstr "Preuzimanje: {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Instalira se: ponovno će se otvoriti samo."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Nije uspjelo. Pokušajte ponovno za koji trenutak."
+
+msgid "Actualizar"
+msgstr "Ažuriraj"
+
+msgid "Buscar ahora"
+msgstr "Provjeri sada"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Obavijesti o novim verzijama"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Provjerava jednom dnevno, bez slanja ičega vašeg."
+
+msgid "Versión"
+msgstr "Verzija"

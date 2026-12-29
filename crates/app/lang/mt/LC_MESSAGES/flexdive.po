@@ -584,3 +584,39 @@ msgstr "Issejvjata fi {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Ma stajtx nissejvjaha: {}"
+
+msgid "Versión {}"
+msgstr "Verżjoni {}"
+
+msgid "Buscando…"
+msgstr "Qed infittex…"
+
+msgid "Es la más reciente."
+msgstr "Din hija l-aktar riċenti."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "Ħarġet {}: {} MB. Is-settings tiegħek jinżammu."
+
+msgid "Descargando: {} %"
+msgstr "Qed iniżżel: {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Qed jinstalla: jerġa' jinfetaħ waħdu."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Ma rnexxiex. Erġa' pprova ftit ieħor."
+
+msgid "Actualizar"
+msgstr "Aġġorna"
+
+msgid "Buscar ahora"
+msgstr "Fittex issa"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Avża b'verżjonijiet ġodda"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Jiċċekkja darba kuljum, mingħajr ma jibgħat xejn tiegħek."
+
+msgid "Versión"
+msgstr "Verżjoni"

@@ -581,3 +581,39 @@ msgstr "Uložené do {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Nepodarilo sa uložiť: {}"
+
+msgid "Versión {}"
+msgstr "Verzia {}"
+
+msgid "Buscando…"
+msgstr "Hľadám…"
+
+msgid "Es la más reciente."
+msgstr "Je to najnovšia verzia."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "Vyšla {}: {} MB. Vaše nastavenia zostanú."
+
+msgid "Descargando: {} %"
+msgstr "Sťahovanie: {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Inštaluje sa: znova sa otvorí sama."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Nepodarilo sa. Skúste to o chvíľu znova."
+
+msgid "Actualizar"
+msgstr "Aktualizovať"
+
+msgid "Buscar ahora"
+msgstr "Skontrolovať"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Upozorniť na nové verzie"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Kontroluje sa raz denne a nič vaše sa neodosiela."
+
+msgid "Versión"
+msgstr "Verzia"

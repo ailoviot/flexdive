@@ -581,3 +581,39 @@ msgstr "حُفظ في {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "تعذّر الحفظ: {}"
+
+msgid "Versión {}"
+msgstr "الإصدار {}"
+
+msgid "Buscando…"
+msgstr "جارٍ البحث…"
+
+msgid "Es la más reciente."
+msgstr "هذا أحدث إصدار."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "صدر الإصدار {}: {} م.ب. تبقى إعداداتك كما هي."
+
+msgid "Descargando: {} %"
+msgstr "جارٍ التنزيل: {}٪"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "جارٍ التثبيت: سيُفتح من جديد وحده."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "لم ينجح ذلك. حاول مجددًا بعد قليل."
+
+msgid "Actualizar"
+msgstr "تحديث"
+
+msgid "Buscar ahora"
+msgstr "ابحث الآن"
+
+msgid "Avisar de versiones nuevas"
+msgstr "أعلمني بالإصدارات الجديدة"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "يتحقق مرة واحدة يوميًا دون إرسال أي شيء يخصك."
+
+msgid "Versión"
+msgstr "الإصدار"

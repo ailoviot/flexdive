@@ -581,3 +581,39 @@ msgstr "Saved in {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Couldn't save it: {}"
+
+msgid "Versión {}"
+msgstr "Version {}"
+
+msgid "Buscando…"
+msgstr "Checking…"
+
+msgid "Es la más reciente."
+msgstr "This is the latest version."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "Version {} is out: {} MB. Your settings are kept."
+
+msgid "Descargando: {} %"
+msgstr "Downloading: {}%"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Installing: it will reopen by itself."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "It didn't work. Try again in a moment."
+
+msgid "Actualizar"
+msgstr "Update"
+
+msgid "Buscar ahora"
+msgstr "Check now"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Tell me about new versions"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Checked once a day, without sending anything of yours."
+
+msgid "Versión"
+msgstr "Version"

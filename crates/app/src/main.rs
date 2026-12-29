@@ -2,9 +2,11 @@
 // Composición: interfaz Slint (por software, la opción medida en la Fase 0) + núcleo + cerebro + voz + manos.
 #![windows_subsystem = "windows"]
 
+mod actualizador;
 mod agentes;
 mod atajo;
 mod control;
+mod descargas;
 #[cfg(not(windows))]
 mod dibujo;
 mod raton;
@@ -33,6 +35,10 @@ use slint::ComponentHandle;
 use slint::winit_030::WinitWindowAccessor;
 
 fn main() -> Result<()> {
+    if std::env::args().nth(1).as_deref() == Some(actualizador::PREGUNTA) {
+        println!("{}", actualizador::VERSION);
+        return Ok(());
+    }
     #[cfg(not(windows))]
     if std::env::args().nth(1).as_deref() == Some(manos::hoja::ARGUMENTO) {
         let idioma = rutas::Rutas::junto_al_programa()?.cargar_config().config.idioma;

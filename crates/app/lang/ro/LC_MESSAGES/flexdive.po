@@ -581,3 +581,39 @@ msgstr "Salvat în {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Nu am putut salva: {}"
+
+msgid "Versión {}"
+msgstr "Versiunea {}"
+
+msgid "Buscando…"
+msgstr "Se caută…"
+
+msgid "Es la más reciente."
+msgstr "Este cea mai recentă."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "A apărut {}: {} MB. Setările tale se păstrează."
+
+msgid "Descargando: {} %"
+msgstr "Se descarcă: {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Se instalează: se redeschide singură."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Nu a mers. Încearcă din nou peste puțin timp."
+
+msgid "Actualizar"
+msgstr "Actualizează"
+
+msgid "Buscar ahora"
+msgstr "Caută acum"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Anunță versiunile noi"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Verifică o dată pe zi, fără să trimită nimic de-al tău."
+
+msgid "Versión"
+msgstr "Versiunea"

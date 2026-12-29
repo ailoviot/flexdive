@@ -2,6 +2,8 @@
 Falla si un programa depende de algo que otro PC puede no tener o si trae la ruta o el usuario de quien lo compila."""
 import getpass, re, subprocess, sys, tomllib
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from actualizacion import SISTEMAS, empaquetar
 sys.stdout.reconfigure(encoding="utf-8")
 AQUI = Path(__file__).resolve().parent; RAIZ = AQUI.parent
 HUELLA = RAIZ.parent / "programa/datos/voz/huella.onnx"
@@ -24,3 +26,8 @@ print(f"{len(archivos)} archivos, {sum(a.stat().st_size for a in archivos) / 1e6
 r = subprocess.run([str(RAIZ.parent / "inno/ISCC.exe"), "/Q", f"/DVersion={version}", f"/DHuella={HUELLA}", str(AQUI / "flexDive.iss")])
 if r.returncode: sys.exit(r.returncode)
 s = AQUI / "salida/flexDive-Instalador.exe"; print(f"{s} · {s.stat().st_size / 1e6:.0f} MB")
+# Los mismos archivos, cada uno en su sitio, para quien ya lo tiene.
+destinos = re.findall(r'^Source: "[^"]+"; DestDir: "\{app\}([^"]*)"(?:; DestName: "([^"]+)")?', guion, re.M)
+assert len(destinos) == len(archivos)
+pares = [(a, "/".join(p for p in (d.strip("\\").replace("\\", "/"), n or a.name) if p)) for a, (d, n) in zip(archivos, destinos)]
+empaquetar(pares, "datos/voz", str(AQUI / "salida" / SISTEMAS["windows-x86_64"]))

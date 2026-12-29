@@ -12,6 +12,26 @@ pub fn en_su_ventana(_c: &mut Command) {}
 /// En estos sistemas el hijo ve cerrarse su entrada cuando flexDive se cierra, y ahí termina.
 pub fn atar_a_flexdive(_hijo: &Child) {}
 
+/// Una aplicación de Mac se abre con `open`, como desde el Dock: así conserva su identidad y sus permisos.
+pub fn para_reabrir(programa: &Path) -> Command {
+    let app = programa.ancestors().find(|p| p.extension().is_some_and(|e| e == "app"));
+    let mut c = match app {
+        Some(app) if cfg!(target_os = "macos") => {
+            let mut c = Command::new("/usr/bin/open");
+            c.arg("-n").arg(app);
+            c
+        }
+        _ => Command::new(programa),
+    };
+    if let Some(d) = programa.parent() {
+        c.current_dir(d);
+    }
+    c
+}
+
+/// Aquí el sistema no lleva una lista con la versión.
+pub fn anotar_version(_carpeta: &Path, _version: &str) {}
+
 pub fn del_sistema(nombre: &str) -> PathBuf {
     ["/usr/bin", "/bin"].iter().map(|d| Path::new(d).join(nombre)).find(|p| p.is_file()).unwrap_or_else(|| nombre.into())
 }

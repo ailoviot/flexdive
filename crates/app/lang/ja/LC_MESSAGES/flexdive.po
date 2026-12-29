@@ -581,3 +581,39 @@ msgstr "{} に保存しました"
 
 msgid "No pude guardarlo: {}"
 msgstr "保存できませんでした：{}"
+
+msgid "Versión {}"
+msgstr "バージョン {}"
+
+msgid "Buscando…"
+msgstr "確認中…"
+
+msgid "Es la más reciente."
+msgstr "最新の状態です。"
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "{} が出ました：{} MB。設定はそのまま残ります。"
+
+msgid "Descargando: {} %"
+msgstr "ダウンロード中：{}%"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "インストール中：自動で開き直します。"
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "うまくいきませんでした。少ししてからもう一度お試しください。"
+
+msgid "Actualizar"
+msgstr "更新"
+
+msgid "Buscar ahora"
+msgstr "今すぐ確認"
+
+msgid "Avisar de versiones nuevas"
+msgstr "新しいバージョンを知らせる"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "1日に1回だけ確認します。あなたの情報は送りません。"
+
+msgid "Versión"
+msgstr "バージョン"

@@ -55,6 +55,8 @@ pub enum Clave {
     AtajoOcupado,
     /// Linux con Wayland: la extensión del escritorio empieza a valer en la sesión siguiente.
     VuelveAEntrar,
+    HayVersion,
+    YaActualizada,
     MuestraDeVoz,
     AquiEsta,
     Cerrado,
@@ -605,6 +607,32 @@ fn fila(c: Clave) -> [&'static str; 11] {
             "{x}已被其他程序占用。请在设置中更换快捷键。",
             "다른 프로그램이 이미 {x} 키를 쓰고 있어요. 설정에서 단축키를 바꿔 주세요.",
         ],
+        HayVersion => [
+            "Ya salió la versión {x}. Se instala desde los ajustes, con un toque.",
+            "Version {x} is out. You can install it from the settings with one tap.",
+            "La version {x} est sortie. Elle s'installe depuis les réglages, d'un seul geste.",
+            "È uscita la versione {x}. Si installa dalle impostazioni, con un tocco.",
+            "Version {x} ist da. Du installierst sie in den Einstellungen mit einem Tipp.",
+            "Saiu a versão {x}. Ela é instalada nas configurações, com um toque.",
+            "صدر الإصدار {x}. يمكنك تثبيته من الإعدادات بلمسة واحدة.",
+            "संस्करण {x} आ गया है। इसे सेटिंग्स से एक टैप में इंस्टॉल करें।",
+            "バージョン{x}が出ました。設定からワンタップで入れられます。",
+            "版本{x}已发布。在设置中点一下即可安装。",
+            "{x} 버전이 나왔어요. 설정에서 한 번만 누르면 설치돼요.",
+        ],
+        YaActualizada => [
+            "Listo: ya tienes la versión {x}.",
+            "Done: you now have version {x}.",
+            "C'est fait : vous avez la version {x}.",
+            "Fatto: ora hai la versione {x}.",
+            "Fertig: Du hast jetzt Version {x}.",
+            "Pronto: você já tem a versão {x}.",
+            "تم: لديك الآن الإصدار {x}.",
+            "हो गया: अब आपके पास संस्करण {x} है।",
+            "完了しました。今はバージョン{x}です。",
+            "好了，现在是版本{x}。",
+            "다 됐어요. 이제 {x} 버전이에요.",
+        ],
         VuelveAEntrar => [
             "Casi listo: cierra tu sesión y vuelve a entrar una vez, para que pueda ver tus ventanas y usar el ratón.",
             "Almost ready: log out and back in once, so I can see your windows and use the mouse.",
@@ -808,14 +836,14 @@ pub fn con(idioma: Idioma, clave: Clave, x: &str) -> String {
 mod pruebas {
     use super::*;
 
-    const TODAS: [Clave; 59] = {
+    const TODAS: [Clave; 61] = {
         use Clave::*;
         [
             Pensando, Abriendo, Buscando, Mirando, Leyendo, Ventanas, Enfocando, LaVentana, Clic, ClicEn, Escribiendo,
             Pulsando, Desplazando, Arrastrando, Esperando, Medios, Pausando, Reanudando, PasandoSiguiente, VolviendoAnterior,
             Detenido, Fallo, Cancelado, Confirmo, Escuchando, NoOi, EnPausa, SigueSonando, Siguiente, Anterior,
             MasVolumen, MenosVolumen, Silencio, NadaSonando, SinManos, SinMicrofono, SinOido, EnFila, DejoDeEscuchar, Atento, DiMiNombre, Saludo, SinCerebro, ConfigAplicada,
-            AtajoOcupado, VuelveAEntrar, MuestraDeVoz, AquiEsta, Cerrado, VentanaCerrada, NoEncontre, PoniendoEnYouTube,
+            AtajoOcupado, VuelveAEntrar, HayVersion, YaActualizada, MuestraDeVoz, AquiEsta, Cerrado, VentanaCerrada, NoEncontre, PoniendoEnYouTube,
             NoEraParaMi, CupoAgotado, SigoCon, VocesDeFondo, Quitado, HaciendoPasos, Hecho,
         ]
     };

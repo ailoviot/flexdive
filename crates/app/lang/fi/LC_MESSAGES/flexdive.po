@@ -581,3 +581,39 @@ msgstr "Tallennettu: {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Tallennus ei onnistunut: {}"
+
+msgid "Versión {}"
+msgstr "Versio {}"
+
+msgid "Buscando…"
+msgstr "Haetaan…"
+
+msgid "Es la más reciente."
+msgstr "Tämä on uusin."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "{} on julkaistu: {} Mt. Asetuksesi säilyvät."
+
+msgid "Descargando: {} %"
+msgstr "Ladataan: {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Asennetaan: avautuu itsestään uudelleen."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Ei onnistunut. Yritä hetken päästä uudelleen."
+
+msgid "Actualizar"
+msgstr "Päivitä"
+
+msgid "Buscar ahora"
+msgstr "Hae nyt"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Ilmoita uusista versioista"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Tarkistetaan kerran päivässä lähettämättä mitään tietojasi."
+
+msgid "Versión"
+msgstr "Versio"

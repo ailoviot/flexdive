@@ -21,6 +21,10 @@ pub struct Config {
     pub personalidad: String,
     /// Atajo global para llamarlo (abre la barra y empieza a escuchar).
     pub atajo: String,
+    /// Mirar una vez al día si salió una versión nueva y avisar. No envía nada tuyo; instalarla la decides tú.
+    pub avisar_versiones: bool,
+    /// La última versión nueva de la que ya se avisó.
+    pub version_avisada: String,
     pub voz: Voz,
     pub cerebro: Cerebro,
 }
@@ -105,6 +109,8 @@ impl Default for Config {
             persona: String::new(),
             personalidad: "Cercano y cálido, breve y con humor suave. Tutea.".into(),
             atajo: "ctrl+alt+espacio".into(),
+            avisar_versiones: true,
+            version_avisada: String::new(),
             voz: Voz::default(),
             cerebro: Cerebro::default(),
         }

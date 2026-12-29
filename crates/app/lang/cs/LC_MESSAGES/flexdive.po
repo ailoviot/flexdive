@@ -581,3 +581,39 @@ msgstr "Uloženo do {}"
 
 msgid "No pude guardarlo: {}"
 msgstr "Nepodařilo se uložit: {}"
+
+msgid "Versión {}"
+msgstr "Verze {}"
+
+msgid "Buscando…"
+msgstr "Hledám…"
+
+msgid "Es la más reciente."
+msgstr "Je to nejnovější verze."
+
+msgid "Ya salió la {}: {} MB. Conserva tu configuración."
+msgstr "Vyšla {}: {} MB. Vaše nastavení zůstane."
+
+msgid "Descargando: {} %"
+msgstr "Stahování: {} %"
+
+msgid "Instalando: se vuelve a abrir sola."
+msgstr "Instaluje se: znovu se otevře sama."
+
+msgid "No se pudo. Vuelve a intentarlo en un momento."
+msgstr "Nepovedlo se. Zkuste to za chvíli znovu."
+
+msgid "Actualizar"
+msgstr "Aktualizovat"
+
+msgid "Buscar ahora"
+msgstr "Zkontrolovat"
+
+msgid "Avisar de versiones nuevas"
+msgstr "Upozornit na nové verze"
+
+msgid "Lo mira una vez al día, sin enviar nada tuyo."
+msgstr "Kontroluje se jednou denně a nic vašeho se neodesílá."
+
+msgid "Versión"
+msgstr "Verze"

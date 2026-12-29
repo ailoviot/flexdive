@@ -66,11 +66,16 @@ jobs:
       - name: Abrirla
         timeout-minutes: 5
         run: bash .github/mac/probar_app.sh listo/flexDive-Mac.dmg
+      - name: Actualizarla
+        timeout-minutes: 12
+        run: bash .github/mac/probar_actualizar.sh listo
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: success() || failure()
         with:
           name: flexDive-Mac-${{ inputs.donde || 'macos-15' }}
-          path: listo/flexDive-Mac.dmg
+          path: |
+            listo/flexDive-Mac.dmg
+            listo/flexDive-Mac-actualizacion.tar.gz
           compression-level: 0
           retention-days: 7
       - uses: actions/upload-artifact@v4

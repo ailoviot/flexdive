@@ -6,6 +6,7 @@
 
 pub mod abrir;
 pub mod candado;
+pub mod firma;
 #[cfg(target_os = "linux")]
 pub mod gnome;
 pub mod instancia;
