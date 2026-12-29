@@ -482,7 +482,7 @@ impl Controlador {
     }
 
     fn pagina_fish(&mut self) {
-        let _ = manos::sistema::abrir(PAGINA_DE_CLAVES, None);
+        manos::sistema::abrir_pagina(PAGINA_DE_CLAVES);
     }
 
     // ───────────── el asistente ─────────────

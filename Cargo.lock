@@ -723,7 +723,7 @@ dependencies = [
 
 [[package]]
 name = "cerebro"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "base64",
@@ -1443,7 +1443,7 @@ dependencies = [
 
 [[package]]
 name = "flexdive"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "cerebro",
@@ -2891,7 +2891,7 @@ dependencies = [
 
 [[package]]
 name = "manos"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "base64",
@@ -3109,7 +3109,7 @@ dependencies = [
 
 [[package]]
 name = "nucleo"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "serde",
  "serde_json",
@@ -3829,7 +3829,7 @@ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
 
 [[package]]
 name = "plataforma"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "arboard",
@@ -5654,7 +5654,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "voz"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "cc",
