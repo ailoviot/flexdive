@@ -139,6 +139,8 @@ pub fn devolver_foco(id: isize) {
 
 /// Oculta la ventana de las capturas de pantalla (así el cerebro no la ve ni la toca).
 pub fn oculta_en_capturas(ui: &Principal, si: bool) {
+    // Para grabar un vídeo de flexDive: que se vea también mientras trabaja.
+    let si = si && std::env::var_os("FLEXDIVE_GRABANDO").is_none();
     ui.window().with_winit_window(|w| w.set_content_protected(si));
 }
 
