@@ -8,13 +8,29 @@ flexDive is a voice assistant for your desktop. You say what you want in your ow
 
 > "Open YouTube and play some jazz" · "Close that tab" · "Draw a house with a tree" · "Search for flights to Cartagena"
 
+## See it work
+
+**Speak to it in any language you like.** Four commands in English, Spanish, French and German, with no setting changed and no AI. Recorded on Linux (GNOME) in real time; the commands are typed here, and you can say them too.
+
+![flexDive draws a circle, a star, a triangle and a heart from commands in four languages](docs/linux.gif)
+
+**The interface changes language too.** There are 30, one click away:
+
+![flexDive settings in eleven languages](docs/idiomas.gif)
+
+**It thinks with the AI you choose.** Use a subscription you already pay for (left) or a provider key (right). You paste the key once and it is never shown again.
+
+![AI settings: with your subscription or with your key](docs/ia.en.png)
+
+<sub>The settings screens are the real app, with sample data.</sub>
+
 ## Install
 
 | Your system | Download | Good to know |
 |---|---|---|
 | **Windows** 10 or 11 | **[flexDive-Windows.exe](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows.exe)** (0.8 GB) | Used every day on Windows 11; not tested on Windows 10 |
 | **Linux** | **[flexDive-Linux.tar.xz](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux.tar.xz)** (0.9 GB) | Early version. Ubuntu 24.04, Debian 13, Fedora 40 or newer |
-| **Mac** | Not yet | It builds, but it cannot listen or control apps there yet. [Watch the releases](https://github.com/ailoviot/flexdive/releases) |
+| **Mac** | Not yet | On its way: it already controls apps and understands speech on a test Mac, but the installer is missing. [Watch the releases](https://github.com/ailoviot/flexdive/releases) |
 
 Listening and the voice are included: nothing else to download. You need a 64-bit PC with AVX2 (Intel since 2013, AMD since 2015), 2.5 GB of free disk space and, ideally, 8 GB of memory.
 
@@ -65,7 +81,7 @@ Then look for flexDive in your applications. It does not use `sudo`, and if a sy
 4. **Hands** carry out the steps in your apps and log each one.
 5. **Voice** tells you how it went.
 
-The core knows nothing about Windows, Linux or any AI provider, so it can be tested on its own. Whatever depends on the system lives in `windows/`, `linux/` or `otros/` ("others") folders, and a test fails if it leaks out.
+The core knows nothing about Windows, Linux or any AI provider, so it can be tested on its own. Whatever depends on the system lives in `windows/`, `linux/`, `mac/` or `otros/` ("others") folders, and a test fails if it leaks out.
 
 ## Status
 
@@ -73,7 +89,7 @@ The core knows nothing about Windows, Linux or any AI provider, so it can be tes
 |---|---|
 | Windows 11 | Used every day |
 | Linux (X11, and GNOME on Wayland) | Works on test desktops. KDE and physical machines are pending |
-| macOS (Apple Silicon) | Builds and passes the tests. It cannot control apps yet |
+| macOS (Apple Silicon) | On a test Mac (macOS 15) it controls TextEdit and Safari, and the voice engines listen and speak. The installer and a microphone test on a physical Mac are pending |
 
 ## Build it
 

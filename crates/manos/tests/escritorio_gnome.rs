@@ -260,3 +260,30 @@ fn m_solo_para_flexdive() {
     mide("captura en GNOME", &|| drop(g.pantalla().unwrap()));
     mide("captura entera", &|| drop(sistema::captura_cruda().unwrap()));
 }
+
+/// Para la documentación (`grabar.sh`): cuatro idiomas seguidos, sin tocar ningún ajuste. Escribe «una persona», letra a letra.
+#[test]
+#[ignore]
+fn y_muestra() {
+    aqui();
+    let g = gnome().unwrap();
+    let persona = Persona::nueva();
+    persona.lleva_el_raton(900, 660);
+    let (_, mut proceso) = app();
+    esperar("cápsula", 20, || g.ventanas().into_iter().find(|v| v.proceso == proceso.id()));
+    pausa(6_000);
+    println!("  empieza");
+    for que in ["draw a blue circle on the left", "dibuja una estrella amarilla", "dessine un triangle vert a droite", "zeichne ein kleines rotes Herz"] {
+        persona.teclas(&[0xffe3, 0xffe9, 0x20]);
+        pausa(700);
+        for c in que.chars() {
+            persona.teclas(&[c as u32]);
+            pausa(40);
+        }
+        pausa(500);
+        persona.teclas(&[0xff0d]);
+        pausa(2_500);
+    }
+    let _ = proceso.kill();
+    let _ = proceso.wait();
+}

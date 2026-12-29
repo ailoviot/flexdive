@@ -21,6 +21,7 @@ pub fn abrir(idioma: Idioma) -> Result<()> {
     // Ya hay una: enseña la misma hoja.
     let Some(_turno) = hoja::abrir_ventana() else { return Ok(()) };
     let ui = VentanaDibujo::new()?;
+    ui.set_idioma(idioma.indice() as i32);
     if idioma != Idioma::Es {
         let _ = slint::select_bundled_translation(idioma.codigo());
     }

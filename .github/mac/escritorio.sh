@@ -27,10 +27,17 @@ export FLEXDIVE_ESCRITORIO_DE_PRUEBA=1 FLEXDIVE_TECLADO_PRUEBA=1 PUERTO=8765 FLE
 python3 -m http.server $PUERTO --bind 127.0.0.1 --directory .github/mac/paginas >/dev/null 2>&1 & W=$!
 echo "127.0.0.1 uno.localhost dos.localhost lienzo.localhost" | sudo tee -a /etc/hosts >/dev/null
 mal=0
-for n in ${PRUEBAS:-a_ b_ d_ e_ f_}; do
+for n in ${PRUEBAS:-a_ b_ d_ e_ f_ y_muestra}; do
   echo "== $n"; mkdir -p fotos/$n
+  # Para la documentación: una foto tras otra, con el nombre de su milisegundo, y la interfaz en inglés.
+  if [ $n = y_muestra ]; then
+    sed -i '' 's/^idioma = .*/idioma = "en"/' app/datos/flexdive.toml; mkdir -p cuadros
+    python3 -c 'import subprocess,time
+while True: subprocess.run(["screencapture","-x","-C","-t","jpg",f"cuadros/{int(time.time()*1000)}.jpg"])' & C=$!
+  fi
   FLEXDIVE_FOTOS=$PWD/fotos/$n perl -e 'alarm 100; exec @ARGV' "$P" --ignored --test-threads=1 --nocapture $n > fotos/$n/salida.txt 2>&1 || mal=1
   # Si la prueba falló a mitad, la cápsula queda abierta.
+  [ -z "$C" ] || { kill $C; ls cuadros | wc -l; mv cuadros fotos/$n/; C=; }
   pkill -x flexdive; cat fotos/$n/salida.txt
   grep -qE "test result: ok\. [1-9]" fotos/$n/salida.txt || { echo "$n: no se ejecutó o falló"; mal=1; }
 done

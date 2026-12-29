@@ -35,6 +35,9 @@ export global Tema {
     // Bahnschrift, la DIN de los tableros y las señales: viene con Windows 10 y 11. Lo que no tiene (árabe,
     // japonés…) lo pone Windows con su propia letra.
     out property <string> fuente: "Bahnschrift";
+    // En chino, la letra china de cada sistema: si se deja elegir, sale la japonesa y faltan caracteres («语», «选»).
+    out property <string> fuente-china: Platform.os == OperatingSystemType.windows ? "Microsoft YaHei UI"
+        : Platform.os == OperatingSystemType.macos ? "PingFang SC" : "Noto Sans CJK SC";
 
     // El color de cada fase: 0 reposo · 1 escuchando · 2 pensando · 3 actuando · 4 permiso · 5 hablando
     public pure function tono(fase: int) -> color {

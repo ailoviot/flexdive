@@ -483,6 +483,22 @@ mod pruebas {
     use super::*;
 
     #[test]
+    fn lo_que_sale_en_la_documentacion_va_sin_ia() {
+        for orden in [
+            "draw a blue circle on the left",
+            "dibuja una estrella amarilla",
+            "dessine un triangle vert a droite",
+            "zeichne ein kleines rotes Herz",
+            "disegna un cerchio rosso a sinistra",
+            "desenha uma estrela azul",
+            "draw a green triangle on the right",
+            "dibuja un corazón amarillo pequeño",
+        ] {
+            assert!(suelta(orden).is_some(), "{orden}");
+        }
+    }
+
+    #[test]
     fn el_color_aleman_concuerda() {
         for (orden, color) in [
             ("zeichne ein rotes Herz", [237, 28, 36]),

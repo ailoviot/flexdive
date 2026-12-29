@@ -24,7 +24,7 @@ export component VentanaAjustes inherits Window {
     icon: @image-url("../assets/flexdive.png");
     no-frame: true;
     background: transparent;
-    default-font-family: Tema.fuente;
+    default-font-family: root.idioma == 9 ? Tema.fuente-china : Tema.fuente;
     // Aire alrededor del panel para su sombra.
     property <length> margen: 14px;
 

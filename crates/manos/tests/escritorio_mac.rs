@@ -252,12 +252,7 @@ fn f_capsula() {
     // La esquina de la ventana es transparente: ahí se ve lo de detrás.
     assert!(distintos > 5_000 && con.3[..3] == sin.3[..3], "{:?} {:?}", &con.3[..4], &sin.3[..4]);
     sistema::enfocar(editor.id).unwrap();
-    // La tecla Control de verdad: las manos la cambian por Cmd.
-    let mut e = Enigo::new(&Settings::default()).unwrap();
-    for (k, d) in [(Key::Control, Press), (Key::Alt, Press), (Key::Space, Click), (Key::Alt, Release), (Key::Control, Release)] {
-        e.key(k, d).unwrap();
-        std::thread::sleep(Duration::from_millis(30));
-    }
+    atajo();
     // Con el teclado en la cápsula, ningún otro programa lo tiene.
     esperar("el atajo la abre con el teclado", 4, || sistema::ventana_activa().is_none().then_some(()));
     std::thread::sleep(Duration::from_millis(600));
@@ -267,4 +262,40 @@ fn f_capsula() {
     let _ = proceso.kill();
     let _ = proceso.wait();
     let _ = sistema::cerrar_sin_guardar(editor.id);
+}
+
+/// Ctrl+Alt+espacio. La tecla Control de verdad: las manos la cambian por Cmd.
+fn atajo() {
+    let mut e = Enigo::new(&Settings::default()).unwrap();
+    for (k, d) in [(Key::Control, Press), (Key::Alt, Press), (Key::Space, Click), (Key::Alt, Release), (Key::Control, Release)] {
+        e.key(k, d).unwrap();
+        std::thread::sleep(Duration::from_millis(30));
+    }
+}
+
+/// Para la documentación: cuatro idiomas seguidos, sin tocar ningún ajuste. `escritorio.sh` va sacando fotos.
+#[test]
+#[ignore]
+fn y_muestra() {
+    aqui();
+    let app = PathBuf::from(std::env::var_os("FLEXDIVE_APP").expect("FLEXDIVE_APP"));
+    let mut proceso = Command::new(&app).current_dir(app.parent().unwrap()).spawn().unwrap();
+    let pid = proceso.id() as i32;
+    esperar("cápsula", 20, || ventanas::en_pantalla().into_iter().find(|v| v.proceso == pid && v.marco.2 - v.marco.0 > 100));
+    std::thread::sleep(Duration::from_secs(5));
+    let mut e = Enigo::new(&Settings::default()).unwrap();
+    for que in ["disegna un cerchio rosso a sinistra", "desenha uma estrela azul", "draw a green triangle on the right", "dibuja un corazón amarillo pequeño"] {
+        atajo();
+        std::thread::sleep(Duration::from_millis(700));
+        for c in que.chars() {
+            e.text(&c.to_string()).unwrap();
+            std::thread::sleep(Duration::from_millis(45));
+        }
+        std::thread::sleep(Duration::from_millis(500));
+        e.key(Key::Return, Click).unwrap();
+        std::thread::sleep(Duration::from_millis(2_500));
+    }
+    foto("muestra");
+    let _ = proceso.kill();
+    let _ = proceso.wait();
 }

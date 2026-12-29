@@ -564,7 +564,7 @@ impl Controlador {
     fn elegir_servicio(&mut self, i: i32) {
         let Some(s) = SERVICIOS.get(i.max(0) as usize) else { return };
         let otro = s.url.is_empty();
-        // «Otro»: se queda la dirección escrita si no era de la lista; si no, el campo queda vacío para escribirla.
+        // «URL»: se queda la dirección escrita si no era de la lista; si no, el campo queda vacío para escribirla.
         let url = if otro {
             if ajustes::indice_de_servicio(&self.config.cerebro.api_url) == SERVICIOS.len() - 1 { self.config.cerebro.api_url.clone() } else { String::new() }
         } else {
@@ -585,7 +585,7 @@ impl Controlador {
         self.textos.start(TimerMode::SingleShot, Duration::from_millis(800), || con_control(|c| c.aplicar_textos()));
     }
 
-    /// La dirección escrita en «Otro» (lo llama `aplicar_textos`): ¿cambió el cerebro?
+    /// La dirección escrita en «URL» (lo llama `aplicar_textos`): ¿cambió el cerebro?
     pub(super) fn aplicar_textos_ia(&mut self) -> bool {
         let url = ajustes::url_limpia(&self.prefs().get_url_ia());
         let c = &mut self.config.cerebro;
