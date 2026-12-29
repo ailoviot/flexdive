@@ -17,16 +17,26 @@ env:
   CARGO_TERM_COLOR: never
   CARGO_INCREMENTAL: 0
 jobs:
-  # Los tres motores de voz, con los modelos de la versión publicada.
-  voz:
+  # Los tres motores de voz con los modelos de la versión publicada, y la aplicación entera (.app y .dmg).
+  aplicacion:
     runs-on: ${{ inputs.donde || 'macos-15' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
         with:
-          path: modelos
-          key: modelos-v0.1.0
+          path: |
+            modelos
+            licencias-base
+          key: modelos-v0.1.0-2
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: app-${{ inputs.donde || 'macos-15' }}-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+          restore-keys: |
+            app-${{ inputs.donde || 'macos-15' }}-${{ hashFiles('Cargo.lock') }}-
       - name: Compilar los motores
         run: bash .github/mac/motores.sh motores
       - name: Traer los modelos
@@ -36,14 +46,34 @@ jobs:
           [ -d modelos/natural ] && exit 0
           gh release download v0.1.0 -R ailoviot/flexdive -p flexDive-Linux.tar.xz
           echo "dab86b0b6eeff93301fba717e8d3c48e779d823f300dacd9c5fc64d2016a4cc8  flexDive-Linux.tar.xz" | shasum -a 256 -c -
-          mkdir modelos && tar xf flexDive-Linux.tar.xz -C modelos --strip-components 3 flexDive/datos/voz && rm flexDive-Linux.tar.xz
+          mkdir modelos licencias-base && tar xf flexDive-Linux.tar.xz -C modelos --strip-components 3 flexDive/datos/voz
+          tar xf flexDive-Linux.tar.xz -C licencias-base --strip-components 2 flexDive/licencias && rm flexDive-Linux.tar.xz
       - name: Hablar y entender
         run: ls modelos && python3 .github/mac/probar_motores.py motores modelos
+      - name: Compilar flexDive
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "12.0"
+        run: rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1 && cargo build --locked --release -p flexdive -p manos --bins
+      - name: Armar la aplicación
+        run: |
+          cargo metadata --locked --format-version 1 --filter-platform aarch64-apple-darwin > metadatos.json
+          python3 instalador/licencias.py metadatos.json licencias-base licencias-mac
+          bash instalador/mac/armar.sh target/release motores modelos licencias-mac listo
+      - name: Abrirla
+        run: bash .github/mac/probar_app.sh listo/flexDive-Mac.dmg
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: motores-${{ inputs.donde || 'macos-15' }}
-          path: motores/
+          name: flexDive-Mac-${{ inputs.donde || 'macos-15' }}
+          path: listo/flexDive-Mac.dmg
+          compression-level: 0
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-${{ inputs.donde || 'macos-15' }}
+          path: fotos-app/
+          if-no-files-found: ignore
   pruebas:
     runs-on: ${{ inputs.donde || 'macos-15' }}
     timeout-minutes: 30

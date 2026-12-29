@@ -135,5 +135,9 @@ if __name__ == "__main__":
     imagenes = [grande.resize((t, t), Image.LANCZOS) for t in tamanos]
     imagenes[-1].save(os.path.join(DESTINO, "flexdive.png"), optimize=True)
     imagenes[-1].save(os.path.join(DESTINO, "flexdive.ico"), sizes=[(t, t) for t in tamanos], append_images=imagenes[:-1])
+    # En Mac, con el margen de los iconos de Apple.
+    mac = Image.new("RGBA", (1024, 1024))
+    mac.paste(grande.resize((836, 836), Image.LANCZOS), (94, 94))
+    mac.save(os.path.join(DESTINO, "..", "..", "..", "instalador", "mac", "icono.png"), optimize=True)
     with open(os.path.join(DESTINO, "flexdive.svg"), "w", encoding="utf-8", newline="\n") as f:
         f.write(svg())

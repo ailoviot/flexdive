@@ -1,6 +1,6 @@
-//! Dónde vive cada cosa. flexDive es portátil: todo queda en `datos\` junto al programa.
+//! Dónde vive cada cosa. flexDive es portátil: todo queda en `datos\` junto al programa (en Mac, en la biblioteca de la persona).
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result};
 use nucleo::Config;
@@ -37,15 +37,38 @@ pub struct Rutas {
     pub agentes: PathBuf,
 }
 
+/// Las tres carpetas de las que sale todo lo demás.
+struct Lugares {
+    programas: PathBuf,
+    voz: PathBuf,
+    datos: PathBuf,
+}
+
+impl Lugares {
+    /// Junto al programa, salvo en una aplicación de Mac (`flexDive.app/Contents/MacOS`): va firmada y no se escribe dentro.
+    /// Ahí los modelos están con los recursos, y lo de la persona en su biblioteca, así actualizar no lo borra.
+    fn para(carpeta: &Path, casa: Option<&Path>) -> Lugares {
+        let programas = carpeta.to_path_buf();
+        let contenido = carpeta.parent().filter(|c| carpeta.ends_with("Contents/MacOS") && c.ends_with("Contents"));
+        match (contenido, casa) {
+            (Some(c), Some(casa)) => {
+                Lugares { programas, voz: c.join("Resources/voz"), datos: casa.join("Library/Application Support/flexDive") }
+            }
+            _ => Lugares { programas, voz: carpeta.join("datos").join("voz"), datos: carpeta.join("datos") },
+        }
+    }
+}
+
 impl Rutas {
     pub fn junto_al_programa() -> Result<Rutas> {
         let exe = std::env::current_exe().context("no sé dónde estoy instalado")?;
-        Rutas::en(exe.parent().context("carpeta del programa")?.to_path_buf())
+        let carpeta = exe.parent().context("carpeta del programa")?;
+        Rutas::en(&Lugares::para(carpeta, std::env::home_dir().as_deref()))
     }
 
-    fn en(base: PathBuf) -> Result<Rutas> {
-        let datos = base.join("datos");
-        std::fs::create_dir_all(&datos)?;
+    fn en(l: &Lugares) -> Result<Rutas> {
+        let Lugares { programas, voz, datos } = l;
+        std::fs::create_dir_all(datos)?;
         let config = datos.join("flexdive.toml");
         // La de cuando se llamaba ControDesk: es la misma, con el nombre de ahora.
         let antigua = datos.join("controdesk.toml");
@@ -56,16 +79,16 @@ impl Rutas {
             config,
             cerebro: datos.join("cerebro"),
             registro: datos.join("registro-de-acciones.txt"),
-            manos: base.join(ejecutable("manos")),
-            oido: base.join(ejecutable("oido")),
-            modelo_voz: datos.join("voz").join("ggml-small-q5_1.bin"),
-            detector_voz: datos.join("voz").join("ggml-silero-v5.1.2.bin"),
-            escucha: base.join(ejecutable("escucha")),
-            modelo_rapido: datos.join("voz").join("omnilingual"),
-            modelo_europeo: datos.join("voz").join("parakeet"),
-            modelo_huella: datos.join("voz").join("huella.onnx"),
-            boca: base.join(ejecutable("boca")),
-            voz_natural: datos.join("voz").join("natural"),
+            manos: programas.join(ejecutable("manos")),
+            oido: programas.join(ejecutable("oido")),
+            modelo_voz: voz.join("ggml-small-q5_1.bin"),
+            detector_voz: voz.join("ggml-silero-v5.1.2.bin"),
+            escucha: programas.join(ejecutable("escucha")),
+            modelo_rapido: voz.join("omnilingual"),
+            modelo_europeo: voz.join("parakeet"),
+            modelo_huella: voz.join("huella.onnx"),
+            boca: programas.join(ejecutable("boca")),
+            voz_natural: voz.join("natural"),
             agentes: datos.join("agentes"),
         })
     }
@@ -103,17 +126,28 @@ mod pruebas {
     use super::*;
 
     #[test]
+    fn en_una_aplicacion_de_mac_no_se_escribe_dentro() {
+        let app = Path::new("/Applications/flexDive.app/Contents");
+        let l = Lugares::para(&app.join("MacOS"), Some(Path::new("/Users/ana")));
+        assert_eq!(l.programas, app.join("MacOS"));
+        assert_eq!(l.voz, app.join("Resources/voz"));
+        assert_eq!(l.datos, Path::new("/Users/ana/Library/Application Support/flexDive"));
+        let l = Lugares::para(Path::new("/opt/flexDive"), Some(Path::new("/home/ana")));
+        assert_eq!((l.voz, l.datos), (PathBuf::from("/opt/flexDive/datos/voz"), PathBuf::from("/opt/flexDive/datos")));
+    }
+
+    #[test]
     fn trae_la_configuracion_de_cuando_se_llamaba_controdesk() {
         let base = std::env::temp_dir().join(format!("flexdive-rutas-{}", std::process::id()));
         let datos = base.join("datos");
         std::fs::create_dir_all(&datos).unwrap();
         std::fs::write(datos.join("controdesk.toml"), "la mía").unwrap();
-        let r = Rutas::en(base.clone()).unwrap();
+        let r = Rutas::en(&Lugares::para(&base, None)).unwrap();
         assert_eq!(std::fs::read_to_string(&r.config).unwrap(), "la mía");
         assert!(!datos.join("controdesk.toml").exists());
         // Si ya hay una nueva, la nueva manda.
         std::fs::write(datos.join("controdesk.toml"), "vieja").unwrap();
-        let r = Rutas::en(base.clone()).unwrap();
+        let r = Rutas::en(&Lugares::para(&base, None)).unwrap();
         assert_eq!(std::fs::read_to_string(&r.config).unwrap(), "la mía");
         std::fs::remove_dir_all(&base).unwrap();
     }

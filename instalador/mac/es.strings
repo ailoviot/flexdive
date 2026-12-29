@@ -1,0 +1,3 @@
+NSMicrophoneUsageDescription = "flexDive escucha lo que le pides. Tu voz se pasa a texto en este Mac.";
+NSAudioCaptureUsageDescription = "flexDive resta del micrófono lo que suena en tu Mac, para no oírse a sí misma. No graba nada.";
+NSAppleEventsUsageDescription = "flexDive maneja tus programas cuando se lo pides.";
