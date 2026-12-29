@@ -1,0 +1,753 @@
+// La ventana de flexDive: una cápsula arriba al centro, que solo crece cuando la llamas.
+//   0 · punto: una rayita de luces pegada al borde de arriba. Al pasar el ratón se abre en una pastilla
+//       «Hablar con …» (con los ajustes a un toque); al pulsarla te escucha. Los clics fuera la atraviesan.
+//   1 · entrada: la píldora crece un poco y escucha; también puedes escribir. Enter envía, Esc cierra.
+//       Su botón de ajustes abre debajo una tarjeta rápida; «Todos los ajustes» y la bienvenida de la
+//       primera vez van en su propia ventana (ventana_ajustes.slint), nunca colgando de la cápsula.
+//   2 · estado: una línea con lo que está haciendo; si pide permiso, Sí / No; al final la respuesta.
+//       Pulsarla la abre para escribir (sin dejar de escuchar). A la derecha, siempre a la vista: Detener
+//       (mientras trabaja o habla), micrófono, su voz (silenciarla) y cerrar flexDive. Los clics de las manos
+//       la atraviesan; los tuyos llegan a ella (gancho de ratón en Rust). No sale en las capturas.
+// Rust decide el modo y el tamaño de la ventana; aquí la cápsula se transforma de una forma a otra.
+
+import { Tema, Icono, Trazos } from "tema.slint";
+import { Visor } from "visor.slint";
+import { Preferencias, ModeloIA } from "preferencias.slint";
+import { Onda, Interruptor, Segmentos, Grupo, Fila, BotonTexto } from "piezas.slint";
+
+// Rust llena y escucha los ajustes por este global (el de la ventana de ajustes).
+export { Preferencias, ModeloIA }
+export { VentanaAjustes } from "ventana_ajustes.slint";
+export { VentanaDibujo } from "dibujo.slint";
+
+component Boton inherits Rectangle {
+    in property <string> texto;
+    in property <bool> principal;
+    in property <color> tono: Tema.elegido;
+    callback pulsado();
+    height: 30px;
+    min-width: 66px;
+    border-radius: 7px;
+    background: root.principal ? (ta.has-hover ? root.tono.brighter(0.12) : root.tono) : (ta.has-hover ? Tema.superficie-hover : Tema.superficie);
+    border-width: root.principal ? 0px : 1px;
+    border-color: Tema.linea-fuerte;
+    accessible-role: button;
+    accessible-label: root.texto;
+    accessible-action-default => { root.pulsado(); }
+    HorizontalLayout {
+        padding-left: 16px;
+        padding-right: 16px;
+        Text {
+            text: root.texto;
+            color: root.principal ? Tema.tinta-elegido : Tema.texto;
+            font-size: 13.5px;
+            font-weight: 600;
+            vertical-alignment: center;
+            horizontal-alignment: center;
+        }
+    }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.pulsado(); }
+    }
+}
+
+// Un botón de solo ícono; encendido, es una tecla clara (o con la luz de `luz`).
+component BotonIcono inherits Rectangle {
+    in property <string> trazo;
+    in property <string> etiqueta;
+    in property <bool> activo;
+    in property <length> lado: 34px;
+    in property <color> tinta: Tema.texto2;
+    in property <color> luz: Tema.elegido;
+    // Para mostrar su nombre debajo de la cápsula mientras el ratón está encima.
+    out property <bool> encima: ta.has-hover;
+    callback pulsado();
+    width: root.lado;
+    height: root.lado;
+    border-radius: 7px;
+    background: root.activo ? root.luz : ta.has-hover ? Tema.superficie-hover : transparent;
+    accessible-role: button;
+    accessible-label: root.etiqueta;
+    accessible-action-default => { root.pulsado(); }
+    animate background { duration: 160ms; }
+    Icono {
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        width: root.lado * 0.5;
+        height: root.lado * 0.5;
+        trazo: root.trazo;
+        color: root.activo ? Tema.tinta-elegido : ta.has-hover ? Tema.texto : root.tinta;
+    }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.pulsado(); }
+    }
+}
+
+// «Detener»: con su palabra, para que nadie tenga que adivinar.
+component BotonDetener inherits Rectangle {
+    callback pulsado();
+    out property <bool> encima: ta.has-hover;
+    height: 28px;
+    width: fila.preferred-width;
+    border-radius: 7px;
+    background: ta.has-hover ? Tema.peligro.with-alpha(0.34) : Tema.peligro.with-alpha(0.18);
+    border-width: 1px;
+    border-color: Tema.peligro.with-alpha(0.6);
+    accessible-role: button;
+    accessible-label: @tr("Detener");
+    accessible-action-default => { root.pulsado(); }
+    animate background { duration: 120ms; }
+    fila := HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 12px;
+        spacing: 6px;
+        Icono {
+            y: (parent.height - self.height) / 2;
+            width: 13px;
+            height: 13px;
+            trazo: Trazos.detener;
+            color: Tema.peligro;
+        }
+        Text {
+            text: @tr("Detener");
+            color: Tema.texto;
+            font-size: 12.5px;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+    }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.pulsado(); }
+    }
+}
+
+// Ajustes rápidos: lo de todos los días a un toque, bajo la píldora. Lo demás, en «Todos los ajustes» (su ventana).
+component TarjetaRapida inherits Rectangle {
+    in property <bool> voz-activa;
+    in property <bool> atento;
+    in property <string> nombre;
+    in property <int> rapidez;
+    in property <bool> automatico;
+    in property <string> modelo;
+    // 0-4 mujer, 5-9 hombre; -1 = Fish Audio.
+    in property <int> voz;
+    callback alternar-voz();
+    callback alternar-atento();
+    callback elegir-rapidez(int);
+    callback abrir-ajustes(int);
+    width: 400px;
+    border-radius: 12px;
+    background: Tema.panel;
+    border-width: 1px;
+    border-color: Tema.linea-fuerte;
+    drop-shadow-blur: 16px;
+    drop-shadow-offset-y: 5px;
+    drop-shadow-color: Tema.sombra;
+    height: contenido.preferred-height;
+    // Los clics en su fondo no atraviesan.
+    TouchArea { }
+    contenido := VerticalLayout {
+        padding: 10px;
+        spacing: 8px;
+        Grupo {
+            Fila {
+                trazo: Trazos.parlante;
+                titulo: @tr("Responder en voz alta");
+                Interruptor {
+                    etiqueta: @tr("Responder en voz alta");
+                    activo: root.voz-activa;
+                    cambiado => { root.alternar-voz(); }
+                }
+            }
+            Fila {
+                trazo: Trazos.microfono;
+                titulo: @tr("Atender al oír su nombre");
+                detalle: root.nombre == "" ? "" : @tr("Di «{}» y lo que necesites.", root.nombre);
+                separador: false;
+                Interruptor {
+                    etiqueta: @tr("Atender al oír su nombre");
+                    activo: root.atento;
+                    cambiado => { root.alternar-atento(); }
+                }
+            }
+        }
+        Grupo {
+            VerticalLayout {
+                padding: 12px;
+                padding-left: 14px;
+                spacing: 9px;
+                HorizontalLayout {
+                    spacing: 12px;
+                    Icono {
+                        y: (parent.height - self.height) / 2;
+                        width: 17px;
+                        height: 17px;
+                        trazo: Trazos.rayo;
+                        color: Tema.texto2;
+                    }
+                    Text {
+                        horizontal-stretch: 1;
+                        text: @tr("Rapidez al actuar");
+                        color: Tema.texto;
+                        font-size: 13.5px;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                    }
+                }
+                Segmentos {
+                    ancho-opcion: 110px;
+                    opciones: [@tr("Más rápido"), @tr("Equilibrado"), @tr("Más cuidadoso")];
+                    elegida: root.rapidez;
+                    elegir(i) => { root.elegir-rapidez(i); }
+                }
+            }
+        }
+        Grupo {
+            Fila {
+                trazo: Trazos.chip;
+                titulo: @tr("Modelo");
+                detalle: root.automatico ? root.modelo : "";
+                valor: root.automatico ? @tr("Automático") : root.modelo;
+                pulsable: true;
+                pulsada => { root.abrir-ajustes(4); }
+            }
+            Fila {
+                trazo: Trazos.onda;
+                titulo: @tr("Voz");
+                valor: root.voz < 0 ? "Fish Audio" : @tr("Voz {}", mod(root.voz, 5) + 1) + " · " + (root.voz < 5 ? @tr("Mujer") : @tr("Hombre"));
+                pulsable: true;
+                separador: false;
+                pulsada => { root.abrir-ajustes(0); }
+            }
+        }
+        BotonTexto {
+            horizontal-stretch: 1;
+            texto: @tr("Todos los ajustes");
+            trazo: Trazos.ajustes;
+            pulsado => { root.abrir-ajustes(-1); }
+        }
+    }
+}
+
+// Separador fino entre grupos de botones.
+component Separador inherits Rectangle {
+    width: 1px;
+    height: 22px;
+    background: Tema.linea-fuerte;
+}
+
+export component Principal inherits Window {
+    // Una copia de prueba se llama «flexDive.prueba» (las herramientas de prueba la buscan por el título).
+    in property <string> titulo-ventana: "flexDive";
+    title: titulo-ventana;
+    icon: @image-url("../assets/flexdive.png");
+    no-frame: true;
+    always-on-top: true;
+    background: transparent;
+    default-font-family: Tema.fuente;
+
+    in property <int> modo;
+    in property <int> fase;
+    in property <int> quien;
+    in property <string> texto;
+    in property <bool> pregunta;
+    in property <bool> viendo;
+    in property <bool> escuchando;
+    // El micrófono está cerrado del todo: la línea se apaga (gris), para no parecer que te oye.
+    in property <bool> sordo;
+    // Nivel del micrófono (0 a 1) y si te está oyendo hablar.
+    in property <float> nivel;
+    in property <bool> oyendo;
+    in property <bool> animar: true;
+    in property <bool> rtl;
+    in property <bool> ayuda-privacidad;
+    in property <bool> voz-activa: true;
+    in property <int> idioma;
+    // El nombre que le diste (vacío hasta la bienvenida).
+    in property <string> nombre;
+    in-out property <string> orden;
+    // La tarjeta de ajustes rápidos, abierta bajo la píldora, y lo que muestra.
+    in property <bool> rapido-abierto;
+    in property <bool> atento-al-nombre: true;
+    in property <int> rapidez;
+    in property <bool> modelo-automatico: true;
+    in property <string> modelo-rapido;
+    in property <int> voz-rapida;
+
+    callback enviar(string);
+    callback hablar();
+    callback escribiendo();
+    callback responder(bool);
+    callback abrir();
+    callback expandir();
+    callback cerrar();
+    // El botón de ajustes: abre o cierra la tarjeta rápida.
+    callback alternar-ajustes();
+    callback alternar-atento();
+    callback elegir-rapidez(int);
+    // «Todos los ajustes» (-1) o una sección (0 voz, 4 IA), en su ventana.
+    callback abrir-ajustes(int);
+    callback elegir-idioma(int);
+    callback alternar-voz();
+    callback abrir-configuracion();
+    callback abrir-registro();
+    callback abrir-privacidad();
+    callback salir();
+    callback detener();
+    // El ratón entra o sale del punto (Rust agranda la zona que recibe tus clics).
+    callback punto-encima(bool);
+
+    // El punto abierto en pastilla mientras el ratón está encima.
+    out property <bool> punto-abierto: root.modo == 0 && toque.has-hover;
+    // La zona que recibe tus clics cuando la ventana deja pasar los demás (tamaño final, no el de la animación).
+    out property <length> ancho-capsula: root.modo == 0 ? toque.width : root.modo == 1 ? root.ancho-entrada : root.ancho-estado;
+    out property <length> alto-capsula: root.modo == 0 ? toque.height : root.modo == 1 ? root.alto-entrada : root.alto-estado;
+    out property <length> y-capsula: root.modo == 0 ? 0px : 8px;
+    // El nombre del botón que está bajo el ratón (se muestra bajo la cápsula).
+    property <string> pista: "";
+
+    property <string> nombre-fase: root.fase == 1 ? @tr("ESCUCHANDO") : root.fase == 2 ? @tr("PENSANDO") : root.fase == 3 ? @tr("ACTUANDO") : root.fase == 4 ? @tr("ESPERANDO TU PERMISO") : root.fase == 5 ? @tr("HABLANDO") : @tr("EN REPOSO");
+    property <bool> trabajando: root.fase == 2 || root.fase == 3;
+    // Con luz viva: escucha, trabaja, pregunta o habla.
+    property <bool> viva: root.escuchando || root.fase >= 2;
+    // Tu orden en gris; los pasos y la respuesta en claro; los avisos en ámbar.
+    property <color> color-texto: root.quien == 1 ? Tema.texto2 : root.quien == 4 ? Tema.ambar : Tema.texto;
+    property <color> tono: Tema.tono(root.fase);
+    property <bool> con-panel: root.modo == 1 && root.rapido-abierto;
+
+    // Al escribir, la píldora crece lo justo (no de lado a lado de la pantalla).
+    property <length> ancho-entrada: 540px;
+    property <length> alto-entrada: 52px;
+    // Rust lo lee para dar a la ventana el alto justo con la tarjeta rápida abierta.
+    out property <length> alto-rapidos: rapidos.preferred-height;
+    property <length> ancho-estado: clamp(estado.preferred-width, 240px, 620px);
+    // Rust lo lee para dar a la ventana el alto justo.
+    out property <length> alto-estado: max(44px, estado.preferred-height);
+
+    capsula := Rectangle {
+        width: root.modo == 0 ? (root.punto-abierto ? 238px : 52px) : root.modo == 1 ? root.ancho-entrada : root.ancho-estado;
+        height: root.modo == 0 ? (root.punto-abierto ? 44px : 6px) : root.modo == 1 ? root.alto-entrada : root.alto-estado;
+        x: (root.width - self.width) / 2;
+        y: root.modo == 0 ? (root.punto-abierto ? 6px : 3px) : 8px;
+        border-radius: min(self.height / 3, 11px);
+        clip: true;
+        background: root.modo == 0 && !root.punto-abierto ? Tema.visor
+            : linea-zona.has-hover && root.modo == 2 ? Tema.capsula-hover
+            : Tema.capsula;
+        border-width: root.modo == 0 && !root.punto-abierto ? 0px : 1px;
+        border-color: root.fase == 4 ? Tema.ambar
+            : root.viva || root.modo == 0 || (root.modo == 2 && linea-zona.has-hover) ? root.tono.with-alpha(0.55)
+            : Tema.linea-fuerte;
+        drop-shadow-blur: root.modo == 0 && !root.punto-abierto ? 4px : 16px;
+        drop-shadow-offset-y: root.modo == 0 ? 1px : 5px;
+        drop-shadow-color: Tema.sombra;
+        animate width, height, y { duration: 220ms; easing: cubic-bezier(0.2, 0.8, 0.2, 1); }
+        animate border-radius { duration: 200ms; }
+
+        // ───────────── 0 · la rayita: cinco luces, encendidas si te oye ─────────────
+        if root.modo == 0 && !root.punto-abierto: Rectangle {
+            width: 52px;
+            height: 6px;
+            x: (parent.width - self.width) / 2;
+            y: 0;
+            for i in 5: Rectangle {
+                x: 2px + i * 9.8px;
+                y: 1.5px;
+                width: 8.8px;
+                height: 3px;
+                border-radius: 0.5px;
+                background: root.sordo ? Tema.linea-apagada : Tema.acento;
+            }
+        }
+
+        // ───────────── 1 · entrada ─────────────
+        if root.modo == 1: FocusScope {
+            width: root.ancho-entrada;
+            height: root.alto-entrada;
+            x: (parent.width - self.width) / 2;
+            y: 0;
+            key-pressed(e) => {
+                if (e.text == Key.Escape) {
+                    if (root.rapido-abierto) {
+                        root.alternar-ajustes();
+                    } else {
+                        root.cerrar();
+                    }
+                    return accept;
+                }
+                return reject;
+            }
+            HorizontalLayout {
+                padding-left: 9px;
+                padding-right: 10px;
+                spacing: 6px;
+                Rectangle {
+                    width: 40px;
+                    Visor {
+                        x: (parent.width - self.width) / 2;
+                        y: (parent.height - self.height) / 2;
+                        lado: 36px;
+                        fase: root.fase;
+                        nivel: root.escuchando ? root.nivel : 0;
+                        animar: root.animar;
+                        accessible-role: text;
+                        accessible-label: root.nombre-fase;
+                    }
+                }
+                Rectangle {
+                    horizontal-stretch: 1;
+                    entrada := TextInput {
+                        x: 6px;
+                        width: parent.width - 12px;
+                        height: parent.height;
+                        text <=> root.orden;
+                        single-line: true;
+                        color: Tema.texto;
+                        font-size: 15px;
+                        vertical-alignment: center;
+                        horizontal-alignment: root.rtl ? right : left;
+                        accessible-label: @tr("Orden");
+                        init => { self.focus(); }
+                        accepted => { root.enviar(self.text); }
+                        edited => { root.escribiendo(); }
+                    }
+                    if root.orden == "": Text {
+                        x: 6px;
+                        width: parent.width - 12px;
+                        height: parent.height;
+                        // Un aviso (no te oyó, falta el micrófono…) se ve aquí mismo, en ámbar.
+                        property <bool> aviso: !root.escuchando && root.quien == 4 && root.texto != "";
+                        text: root.escuchando ? @tr("Te escucho… o escribe aquí") : self.aviso ? root.texto : @tr("Escríbeme una orden y pulsa Enter");
+                        color: self.aviso ? Tema.ambar : root.escuchando ? Tema.texto2 : Tema.marcador;
+                        overflow: elide;
+                        font-size: 14px;
+                        vertical-alignment: center;
+                        horizontal-alignment: root.rtl ? right : left;
+                    }
+                }
+                if root.orden != "" && !root.escuchando: BotonIcono {
+                    y: (parent.height - self.height) / 2;
+                    trazo: Trazos.enviar;
+                    etiqueta: @tr("Enviar");
+                    activo: true;
+                    pulsado => { root.enviar(root.orden); }
+                }
+                if root.escuchando && root.orden == "": VerticalLayout {
+                    alignment: center;
+                    Onda {
+                        nivel: root.nivel;
+                        oyendo: root.oyendo;
+                        alto: 24px;
+                        barras: 9;
+                        animar: root.animar;
+                    }
+                }
+                if root.orden == "" || root.escuchando: BotonIcono {
+                    y: (parent.height - self.height) / 2;
+                    lado: 38px;
+                    trazo: Trazos.microfono;
+                    etiqueta: root.escuchando ? @tr("Dejar de escuchar") : @tr("Hablar");
+                    activo: root.escuchando;
+                    luz: Tema.acento;
+                    pulsado => { root.hablar(); }
+                    changed encima => { root.pista = self.encima ? self.etiqueta : ""; }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    Separador { }
+                }
+                BotonIcono {
+                    y: (parent.height - self.height) / 2;
+                    trazo: root.voz-activa ? Trazos.parlante : Trazos.parlante-no;
+                    etiqueta: root.voz-activa ? @tr("Silenciar mi voz") : @tr("Activar mi voz");
+                    tinta: root.voz-activa ? Tema.texto2 : Tema.ambar;
+                    pulsado => { root.alternar-voz(); }
+                    changed encima => { root.pista = self.encima ? self.etiqueta : ""; }
+                }
+                BotonIcono {
+                    y: (parent.height - self.height) / 2;
+                    trazo: Trazos.ajustes;
+                    etiqueta: @tr("Ajustes");
+                    activo: root.rapido-abierto;
+                    pulsado => { root.alternar-ajustes(); }
+                    changed encima => { root.pista = self.encima ? @tr("Ajustes: voz, nombre, idioma…") : ""; }
+                }
+                BotonIcono {
+                    y: (parent.height - self.height) / 2;
+                    trazo: Trazos.apagar;
+                    etiqueta: @tr("Cerrar flexDive");
+                    tinta: Tema.peligro;
+                    pulsado => { root.salir(); }
+                    changed encima => { root.pista = self.encima ? self.etiqueta : ""; }
+                }
+            }
+        }
+
+        // ───────────── 2 · estado ─────────────
+        // Siempre existe (aunque no se vea) para que su tamaño se pueda medir.
+        Rectangle {
+            width: root.ancho-estado;
+            height: root.alto-estado;
+            x: (parent.width - self.width) / 2;
+            y: 0;
+            visible: root.modo == 2;
+            // Pulsar la línea (fuera de sus botones) la abre para escribir, sin dejar de escuchar.
+            linea-zona := TouchArea {
+                enabled: root.modo == 2 && !root.pregunta;
+                mouse-cursor: pointer;
+                clicked => { root.expandir(); }
+                changed has-hover => { root.pista = self.has-hover ? @tr("Pulsa para escribir o ver más") : ""; }
+            }
+            estado := HorizontalLayout {
+                padding-left: 9px;
+                padding-right: 12px;
+                padding-top: 8px;
+                padding-bottom: 8px;
+                spacing: 10px;
+                VerticalLayout {
+                    alignment: start;
+                    Visor {
+                        lado: 28px;
+                        fase: root.fase;
+                        nivel: root.escuchando ? root.nivel : 0;
+                        animar: root.animar && root.modo == 2;
+                        accessible-role: text;
+                        accessible-label: root.nombre-fase;
+                    }
+                }
+                VerticalLayout {
+                    spacing: 9px;
+                    alignment: center;
+                    Text {
+                        text: root.texto;
+                        color: root.color-texto;
+                        font-size: 14.5px;
+                        wrap: word-wrap;
+                        overflow: elide;
+                        min-height: 22px;
+                        max-height: 78px;
+                        vertical-alignment: center;
+                        horizontal-alignment: root.rtl ? right : left;
+                        accessible-role: text;
+                    }
+                    if root.pregunta: HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        Boton {
+                            texto: @tr("Sí");
+                            principal: true;
+                            tono: Tema.ambar;
+                            pulsado => { root.responder(true); }
+                        }
+                        Boton {
+                            texto: @tr("No");
+                            pulsado => { root.responder(false); }
+                        }
+                    }
+                }
+                if root.viendo: VerticalLayout {
+                    alignment: center;
+                    Icono {
+                        trazo: Trazos.ojo;
+                        color: Tema.ambar;
+                        width: 15px;
+                        height: 15px;
+                        accessible-role: text;
+                        accessible-label: @tr("Está viendo tu pantalla");
+                    }
+                }
+                // Siempre a la vista: detener, micrófono, su voz y cerrar.
+                if (root.trabajando || root.fase == 5) && !root.pregunta: VerticalLayout {
+                    alignment: center;
+                    BotonDetener {
+                        pulsado => { root.detener(); }
+                        changed encima => { root.pista = self.encima ? @tr("Detener lo que hace (o Esc dos veces)") : ""; }
+                    }
+                }
+                // Escribir: la abre para teclear (lo mismo que pulsar la línea).
+                if !root.pregunta: VerticalLayout {
+                    alignment: center;
+                    BotonIcono {
+                        lado: 30px;
+                        trazo: Trazos.teclado;
+                        etiqueta: @tr("Escribir");
+                        pulsado => { root.expandir(); }
+                        changed encima => { root.pista = self.encima ? self.etiqueta : ""; }
+                    }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    Rectangle {
+                        width: root.escuchando ? 46px : 30px;
+                        height: 30px;
+                        border-radius: 7px;
+                        background: root.escuchando ? Tema.visor : mic.has-hover ? Tema.superficie-hover : transparent;
+                        border-width: root.escuchando && mic.has-hover ? 1px : 0px;
+                        border-color: Tema.linea-fuerte;
+                        accessible-role: button;
+                        accessible-label: root.escuchando ? @tr("Dejar de escuchar") : @tr("Escuchar");
+                        accessible-action-default => { root.hablar(); }
+                        if root.escuchando: Onda {
+                            x: (parent.width - self.width) / 2;
+                            y: (parent.height - self.height) / 2;
+                            nivel: root.nivel;
+                            oyendo: root.oyendo;
+                            alto: 16px;
+                            barras: 6;
+                            animar: root.animar && root.modo == 2;
+                        }
+                        if !root.escuchando: Icono {
+                            x: (parent.width - self.width) / 2;
+                            y: (parent.height - self.height) / 2;
+                            width: 15px;
+                            height: 15px;
+                            trazo: Trazos.microfono-no;
+                            color: Tema.apagado;
+                        }
+                        mic := TouchArea {
+                            mouse-cursor: pointer;
+                            clicked => { root.hablar(); }
+                            changed has-hover => { root.pista = self.has-hover ? (root.escuchando ? @tr("Dejar de escuchar") : @tr("Escuchar")) : ""; }
+                        }
+                    }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    BotonIcono {
+                        lado: 30px;
+                        trazo: root.voz-activa ? Trazos.parlante : Trazos.parlante-no;
+                        etiqueta: root.voz-activa ? @tr("Silenciar mi voz") : @tr("Activar mi voz");
+                        tinta: root.voz-activa ? Tema.texto2 : Tema.ambar;
+                        pulsado => { root.alternar-voz(); }
+                        changed encima => { root.pista = self.encima ? self.etiqueta : ""; }
+                    }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    BotonIcono {
+                        lado: 30px;
+                        trazo: Trazos.apagar;
+                        etiqueta: @tr("Cerrar flexDive");
+                        tinta: Tema.peligro;
+                        pulsado => { root.salir(); }
+                        changed encima => { root.pista = self.encima ? self.etiqueta : ""; }
+                    }
+                }
+            }
+        }
+    }
+
+    // ───────────── 0 · el punto: al pasar el ratón se abre en pastilla ─────────────
+    toque := TouchArea {
+        enabled: root.modo == 0;
+        x: (root.width - self.width) / 2;
+        y: 0;
+        width: root.modo == 0 && self.has-hover ? 250px : 70px;
+        height: root.modo == 0 && self.has-hover ? 56px : 16px;
+        mouse-cursor: pointer;
+        clicked => { root.abrir(); }
+        changed has-hover => { root.punto-encima(self.has-hover); }
+        if root.punto-abierto: HorizontalLayout {
+            x: (parent.width - 238px) / 2;
+            y: 6px;
+            width: 238px;
+            height: 44px;
+            padding-left: 7px;
+            padding-right: 5px;
+            spacing: 8px;
+            Visor {
+                y: (parent.height - self.height) / 2;
+                lado: 30px;
+                fase: 1;
+                animar: true;
+            }
+            VerticalLayout {
+                alignment: center;
+                spacing: 0px;
+                Text {
+                    text: root.nombre == "" ? @tr("Pulsa para hablar") : @tr("Hablar con {}", root.nombre);
+                    color: Tema.texto;
+                    font-size: 14px;
+                    font-weight: 600;
+                    overflow: elide;
+                }
+                Text {
+                    text: @tr("o escríbeme lo que necesites");
+                    color: Tema.apagado;
+                    font-size: 11px;
+                    overflow: elide;
+                }
+            }
+            BotonIcono {
+                y: (parent.height - self.height) / 2;
+                lado: 30px;
+                trazo: Trazos.ajustes;
+                etiqueta: @tr("Ajustes");
+                pulsado => { root.alternar-ajustes(); }
+            }
+        }
+    }
+
+    // Para lectores de pantalla (y pruebas): el punto es un botón.
+    if root.modo == 0: Rectangle {
+        x: toque.x;
+        y: 0;
+        width: 70px;
+        height: 16px;
+        accessible-role: button;
+        accessible-label: @tr("Abrir flexDive");
+        accessible-action-default => { root.abrir(); }
+    }
+
+    // ───────────── el nombre del botón bajo el ratón ─────────────
+    if root.pista != "" && root.modo != 0 && !root.con-panel: Rectangle {
+        x: (root.width - self.width) / 2;
+        y: capsula.y + capsula.height + 5px;
+        width: nombre-pista.preferred-width + 20px;
+        height: 22px;
+        border-radius: 5px;
+        background: Tema.panel;
+        border-width: 1px;
+        border-color: Tema.linea-fuerte;
+        nombre-pista := Text {
+            text: root.pista;
+            color: Tema.texto;
+            font-size: 11.5px;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+
+    // ───────────── ayuda de privacidad (bajo la cápsula) ─────────────
+    if root.modo == 1 && root.ayuda-privacidad && !root.con-panel: Boton {
+        x: (root.width - self.width) / 2;
+        y: 8px + root.alto-entrada + 10px;
+        width: 300px;
+        texto: @tr("Revisar el micrófono");
+        principal: true;
+        tono: Tema.ambar;
+        pulsado => { root.abrir-privacidad(); }
+    }
+
+    // ───────────── ajustes rápidos (bajo la píldora) ─────────────
+    // Siempre existe (aunque no se vea) para que su alto se pueda medir.
+    rapidos := TarjetaRapida {
+        visible: root.modo == 1 && root.rapido-abierto;
+        x: (root.width - self.width) / 2;
+        y: 8px + root.alto-entrada + 10px;
+        voz-activa: root.voz-activa;
+        atento: root.atento-al-nombre;
+        nombre: root.nombre;
+        rapidez: root.rapidez;
+        automatico: root.modelo-automatico;
+        modelo: root.modelo-rapido;
+        voz: root.voz-rapida;
+        alternar-voz => { root.alternar-voz(); }
+        alternar-atento => { root.alternar-atento(); }
+        elegir-rapidez(i) => { root.elegir-rapidez(i); }
+        abrir-ajustes(i) => { root.abrir-ajustes(i); }
+    }
+}

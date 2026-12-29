@@ -1,0 +1,81 @@
+// La ventana de dibujo (Linux y macOS, donde no hay Paint). La abre `flexdive --dibujo`; Rust pone la hoja según cambia.
+
+import { Tema } from "tema.slint";
+import { BotonTexto } from "piezas.slint";
+
+export component VentanaDibujo inherits Window {
+    in property <image> hoja;
+    // Hay algo dibujado que no se ha guardado.
+    in property <bool> por-guardar;
+    // Quisiste cerrar con un dibujo sin guardar.
+    in-out property <bool> preguntando;
+    // «Guardado en …», o por qué no se pudo.
+    in property <string> donde;
+    in property <string> fallo;
+    out property <string> nombre: @tr("Dibujo");
+    callback guardar();
+    callback cerrar();
+
+    title: @tr("Dibujo");
+    icon: @image-url("../assets/flexdive.png");
+    background: Tema.panel;
+    default-font-family: Tema.fuente;
+    preferred-width: 1120px;
+    preferred-height: 584px;
+    min-width: 420px;
+    min-height: 260px;
+
+    forward-focus: teclas;
+    teclas := FocusScope {
+        key-pressed(e) => {
+            if (e.modifiers.control && (e.text == "s" || e.text == "S")) {
+                root.guardar();
+                return accept;
+            }
+            if (e.text == Key.Escape && root.preguntando) {
+                root.preguntando = false;
+                return accept;
+            }
+            reject
+        }
+    }
+
+    VerticalLayout {
+        padding: 12px;
+        spacing: 10px;
+        Image {
+            vertical-stretch: 1;
+            min-height: 0px;
+            min-width: 0px;
+            source: root.hoja;
+            image-fit: contain;
+            image-rendering: smooth;
+            accessible-role: image;
+            accessible-label: @tr("Dibujo");
+        }
+        HorizontalLayout {
+            vertical-stretch: 0;
+            spacing: 8px;
+            Text {
+                horizontal-stretch: 1;
+                vertical-alignment: center;
+                overflow: elide;
+                font-size: 13px;
+                color: root.preguntando || root.fallo != "" ? Tema.ambar : Tema.texto2;
+                text: root.preguntando ? @tr("¿Guardar el dibujo?")
+                    : root.fallo != "" ? @tr("No pude guardarlo: {}", root.fallo)
+                    : root.donde != "" ? @tr("Guardado en {}", root.donde) : "";
+            }
+            if root.preguntando: BotonTexto {
+                texto: @tr("No guardar");
+                pulsado => { root.cerrar(); }
+            }
+            BotonTexto {
+                texto: @tr("Guardar");
+                principal: true;
+                habilitado: root.por-guardar;
+                pulsado => { root.guardar(); }
+            }
+        }
+    }
+}

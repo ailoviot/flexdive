@@ -1,0 +1,12 @@
+[package]
+name = "nucleo"
+description = "Dominio de flexDive: la sesión con sus estados, los pasos legibles, las órdenes locales y la configuración. Sin sistema operativo ni proveedores."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+toml = "0.9"

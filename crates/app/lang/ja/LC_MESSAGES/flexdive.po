@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja\n"
+
+msgid "ESCUCHANDO"
+msgstr "聞いています"
+
+msgid "PENSANDO"
+msgstr "考えています"
+
+msgid "ACTUANDO"
+msgstr "作業しています"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "許可を待っています"
+
+msgid "HABLANDO"
+msgstr "話しています"
+
+msgid "EN REPOSO"
+msgstr "待機中"
+
+msgid "Abrir flexDive"
+msgstr "flexDiveを開く"
+
+msgid "Revisar el micrófono"
+msgstr "マイクを確認"
+
+msgid "Hablar"
+msgstr "話す"
+
+msgid "Detener"
+msgstr "停止"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "実行中の作業を止める（またはEscを2回）"
+
+msgid "Escuchar"
+msgstr "聞き取りを開始"
+
+msgid "Dejar de escuchar"
+msgstr "聞き取りを停止"
+
+msgid "Silenciar mi voz"
+msgstr "読み上げをオフ"
+
+msgid "Activar mi voz"
+msgstr "読み上げをオン"
+
+msgid "Cerrar flexDive"
+msgstr "flexDiveを閉じる"
+
+msgid "Orden"
+msgstr "指示"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "聞いています…ここに入力もできます"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "指示を入力してEnterを押してください"
+
+msgid "Enviar"
+msgstr "送信"
+
+msgid "Escribir"
+msgstr "入力"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "クリックして入力・詳細を表示"
+
+msgid "Pulsa para hablar"
+msgstr "クリックして話す"
+
+msgid "Hablar con {}"
+msgstr "{}と話す"
+
+msgid "o escríbeme lo que necesites"
+msgstr "または用件を入力"
+
+msgid "Salir de flexDive"
+msgstr "flexDiveを終了"
+
+msgid "Está viendo tu pantalla"
+msgstr "画面を見ています"
+
+msgid "Sí"
+msgstr "はい"
+
+msgid "No"
+msgstr "いいえ"
+
+msgid "Ajustes"
+msgstr "設定"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "設定：音声、名前、言語…"
+
+msgid "Cerrar los ajustes"
+msgstr "設定を閉じる"
+
+msgid "Voz"
+msgstr "音声"
+
+msgid "Asistente"
+msgstr "アシスタント"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Los cambios se guardan solos."
+msgstr "変更は自動で保存されます。"
+
+msgid "Listo"
+msgstr "完了"
+
+msgid "Calidad de la voz"
+msgstr "音声の品質"
+
+msgid "En este PC"
+msgstr "このPCで"
+
+msgid "Natural, gratis y sin internet"
+msgstr "自然・無料・オフライン"
+
+msgid "La más humana · por internet, de pago"
+msgstr "いちばん人間らしい · オンライン・有料"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "このPCの声はまだ中国語に対応していません。中国語を自然な声で聞くには、Fish Audioを選んでください。"
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "声をクリックすると試聴できます。選んだ声がそのまま使われます。"
+
+msgid "Mujer"
+msgstr "女性"
+
+msgid "Hombre"
+msgstr "男性"
+
+msgid "Voz {}"
+msgstr "ボイス{}"
+
+msgid "Velocidad"
+msgstr "話す速さ"
+
+msgid "Por dónde sueno"
+msgstr "音の出力先"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "聞こえませんか？音の出力先を選んでください："
+
+msgid "Como Windows"
+msgstr "Windowsと同じ"
+
+msgid "Como Windows ({})"
+msgstr "Windowsと同じ（{}）"
+
+msgid "Más despacio"
+msgstr "遅め"
+
+msgid "Normal"
+msgstr "標準"
+
+msgid "Más rápido"
+msgstr "速め"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "Fish Audioのキーをここに貼り付け"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "キーは保存済みです · 変更するには別のキーを貼り付け"
+
+msgid "Pegar"
+msgstr "貼り付け"
+
+msgid "Probar"
+msgstr "試す"
+
+msgid "Probando…"
+msgstr "確認中…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "使えます。Fish Audioではこんな声になります。"
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "このキーは使えません。fish.audioで確認してください。"
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "Fish Audioのアカウントに残高がありません。"
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "Fish Audioに接続できません。インターネットを確認してください。"
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "Fish Audioで話せませんでした。しばらくはこのPCの声を使います。"
+
+msgid "Clave guardada."
+msgstr "キーを保存しました。"
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "先にキーをコピーしてから「貼り付け」を押してください。"
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "キーがなければ、このPCの声で話します。"
+
+msgid "Quitar la clave"
+msgstr "キーを削除"
+
+msgid "Conseguir una clave"
+msgstr "キーを入手"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Fish Audioの声（任意）：声のリンクを貼り付け"
+
+msgid "Su nombre"
+msgstr "アシスタントの名前"
+
+msgid "Escribe un nombre"
+msgstr "名前を入力"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "音楽や動画の再生中は、名前を呼んでから話しかけてください。"
+
+msgid "Cómo te llama"
+msgstr "あなたの呼び方"
+
+msgid "Tu nombre (opcional)"
+msgstr "あなたの名前（任意）"
+
+msgid "Su forma de ser"
+msgstr "性格"
+
+msgid "Cercano"
+msgstr "気さく"
+
+msgid "Formal"
+msgstr "丁寧"
+
+msgid "Divertido"
+msgstr "楽しい"
+
+msgid "Directo"
+msgstr "率直"
+
+msgid "O descríbela con tus palabras"
+msgstr "または自分の言葉で説明"
+
+msgid "Idioma"
+msgstr "言語"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "選んだ言語で話したり、聞いたり、書いたりします。"
+
+msgid "Rapidez al actuar"
+msgstr "動作の速さ"
+
+msgid "Equilibrado"
+msgstr "バランス"
+
+msgid "Más cuidadoso"
+msgstr "慎重"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "すぐに動きます。普段使いにぴったりです。"
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "実行前にじっくり考えます。時間はかかりますが、難しい作業に向いています。"
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "実行前に少しだけ考えます。"
+
+msgid "Responder en voz alta"
+msgstr "声に出して答える"
+
+msgid "Ver lo que hizo"
+msgstr "実行内容を見る"
+
+msgid "Opciones avanzadas"
+msgstr "詳細オプション"
+
+msgid "¡Hola! Empecemos"
+msgstr "こんにちは！始めましょう"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "何語で話しましょうか？"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "どんな名前で呼びますか？"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "好きな名前をつけてください。呼ぶときはその名前で。"
+
+msgid "Elige mi voz"
+msgstr "声を選んでください"
+
+msgid "Atrás"
+msgstr "戻る"
+
+msgid "Siguiente"
+msgstr "次へ"
+
+msgid "Empezar"
+msgstr "はじめる"
+
+msgid "Cerrar por ahora"
+msgstr "いったん閉じる"
+
+msgid "IA"
+msgstr "AI"
+
+msgid "Quién piensa"
+msgstr "考えるのは"
+
+msgid "Tu suscripción de Claude"
+msgstr "あなたの Claude サブスクリプション"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "無料モデルとあなたのアカウント"
+
+msgid "Con tu clave"
+msgstr "あなたのキーで"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "OpenAI 互換のアドレス（/v1 で終わる）"
+
+msgid "Pega aquí tu clave"
+msgstr "ここにキーを貼り付け"
+
+msgid "Descargarlo"
+msgstr "ダウンロード"
+
+msgid "Modelo"
+msgstr "モデル"
+
+msgid "Escribe o elige un modelo"
+msgstr "モデルを入力または選択"
+
+msgid "Funciona: responde en {} s."
+msgstr "動作中：{} 秒で応答します。"
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "そのキーは使えません。サービスのページで確認してください。"
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "そのサービスにつながりません。インターネットか、起動しているかを確認してください。"
+
+msgid "No respondió: {}"
+msgstr "応答なし：{}"
+
+msgid "Medir"
+msgstr "測定"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "「測定」を押すと応答にかかる時間がわかります。"
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "うまくいった {} 件の作業は、もう AI なしで繰り返せます。"
+
+msgid "Olvidarlas"
+msgstr "忘れる"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "作業中です。終わってから試してください。"
+
+msgid "Automático"
+msgstr "自動"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "速さ・思考力・コストのいちばん良いバランスを自動で選びます。"
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "{} を使用中：速さ・思考力・コストのいちばん良いバランス。"
+
+msgid "Toca para usar el mejor: {}"
+msgstr "タップでいちばん良いものを使う：{}"
+
+msgid "Recomendado"
+msgstr "おすすめ"
+
+msgid "En uso"
+msgstr "使用中"
+
+msgid "No sirve para manejar el PC"
+msgstr "PC 操作には使えません"
+
+msgid "Gratis"
+msgstr "無料"
+
+msgid "Barato"
+msgstr "安い"
+
+msgid "Costo medio"
+msgstr "中くらいの料金"
+
+msgid "Caro"
+msgstr "高い"
+
+msgid "En tu suscripción"
+msgstr "サブスクに含まれる"
+
+msgid "Ve la pantalla"
+msgstr "画面が見える"
+
+msgid "No ve la pantalla"
+msgstr "画面は見えない"
+
+msgid "Razona"
+msgstr "推論する"
+
+msgid "En prueba"
+msgstr "試験中"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "{} 個のモデルから検索、または別のものを入力"
+
+msgid "Escribe un modelo"
+msgstr "モデルを入力"
+
+msgid "Usar «{}»"
+msgstr "「{}」を使う"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "モデルの一覧を取得中…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "選ぶために上位を測定中（{}）…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "モデルの一覧を取得できませんでした。使いたいモデル名を入力してください。"
+
+msgid "Cambiar de modelo"
+msgstr "モデルを変更"
+
+msgid "Cambiar"
+msgstr "変更"
+
+msgid "Volver"
+msgstr "戻る"
+
+msgid "Elegir modelo"
+msgstr "モデルを選ぶ"
+
+msgid "Ahora el mejor es {}"
+msgstr "いまのいちばんは {}"
+
+msgid "Para manejar el PC"
+msgstr "PC 操作に使える"
+
+msgid "No sirven para manejar el PC"
+msgstr "PC 操作には使えない"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI、Gemini など"
+
+msgid "Atender al oír su nombre"
+msgstr "名前を呼ばれたら応える"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "「{}」と呼んで用件を言うだけ。何も触る必要はありません。聞き取りはこの PC の中だけで、名前で始まらない言葉は保存も送信もされません。"
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "ショートカットかマイクを押したときだけ聞きます。"
+
+msgid "Ajustes de {}"
+msgstr "{} の設定"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "「{}」と呼んで用件をどうぞ。"
+
+msgid "Todos los ajustes"
+msgstr "すべての設定"
+
+msgid "Tu suscripción"
+msgstr "あなたのサブスク"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude、ChatGPT、Gemini など"
+
+msgid "Revisando {}…"
+msgstr "{} を確認中…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "準備完了：{} のアカウントで考えます（{}）。"
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "{} のアカウントを使うには {} をインストールします。"
+
+msgid "Instalando {}… {}"
+msgstr "{} をインストール中… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "{} のアカウントでサインインしてください（{}）。"
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "ブラウザーで開いた {} のページでサインインして、ここに戻ってください。"
+
+msgid "No funcionó: {}"
+msgstr "うまくいきませんでした：{}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "{} のインストールには Node.js が必要です。"
+
+msgid "Instalar"
+msgstr "インストール"
+
+msgid "Iniciar sesión"
+msgstr "サインイン"
+
+msgid "Descargar Node.js"
+msgstr "Node.js を入手"
+
+msgid "Reintentar"
+msgstr "もう一度"
+
+msgid "Ver los planes de {}"
+msgstr "{} のプランを見る"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "{} のページを開いてサインインし、表示されたコードをここに貼り付けてください。"
+
+msgid "Abrir la página"
+msgstr "ページを開く"
+
+msgid "Copiar enlace"
+msgstr "リンクをコピー"
+
+msgid "Enlace copiado"
+msgstr "リンクをコピーしました"
+
+msgid "Pega aquí el código"
+msgstr "ここにコードを貼り付け"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude、Codex、Antigravity など"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "{} のページを開いてサインインしてください。コードをコピーすればすぐに入ります（ここに貼り付けても構いません）。"
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "このコードは使えません。別の試行のものか、期限切れです。新しいコードを取得してください。"
+
+msgid "Pedir otro código"
+msgstr "新しいコードを取得"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "名前を呼ばなくても指示に従う"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "ふつうに話してください。指示に聞こえることだけ実行し、雑談は聞き流します。音声はこのPCで処理し、迷ったときだけAIに確認します。"
+
+msgid "Solo las voces que conoce"
+msgstr "知っている声だけ"
+
+msgid "Olvidar las voces"
+msgstr "声を忘れる"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "どの言語でもあなたの声がわかります。テレビの声には従いません。音声は保存しません。"
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "あなたの声を学習中：{} / {}。頼む前に名前を呼んでください。音声は保存しません。"
+
+msgid "Dibujo"
+msgstr "お絵かき"
+
+msgid "Guardar"
+msgstr "保存"
+
+msgid "No guardar"
+msgstr "保存しない"
+
+msgid "¿Guardar el dibujo?"
+msgstr "絵を保存しますか？"
+
+msgid "Guardado en {}"
+msgstr "{} に保存しました"
+
+msgid "No pude guardarlo: {}"
+msgstr "保存できませんでした：{}"

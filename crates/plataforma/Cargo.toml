@@ -1,0 +1,36 @@
+[package]
+name = "plataforma"
+description = "Lo que flexDive le pide al sistema operativo y usan varias partes: red, procesos, portapapeles, claves y candados. Una versión por sistema, con la misma cara."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Networking_WinHttp",
+    "Win32_Security",
+    "Win32_System_DataExchange",
+    "Win32_System_JobObjects",
+    "Win32_System_Memory",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+# En Windows el cifrado lo pone WinHTTP. Aquí va dentro del programa, con los certificados de confianza del sistema.
+[target.'cfg(not(windows))'.dependencies]
+rustls = { version = "0.23.49", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std", "tls12"] }
+rustls-native-certs = "0.8.5"
+arboard = { version = "3.7.0", default-features = false }
+
+# El escritorio de Linux.
+[target.'cfg(target_os = "linux")'.dependencies]
+serde = { workspace = true }
+x11rb = { version = "0.13.2", features = ["res", "shape", "xfixes", "xinput", "xkb"] }
+zbus = "5.19.0"

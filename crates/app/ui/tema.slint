@@ -1,0 +1,100 @@
+// Tokens de diseño: un solo lugar para colores, tipografía e íconos.
+// Estilo «instrumento»: un aparato de precisión, macizo y sobrio. Sin degradados, resplandores ni vidrio.
+//   · cuerpo grafito y rótulos claros; lo elegido es una tecla clara con letra oscura;
+//   · la única luz es la del visor: verde agua solo si algo está vivo (oye, piensa o actúa);
+//   · ámbar solo para pedir permiso o avisar; rojo solo para detener o cerrar.
+
+export global Tema {
+    out property <color> texto: #eceeeb;
+    out property <color> texto2: #bcc1c0;
+    out property <color> apagado: #979e9d;
+    out property <color> marcador: #8b9291;
+    out property <color> linea-apagada: #6d7473;
+    // La señal: algo está vivo.
+    out property <color> acento: #7fe3cf;
+    out property <color> ambar: #f4b23e;
+    out property <color> peligro: #f0655a;
+    // Lo elegido y el botón principal: tecla clara, letra oscura.
+    out property <color> elegido: #e4e7e3;
+    out property <color> elegido-hover: #f8faf7;
+    out property <color> tinta-elegido: #191c1d;
+    out property <color> tinta-elegido2: #4b5152;
+    out property <color> linea: #ffffff14;
+    out property <color> linea-fuerte: #ffffff2e;
+    // El cuerpo.
+    out property <color> capsula: #202426;
+    out property <color> capsula-hover: #282d2f;
+    out property <color> panel: #24282a;
+    out property <color> panel-lado: #1c2021;
+    out property <color> visor: #0e1111;
+    out property <color> campo: #181b1c;
+    out property <color> superficie: #ffffff0b;
+    out property <color> superficie-hover: #ffffff17;
+    out property <color> hueco: #ffffff24;
+    out property <color> sombra: #00000085;
+    // Bahnschrift, la DIN de los tableros y las señales: viene con Windows 10 y 11. Lo que no tiene (árabe,
+    // japonés…) lo pone Windows con su propia letra.
+    out property <string> fuente: "Bahnschrift";
+
+    // El color de cada fase: 0 reposo · 1 escuchando · 2 pensando · 3 actuando · 4 permiso · 5 hablando
+    public pure function tono(fase: int) -> color {
+        if (fase == 0) {
+            return #bcc1c0;
+        }
+        if (fase == 4) {
+            return #f4b23e;
+        }
+        if (fase == 5) {
+            return #eceeeb;
+        }
+        return #7fe3cf;
+    }
+}
+
+// Íconos de línea (24 × 24), dibujados con trazos.
+export component Icono inherits Path {
+    in property <string> trazo;
+    in property <color> color: Tema.texto2;
+    in property <length> grosor: 1.75px;
+    commands: root.trazo;
+    stroke: root.color;
+    stroke-width: root.grosor;
+    fill: transparent;
+    viewbox-width: 24;
+    viewbox-height: 24;
+    width: 20px;
+    height: 20px;
+}
+
+export global Trazos {
+    out property <string> microfono: "M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z M19 10v2a7 7 0 0 1-14 0v-2 M12 19v3";
+    out property <string> enviar: "M5 12h14 M13 6l6 6-6 6";
+    out property <string> ojo: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z";
+    out property <string> idioma: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M2 12h20 M12 2a15 15 0 0 1 0 20 M12 2a15 15 0 0 0 0 20";
+    out property <string> parlante: "M11 5 6 9H2v6h4l5 4V5Z M15.5 8.5a5 5 0 0 1 0 7 M19 5a10 10 0 0 1 0 14";
+    out property <string> ajustes: "M4 21v-7 M4 10V3 M12 21v-9 M12 8V3 M20 21v-5 M20 12V3 M1 14h6 M9 8h6 M17 16h6";
+    out property <string> registro: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6 M8 13h8 M8 17h8";
+    out property <string> salir: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9";
+    out property <string> cerrar: "M18 6 6 18 M6 6l12 12";
+    out property <string> detener: "M7 7h10v10H7Z";
+    out property <string> parlante-no: "M11 5 6 9H2v6h4l5 4V5Z M22 9l-6 6 M16 9l6 6";
+    out property <string> microfono-no: "M2 2l20 20 M9 9v3a3 3 0 0 0 5.12 2.12 M15 9.34V5a3 3 0 0 0-5.94-.6 M17 16.95A7 7 0 0 1 5 12v-2 M19 10v2a7 7 0 0 1-.11 1.23 M12 19v3";
+    out property <string> apagar: "M12 2v10 M18.36 6.64a9 9 0 1 1-12.73 0";
+    // Tres puntos: círculos diminutos (un trazo de largo cero no se dibuja).
+    out property <string> mas: "M4 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0 M11 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0 M18 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0";
+    out property <string> onda: "M2 12h2 M6 8v8 M10 4v16 M14 7v10 M18 10v4 M22 12h0";
+    out property <string> persona: "M20 21a8 8 0 0 0-16 0 M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z";
+    out property <string> equipo: "M3 4.5h18v12H3Z M8.5 20.5h7 M12 16.5v4";
+    out property <string> dial: "M5.6 18.4a9 9 0 1 1 12.8 0 M12 12.5l4-4.5 M12 12a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2Z";
+    out property <string> credencial: "M3 5.5h18v13H3Z M3 10h18 M6.5 14.5h4";
+    out property <string> dialogo: "M4 5h16v11h-9l-5 4v-4H4Z";
+    out property <string> reproducir: "M7 4.5v15l12-7.5Z";
+    out property <string> rayo: "M13 2 4 14h7l-1 8 9-12h-7Z";
+    out property <string> teclado: "M2.5 6h19v12h-19Z M6 10h1.5 M10 10h1.5 M14 10h1.5 M17.5 10h1 M7 14h10";
+    out property <string> listo: "M4 12.5l5 5L20 6.5";
+    out property <string> atras: "M15 6l-6 6 6 6";
+    out property <string> adelante: "M9 6l6 6-6 6";
+    out property <string> buscar: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z M20 20l-4.2-4.2";
+    out property <string> chip: "M7 7h10v10H7Z M10 3v4 M14 3v4 M10 17v4 M14 17v4 M3 10h4 M3 14h4 M17 10h4 M17 14h4";
+    out property <string> llave: "M14.5 3a6.5 6.5 0 1 1-6 9L3 17.5V21h3.5v-2h2v-2h2l1.5-1.5A6.5 6.5 0 0 1 14.5 3Z M16.5 7.5h.01";
+}

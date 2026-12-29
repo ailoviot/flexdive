@@ -1,0 +1,163 @@
+// Lo que Rust llena y escucha de los ajustes y de la bienvenida.
+
+// Un modelo de la lista de la pestaña IA.
+export struct ModeloIA {
+    id: string,
+    nombre: string,
+    // 0 = no se sabe · 1 = ve la pantalla · 2 = no la ve
+    imagenes: int,
+    // 0 = no se sabe · 1 = gratis · 2 = barato · 3 = costo medio · 4 = caro · 5 = va en tu suscripción
+    costo: int,
+    razona: bool,
+    beta: bool,
+    // Lo que tardó en responder (medido), p. ej. «0,8 s»; vacío si no se ha medido.
+    tiempo: string,
+    recomendado: bool,
+    // Sirve para manejar el PC (es de chat y usa herramientas).
+    apto: bool,
+    en-uso: bool,
+}
+
+export global Preferencias {
+    in-out property <bool> abierto;
+    // 0 voz · 1 asistente · 2 idioma · 3 general · 4 IA (va segunda en el menú)
+    in-out property <int> pestana;
+    // La bienvenida de la primera vez: 0 idioma · 1 nombre · 2 voz.
+    in-out property <bool> bienvenida;
+    in-out property <int> paso;
+    // 0 = la voz natural de este PC; 1 = Fish Audio.
+    in property <int> motor;
+    // 0 a 4 = mujer 1 a 5; 5 a 9 = hombre 1 a 5.
+    in property <int> voz;
+    // La voz que suena ahora como muestra (-1 = ninguna).
+    in property <int> sonando: -1;
+    // 0 = más despacio, 1 = normal, 2 = más rápido.
+    in property <int> velocidad: 1;
+    // Por dónde suena: 0 = como Windows (`salida-windows` es la que usa ahora); 1… = cada salida conectada.
+    in property <string> salida-windows;
+    in property <[string]> salidas;
+    in property <int> salida;
+    in property <bool> tiene-clave;
+    // 0 nada · 1 probando · 2 funciona · 3 la clave no vale · 4 sin saldo · 5 sin conexión · 6 otro fallo
+    // 7 guardada · 8 el portapapeles no tiene una clave
+    in property <int> estado-clave;
+    in-out property <string> clave;
+    in-out property <string> fish-voz;
+    in-out property <string> nombre;
+    in-out property <string> persona;
+    in-out property <string> personalidad;
+    // La forma de ser elegida entre las listas (-1 = descrita a mano).
+    in property <int> forma: -1;
+    // 0 = más rápido, 1 = equilibrado, 2 = más cuidadoso.
+    in property <int> rapidez: 0;
+    // Atenta a su nombre desde el arranque (General).
+    in property <bool> atento-al-nombre: true;
+    // Cumple lo que suena a orden sin decir su nombre (solo si atiende a su nombre).
+    in property <bool> sin-nombre: true;
+    // Sin su nombre, solo atiende a las voces que conoce; cuántas son y, si ninguna, cuánto le falta para la primera.
+    in property <bool> puede-conocer-voces;
+    in property <bool> solo-conocidas: true;
+    in property <int> voces-conocidas;
+    in property <int> voz-aprendida;
+    in property <int> para-conocerla: 3;
+
+    // ───── IA: quién piensa ─────
+    // 0 = tu suscripción (Claude, Codex, Antigravity…) · 1 = OpenCode · 2 = un servicio con tu clave.
+    in property <int> cerebro;
+    // «Tu suscripción»: los agentes en dos filas y el elegido, con su empresa, su programa y sus planes.
+    in property <[string]> suscripciones-1;
+    in property <[string]> suscripciones-2;
+    in property <int> suscripcion;
+    in property <string> empresa-agente;
+    in property <string> herramienta-agente;
+    in property <string> planes-agente;
+    // 0 nada · 1 revisando · 2 listo · 3 falta instalar · 4 instalando (`detalle-agente` = «12 / 80 MB» o «40 s»)
+    // 5 falta entrar con tu cuenta · 6 entrando · 7 no funcionó (`detalle-agente` = el motivo) · 8 falta Node.js
+    // 9 = esperando el código: `enlace-agente` es la página para entrar; el código se escribe en `codigo-agente`.
+    in property <int> estado-agente;
+    in property <string> detalle-agente;
+    in property <string> enlace-agente;
+    in property <bool> enlace-copiado;
+    in-out property <string> codigo-agente;
+    // El servicio elegido (posición en la lista) y sus nombres en tres filas; el último es «Otro».
+    in property <int> servicio;
+    in property <[string]> servicios-1;
+    in property <[string]> servicios-2;
+    in property <[string]> servicios-3;
+    in-out property <string> url-ia;
+    // El servicio corre en este PC (sin clave ni internet).
+    in property <bool> servicio-local;
+    in property <bool> tiene-clave-ia;
+    in-out property <string> clave-ia;
+    // 0 nada · 1 probando · 2 funciona (`detalle-ia` = segundos) · 3 la clave no vale · 4 sin conexión
+    // 5 otro fallo (`detalle-ia` = el motivo) · 6 clave guardada · 7 el portapapeles no tiene una clave
+    in property <int> estado-ia;
+    in property <string> detalle-ia;
+    // El modelo en uso (su id).
+    in-out property <string> modelo-ia;
+    // «Automático»: elige solo el mejor equilibrio entre rapidez, razonamiento y costo; `recomendado-ia` = su nombre.
+    in property <bool> automatico-ia: true;
+    in property <string> recomendado-ia;
+    // El modelo en uso, con sus datos (lo muestra la tarjeta de la pestaña).
+    in property <ModeloIA> modelo-en-uso-ia;
+    // El selector de modelos está abierto.
+    in-out property <bool> eligiendo-modelo-ia;
+    // La lista para elegir (filtrada por lo buscado): los que sirven para manejar el PC y los demás; y cuántos hay.
+    in property <[ModeloIA]> catalogo-ia;
+    in property <[ModeloIA]> otros-ia;
+    in property <int> total-ia;
+    // 0 lista · 1 trayendo la lista · 2 no se pudo traer · 3 midiendo los mejores (`detalle-lista-ia` = «2/3»)
+    in property <int> lista-ia;
+    in property <string> detalle-lista-ia;
+    in-out property <string> buscar-ia;
+    // Lo buscado no es ningún modelo de la lista: se ofrece usarlo tal cual (vacío = no se ofrece).
+    in property <string> usar-ia;
+    // Tareas aprendidas que ya repite sin IA.
+    in property <int> recetas;
+
+    callback elegir-motor(int);
+    callback elegir-voz(int);
+    callback elegir-velocidad(int);
+    callback elegir-salida(int);
+    callback guardar-clave(string);
+    callback pegar-clave();
+    callback quitar-clave();
+    callback probar();
+    // 0 nombre · 1 cómo te llama · 2 forma de ser · 3 voz de Fish Audio
+    callback cambiar-texto(int, string);
+    callback elegir-forma(int);
+    callback elegir-rapidez(int);
+    callback alternar-atento();
+    callback alternar-sin-nombre();
+    callback alternar-solo-conocidas();
+    callback olvidar-voces();
+    callback pagina-fish();
+    callback elegir-cerebro(int);
+    callback elegir-servicio(int);
+    callback elegir-suscripcion(int);
+    // Instalar, entrar con tu cuenta, reintentar o bajar Node.js, según `estado-agente`.
+    callback accion-agente();
+    callback pagina-agente();
+    callback abrir-enlace-agente();
+    callback copiar-enlace-agente();
+    callback pegar-codigo-agente();
+    callback enviar-codigo-agente(string);
+    callback guardar-clave-ia(string);
+    callback pegar-clave-ia();
+    callback quitar-clave-ia();
+    callback pagina-ia();
+    callback cambiar-url-ia(string);
+    // Buscar en la lista (al escribir) y elegir con Intro lo buscado.
+    callback buscar-modelo-ia(string);
+    callback cambiar-modelo-ia(string);
+    callback elegir-modelo-ia(string);
+    callback elegir-automatico-ia();
+    callback abrir-modelos-ia();
+    callback probar-ia();
+    callback olvidar-recetas();
+    callback cerrar();
+    // Bienvenida: pasar al paso siguiente (Rust revisa que haya nombre), terminar o cerrarla por ahora.
+    callback siguiente();
+    callback empezar();
+    callback cerrar-bienvenida();
+}

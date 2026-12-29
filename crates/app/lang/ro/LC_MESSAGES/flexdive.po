@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+msgid "ESCUCHANDO"
+msgstr "ASCULT"
+
+msgid "PENSANDO"
+msgstr "GÂNDESC"
+
+msgid "ACTUANDO"
+msgstr "LUCREZ"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "AȘTEPT PERMISIUNEA TA"
+
+msgid "HABLANDO"
+msgstr "VORBESC"
+
+msgid "EN REPOSO"
+msgstr "ÎN AȘTEPTARE"
+
+msgid "Abrir flexDive"
+msgstr "Deschide flexDive"
+
+msgid "Revisar el micrófono"
+msgstr "Verifică microfonul"
+
+msgid "Hablar"
+msgstr "Vorbește"
+
+msgid "Detener"
+msgstr "Oprește"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "Oprește ce face (sau Esc de două ori)"
+
+msgid "Escuchar"
+msgstr "Ascultă"
+
+msgid "Dejar de escuchar"
+msgstr "Nu mai asculta"
+
+msgid "Silenciar mi voz"
+msgstr "Dezactivează-mi vocea"
+
+msgid "Activar mi voz"
+msgstr "Activează-mi vocea"
+
+msgid "Cerrar flexDive"
+msgstr "Închide flexDive"
+
+msgid "Orden"
+msgstr "Cerere"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "Te ascult… sau scrie aici"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "Scrie-mi o cerere și apasă Enter"
+
+msgid "Enviar"
+msgstr "Trimite"
+
+msgid "Escribir"
+msgstr "Scrie"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "Apasă ca să scrii sau să vezi mai mult"
+
+msgid "Pulsa para hablar"
+msgstr "Apasă ca să vorbești"
+
+msgid "Hablar con {}"
+msgstr "Vorbește cu {}"
+
+msgid "o escríbeme lo que necesites"
+msgstr "sau scrie-mi de ce ai nevoie"
+
+msgid "Salir de flexDive"
+msgstr "Ieși din flexDive"
+
+msgid "Está viendo tu pantalla"
+msgstr "Îți vede ecranul"
+
+msgid "Sí"
+msgstr "Da"
+
+msgid "No"
+msgstr "Nu"
+
+msgid "Ajustes"
+msgstr "Setări"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "Setări: voce, nume, limbă…"
+
+msgid "Cerrar los ajustes"
+msgstr "Închide setările"
+
+msgid "Voz"
+msgstr "Voce"
+
+msgid "Asistente"
+msgstr "Asistent"
+
+msgid "General"
+msgstr "General"
+
+msgid "Los cambios se guardan solos."
+msgstr "Modificările se salvează automat."
+
+msgid "Listo"
+msgstr "Gata"
+
+msgid "Calidad de la voz"
+msgstr "Calitatea vocii"
+
+msgid "En este PC"
+msgstr "Pe acest PC"
+
+msgid "Natural, gratis y sin internet"
+msgstr "Naturală, gratuită și fără internet"
+
+msgid "La más humana · por internet, de pago"
+msgstr "Cea mai umană · online, cu plată"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "Vocea de pe acest PC nu vorbește încă chineza: ca să mă auzi în chineză cu o voce naturală, alege Fish Audio."
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "Atinge o voce ca s-o auzi. Rămâne cea pe care o alegi."
+
+msgid "Mujer"
+msgstr "Femeie"
+
+msgid "Hombre"
+msgstr "Bărbat"
+
+msgid "Voz {}"
+msgstr "Vocea {}"
+
+msgid "Velocidad"
+msgstr "Viteză"
+
+msgid "Por dónde sueno"
+msgstr "Unde mă auzi"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "Nu mă auzi? Alege unde să se audă:"
+
+msgid "Como Windows"
+msgstr "La fel ca Windows"
+
+msgid "Como Windows ({})"
+msgstr "La fel ca Windows ({})"
+
+msgid "Más despacio"
+msgstr "Mai lent"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Más rápido"
+msgstr "Mai rapid"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "Lipește aici cheia ta Fish Audio"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "Cheia ta e salvată · lipește alta ca s-o schimbi"
+
+msgid "Pegar"
+msgstr "Lipește"
+
+msgid "Probar"
+msgstr "Testează"
+
+msgid "Probando…"
+msgstr "Se testează…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "Funcționează: așa se aude cu Fish Audio."
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "Cheia nu funcționează: verific-o pe fish.audio."
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "Contul tău Fish Audio nu mai are credit."
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "Fără conexiune la Fish Audio: verifică internetul."
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "Fish Audio nu a putut vorbi: între timp folosesc vocea de pe acest PC."
+
+msgid "Clave guardada."
+msgstr "Cheie salvată."
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "Copiază mai întâi cheia, apoi apasă Lipește."
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "Fără cheie, vorbesc cu vocea de pe acest PC."
+
+msgid "Quitar la clave"
+msgstr "Elimină cheia"
+
+msgid "Conseguir una clave"
+msgstr "Obține o cheie"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Voce Fish Audio (opțional): lipește linkul unei voci"
+
+msgid "Su nombre"
+msgstr "Cum îl cheamă"
+
+msgid "Escribe un nombre"
+msgstr "Scrie un nume"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "Când se aude muzică sau un videoclip, începe cererile cu numele lui."
+
+msgid "Cómo te llama"
+msgstr "Cum îți spune"
+
+msgid "Tu nombre (opcional)"
+msgstr "Numele tău (opțional)"
+
+msgid "Su forma de ser"
+msgstr "Felul lui de a fi"
+
+msgid "Cercano"
+msgstr "Prietenos"
+
+msgid "Formal"
+msgstr "Formal"
+
+msgid "Divertido"
+msgstr "Amuzant"
+
+msgid "Directo"
+msgstr "Direct"
+
+msgid "O descríbela con tus palabras"
+msgstr "Sau descrie-l cu cuvintele tale"
+
+msgid "Idioma"
+msgstr "Limbă"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "Îți vorbesc, te ascult și îți scriu în limba pe care o alegi."
+
+msgid "Rapidez al actuar"
+msgstr "Cât de repede acționează"
+
+msgid "Equilibrado"
+msgstr "Echilibrat"
+
+msgid "Más cuidadoso"
+msgstr "Mai atent"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "Acționează imediat: ideal pentru zi cu zi."
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "Se gândește mai mult înainte să acționeze: mai lent, pentru sarcini grele."
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "Se gândește puțin mai mult înainte să acționeze."
+
+msgid "Responder en voz alta"
+msgstr "Răspunde cu voce tare"
+
+msgid "Ver lo que hizo"
+msgstr "Vezi ce a făcut"
+
+msgid "Opciones avanzadas"
+msgstr "Opțiuni avansate"
+
+msgid "¡Hola! Empecemos"
+msgstr "Salut! Să începem"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "În ce limbă să-ți vorbesc?"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "Cum vrei să-mi spui?"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "Dă-mi orice nume vrei: așa mă vei chema."
+
+msgid "Elige mi voz"
+msgstr "Alege-mi vocea"
+
+msgid "Atrás"
+msgstr "Înapoi"
+
+msgid "Siguiente"
+msgstr "Înainte"
+
+msgid "Empezar"
+msgstr "Începe"
+
+msgid "Cerrar por ahora"
+msgstr "Închide deocamdată"
+
+msgid "IA"
+msgstr "IA"
+
+msgid "Quién piensa"
+msgstr "Cine gândește"
+
+msgid "Tu suscripción de Claude"
+msgstr "Abonamentul tău Claude"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "Modele gratuite și conturile tale"
+
+msgid "Con tu clave"
+msgstr "Cu cheia ta"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "Adresă compatibilă cu OpenAI (se termină în /v1)"
+
+msgid "Pega aquí tu clave"
+msgstr "Lipește aici cheia ta"
+
+msgid "Descargarlo"
+msgstr "Descarcă-l"
+
+msgid "Modelo"
+msgstr "Model"
+
+msgid "Escribe o elige un modelo"
+msgstr "Scrie sau alege un model"
+
+msgid "Funciona: responde en {} s."
+msgstr "Funcționează: răspunde în {} s."
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "Cheia nu funcționează: verific-o pe pagina serviciului."
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "Fără conexiune la serviciu: verifică internetul sau dacă serviciul e pornit."
+
+msgid "No respondió: {}"
+msgstr "Nu a răspuns: {}"
+
+msgid "Medir"
+msgstr "Măsoară"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "Apasă Măsoară ca să afli cât durează până răspunde."
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "Sarcini reușite pe care le repet deja fără IA: {}."
+
+msgid "Olvidarlas"
+msgstr "Uită-le"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "Lucrează acum: testează-l când termină."
+
+msgid "Automático"
+msgstr "Automat"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Alege singur cel mai bun echilibru între viteză, raționament și cost."
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Folosește {}: cel mai bun echilibru între viteză, raționament și cost."
+
+msgid "Toca para usar el mejor: {}"
+msgstr "Atinge ca să-l folosești pe cel mai bun: {}"
+
+msgid "Recomendado"
+msgstr "Recomandat"
+
+msgid "En uso"
+msgstr "În uz"
+
+msgid "No sirve para manejar el PC"
+msgstr "Nu poate controla PC-ul"
+
+msgid "Gratis"
+msgstr "Gratuit"
+
+msgid "Barato"
+msgstr "Ieftin"
+
+msgid "Costo medio"
+msgstr "Cost mediu"
+
+msgid "Caro"
+msgstr "Scump"
+
+msgid "En tu suscripción"
+msgstr "În abonamentul tău"
+
+msgid "Ve la pantalla"
+msgstr "Vede ecranul"
+
+msgid "No ve la pantalla"
+msgstr "Nu vede ecranul"
+
+msgid "Razona"
+msgstr "Raționament"
+
+msgid "En prueba"
+msgstr "În testare"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "Caută printre {} modele sau scrie altul"
+
+msgid "Escribe un modelo"
+msgstr "Scrie un model"
+
+msgid "Usar «{}»"
+msgstr "Folosește „{}”"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "Se încarcă lista de modele…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "Le măsor pe cele mai bune ca să aleg ({})…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "Nu am putut încărca lista de modele: scrie numele celui dorit."
+
+msgid "Cambiar de modelo"
+msgstr "Schimbă modelul"
+
+msgid "Cambiar"
+msgstr "Schimbă"
+
+msgid "Volver"
+msgstr "Înapoi"
+
+msgid "Elegir modelo"
+msgstr "Alege modelul"
+
+msgid "Ahora el mejor es {}"
+msgstr "Acum cel mai bun este {}"
+
+msgid "Para manejar el PC"
+msgstr "Pot controla PC-ul"
+
+msgid "No sirven para manejar el PC"
+msgstr "Nu pot controla PC-ul"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI, Gemini și altele"
+
+msgid "Atender al oír su nombre"
+msgstr "Răspunde când își aude numele"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "Spune „{}” și ce ai nevoie, fără să atingi nimic. Ascultă pe PC-ul tău: ce nu începe cu numele lui nu se salvează și nu se trimite."
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "Te ascultă doar când apeși comanda rapidă sau microfonul."
+
+msgid "Ajustes de {}"
+msgstr "Setări {}"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "Spune „{}” și ce ai nevoie."
+
+msgid "Todos los ajustes"
+msgstr "Toate setările"
+
+msgid "Tu suscripción"
+msgstr "Abonamentul tău"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude, ChatGPT, Gemini și altele"
+
+msgid "Revisando {}…"
+msgstr "Se verifică {}…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "Gata: gândește cu contul tău {} ({})."
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "Ca să folosești contul tău {}, instalează {}."
+
+msgid "Instalando {}… {}"
+msgstr "Se instalează {}… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "Conectează-te cu contul tău {} ({})."
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "Conectează-te pe pagina {} deschisă în browser, apoi revino aici."
+
+msgid "No funcionó: {}"
+msgstr "Nu a funcționat: {}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "{} are nevoie de Node.js pentru instalare."
+
+msgid "Instalar"
+msgstr "Instalează"
+
+msgid "Iniciar sesión"
+msgstr "Conectează-te"
+
+msgid "Descargar Node.js"
+msgstr "Descarcă Node.js"
+
+msgid "Reintentar"
+msgstr "Reîncearcă"
+
+msgid "Ver los planes de {}"
+msgstr "Vezi planurile {}"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "Deschide pagina {}, conectează-te cu contul tău și lipește aici codul primit."
+
+msgid "Abrir la página"
+msgstr "Deschide pagina"
+
+msgid "Copiar enlace"
+msgstr "Copiază linkul"
+
+msgid "Enlace copiado"
+msgstr "Link copiat"
+
+msgid "Pega aquí el código"
+msgstr "Lipește codul aici"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude, Codex, Antigravity și altele"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "Deschide pagina {} și conectează-te cu contul tău; când copiezi codul, intru imediat (sau lipește-l aici)."
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "Codul nu e bun: e de la altă încercare sau a expirat. Cere unul nou."
+
+msgid "Pedir otro código"
+msgstr "Cere alt cod"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "Execută comenzi fără să-i spui numele"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "Vorbește normal: execută ce sună a comandă și ignoră conversația. Ascultă pe PC-ul tău; doar când are dubii întreabă IA."
+
+msgid "Solo las voces que conoce"
+msgstr "Doar vocile cunoscute"
+
+msgid "Olvidar las voces"
+msgstr "Uită vocile"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "Îți recunoaște acum vocea, în orice limbă: televizorul nu îi dă ordine. Nu se salvează sunet."
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "Îți învață vocea: {} din {}. Spune-i numele înainte să ceri ceva. Nu se salvează sunet."
+
+msgid "Dibujo"
+msgstr "Desen"
+
+msgid "Guardar"
+msgstr "Salvează"
+
+msgid "No guardar"
+msgstr "Nu salva"
+
+msgid "¿Guardar el dibujo?"
+msgstr "Salvez desenul?"
+
+msgid "Guardado en {}"
+msgstr "Salvat în {}"
+
+msgid "No pude guardarlo: {}"
+msgstr "Nu am putut salva: {}"

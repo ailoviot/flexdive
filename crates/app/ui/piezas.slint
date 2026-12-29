@@ -1,0 +1,740 @@
+// Piezas que comparten los ajustes y la bienvenida: textos, botones, campos, la onda de tu voz y las rejillas
+// de voces e idiomas.
+
+import { Tema, Icono, Trazos } from "tema.slint";
+import { Preferencias } from "preferencias.slint";
+
+export component Etiqueta inherits Text {
+    color: Tema.texto;
+    font-size: 13px;
+    font-weight: 600;
+    vertical-alignment: center;
+}
+
+// Un rótulo pequeño sobre cada grupo.
+export component Rotulo inherits Text {
+    color: Tema.apagado;
+    font-size: 12px;
+    font-weight: 600;
+    vertical-alignment: center;
+}
+
+export component Pista inherits Text {
+    color: Tema.apagado;
+    font-size: 12px;
+    wrap: word-wrap;
+    vertical-alignment: center;
+}
+
+export component Pastilla inherits Rectangle {
+    in property <string> texto;
+    in property <bool> elegida;
+    callback pulsada();
+    height: 32px;
+    min-width: etiqueta.preferred-width + 30px;
+    border-radius: 7px;
+    background: root.elegida ? (ta.has-hover ? Tema.elegido-hover : Tema.elegido) : ta.has-hover ? Tema.superficie-hover : Tema.superficie;
+    border-width: root.elegida ? 0px : 1px;
+    border-color: Tema.linea;
+    accessible-role: button;
+    accessible-label: root.texto;
+    accessible-action-default => { root.pulsada(); }
+    animate background { duration: 120ms; }
+    etiqueta := Text {
+        width: parent.width;
+        height: parent.height;
+        text: root.texto;
+        color: root.elegida ? Tema.tinta-elegido : Tema.texto2;
+        font-size: 12.5px;
+        font-weight: root.elegida ? 700 : 500;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.pulsada(); }
+    }
+}
+
+export component BotonTexto inherits Rectangle {
+    in property <string> texto;
+    in property <bool> principal;
+    in property <bool> peligro;
+    in property <bool> habilitado: true;
+    in property <string> trazo;
+    callback pulsado();
+    height: 36px;
+    min-width: fila.preferred-width + 8px;
+    horizontal-stretch: 0;
+    border-radius: 7px;
+    opacity: root.habilitado ? 1 : 0.45;
+    background: root.principal ? (ta.has-hover && root.habilitado ? Tema.elegido-hover : Tema.elegido)
+        : root.peligro ? Tema.peligro.with-alpha(ta.has-hover ? 0.3 : 0.15)
+        : (ta.has-hover ? Tema.superficie-hover : Tema.superficie);
+    border-width: root.principal ? 0px : 1px;
+    border-color: root.peligro ? Tema.peligro.with-alpha(0.6) : Tema.linea-fuerte;
+    accessible-role: button;
+    accessible-label: root.texto;
+    accessible-enabled: root.habilitado;
+    accessible-action-default => { if (root.habilitado) { root.pulsado(); } }
+    animate background { duration: 110ms; }
+    fila := HorizontalLayout {
+        x: (parent.width - self.width) / 2;
+        width: self.preferred-width;
+        padding-left: 14px;
+        padding-right: 14px;
+        spacing: 7px;
+        if root.trazo != "": Icono {
+            y: (parent.height - self.height) / 2;
+            width: 15px;
+            height: 15px;
+            trazo: root.trazo;
+            color: root.principal ? Tema.tinta-elegido : root.peligro ? Tema.peligro : Tema.texto2;
+        }
+        Text {
+            text: root.texto;
+            color: root.principal ? Tema.tinta-elegido : Tema.texto;
+            font-size: 13px;
+            font-weight: 700;
+            vertical-alignment: center;
+        }
+    }
+    ta := TouchArea {
+        enabled: root.habilitado;
+        mouse-cursor: root.habilitado ? pointer : default;
+        clicked => { root.pulsado(); }
+    }
+}
+
+// Un texto que se pulsa (enlaces discretos).
+export component Enlace inherits Text {
+    in property <string> texto;
+    callback pulsado();
+    text: root.texto;
+    color: ta.has-hover ? Tema.elegido-hover : Tema.texto2;
+    font-size: 12px;
+    vertical-alignment: center;
+    accessible-role: button;
+    accessible-label: root.texto;
+    accessible-action-default => { root.pulsado(); }
+    // Subrayado: se ve que se pulsa sin gastar un color.
+    Rectangle {
+        y: (parent.height + 15px) / 2;
+        width: min(parent.width, parent.preferred-width);
+        height: 1px;
+        background: ta.has-hover ? Tema.texto : Tema.linea-fuerte;
+    }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.pulsado(); }
+    }
+}
+
+export component CampoTexto inherits Rectangle {
+    in property <string> marcador;
+    in-out property <string> texto;
+    // Oculta lo escrito (para la clave).
+    in property <bool> secreto;
+    in property <bool> varias-lineas;
+    // Grande y centrado (el nombre en la bienvenida).
+    in property <bool> grande;
+    in property <bool> enfocar;
+    callback editado(string);
+    callback aceptado(string);
+    height: root.varias-lineas ? 64px : root.grande ? 52px : 38px;
+    border-radius: 7px;
+    background: Tema.campo;
+    border-width: root.grande ? 1.5px : 1px;
+    border-color: entrada.has-focus ? Tema.texto2 : Tema.linea-fuerte;
+    entrada := TextInput {
+        x: 14px;
+        y: root.varias-lineas ? 9px : 0px;
+        width: parent.width - 28px;
+        height: root.varias-lineas ? parent.height - 18px : parent.height;
+        text <=> root.texto;
+        single-line: !root.varias-lineas;
+        wrap: root.varias-lineas ? TextWrap.word-wrap : TextWrap.no-wrap;
+        input-type: root.secreto ? InputType.password : InputType.text;
+        color: Tema.texto;
+        font-size: root.grande ? 21px : 13.5px;
+        font-weight: root.grande ? 600 : 400;
+        horizontal-alignment: root.grande ? TextHorizontalAlignment.center : TextHorizontalAlignment.left;
+        vertical-alignment: root.varias-lineas ? TextVerticalAlignment.top : TextVerticalAlignment.center;
+        accessible-label: root.marcador;
+        init => {
+            if (root.enfocar) {
+                self.focus();
+            }
+        }
+        edited => { root.editado(self.text); }
+        accepted => { root.aceptado(self.text); }
+    }
+    if root.texto == "": Text {
+        x: 14px;
+        y: root.varias-lineas ? 9px : 0px;
+        width: parent.width - 28px;
+        height: root.varias-lineas ? 18px : parent.height;
+        text: root.marcador;
+        color: Tema.marcador;
+        font-size: root.grande ? 18px : 13.5px;
+        overflow: elide;
+        horizontal-alignment: root.grande ? TextHorizontalAlignment.center : TextHorizontalAlignment.left;
+        vertical-alignment: center;
+    }
+}
+
+export component Interruptor inherits Rectangle {
+    in property <bool> activo;
+    in property <string> etiqueta;
+    callback cambiado();
+    width: 46px;
+    height: 26px;
+    border-radius: 7px;
+    background: root.activo ? Tema.elegido : Tema.hueco;
+    accessible-role: checkbox;
+    accessible-checkable: true;
+    accessible-checked: root.activo;
+    accessible-label: root.etiqueta;
+    accessible-action-default => { root.cambiado(); }
+    Rectangle {
+        x: root.activo ? parent.width - 23px : 3px;
+        y: 3px;
+        width: 20px;
+        height: 20px;
+        border-radius: 4px;
+        background: root.activo ? Tema.tinta-elegido : Tema.texto2;
+        animate x { duration: 160ms; easing: ease-out; }
+    }
+    TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.cambiado(); }
+    }
+}
+
+// Una opción grande con ícono, título y detalle (dónde se hace la voz).
+export component Tarjeta inherits Rectangle {
+    in property <string> titulo;
+    in property <string> detalle;
+    in property <string> trazo;
+    in property <bool> elegida;
+    // Tres en fila: ícono más pequeño para que quepa el detalle.
+    in property <bool> compacta;
+    callback pulsada();
+    height: 66px;
+    border-radius: 8px;
+    // En tarjetas estrechas el detalle no se sale de la tarjeta.
+    clip: true;
+    background: root.elegida ? (ta.has-hover ? Tema.elegido-hover : Tema.elegido) : ta.has-hover ? Tema.superficie-hover : Tema.superficie;
+    border-width: root.elegida ? 0px : 1px;
+    border-color: Tema.linea;
+    accessible-role: button;
+    accessible-label: root.titulo;
+    accessible-description: root.detalle;
+    accessible-action-default => { root.pulsada(); }
+    animate background { duration: 120ms; }
+    HorizontalLayout {
+        padding-left: root.compacta ? 9px : 12px;
+        padding-right: root.compacta ? 6px : 12px;
+        spacing: root.compacta ? 7px : 11px;
+        Rectangle {
+            width: root.compacta ? 26px : 34px;
+            height: self.width;
+            y: (parent.height - self.height) / 2;
+            border-radius: 5px;
+            background: root.elegida ? Tema.tinta-elegido.with-alpha(0.1) : Tema.superficie-hover;
+            Icono {
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                width: root.compacta ? 14px : 17px;
+                height: self.width;
+                trazo: root.trazo;
+                color: root.elegida ? Tema.tinta-elegido : Tema.texto2;
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 2px;
+            Text {
+                text: root.titulo;
+                color: root.elegida ? Tema.tinta-elegido : Tema.texto;
+                font-size: root.compacta ? 12.5px : 13.5px;
+                font-weight: 700;
+                overflow: elide;
+            }
+            Text {
+                text: root.detalle;
+                color: root.elegida ? Tema.tinta-elegido2 : Tema.texto2;
+                font-size: 11.5px;
+                wrap: word-wrap;
+                overflow: elide;
+                max-height: 30px;
+            }
+        }
+    }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.pulsada(); }
+    }
+}
+
+// Barras que se mueven con tu voz (y respiran despacio aunque calles: está escuchando).
+export component Onda inherits Rectangle {
+    in property <float> nivel;
+    in property <bool> oyendo;
+    in property <length> alto: 16px;
+    in property <int> barras: 7;
+    in property <bool> animar: true;
+    in property <color> tinta: Tema.acento;
+    property <duration> reloj: root.animar ? animation-tick() : 0ms;
+    width: root.barras * 5px - 2px;
+    height: root.alto;
+    for n[i] in root.barras: Rectangle {
+        property <float> forma: 0.45 + 0.55 * abs(sin(i * 47deg + 20deg));
+        property <float> vida: 0.5 + 0.5 * sin(360deg * (root.reloj / 1000ms) + i * 55deg);
+        x: i * 5px;
+        width: 3px;
+        height: max(3px, root.alto * min(1, 0.14 + 0.14 * self.vida + min(1, root.nivel * 1.8) * self.forma * (0.7 + 0.3 * self.vida)));
+        y: (root.alto - self.height) / 2;
+        border-radius: 0.5px;
+        background: root.tinta.with-alpha(root.oyendo ? 1 : 0.7);
+        animate height { duration: 80ms; }
+    }
+}
+
+// Una voz: se toca para oírla (y queda elegida).
+component TarjetaVoz inherits Rectangle {
+    in property <string> texto;
+    in property <string> nombre;
+    in property <bool> elegida;
+    in property <bool> sonando;
+    callback pulsada();
+    width: 72px;
+    height: 62px;
+    border-radius: 8px;
+    background: root.elegida ? (ta.has-hover ? Tema.elegido-hover : Tema.elegido) : ta.has-hover ? Tema.superficie-hover : Tema.superficie;
+    border-width: root.elegida ? 0px : 1px;
+    border-color: Tema.linea;
+    accessible-role: button;
+    accessible-label: root.nombre;
+    accessible-action-default => { root.pulsada(); }
+    animate background { duration: 120ms; }
+    Rectangle {
+        x: (parent.width - self.width) / 2;
+        y: 9px;
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        background: root.elegida ? Tema.tinta-elegido.with-alpha(0.1) : Tema.superficie-hover;
+        if root.sonando: Onda {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            barras: 4;
+            alto: 14px;
+            nivel: 0.6;
+            oyendo: true;
+            tinta: root.elegida ? Tema.tinta-elegido : Tema.acento;
+        }
+        if !root.sonando: Icono {
+            x: (parent.width - self.width) / 2 + 1px;
+            y: (parent.height - self.height) / 2;
+            width: 12px;
+            height: 12px;
+            trazo: Trazos.reproducir;
+            color: root.elegida ? Tema.tinta-elegido : Tema.texto2;
+        }
+    }
+    Text {
+        y: 41px;
+        width: parent.width;
+        height: 16px;
+        text: root.texto;
+        color: root.elegida ? Tema.tinta-elegido : Tema.texto2;
+        font-size: 12px;
+        font-weight: root.elegida ? 700 : 500;
+        horizontal-alignment: center;
+    }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.pulsada(); }
+    }
+}
+
+// Por dónde suena la voz: como Windows (y cuál usa ahora) o una salida fija (altavoces, auriculares, la tele…).
+// Windows a veces cambia solo a la tele o al monitor; si están apagados, aquí se arregla de un toque.
+export component SelectorDeSalida inherits HorizontalLayout {
+    spacing: 8px;
+    Pastilla {
+        texto: Preferencias.salida-windows == "" ? @tr("Como Windows") : @tr("Como Windows ({})", Preferencias.salida-windows);
+        elegida: Preferencias.salida == 0;
+        pulsada => { Preferencias.elegir-salida(0); }
+    }
+    for s[i] in Preferencias.salidas: Pastilla {
+        texto: s;
+        elegida: Preferencias.salida == i + 1;
+        pulsada => { Preferencias.elegir-salida(i + 1); }
+    }
+}
+
+// Las diez voces naturales: cinco de mujer y cinco de hombre.
+export component RejillaDeVoces inherits VerticalLayout {
+    spacing: 8px;
+    for fila[f] in [{ titulo: @tr("Mujer"), desde: 0 }, { titulo: @tr("Hombre"), desde: 5 }]: VerticalLayout {
+        spacing: 5px;
+        Rotulo { text: fila.titulo; }
+        HorizontalLayout {
+            spacing: 8px;
+            alignment: start;
+            for n[i] in 5: TarjetaVoz {
+                texto: @tr("Voz {}", i + 1);
+                nombre: fila.titulo + " " + (i + 1);
+                elegida: Preferencias.voz == fila.desde + i;
+                sonando: Preferencias.sonando == fila.desde + i;
+                pulsada => { Preferencias.elegir-voz(fila.desde + i); }
+            }
+        }
+    }
+}
+
+// Los treinta idiomas, cada uno escrito en su lengua (en el orden de `Idioma::TODOS`).
+export component RejillaDeIdiomas inherits Rectangle {
+    in property <int> idioma;
+    in property <int> columnas: 3;
+    in property <length> alto-celda: 40px;
+    in property <length> hueco: 8px;
+    callback elegir(int);
+    property <[{nombre: string, codigo: string}]> lista: [
+        { nombre: "Español", codigo: "ES" },
+        { nombre: "English", codigo: "EN" },
+        { nombre: "Français", codigo: "FR" },
+        { nombre: "Italiano", codigo: "IT" },
+        { nombre: "Deutsch", codigo: "DE" },
+        { nombre: "Português", codigo: "PT" },
+        { nombre: "العربية", codigo: "AR" },
+        { nombre: "हिन्दी", codigo: "HI" },
+        { nombre: "日本語", codigo: "JA" },
+        { nombre: "中文", codigo: "ZH" },
+        { nombre: "한국어", codigo: "KO" },
+        { nombre: "Nederlands", codigo: "NL" },
+        { nombre: "Polski", codigo: "PL" },
+        { nombre: "Русский", codigo: "RU" },
+        { nombre: "Українська", codigo: "UK" },
+        { nombre: "Čeština", codigo: "CS" },
+        { nombre: "Slovenčina", codigo: "SK" },
+        { nombre: "Slovenščina", codigo: "SL" },
+        { nombre: "Hrvatski", codigo: "HR" },
+        { nombre: "Български", codigo: "BG" },
+        { nombre: "Română", codigo: "RO" },
+        { nombre: "Magyar", codigo: "HU" },
+        { nombre: "Ελληνικά", codigo: "EL" },
+        { nombre: "Dansk", codigo: "DA" },
+        { nombre: "Svenska", codigo: "SV" },
+        { nombre: "Suomi", codigo: "FI" },
+        { nombre: "Eesti", codigo: "ET" },
+        { nombre: "Latviešu", codigo: "LV" },
+        { nombre: "Lietuvių", codigo: "LT" },
+        { nombre: "Malti", codigo: "MT" },
+    ];
+    property <length> ancho-celda: (root.width - (root.columnas - 1) * root.hueco) / root.columnas;
+    height: ceil(root.lista.length / root.columnas) * (root.alto-celda + root.hueco) - root.hueco;
+    for l[i] in root.lista: celda := Rectangle {
+        property <bool> elegido: root.idioma == i;
+        x: mod(i, root.columnas) * (root.ancho-celda + root.hueco);
+        y: floor(i / root.columnas) * (root.alto-celda + root.hueco);
+        width: root.ancho-celda;
+        height: root.alto-celda;
+        border-radius: 7px;
+        background: self.elegido ? Tema.elegido : zona.has-hover ? Tema.superficie-hover : Tema.superficie;
+        border-width: self.elegido ? 0px : 1px;
+        border-color: Tema.linea;
+        accessible-role: button;
+        accessible-label: l.nombre;
+        accessible-action-default => { root.elegir(i); }
+        animate background { duration: 120ms; }
+        HorizontalLayout {
+            padding-left: 12px;
+            padding-right: 10px;
+            spacing: 8px;
+            Text {
+                horizontal-stretch: 1;
+                text: l.nombre;
+                color: celda.elegido ? Tema.tinta-elegido : Tema.texto2;
+                font-size: 14px;
+                font-weight: celda.elegido ? 700 : 500;
+                vertical-alignment: center;
+                overflow: elide;
+            }
+            if celda.elegido: Icono {
+                y: (parent.height - self.height) / 2;
+                width: 15px;
+                height: 15px;
+                trazo: Trazos.listo;
+                color: Tema.tinta-elegido;
+            }
+            if !celda.elegido: Text {
+                text: l.codigo;
+                color: Tema.marcador;
+                font-size: 10.5px;
+                font-weight: 700;
+                vertical-alignment: center;
+            }
+        }
+        zona := TouchArea {
+            mouse-cursor: pointer;
+            clicked => { root.elegir(i); }
+        }
+    }
+}
+
+// ───────────── piezas de la ventana de ajustes y de la tarjeta rápida ─────────────
+
+// Elegir una de pocas opciones (velocidad, rapidez, forma de ser): un selector con la elegida en claro.
+export component Segmentos inherits Rectangle {
+    in property <[string]> opciones;
+    in property <int> elegida;
+    in property <length> ancho-opcion: 104px;
+    callback elegir(int);
+    height: 34px;
+    min-width: root.opciones.length * root.ancho-opcion + 6px;
+    border-radius: 8px;
+    background: Tema.campo;
+    border-width: 1px;
+    border-color: Tema.linea;
+    property <length> ancho: (self.width - 6px) / max(1, root.opciones.length);
+    // La tecla de la elegida se desliza a su sitio.
+    if root.elegida >= 0: Rectangle {
+        x: 3px + root.elegida * root.ancho;
+        y: 3px;
+        width: root.ancho;
+        height: parent.height - 6px;
+        border-radius: 5px;
+        background: Tema.elegido;
+        animate x { duration: 180ms; easing: ease-out; }
+    }
+    for o[i] in root.opciones: Rectangle {
+        x: 3px + i * root.ancho;
+        y: 3px;
+        width: root.ancho;
+        height: parent.height - 6px;
+        accessible-role: button;
+        accessible-label: o;
+        accessible-checkable: true;
+        accessible-checked: root.elegida == i;
+        accessible-action-default => { root.elegir(i); }
+        Text {
+            width: parent.width - 8px;
+            x: 4px;
+            height: parent.height;
+            text: o;
+            color: root.elegida == i ? Tema.tinta-elegido : zona.has-hover ? Tema.texto : Tema.texto2;
+            font-size: 12.5px;
+            font-weight: root.elegida == i ? 700 : 500;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+        zona := TouchArea {
+            mouse-cursor: pointer;
+            clicked => { root.elegir(i); }
+        }
+    }
+}
+
+// Un grupo de filas, como en los ajustes de Windows 11 o del iPhone: un solo fondo y una línea fina entre filas.
+export component Grupo inherits Rectangle {
+    border-radius: 9px;
+    background: Tema.superficie;
+    border-width: 1px;
+    border-color: Tema.linea;
+    clip: true;
+    VerticalLayout {
+        @children
+    }
+}
+
+// Una fila: ícono, título (y detalle) a la izquierda; a la derecha su control, o un valor y «›» si abre algo.
+export component Fila inherits Rectangle {
+    in property <string> titulo;
+    in property <string> detalle;
+    in property <string> trazo;
+    in property <string> valor;
+    in property <bool> pulsable;
+    in property <bool> separador: true;
+    callback pulsada();
+    // Alto fijo, como las filas de los ajustes de iOS o Windows 11: el detalle va en una línea.
+    height: root.detalle == "" ? 48px : 58px;
+    background: root.pulsable && zona.has-hover ? Tema.superficie-hover : transparent;
+    accessible-role: button;
+    accessible-label: root.titulo;
+    accessible-description: root.valor;
+    accessible-action-default => { if (root.pulsable) { root.pulsada(); } }
+    animate background { duration: 110ms; }
+    zona := TouchArea {
+        enabled: root.pulsable;
+        mouse-cursor: root.pulsable ? pointer : default;
+        clicked => { root.pulsada(); }
+    }
+    HorizontalLayout {
+        padding-left: 14px;
+        padding-right: 12px;
+        spacing: 12px;
+        if root.trazo != "": VerticalLayout {
+            alignment: center;
+            Icono {
+                width: 17px;
+                height: 17px;
+                trazo: root.trazo;
+                color: Tema.texto2;
+            }
+        }
+        VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: center;
+            spacing: 2px;
+            Text {
+                text: root.titulo;
+                color: Tema.texto;
+                font-size: 13.5px;
+                font-weight: 600;
+                overflow: elide;
+            }
+            if root.detalle != "": Text {
+                text: root.detalle;
+                color: Tema.apagado;
+                font-size: 11.5px;
+                overflow: elide;
+            }
+        }
+        if root.valor != "": Text {
+            text: root.valor;
+            color: Tema.texto2;
+            font-size: 12.5px;
+            vertical-alignment: center;
+            horizontal-alignment: right;
+            overflow: elide;
+            max-width: 190px;
+        }
+        if root.pulsable: VerticalLayout {
+            alignment: center;
+            Icono {
+                width: 14px;
+                height: 14px;
+                trazo: Trazos.adelante;
+                color: Tema.apagado;
+            }
+        }
+        VerticalLayout {
+            horizontal-stretch: 0;
+            alignment: center;
+            @children
+        }
+    }
+    if root.separador: Rectangle {
+        x: 14px;
+        y: parent.height - 1px;
+        width: parent.width - 28px;
+        height: 1px;
+        background: Tema.linea;
+    }
+}
+
+// Una voz de la lista: se toca para oírla y queda puesta.
+component FilaVoz inherits Rectangle {
+    in property <int> indice;
+    in property <string> texto;
+    in property <bool> separador: true;
+    property <bool> elegida: Preferencias.voz == root.indice;
+    property <bool> sonando: Preferencias.sonando == root.indice;
+    height: 42px;
+    background: root.elegida ? Tema.elegido : zona.has-hover ? Tema.superficie-hover : transparent;
+    accessible-role: button;
+    accessible-label: root.texto;
+    accessible-checkable: true;
+    accessible-checked: root.elegida;
+    accessible-action-default => { Preferencias.elegir-voz(root.indice); }
+    animate background { duration: 110ms; }
+    zona := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { Preferencias.elegir-voz(root.indice); }
+    }
+    HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 14px;
+        spacing: 12px;
+        Rectangle {
+            y: (parent.height - self.height) / 2;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: root.elegida ? Tema.tinta-elegido.with-alpha(0.1) : Tema.superficie-hover;
+            if root.sonando: Onda {
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                barras: 4;
+                alto: 14px;
+                nivel: 0.6;
+                oyendo: true;
+                tinta: root.elegida ? Tema.tinta-elegido : Tema.acento;
+            }
+            if !root.sonando: Icono {
+                x: (parent.width - self.width) / 2 + 1px;
+                y: (parent.height - self.height) / 2;
+                width: 12px;
+                height: 12px;
+                trazo: Trazos.reproducir;
+                color: root.elegida ? Tema.tinta-elegido : Tema.texto2;
+            }
+        }
+        Text {
+            horizontal-stretch: 1;
+            text: root.texto;
+            color: root.elegida ? Tema.tinta-elegido : Tema.texto2;
+            font-size: 13.5px;
+            font-weight: root.elegida ? 700 : 500;
+            vertical-alignment: center;
+        }
+        if root.elegida: VerticalLayout {
+            alignment: center;
+            Icono {
+                width: 15px;
+                height: 15px;
+                trazo: Trazos.listo;
+                color: Tema.tinta-elegido;
+            }
+        }
+    }
+    if root.separador: Rectangle {
+        x: 50px;
+        y: parent.height - 1px;
+        width: parent.width - 64px;
+        height: 1px;
+        background: Tema.linea;
+    }
+}
+
+// Las diez voces naturales en lista: arriba mujer u hombre; debajo sus cinco voces.
+export component ListaDeVoces inherits VerticalLayout {
+    in-out property <int> genero: Preferencias.voz >= 5 ? 1 : 0;
+    property <string> nombre-genero: root.genero == 1 ? @tr("Hombre") : @tr("Mujer");
+    spacing: 8px;
+    HorizontalLayout {
+        spacing: 10px;
+        Rotulo {
+            horizontal-stretch: 1;
+            text: @tr("Voz");
+        }
+        Segmentos {
+            horizontal-stretch: 0;
+            ancho-opcion: 96px;
+            opciones: [@tr("Mujer"), @tr("Hombre")];
+            elegida: root.genero;
+            elegir(i) => { root.genero = i; }
+        }
+    }
+    Grupo {
+        for n[i] in 5: FilaVoz {
+            indice: root.genero * 5 + i;
+            texto: @tr("Voz {}", i + 1);
+            separador: i < 4;
+        }
+    }
+}

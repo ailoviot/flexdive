@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lt\n"
+
+msgid "ESCUCHANDO"
+msgstr "KLAUSAUSI"
+
+msgid "PENSANDO"
+msgstr "GALVOJU"
+
+msgid "ACTUANDO"
+msgstr "DIRBU"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "LAUKIU TAVO LEIDIMO"
+
+msgid "HABLANDO"
+msgstr "KALBU"
+
+msgid "EN REPOSO"
+msgstr "BUDŽIU"
+
+msgid "Abrir flexDive"
+msgstr "Atidaryti flexDive"
+
+msgid "Revisar el micrófono"
+msgstr "Patikrinti mikrofoną"
+
+msgid "Hablar"
+msgstr "Kalbėti"
+
+msgid "Detener"
+msgstr "Stabdyti"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "Stabdyti veiksmą (arba dukart Esc)"
+
+msgid "Escuchar"
+msgstr "Klausytis"
+
+msgid "Dejar de escuchar"
+msgstr "Nebesiklausyti"
+
+msgid "Silenciar mi voz"
+msgstr "Nutildyti mano balsą"
+
+msgid "Activar mi voz"
+msgstr "Įjungti mano balsą"
+
+msgid "Cerrar flexDive"
+msgstr "Uždaryti flexDive"
+
+msgid "Orden"
+msgstr "Prašymas"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "Klausausi… arba rašyk čia"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "Parašyk prašymą ir paspausk Enter"
+
+msgid "Enviar"
+msgstr "Siųsti"
+
+msgid "Escribir"
+msgstr "Rašyti"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "Spustelėk, kad rašytum ar matytum daugiau"
+
+msgid "Pulsa para hablar"
+msgstr "Spustelėk ir kalbėk"
+
+msgid "Hablar con {}"
+msgstr "Kalbėtis su {}"
+
+msgid "o escríbeme lo que necesites"
+msgstr "arba parašyk, ko reikia"
+
+msgid "Salir de flexDive"
+msgstr "Išeiti iš flexDive"
+
+msgid "Está viendo tu pantalla"
+msgstr "Matau tavo ekraną"
+
+msgid "Sí"
+msgstr "Taip"
+
+msgid "No"
+msgstr "Ne"
+
+msgid "Ajustes"
+msgstr "Nustatymai"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "Nustatymai: balsas, vardas, kalba…"
+
+msgid "Cerrar los ajustes"
+msgstr "Uždaryti nustatymus"
+
+msgid "Voz"
+msgstr "Balsas"
+
+msgid "Asistente"
+msgstr "Asistentas"
+
+msgid "General"
+msgstr "Bendra"
+
+msgid "Los cambios se guardan solos."
+msgstr "Pakeitimai įrašomi automatiškai."
+
+msgid "Listo"
+msgstr "Atlikta"
+
+msgid "Calidad de la voz"
+msgstr "Balso kokybė"
+
+msgid "En este PC"
+msgstr "Šiame kompiuteryje"
+
+msgid "Natural, gratis y sin internet"
+msgstr "Natūralus, nemokamas, be interneto"
+
+msgid "La más humana · por internet, de pago"
+msgstr "Žmogiškiausias · internetu, mokamas"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "Šio kompiuterio balsas dar nekalba kiniškai. Jei nori girdėti mane kiniškai natūraliu balsu, rinkis Fish Audio."
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "Paliesk balsą ir jį išgirsi. Pasirinktas balsas ir liks."
+
+msgid "Mujer"
+msgstr "Moteris"
+
+msgid "Hombre"
+msgstr "Vyras"
+
+msgid "Voz {}"
+msgstr "{} balsas"
+
+msgid "Velocidad"
+msgstr "Greitis"
+
+msgid "Por dónde sueno"
+msgstr "Iš kur skambu"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "Negirdi manęs? Pasirink, iš kur man skambėti:"
+
+msgid "Como Windows"
+msgstr "Kaip sistemoje Windows"
+
+msgid "Como Windows ({})"
+msgstr "Kaip sistemoje Windows ({})"
+
+msgid "Más despacio"
+msgstr "Lėčiau"
+
+msgid "Normal"
+msgstr "Įprastai"
+
+msgid "Más rápido"
+msgstr "Greičiau"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "Įklijuok čia savo Fish Audio raktą"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "Tavo raktas įrašytas · įklijuok kitą, jei nori pakeisti"
+
+msgid "Pegar"
+msgstr "Įklijuoti"
+
+msgid "Probar"
+msgstr "Išbandyti"
+
+msgid "Probando…"
+msgstr "Bandau…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "Veikia: štai taip skamba Fish Audio."
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "Šis raktas neveikia: patikrink jį svetainėje fish.audio."
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "Tavo Fish Audio paskyroje nėra pinigų."
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "Nėra ryšio su Fish Audio: patikrink internetą."
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "Fish Audio negalėjo kalbėti: kol kas naudoju šio kompiuterio balsą."
+
+msgid "Clave guardada."
+msgstr "Raktas įrašytas."
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "Pirma nukopijuok raktą, tada spausk Įklijuoti."
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "Be rakto kalbu šio kompiuterio balsu."
+
+msgid "Quitar la clave"
+msgstr "Pašalinti raktą"
+
+msgid "Conseguir una clave"
+msgstr "Gauti raktą"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Fish Audio balsas (nebūtina): įklijuok balso nuorodą"
+
+msgid "Su nombre"
+msgstr "Jo vardas"
+
+msgid "Escribe un nombre"
+msgstr "Įrašyk vardą"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "Kai groja muzika ar vaizdo įrašas, prašymą pradėk asistento vardu."
+
+msgid "Cómo te llama"
+msgstr "Kaip į tave kreiptis"
+
+msgid "Tu nombre (opcional)"
+msgstr "Tavo vardas (nebūtina)"
+
+msgid "Su forma de ser"
+msgstr "Asistento būdas"
+
+msgid "Cercano"
+msgstr "Draugiškas"
+
+msgid "Formal"
+msgstr "Formalus"
+
+msgid "Divertido"
+msgstr "Linksmas"
+
+msgid "Directo"
+msgstr "Tiesus"
+
+msgid "O descríbela con tus palabras"
+msgstr "Arba apibūdink jį savais žodžiais"
+
+msgid "Idioma"
+msgstr "Kalba"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "Kalbėsiu, klausysiuosi ir rašysiu tavo pasirinkta kalba."
+
+msgid "Rapidez al actuar"
+msgstr "Veikimo greitis"
+
+msgid "Equilibrado"
+msgstr "Subalansuotai"
+
+msgid "Más cuidadoso"
+msgstr "Atidžiau"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "Veikia iškart: geriausia kasdieniams darbams."
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "Prieš veiksmą daugiau galvoja: lėčiau, sunkioms užduotims."
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "Prieš veiksmą galvoja šiek tiek daugiau."
+
+msgid "Responder en voz alta"
+msgstr "Atsakyti balsu"
+
+msgid "Ver lo que hizo"
+msgstr "Žiūrėti, kas padaryta"
+
+msgid "Opciones avanzadas"
+msgstr "Išplėstinės parinktys"
+
+msgid "¡Hola! Empecemos"
+msgstr "Labas! Pradėkime"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "Kuria kalba man kalbėti?"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "Kaip nori mane vadinti?"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "Duok man bet kokį vardą: juo mane ir šauksi."
+
+msgid "Elige mi voz"
+msgstr "Pasirink mano balsą"
+
+msgid "Atrás"
+msgstr "Atgal"
+
+msgid "Siguiente"
+msgstr "Toliau"
+
+msgid "Empezar"
+msgstr "Pradėti"
+
+msgid "Cerrar por ahora"
+msgstr "Kol kas uždaryti"
+
+msgid "IA"
+msgstr "DI"
+
+msgid "Quién piensa"
+msgstr "Kas galvoja"
+
+msgid "Tu suscripción de Claude"
+msgstr "Tavo Claude prenumerata"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "Nemokami modeliai ir tavo paskyros"
+
+msgid "Con tu clave"
+msgstr "Su tavo raktu"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "Su OpenAI suderinamas adresas (baigiasi /v1)"
+
+msgid "Pega aquí tu clave"
+msgstr "Įklijuok čia savo raktą"
+
+msgid "Descargarlo"
+msgstr "Atsisiųsti"
+
+msgid "Modelo"
+msgstr "Modelis"
+
+msgid "Escribe o elige un modelo"
+msgstr "Įrašyk arba pasirink modelį"
+
+msgid "Funciona: responde en {} s."
+msgstr "Veikia: atsako per {} s."
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "Šis raktas neveikia: patikrink jį paslaugos puslapyje."
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "Nėra ryšio su šia paslauga: patikrink internetą ir ar ji paleista."
+
+msgid "No respondió: {}"
+msgstr "Neatsakė: {}"
+
+msgid "Medir"
+msgstr "Matuoti"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "Spausk Matuoti ir sužinosi, per kiek laiko jis atsako."
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "Jau kartoju be DI pavykusias užduotis: {}."
+
+msgid "Olvidarlas"
+msgstr "Pamiršti jas"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "Asistentas dirba: išbandyk, kai baigs."
+
+msgid "Automático"
+msgstr "Automatinis"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Pats parenka geriausią greičio, samprotavimo ir kainos pusiausvyrą."
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Naudoja {}: geriausia greičio, samprotavimo ir kainos pusiausvyra."
+
+msgid "Toca para usar el mejor: {}"
+msgstr "Paliesk, kad naudotum geriausią: {}"
+
+msgid "Recomendado"
+msgstr "Rekomenduojamas"
+
+msgid "En uso"
+msgstr "Naudojamas"
+
+msgid "No sirve para manejar el PC"
+msgstr "Nemoka valdyti kompiuterio"
+
+msgid "Gratis"
+msgstr "Nemokamas"
+
+msgid "Barato"
+msgstr "Pigus"
+
+msgid "Costo medio"
+msgstr "Vidutinė kaina"
+
+msgid "Caro"
+msgstr "Brangus"
+
+msgid "En tu suscripción"
+msgstr "Tavo prenumeratoje"
+
+msgid "Ve la pantalla"
+msgstr "Mato ekraną"
+
+msgid "No ve la pantalla"
+msgstr "Nemato ekrano"
+
+msgid "Razona"
+msgstr "Samprotauja"
+
+msgid "En prueba"
+msgstr "Bandomasis"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "Ieškok tarp modelių ({}) arba įrašyk kitą"
+
+msgid "Escribe un modelo"
+msgstr "Įrašyk modelį"
+
+msgid "Usar «{}»"
+msgstr "Naudoti „{}“"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "Gaunu modelių sąrašą…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "Matuoju geriausius, kad išrinkčiau ({})…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "Nepavyko gauti modelių sąrašo: įrašyk norimo modelio pavadinimą."
+
+msgid "Cambiar de modelo"
+msgstr "Keisti modelį"
+
+msgid "Cambiar"
+msgstr "Keisti"
+
+msgid "Volver"
+msgstr "Atgal"
+
+msgid "Elegir modelo"
+msgstr "Pasirinkti modelį"
+
+msgid "Ahora el mejor es {}"
+msgstr "Dabar geriausias yra {}"
+
+msgid "Para manejar el PC"
+msgstr "Moka valdyti kompiuterį"
+
+msgid "No sirven para manejar el PC"
+msgstr "Nemoka valdyti kompiuterio"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI, Gemini ir kiti"
+
+msgid "Atender al oír su nombre"
+msgstr "Atsiliepti išgirdus vardą"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "Sakyk „{}“ ir ko tau reikia, nieko neliečiant. Klausomasi tavo kompiuteryje: kas neprasideda asistento vardu, nei įrašoma, nei siunčiama."
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "Klausosi tik tada, kai paspaudi spartųjį klavišą arba mikrofoną."
+
+msgid "Ajustes de {}"
+msgstr "Nustatymai: {}"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "Sakyk „{}“ ir ko tau reikia."
+
+msgid "Todos los ajustes"
+msgstr "Visi nustatymai"
+
+msgid "Tu suscripción"
+msgstr "Tavo prenumerata"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude, ChatGPT, Gemini ir kiti"
+
+msgid "Revisando {}…"
+msgstr "Tikrinu: {}…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "Paruošta: galvoja su tavo {} paskyra ({})."
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "Kad naudotum savo {} paskyrą, įdiek {}."
+
+msgid "Instalando {}… {}"
+msgstr "Diegiu {}… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "Prisijunk su savo {} paskyra ({})."
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "Prisijunk {} puslapyje, kuris atsidarė naršyklėje, ir grįžk čia."
+
+msgid "No funcionó: {}"
+msgstr "Nepavyko: {}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "{} diegimui reikia Node.js."
+
+msgid "Instalar"
+msgstr "Įdiegti"
+
+msgid "Iniciar sesión"
+msgstr "Prisijungti"
+
+msgid "Descargar Node.js"
+msgstr "Atsisiųsti Node.js"
+
+msgid "Reintentar"
+msgstr "Bandyti dar kartą"
+
+msgid "Ver los planes de {}"
+msgstr "Žiūrėti {} planus"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "Atidaryk {} puslapį, prisijunk su savo paskyra ir įklijuok čia gautą kodą."
+
+msgid "Abrir la página"
+msgstr "Atidaryti puslapį"
+
+msgid "Copiar enlace"
+msgstr "Kopijuoti nuorodą"
+
+msgid "Enlace copiado"
+msgstr "Nuoroda nukopijuota"
+
+msgid "Pega aquí el código"
+msgstr "Įklijuok kodą čia"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude, Codex, Antigravity ir kiti"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "Atidaryk {} puslapį ir prisijunk su savo paskyra. Kai nukopijuosi kodą, iškart prisijungsiu (arba įklijuok jį čia)."
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "Šis kodas netinka: jis iš kito bandymo arba nebegalioja. Paprašyk naujo."
+
+msgid "Pedir otro código"
+msgstr "Prašyti naujo kodo"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "Vykdyti komandas be vardo"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "Kalbėk įprastai: vykdoma tai, kas skamba kaip komanda, o plepalai praleidžiami. Klausomasi tavo kompiuteryje; tik suabejojus klausiama DI."
+
+msgid "Solo las voces que conoce"
+msgstr "Tik pažįstami balsai"
+
+msgid "Olvidar las voces"
+msgstr "Pamiršti balsus"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "Jau atpažįsta jūsų balsą bet kuria kalba: televizorius jam neįsakinėja. Garsas neįrašomas."
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "Mokosi jūsų balso: {} iš {}. Prieš ko nors prašydami pasakykite jo vardą. Garsas neįrašomas."
+
+msgid "Dibujo"
+msgstr "Piešinys"
+
+msgid "Guardar"
+msgstr "Įrašyti"
+
+msgid "No guardar"
+msgstr "Neįrašyti"
+
+msgid "¿Guardar el dibujo?"
+msgstr "Įrašyti piešinį?"
+
+msgid "Guardado en {}"
+msgstr "Įrašyta: {}"
+
+msgid "No pude guardarlo: {}"
+msgstr "Nepavyko įrašyti: {}"

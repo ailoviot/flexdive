@@ -1,0 +1,43 @@
+[package]
+name = "voz"
+description = "Voz de flexDive: escuchar (micrófono y oído local) y hablar (voz natural, Fish Audio o la del sistema)."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+nucleo.workspace = true
+serde_json.workspace = true
+plataforma.workspace = true
+
+[build-dependencies]
+cc = "1.15"
+
+# El cancelador de eco (AEC3 de WebRTC en Rust); en Windows lo pone Windows.
+[target.'cfg(not(windows))'.dependencies]
+sonora = "0.3.0"
+
+[target.'cfg(windows)'.dependencies]
+# El macro `implement` (búfer COM de la cancelación de eco) lo pide con este nombre.
+windows-core = "0.101.0"
+windows = { workspace = true, features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Globalization",
+    "Media_Core",
+    "Media_Playback",
+    "Media_SpeechSynthesis",
+    "Storage_Streams",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+    "Win32_Foundation",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_Media_DxMediaObjects",
+    "Win32_Media_MediaFoundation",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_UI_WindowsAndMessaging",
+] }

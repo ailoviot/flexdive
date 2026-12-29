@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sk\n"
+
+msgid "ESCUCHANDO"
+msgstr "POČÚVAM"
+
+msgid "PENSANDO"
+msgstr "PREMÝŠĽAM"
+
+msgid "ACTUANDO"
+msgstr "PRACUJEM"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "ČAKÁM NA TVOJ SÚHLAS"
+
+msgid "HABLANDO"
+msgstr "HOVORÍM"
+
+msgid "EN REPOSO"
+msgstr "ODDYCHUJEM"
+
+msgid "Abrir flexDive"
+msgstr "Otvoriť flexDive"
+
+msgid "Revisar el micrófono"
+msgstr "Skontrolovať mikrofón"
+
+msgid "Hablar"
+msgstr "Hovoriť"
+
+msgid "Detener"
+msgstr "Zastaviť"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "Zastaviť činnosť (alebo dvakrát Esc)"
+
+msgid "Escuchar"
+msgstr "Počúvať"
+
+msgid "Dejar de escuchar"
+msgstr "Prestať počúvať"
+
+msgid "Silenciar mi voz"
+msgstr "Stlmiť môj hlas"
+
+msgid "Activar mi voz"
+msgstr "Zapnúť môj hlas"
+
+msgid "Cerrar flexDive"
+msgstr "Zavrieť flexDive"
+
+msgid "Orden"
+msgstr "Požiadavka"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "Počúvam… alebo píš sem"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "Napíš požiadavku a stlač Enter"
+
+msgid "Enviar"
+msgstr "Odoslať"
+
+msgid "Escribir"
+msgstr "Písať"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "Klikni a píš alebo zobraz viac"
+
+msgid "Pulsa para hablar"
+msgstr "Klikni a hovor"
+
+msgid "Hablar con {}"
+msgstr "Rozhovor: {}"
+
+msgid "o escríbeme lo que necesites"
+msgstr "alebo napíš, čo potrebuješ"
+
+msgid "Salir de flexDive"
+msgstr "Ukončiť flexDive"
+
+msgid "Está viendo tu pantalla"
+msgstr "Vidí tvoju obrazovku"
+
+msgid "Sí"
+msgstr "Áno"
+
+msgid "No"
+msgstr "Nie"
+
+msgid "Ajustes"
+msgstr "Nastavenia"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "Nastavenia: hlas, meno, jazyk…"
+
+msgid "Cerrar los ajustes"
+msgstr "Zavrieť nastavenia"
+
+msgid "Voz"
+msgstr "Hlas"
+
+msgid "Asistente"
+msgstr "Asistent"
+
+msgid "General"
+msgstr "Všeobecné"
+
+msgid "Los cambios se guardan solos."
+msgstr "Zmeny sa ukladajú samy."
+
+msgid "Listo"
+msgstr "Hotovo"
+
+msgid "Calidad de la voz"
+msgstr "Kvalita hlasu"
+
+msgid "En este PC"
+msgstr "V tomto počítači"
+
+msgid "Natural, gratis y sin internet"
+msgstr "Prirodzený, zadarmo a bez internetu"
+
+msgid "La más humana · por internet, de pago"
+msgstr "Najľudskejší · online, platený"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "Hlas v tomto počítači zatiaľ nevie po čínsky: ak ma chceš počuť po čínsky prirodzeným hlasom, vyber Fish Audio."
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "Ťukni na hlas a vypočuj si ho. Vybraný zostane nastavený."
+
+msgid "Mujer"
+msgstr "Žena"
+
+msgid "Hombre"
+msgstr "Muž"
+
+msgid "Voz {}"
+msgstr "Hlas {}"
+
+msgid "Velocidad"
+msgstr "Rýchlosť"
+
+msgid "Por dónde sueno"
+msgstr "Odkiaľ zniem"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "Nepočuješ ma? Vyber, odkiaľ mám znieť:"
+
+msgid "Como Windows"
+msgstr "Ako Windows"
+
+msgid "Como Windows ({})"
+msgstr "Ako Windows ({})"
+
+msgid "Más despacio"
+msgstr "Pomalšie"
+
+msgid "Normal"
+msgstr "Normálne"
+
+msgid "Más rápido"
+msgstr "Rýchlejšie"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "Prilep sem svoj kľúč Fish Audio"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "Kľúč je už uložený · prilep iný, ak ho chceš zmeniť"
+
+msgid "Pegar"
+msgstr "Prilepiť"
+
+msgid "Probar"
+msgstr "Vyskúšať"
+
+msgid "Probando…"
+msgstr "Skúšam…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "Funguje: takto znie Fish Audio."
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "Ten kľúč nefunguje: skontroluj ho na fish.audio."
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "Na tvojom účte Fish Audio nie je kredit."
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "Fish Audio je nedostupné: skontroluj internet."
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "Fish Audio nemohlo prehovoriť: zatiaľ používam hlas tohto počítača."
+
+msgid "Clave guardada."
+msgstr "Kľúč je uložený."
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "Najprv skopíruj kľúč a potom stlač Prilepiť."
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "Bez kľúča hovorím hlasom tohto počítača."
+
+msgid "Quitar la clave"
+msgstr "Odstrániť kľúč"
+
+msgid "Conseguir una clave"
+msgstr "Získať kľúč"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Hlas Fish Audio (nepovinné): prilep odkaz na hlas"
+
+msgid "Su nombre"
+msgstr "Meno asistenta"
+
+msgid "Escribe un nombre"
+msgstr "Napíš meno"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "Keď hrá hudba alebo video, začínaj požiadavky menom asistenta."
+
+msgid "Cómo te llama"
+msgstr "Ako ťa má oslovovať"
+
+msgid "Tu nombre (opcional)"
+msgstr "Tvoje meno (nepovinné)"
+
+msgid "Su forma de ser"
+msgstr "Povaha"
+
+msgid "Cercano"
+msgstr "Priateľská"
+
+msgid "Formal"
+msgstr "Formálna"
+
+msgid "Divertido"
+msgstr "Zábavná"
+
+msgid "Directo"
+msgstr "Priama"
+
+msgid "O descríbela con tus palabras"
+msgstr "Alebo ju opíš vlastnými slovami"
+
+msgid "Idioma"
+msgstr "Jazyk"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "Hovorím, počúvam a píšem v jazyku, ktorý si vyberieš."
+
+msgid "Rapidez al actuar"
+msgstr "Rýchlosť konania"
+
+msgid "Equilibrado"
+msgstr "Vyvážene"
+
+msgid "Más cuidadoso"
+msgstr "Opatrnejšie"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "Koná hneď: najlepšie na každý deň."
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "Pred konaním viac premýšľa: pomalšie, na ťažké úlohy."
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "Pred konaním trochu viac premýšľa."
+
+msgid "Responder en voz alta"
+msgstr "Odpovedať nahlas"
+
+msgid "Ver lo que hizo"
+msgstr "Zobraziť, čo sa urobilo"
+
+msgid "Opciones avanzadas"
+msgstr "Rozšírené možnosti"
+
+msgid "¡Hola! Empecemos"
+msgstr "Ahoj! Začnime"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "Akým jazykom mám hovoriť?"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "Ako ma chceš volať?"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "Daj mi akékoľvek meno: budeš ma ním volať."
+
+msgid "Elige mi voz"
+msgstr "Vyber môj hlas"
+
+msgid "Atrás"
+msgstr "Späť"
+
+msgid "Siguiente"
+msgstr "Ďalej"
+
+msgid "Empezar"
+msgstr "Začať"
+
+msgid "Cerrar por ahora"
+msgstr "Zatiaľ zavrieť"
+
+msgid "IA"
+msgstr "AI"
+
+msgid "Quién piensa"
+msgstr "Kto premýšľa"
+
+msgid "Tu suscripción de Claude"
+msgstr "Tvoje predplatné Claude"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "Bezplatné modely a tvoje účty"
+
+msgid "Con tu clave"
+msgstr "S tvojím kľúčom"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "Adresa kompatibilná s OpenAI (končí na /v1)"
+
+msgid "Pega aquí tu clave"
+msgstr "Prilep sem svoj kľúč"
+
+msgid "Descargarlo"
+msgstr "Stiahnuť"
+
+msgid "Modelo"
+msgstr "Model"
+
+msgid "Escribe o elige un modelo"
+msgstr "Napíš alebo vyber model"
+
+msgid "Funciona: responde en {} s."
+msgstr "Funguje: odpovedá za {} s."
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "Ten kľúč nefunguje: skontroluj ho na stránke služby."
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "Služba je nedostupná: skontroluj internet a či je spustená."
+
+msgid "No respondió: {}"
+msgstr "Bez odpovede: {}"
+
+msgid "Medir"
+msgstr "Zmerať"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "Stlač Zmerať a zisti, ako dlho trvá odpoveď."
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "Vydarené úlohy, ktoré už opakujem bez AI: {}."
+
+msgid "Olvidarlas"
+msgstr "Zabudnúť ich"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "Teraz pracuje: vyskúšaj to, keď skončí."
+
+msgid "Automático"
+msgstr "Automaticky"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Samo vyberá najlepší pomer rýchlosti, uvažovania a ceny."
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Používa {}: najlepší pomer rýchlosti, uvažovania a ceny."
+
+msgid "Toca para usar el mejor: {}"
+msgstr "Ťukni a použi najlepší: {}"
+
+msgid "Recomendado"
+msgstr "Odporúčané"
+
+msgid "En uso"
+msgstr "Používa sa"
+
+msgid "No sirve para manejar el PC"
+msgstr "Nevie ovládať počítač"
+
+msgid "Gratis"
+msgstr "Zadarmo"
+
+msgid "Barato"
+msgstr "Lacný"
+
+msgid "Costo medio"
+msgstr "Stredná cena"
+
+msgid "Caro"
+msgstr "Drahý"
+
+msgid "En tu suscripción"
+msgstr "V tvojom predplatnom"
+
+msgid "Ve la pantalla"
+msgstr "Vidí obrazovku"
+
+msgid "No ve la pantalla"
+msgstr "Nevidí obrazovku"
+
+msgid "Razona"
+msgstr "Uvažuje"
+
+msgid "En prueba"
+msgstr "Skúšobná verzia"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "Hľadaj medzi {} modelmi alebo napíš iný"
+
+msgid "Escribe un modelo"
+msgstr "Napíš model"
+
+msgid "Usar «{}»"
+msgstr "Použiť „{}“"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "Načítavam zoznam modelov…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "Meriam najlepšie modely na výber ({})…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "Zoznam modelov sa nepodarilo načítať: napíš názov toho, ktorý chceš."
+
+msgid "Cambiar de modelo"
+msgstr "Zmeniť model"
+
+msgid "Cambiar"
+msgstr "Zmeniť"
+
+msgid "Volver"
+msgstr "Späť"
+
+msgid "Elegir modelo"
+msgstr "Vybrať model"
+
+msgid "Ahora el mejor es {}"
+msgstr "Teraz je najlepší {}"
+
+msgid "Para manejar el PC"
+msgstr "Vie ovládať počítač"
+
+msgid "No sirven para manejar el PC"
+msgstr "Nevedia ovládať počítač"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI, Gemini a ďalšie"
+
+msgid "Atender al oír su nombre"
+msgstr "Reagovať na meno"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "Povedz „{}“ a čo potrebuješ, ničoho sa nemusíš dotýkať. Počúvanie beží v tvojom počítači: čo sa nezačína menom, sa neukladá ani neodosiela."
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "Počúva len po stlačení skratky alebo mikrofónu."
+
+msgid "Ajustes de {}"
+msgstr "Nastavenia: {}"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "Povedz „{}“ a čo potrebuješ."
+
+msgid "Todos los ajustes"
+msgstr "Všetky nastavenia"
+
+msgid "Tu suscripción"
+msgstr "Tvoje predplatné"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude, ChatGPT, Gemini a ďalšie"
+
+msgid "Revisando {}…"
+msgstr "Kontrolujem {}…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "Hotovo: premýšľa s tvojím účtom {} ({})."
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "Ak chceš používať svoj účet {}, nainštaluj {}."
+
+msgid "Instalando {}… {}"
+msgstr "Inštalujem {}… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "Prihlás sa do svojho účtu {} ({})."
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "Prihlás sa na stránke {}, ktorá sa otvorila v prehliadači, a vráť sa sem."
+
+msgid "No funcionó: {}"
+msgstr "Nepodarilo sa: {}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "{} potrebuje na inštaláciu Node.js."
+
+msgid "Instalar"
+msgstr "Nainštalovať"
+
+msgid "Iniciar sesión"
+msgstr "Prihlásiť sa"
+
+msgid "Descargar Node.js"
+msgstr "Stiahnuť Node.js"
+
+msgid "Reintentar"
+msgstr "Skúsiť znova"
+
+msgid "Ver los planes de {}"
+msgstr "Zobraziť plány {}"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "Otvor stránku {}, prihlás sa do svojho účtu a prilep sem kód, ktorý dostaneš."
+
+msgid "Abrir la página"
+msgstr "Otvoriť stránku"
+
+msgid "Copiar enlace"
+msgstr "Kopírovať odkaz"
+
+msgid "Enlace copiado"
+msgstr "Odkaz skopírovaný"
+
+msgid "Pega aquí el código"
+msgstr "Prilep sem kód"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude, Codex, Antigravity a ďalšie"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "Otvor stránku {} a prihlás sa do svojho účtu; hneď ako skopíruješ kód, prihlásim sa (alebo ho prilep sem)."
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "Ten kód neplatí: je z iného pokusu alebo už vypršal. Vyžiadaj si nový."
+
+msgid "Pedir otro código"
+msgstr "Vyžiadať nový kód"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "Plniť príkazy bez oslovenia menom"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "Hovor normálne: vykoná to, čo znie ako príkaz, a klebetenie prejde. Počúva na tvojom počítači; len keď si nie je istý, opýta sa AI."
+
+msgid "Solo las voces que conoce"
+msgstr "Iba známe hlasy"
+
+msgid "Olvidar las voces"
+msgstr "Zabudnúť hlasy"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "Už spozná váš hlas v každom jazyku: televízor mu nerozkazuje. Zvuk sa neukladá."
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "Učí sa váš hlas: {} z {}. Skôr než o niečo požiadate, povedzte jeho meno. Zvuk sa neukladá."
+
+msgid "Dibujo"
+msgstr "Kresba"
+
+msgid "Guardar"
+msgstr "Uložiť"
+
+msgid "No guardar"
+msgstr "Neukladať"
+
+msgid "¿Guardar el dibujo?"
+msgstr "Uložiť kresbu?"
+
+msgid "Guardado en {}"
+msgstr "Uložené do {}"
+
+msgid "No pude guardarlo: {}"
+msgstr "Nepodarilo sa uložiť: {}"

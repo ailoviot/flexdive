@@ -1,0 +1,586 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mt\n"
+
+msgid "ESCUCHANDO"
+msgstr "QED NISMA’"
+
+msgid "PENSANDO"
+msgstr "QED NAĦSEB"
+
+msgid "ACTUANDO"
+msgstr "QED NAĦDEM"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "QED NISTENNA L-PERMESS TIEGĦEK"
+
+msgid "HABLANDO"
+msgstr "QED NITKELLEM"
+
+msgid "EN REPOSO"
+msgstr "FIL-MISTRIEĦ"
+
+msgid "Abrir flexDive"
+msgstr "Iftaħ flexDive"
+
+msgid "Revisar el micrófono"
+msgstr "Iċċekkja l-mikrofonu"
+
+msgid "Hablar"
+msgstr "Tkellem"
+
+msgid "Detener"
+msgstr "Waqqaf"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "Waqqaf dak li qed isir (jew Esc darbtejn)"
+
+msgid "Escuchar"
+msgstr "Isma’"
+
+msgid "Dejar de escuchar"
+msgstr "Tibqax tisma’"
+
+msgid "Silenciar mi voz"
+msgstr "Itfi l-vuċi tiegħi"
+
+msgid "Activar mi voz"
+msgstr "Ixgħel il-vuċi tiegħi"
+
+msgid "Cerrar flexDive"
+msgstr "Agħlaq flexDive"
+
+msgid "Orden"
+msgstr "Talba"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "Qed nismagħk… jew ikteb hawn"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "Ikteb talba u agħfas Enter"
+
+msgid "Enviar"
+msgstr "Ibgħat"
+
+msgid "Escribir"
+msgstr "Ikteb"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "Agħfas biex tikteb jew tara aktar"
+
+msgid "Pulsa para hablar"
+msgstr "Agħfas biex titkellem"
+
+msgid "Hablar con {}"
+msgstr "Tkellem ma’ {}"
+
+msgid "o escríbeme lo que necesites"
+msgstr "jew ikteb x’għandek bżonn"
+
+msgid "Salir de flexDive"
+msgstr "Oħroġ minn flexDive"
+
+msgid "Está viendo tu pantalla"
+msgstr "Qed nara l-iskrin tiegħek"
+
+msgid "Sí"
+msgstr "Iva"
+
+msgid "No"
+msgstr "Le"
+
+msgid "Ajustes"
+msgstr "Settings"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "Settings: vuċi, isem, lingwa…"
+
+msgid "Cerrar los ajustes"
+msgstr "Agħlaq is-settings"
+
+msgid "Voz"
+msgstr "Vuċi"
+
+msgid "Asistente"
+msgstr "Assistent"
+
+msgid "General"
+msgstr "Ġenerali"
+
+msgid "Los cambios se guardan solos."
+msgstr "Il-bidliet jiġu ssejvjati awtomatikament."
+
+msgid "Listo"
+msgstr "Lest"
+
+msgid "Calidad de la voz"
+msgstr "Kwalità tal-vuċi"
+
+msgid "En este PC"
+msgstr "Fuq dan il-PC"
+
+msgid "Natural, gratis y sin internet"
+msgstr "Naturali, b’xejn u mingħajr internet"
+
+msgid "La más humana · por internet, de pago"
+msgstr "L-aktar umana · bl-internet, bil-ħlas"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "Il-vuċi ta’ dan il-PC għadha ma titkellimx biċ-Ċiniż: biex tismagħni biċ-Ċiniż b’vuċi naturali, agħżel Fish Audio."
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "Agħfas fuq vuċi biex tismagħha. Tibqa’ dik li tagħżel."
+
+msgid "Mujer"
+msgstr "Mara"
+
+msgid "Hombre"
+msgstr "Raġel"
+
+msgid "Voz {}"
+msgstr "Vuċi {}"
+
+msgid "Velocidad"
+msgstr "Veloċità"
+
+msgid "Por dónde sueno"
+msgstr "Minn fejn ninstema’"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "Mhux qed tismagħni? Agħżel minn fejn ninstema’:"
+
+msgid "Como Windows"
+msgstr "Bħal Windows"
+
+msgid "Como Windows ({})"
+msgstr "Bħal Windows ({})"
+
+msgid "Más despacio"
+msgstr "Aktar bil-mod"
+
+msgid "Normal"
+msgstr "Normali"
+
+msgid "Más rápido"
+msgstr "Aktar malajr"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "Waħħal hawn iċ-ċavetta ta’ Fish Audio"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "Iċ-ċavetta tiegħek diġà ssejvjata · waħħal oħra biex tibdilha"
+
+msgid "Pegar"
+msgstr "Waħħal"
+
+msgid "Probar"
+msgstr "Ipprova"
+
+msgid "Probando…"
+msgstr "Qed nipprova…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "Taħdem: hekk ninstema’ b’Fish Audio."
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "Din iċ-ċavetta ma taħdimx: iċċekkjaha fuq fish.audio."
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "Il-kont tiegħek ta’ Fish Audio m’għandux kreditu."
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "Ma nistax naqbad ma’ Fish Audio: iċċekkja l-internet."
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "Fish Audio ma setax jitkellem: sadanittant qed nuża l-vuċi ta’ dan il-PC."
+
+msgid "Clave guardada."
+msgstr "Iċ-ċavetta ssejvjata."
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "L-ewwel ikkopja ċ-ċavetta, imbagħad agħfas Waħħal."
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "Mingħajr ċavetta nuża l-vuċi ta’ dan il-PC."
+
+msgid "Quitar la clave"
+msgstr "Neħħi ċ-ċavetta"
+
+msgid "Conseguir una clave"
+msgstr "Ikseb ċavetta"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Vuċi ta’ Fish Audio (mhux obbligatorja): waħħal il-link ta’ vuċi"
+
+msgid "Su nombre"
+msgstr "L-isem"
+
+msgid "Escribe un nombre"
+msgstr "Ikteb isem"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "Meta jkun hemm mużika jew vidjo għaddej, ibda t-talbiet bl-isem tal-assistent."
+
+msgid "Cómo te llama"
+msgstr "Kif insejjaħlek"
+
+msgid "Tu nombre (opcional)"
+msgstr "Ismek (mhux obbligatorju)"
+
+msgid "Su forma de ser"
+msgstr "Il-karattru"
+
+msgid "Cercano"
+msgstr "Amikevoli"
+
+msgid "Formal"
+msgstr "Formali"
+
+msgid "Divertido"
+msgstr "Divertenti"
+
+msgid "Directo"
+msgstr "Dirett"
+
+msgid "O descríbela con tus palabras"
+msgstr "Jew iddeskrivih bi kliemek"
+
+msgid "Idioma"
+msgstr "Lingwa"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "Nitkellem, nisma’ u nikteb bil-lingwa li tagħżel."
+
+msgid "Rapidez al actuar"
+msgstr "Kemm naġixxi malajr"
+
+msgid "Equilibrado"
+msgstr "Bilanċjat"
+
+msgid "Más cuidadoso"
+msgstr "B’aktar attenzjoni"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "Naġixxi mill-ewwel: l-aħjar għall-ħidmiet ta’ kuljum."
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "Naħseb aktar qabel naġixxi: aktar bil-mod, għal ħidmiet diffiċli."
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "Naħseb ftit aktar qabel naġixxi."
+
+msgid "Responder en voz alta"
+msgstr "Wieġeb bil-vuċi"
+
+msgid "Ver lo que hizo"
+msgstr "Ara x’sar"
+
+msgid "Opciones avanzadas"
+msgstr "Għażliet avvanzati"
+
+msgid "¡Hola! Empecemos"
+msgstr "Merħba! Ejja nibdew"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "B’liema lingwa nkellmek?"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "Kif tixtieq issejjaħli?"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "Agħtini l-isem li trid: tgħidu biex issejjaħli."
+
+msgid "Elige mi voz"
+msgstr "Agħżel il-vuċi tiegħi"
+
+msgid "Atrás"
+msgstr "Lura"
+
+msgid "Siguiente"
+msgstr "Li jmiss"
+
+msgid "Empezar"
+msgstr "Ibda"
+
+msgid "Cerrar por ahora"
+msgstr "Agħlaq għalissa"
+
+msgid "IA"
+msgstr "AI"
+
+msgid "Quién piensa"
+msgstr "Min jaħseb"
+
+msgid "Tu suscripción de Claude"
+msgstr "L-abbonament tiegħek ta’ Claude"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "Mudelli b’xejn u l-kontijiet tiegħek"
+
+msgid "Con tu clave"
+msgstr "Biċ-ċavetta tiegħek"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "Indirizz kompatibbli ma’ OpenAI (jispiċċa b’/v1)"
+
+msgid "Pega aquí tu clave"
+msgstr "Waħħal iċ-ċavetta tiegħek hawn"
+
+msgid "Descargarlo"
+msgstr "Niżżlu"
+
+msgid "Modelo"
+msgstr "Mudell"
+
+msgid "Escribe o elige un modelo"
+msgstr "Ikteb jew agħżel mudell"
+
+msgid "Funciona: responde en {} s."
+msgstr "Jaħdem: jirrispondi fi {} s."
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "Din iċ-ċavetta ma taħdimx: iċċekkjaha fuq il-paġna tas-servizz."
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "Ma nistax naqbad ma’ dan is-servizz: iċċekkja l-internet u li s-servizz ikun miftuħ."
+
+msgid "No respondió: {}"
+msgstr "L-ebda risposta: {}"
+
+msgid "Medir"
+msgstr "Kejjel"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "Agħfas Kejjel biex tara kemm idum biex jirrispondi."
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "Ħidmiet li marru tajjeb u li diġà nirrepeti mingħajr AI: {}."
+
+msgid "Olvidarlas"
+msgstr "Insihom"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "Qed naħdem: ipprova meta nispiċċa."
+
+msgid "Automático"
+msgstr "Awtomatiku"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Jagħżel waħdu l-aħjar bilanċ bejn ħeffa, raġunament u spiża."
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Qed nuża {}: l-aħjar bilanċ bejn ħeffa, raġunament u spiża."
+
+msgid "Toca para usar el mejor: {}"
+msgstr "Agħfas biex tuża l-aħjar wieħed: {}"
+
+msgid "Recomendado"
+msgstr "Rakkomandat"
+
+msgid "En uso"
+msgstr "Qed jintuża"
+
+msgid "No sirve para manejar el PC"
+msgstr "Ma jistax jikkontrolla l-PC"
+
+msgid "Gratis"
+msgstr "B’xejn"
+
+msgid "Barato"
+msgstr "Irħis"
+
+msgid "Costo medio"
+msgstr "Prezz medju"
+
+msgid "Caro"
+msgstr "Għali"
+
+msgid "En tu suscripción"
+msgstr "Fl-abbonament tiegħek"
+
+msgid "Ve la pantalla"
+msgstr "Jara l-iskrin"
+
+msgid "No ve la pantalla"
+msgstr "Ma jarax l-iskrin"
+
+msgid "Razona"
+msgstr "Jirraġuna"
+
+msgid "En prueba"
+msgstr "Fi prova"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "Fittex fil-lista ta’ mudelli ({}) jew ikteb ieħor"
+
+msgid "Escribe un modelo"
+msgstr "Ikteb mudell"
+
+msgid "Usar «{}»"
+msgstr "Uża “{}”"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "Qed inġib il-lista tal-mudelli…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "Qed inkejjel l-aħjar mudelli biex nagħżel ({})…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "Ma stajtx inġib il-lista tal-mudelli: ikteb isem il-mudell li trid."
+
+msgid "Cambiar de modelo"
+msgstr "Ibdel il-mudell"
+
+msgid "Cambiar"
+msgstr "Ibdel"
+
+msgid "Volver"
+msgstr "Lura"
+
+msgid "Elegir modelo"
+msgstr "Agħżel mudell"
+
+msgid "Ahora el mejor es {}"
+msgstr "L-aħjar bħalissa hu {}"
+
+msgid "Para manejar el PC"
+msgstr "Jistgħu jikkontrollaw il-PC"
+
+msgid "No sirven para manejar el PC"
+msgstr "Ma jistgħux jikkontrollaw il-PC"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI, Gemini u oħrajn"
+
+msgid "Atender al oír su nombre"
+msgstr "Wieġeb meta jinstema’ l-isem"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "Għid “{}” u x’għandek bżonn, mingħajr ma tmiss xejn. Is-smigħ isir fuq il-PC tiegħek: dak li ma jibdiex bl-isem la jiġi ssejvjat u lanqas jintbagħat."
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "Nisma’ biss meta tagħfas ix-shortcut jew il-mikrofonu."
+
+msgid "Ajustes de {}"
+msgstr "Settings ta’ {}"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "Għid “{}” u x’għandek bżonn."
+
+msgid "Todos los ajustes"
+msgstr "Is-settings kollha"
+
+msgid "Tu suscripción"
+msgstr "L-abbonament tiegħek"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude, ChatGPT, Gemini u oħrajn"
+
+msgid "Revisando {}…"
+msgstr "Qed niċċekkja {}…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "Kollox lest: naħseb bil-kont tiegħek ta’ {} ({})."
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "Biex tuża l-kont tiegħek ta’ {}, installa {}."
+
+msgid "Instalando {}… {}"
+msgstr "Qed ninstalla {}… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "Idħol bil-kont tiegħek ta’ {} ({})."
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "Idħol fil-paġna ta’ {} li nfetħet fil-brawżer tiegħek u erġa’ ejja hawn."
+
+msgid "No funcionó: {}"
+msgstr "Ma ħadmitx: {}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "{} jeħtieġ Node.js biex jiġi installat."
+
+msgid "Instalar"
+msgstr "Installa"
+
+msgid "Iniciar sesión"
+msgstr "Idħol"
+
+msgid "Descargar Node.js"
+msgstr "Niżżel Node.js"
+
+msgid "Reintentar"
+msgstr "Erġa’ pprova"
+
+msgid "Ver los planes de {}"
+msgstr "Ara l-pjanijiet ta’ {}"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "Iftaħ il-paġna ta’ {}, idħol bil-kont tiegħek u waħħal hawn il-kodiċi li tingħata."
+
+msgid "Abrir la página"
+msgstr "Iftaħ il-paġna"
+
+msgid "Copiar enlace"
+msgstr "Ikkopja l-link"
+
+msgid "Enlace copiado"
+msgstr "Il-link ġie kkopjat"
+
+msgid "Pega aquí el código"
+msgstr "Waħħal il-kodiċi hawn"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude, Codex, Antigravity u oħrajn"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "Iftaħ il-paġna ta’ {} u idħol bil-kont tiegħek; malli tikkopja l-kodiċi, nidħol jien (jew waħħlu hawn)."
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "Dan il-kodiċi ma jaħdimx: ġej minn tentattiv ieħor jew skada. Itlob wieħed ġdid."
+
+msgid "Pedir otro código"
+msgstr "Itlob kodiċi ieħor"
+
+msgid "La voz de este PC aún no habla maltés: te entiendo y te contesto por escrito."
+msgstr "Il-vuċi ta’ dan il-PC għadha ma titkellimx bil-Malti: nifhmek u nwieġbek bil-miktub."
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "Obdi l-ordnijiet mingħajr ismu"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "Tkellem b'mod normali: jagħmel dak li jinstema' bħala ordni u jinjora t-tpaċpiċ. Jisma' fuq il-PC tiegħek; jistaqsi lill-AI biss meta jkollu dubju."
+
+msgid "Solo las voces que conoce"
+msgstr "Il-vuċijiet li jaf biss"
+
+msgid "Olvidar las voces"
+msgstr "Insa l-vuċijiet"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "Issa jagħraf leħnek, bi kwalunkwe lingwa: it-TV ma jagħtihx ordnijiet. Ma jinħażen l-ebda awdjo."
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "Qed jitgħallem leħnek: {} minn {}. Għid ismu qabel titlob xi ħaġa. Ma jinħażen l-ebda awdjo."
+
+msgid "Dibujo"
+msgstr "Tpinġija"
+
+msgid "Guardar"
+msgstr "Issejvja"
+
+msgid "No guardar"
+msgstr "Issejvjax"
+
+msgid "¿Guardar el dibujo?"
+msgstr "Tissejvja t-tpinġija?"
+
+msgid "Guardado en {}"
+msgstr "Issejvjata fi {}"
+
+msgid "No pude guardarlo: {}"
+msgstr "Ma stajtx nissejvjaha: {}"

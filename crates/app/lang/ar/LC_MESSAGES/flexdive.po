@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgid "ESCUCHANDO"
+msgstr "أستمع"
+
+msgid "PENSANDO"
+msgstr "أفكر"
+
+msgid "ACTUANDO"
+msgstr "أعمل"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "بانتظار إذنك"
+
+msgid "HABLANDO"
+msgstr "أتحدث"
+
+msgid "EN REPOSO"
+msgstr "في وضع الراحة"
+
+msgid "Abrir flexDive"
+msgstr "افتح flexDive"
+
+msgid "Revisar el micrófono"
+msgstr "افحص الميكروفون"
+
+msgid "Hablar"
+msgstr "تحدث"
+
+msgid "Detener"
+msgstr "إيقاف"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "أوقف ما يفعله (أو Esc مرتين)"
+
+msgid "Escuchar"
+msgstr "استمع"
+
+msgid "Dejar de escuchar"
+msgstr "توقف عن الاستماع"
+
+msgid "Silenciar mi voz"
+msgstr "اكتم صوتي"
+
+msgid "Activar mi voz"
+msgstr "شغّل صوتي"
+
+msgid "Cerrar flexDive"
+msgstr "أغلق flexDive"
+
+msgid "Orden"
+msgstr "الطلب"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "أنا أستمع… أو اكتب هنا"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "اكتب طلبًا واضغط Enter"
+
+msgid "Enviar"
+msgstr "إرسال"
+
+msgid "Escribir"
+msgstr "اكتب"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "انقر للكتابة أو لعرض المزيد"
+
+msgid "Pulsa para hablar"
+msgstr "انقر للتحدث"
+
+msgid "Hablar con {}"
+msgstr "تحدث مع {}"
+
+msgid "o escríbeme lo que necesites"
+msgstr "أو اكتب لي ما تحتاجه"
+
+msgid "Salir de flexDive"
+msgstr "اخرج من flexDive"
+
+msgid "Está viendo tu pantalla"
+msgstr "يرى شاشتك"
+
+msgid "Sí"
+msgstr "نعم"
+
+msgid "No"
+msgstr "لا"
+
+msgid "Ajustes"
+msgstr "الإعدادات"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "الإعدادات: الصوت، الاسم، اللغة…"
+
+msgid "Cerrar los ajustes"
+msgstr "أغلق الإعدادات"
+
+msgid "Voz"
+msgstr "الصوت"
+
+msgid "Asistente"
+msgstr "المساعد"
+
+msgid "General"
+msgstr "عام"
+
+msgid "Los cambios se guardan solos."
+msgstr "تُحفظ التغييرات تلقائيًا."
+
+msgid "Listo"
+msgstr "تم"
+
+msgid "Calidad de la voz"
+msgstr "جودة الصوت"
+
+msgid "En este PC"
+msgstr "على هذا الجهاز"
+
+msgid "Natural, gratis y sin internet"
+msgstr "طبيعي، مجاني ودون إنترنت"
+
+msgid "La más humana · por internet, de pago"
+msgstr "الأكثر بشرية · عبر الإنترنت، مدفوع"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "صوت هذا الجهاز لا يتحدث الصينية بعد: لتسمعني بالصينية بصوت طبيعي، اختر Fish Audio."
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "المس صوتًا لتسمعه. الصوت الذي تختاره يبقى."
+
+msgid "Mujer"
+msgstr "امرأة"
+
+msgid "Hombre"
+msgstr "رجل"
+
+msgid "Voz {}"
+msgstr "صوت {}"
+
+msgid "Velocidad"
+msgstr "السرعة"
+
+msgid "Por dónde sueno"
+msgstr "من أين يخرج صوتي"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "لا تسمعني؟ اختر من أين يخرج صوتي:"
+
+msgid "Como Windows"
+msgstr "مثل Windows"
+
+msgid "Como Windows ({})"
+msgstr "مثل Windows ({})"
+
+msgid "Más despacio"
+msgstr "أبطأ"
+
+msgid "Normal"
+msgstr "عادي"
+
+msgid "Más rápido"
+msgstr "أسرع"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "الصق هنا مفتاح Fish Audio"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "مفتاحك محفوظ · الصق مفتاحًا آخر لتغييره"
+
+msgid "Pegar"
+msgstr "لصق"
+
+msgid "Probar"
+msgstr "جرّب"
+
+msgid "Probando…"
+msgstr "أجرّب…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "يعمل: هكذا يبدو الصوت مع Fish Audio."
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "هذا المفتاح لا يعمل: تحقق منه في fish.audio."
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "حسابك في Fish Audio بلا رصيد."
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "لا اتصال بـ Fish Audio: تحقق من الإنترنت."
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "تعذّر على Fish Audio الكلام: سأستخدم صوت هذا الجهاز مؤقتًا."
+
+msgid "Clave guardada."
+msgstr "تم حفظ المفتاح."
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "انسخ مفتاحك أولًا ثم اضغط لصق."
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "دون مفتاح أتحدث بصوت هذا الجهاز."
+
+msgid "Quitar la clave"
+msgstr "أزل المفتاح"
+
+msgid "Conseguir una clave"
+msgstr "احصل على مفتاح"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "صوت Fish Audio (اختياري): الصق رابط صوت"
+
+msgid "Su nombre"
+msgstr "اسمه"
+
+msgid "Escribe un nombre"
+msgstr "اكتب اسمًا"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "أثناء تشغيل موسيقى أو فيديو، ابدأ طلباتك بذكر اسمه."
+
+msgid "Cómo te llama"
+msgstr "كيف يناديك"
+
+msgid "Tu nombre (opcional)"
+msgstr "اسمك (اختياري)"
+
+msgid "Su forma de ser"
+msgstr "شخصيته"
+
+msgid "Cercano"
+msgstr "ودود"
+
+msgid "Formal"
+msgstr "رسمي"
+
+msgid "Divertido"
+msgstr "مرح"
+
+msgid "Directo"
+msgstr "مباشر"
+
+msgid "O descríbela con tus palabras"
+msgstr "أو صفها بكلماتك"
+
+msgid "Idioma"
+msgstr "اللغة"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "أتحدث إليك وأستمع إليك وأكتب لك باللغة التي تختارها."
+
+msgid "Rapidez al actuar"
+msgstr "سرعة التنفيذ"
+
+msgid "Equilibrado"
+msgstr "متوازن"
+
+msgid "Más cuidadoso"
+msgstr "أكثر حرصًا"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "ينفّذ فورًا: الأفضل للاستخدام اليومي."
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "يفكر أكثر قبل التنفيذ: أبطأ، للمهام الصعبة."
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "يفكر أكثر قليلًا قبل التنفيذ."
+
+msgid "Responder en voz alta"
+msgstr "الرد بصوت عالٍ"
+
+msgid "Ver lo que hizo"
+msgstr "اعرض ما فعله"
+
+msgid "Opciones avanzadas"
+msgstr "خيارات متقدمة"
+
+msgid "¡Hola! Empecemos"
+msgstr "مرحبًا! لنبدأ"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "بأي لغة أتحدث معك؟"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "بماذا تريد أن تناديني؟"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "سمِّني بالاسم الذي تريده: ستقوله لتناديني."
+
+msgid "Elige mi voz"
+msgstr "اختر صوتي"
+
+msgid "Atrás"
+msgstr "رجوع"
+
+msgid "Siguiente"
+msgstr "التالي"
+
+msgid "Empezar"
+msgstr "ابدأ"
+
+msgid "Cerrar por ahora"
+msgstr "أغلق مؤقتًا"
+
+msgid "IA"
+msgstr "الذكاء الاصطناعي"
+
+msgid "Quién piensa"
+msgstr "من يفكّر"
+
+msgid "Tu suscripción de Claude"
+msgstr "اشتراكك في Claude"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "نماذج مجانية وحساباتك"
+
+msgid "Con tu clave"
+msgstr "بمفتاحك"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "عنوان متوافق مع OpenAI (ينتهي بـ /v1)"
+
+msgid "Pega aquí tu clave"
+msgstr "الصق مفتاحك هنا"
+
+msgid "Descargarlo"
+msgstr "تنزيله"
+
+msgid "Modelo"
+msgstr "النموذج"
+
+msgid "Escribe o elige un modelo"
+msgstr "اكتب نموذجًا أو اختره"
+
+msgid "Funciona: responde en {} s."
+msgstr "يعمل: يرد خلال {} ث."
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "هذا المفتاح لا يعمل: راجعه في صفحة الخدمة."
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "لا اتصال بهذه الخدمة: تحقّق من الإنترنت أو من أنها تعمل."
+
+msgid "No respondió: {}"
+msgstr "لم يرد: {}"
+
+msgid "Medir"
+msgstr "قِس"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "اضغط «قِس» لمعرفة مدة الرد."
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "أكرّر بالفعل دون ذكاء اصطناعي {} مهام نجحت."
+
+msgid "Olvidarlas"
+msgstr "انسَها"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "إنه يعمل الآن: جرّبه عندما ينتهي."
+
+msgid "Automático"
+msgstr "تلقائي"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "يختار وحده أفضل توازن بين السرعة والتفكير والتكلفة."
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "يستخدم {}: أفضل توازن بين السرعة والتفكير والتكلفة."
+
+msgid "Toca para usar el mejor: {}"
+msgstr "المس لاستخدام الأفضل: {}"
+
+msgid "Recomendado"
+msgstr "مُوصى به"
+
+msgid "En uso"
+msgstr "قيد الاستخدام"
+
+msgid "No sirve para manejar el PC"
+msgstr "لا يصلح للتحكم في الحاسوب"
+
+msgid "Gratis"
+msgstr "مجاني"
+
+msgid "Barato"
+msgstr "رخيص"
+
+msgid "Costo medio"
+msgstr "تكلفة متوسطة"
+
+msgid "Caro"
+msgstr "مكلف"
+
+msgid "En tu suscripción"
+msgstr "ضمن اشتراكك"
+
+msgid "Ve la pantalla"
+msgstr "يرى الشاشة"
+
+msgid "No ve la pantalla"
+msgstr "لا يرى الشاشة"
+
+msgid "Razona"
+msgstr "يفكّر"
+
+msgid "En prueba"
+msgstr "تجريبي"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "ابحث بين {} نموذجًا أو اكتب غيره"
+
+msgid "Escribe un modelo"
+msgstr "اكتب نموذجًا"
+
+msgid "Usar «{}»"
+msgstr "استخدم «{}»"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "جارٍ جلب قائمة النماذج…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "أقيس الأفضل للاختيار ({})…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "تعذّر جلب قائمة النماذج: اكتب اسم النموذج الذي تريده."
+
+msgid "Cambiar de modelo"
+msgstr "تغيير النموذج"
+
+msgid "Cambiar"
+msgstr "تغيير"
+
+msgid "Volver"
+msgstr "رجوع"
+
+msgid "Elegir modelo"
+msgstr "اختر نموذجًا"
+
+msgid "Ahora el mejor es {}"
+msgstr "الأفضل الآن هو {}"
+
+msgid "Para manejar el PC"
+msgstr "للتحكم في الحاسوب"
+
+msgid "No sirven para manejar el PC"
+msgstr "لا تصلح للتحكم في الحاسوب"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI وGemini وغيرها"
+
+msgid "Atender al oír su nombre"
+msgstr "الاستجابة عند سماع اسمه"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "قل «{}» وما تحتاجه دون لمس أي شيء. الاستماع يتم على حاسوبك: ما لا يبدأ باسمه لا يُحفظ ولا يُرسل."
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "لا يستمع إلا عند الضغط على الاختصار أو الميكروفون."
+
+msgid "Ajustes de {}"
+msgstr "إعدادات {}"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "قل «{}» وما تحتاجه."
+
+msgid "Todos los ajustes"
+msgstr "كل الإعدادات"
+
+msgid "Tu suscripción"
+msgstr "اشتراكك"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude وChatGPT وGemini وغيرها"
+
+msgid "Revisando {}…"
+msgstr "جارٍ فحص {}…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "جاهز: يفكّر بحسابك في {} ({})."
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "لاستخدام حسابك في {}، ثبّت {}."
+
+msgid "Instalando {}… {}"
+msgstr "جارٍ تثبيت {}… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "سجّل الدخول بحسابك في {} ({})."
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "سجّل الدخول في صفحة {} التي فُتحت في متصفحك ثم عُد إلى هنا."
+
+msgid "No funcionó: {}"
+msgstr "لم ينجح: {}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "يحتاج {} إلى Node.js لتثبيته."
+
+msgid "Instalar"
+msgstr "تثبيت"
+
+msgid "Iniciar sesión"
+msgstr "تسجيل الدخول"
+
+msgid "Descargar Node.js"
+msgstr "تنزيل Node.js"
+
+msgid "Reintentar"
+msgstr "إعادة المحاولة"
+
+msgid "Ver los planes de {}"
+msgstr "عرض خطط {}"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "افتح صفحة {}، وسجّل الدخول بحسابك، ثم الصق هنا الرمز الذي تعطيك إياه."
+
+msgid "Abrir la página"
+msgstr "فتح الصفحة"
+
+msgid "Copiar enlace"
+msgstr "نسخ الرابط"
+
+msgid "Enlace copiado"
+msgstr "تم نسخ الرابط"
+
+msgid "Pega aquí el código"
+msgstr "الصق الرمز هنا"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude وCodex وAntigravity وغيرها"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "افتح صفحة {} وسجّل الدخول بحسابك؛ بمجرد نسخ الرمز أدخل فورًا (أو الصقه هنا)."
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "هذا الرمز لا يعمل: إنه من محاولة أخرى أو انتهت صلاحيته. اطلب رمزًا جديدًا."
+
+msgid "Pedir otro código"
+msgstr "طلب رمز جديد"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "تنفيذ الأوامر دون ذكر اسمه"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "تحدث بشكل طبيعي: ينفذ ما يبدو أمرًا ويتجاهل الدردشة. يستمع على جهازك، ولا يسأل الذكاء الاصطناعي إلا عند الشك."
+
+msgid "Solo las voces que conoce"
+msgstr "الأصوات المعروفة فقط"
+
+msgid "Olvidar las voces"
+msgstr "نسيان الأصوات"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "أصبح يتعرّف على صوتك بأي لغة: التلفاز لا يعطيه أوامر. لا يُحفظ أي صوت."
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "يتعلّم صوتك: {} من {}. قل اسمه قبل أن تطلب شيئًا. لا يُحفظ أي صوت."
+
+msgid "Dibujo"
+msgstr "رسم"
+
+msgid "Guardar"
+msgstr "حفظ"
+
+msgid "No guardar"
+msgstr "عدم الحفظ"
+
+msgid "¿Guardar el dibujo?"
+msgstr "هل تريد حفظ الرسم؟"
+
+msgid "Guardado en {}"
+msgstr "حُفظ في {}"
+
+msgid "No pude guardarlo: {}"
+msgstr "تعذّر الحفظ: {}"

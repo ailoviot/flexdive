@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hi\n"
+
+msgid "ESCUCHANDO"
+msgstr "सुन रहा है"
+
+msgid "PENSANDO"
+msgstr "सोच रहा है"
+
+msgid "ACTUANDO"
+msgstr "काम कर रहा है"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "आपकी अनुमति का इंतज़ार"
+
+msgid "HABLANDO"
+msgstr "बोल रहा है"
+
+msgid "EN REPOSO"
+msgstr "आराम में"
+
+msgid "Abrir flexDive"
+msgstr "flexDive खोलें"
+
+msgid "Revisar el micrófono"
+msgstr "माइक्रोफ़ोन जाँचें"
+
+msgid "Hablar"
+msgstr "बोलें"
+
+msgid "Detener"
+msgstr "रोकें"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "चल रहा काम रोकें (या Esc दो बार)"
+
+msgid "Escuchar"
+msgstr "सुनना शुरू करें"
+
+msgid "Dejar de escuchar"
+msgstr "सुनना बंद करें"
+
+msgid "Silenciar mi voz"
+msgstr "आवाज़ बंद करें"
+
+msgid "Activar mi voz"
+msgstr "आवाज़ चालू करें"
+
+msgid "Cerrar flexDive"
+msgstr "flexDive बंद करें"
+
+msgid "Orden"
+msgstr "अनुरोध"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "बोलें… या यहाँ लिखें"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "अनुरोध लिखें और Enter दबाएँ"
+
+msgid "Enviar"
+msgstr "भेजें"
+
+msgid "Escribir"
+msgstr "लिखें"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "लिखने या और देखने के लिए क्लिक करें"
+
+msgid "Pulsa para hablar"
+msgstr "बोलने के लिए क्लिक करें"
+
+msgid "Hablar con {}"
+msgstr "{} से बात करें"
+
+msgid "o escríbeme lo que necesites"
+msgstr "या जो चाहिए, लिख दें"
+
+msgid "Salir de flexDive"
+msgstr "flexDive से बाहर निकलें"
+
+msgid "Está viendo tu pantalla"
+msgstr "आपकी स्क्रीन देखी जा रही है"
+
+msgid "Sí"
+msgstr "हाँ"
+
+msgid "No"
+msgstr "नहीं"
+
+msgid "Ajustes"
+msgstr "सेटिंग"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "सेटिंग: आवाज़, नाम, भाषा…"
+
+msgid "Cerrar los ajustes"
+msgstr "सेटिंग बंद करें"
+
+msgid "Voz"
+msgstr "आवाज़"
+
+msgid "Asistente"
+msgstr "सहायक"
+
+msgid "General"
+msgstr "सामान्य"
+
+msgid "Los cambios se guardan solos."
+msgstr "बदलाव अपने-आप सेव हो जाते हैं।"
+
+msgid "Listo"
+msgstr "हो गया"
+
+msgid "Calidad de la voz"
+msgstr "आवाज़ की क्वालिटी"
+
+msgid "En este PC"
+msgstr "इस PC पर"
+
+msgid "Natural, gratis y sin internet"
+msgstr "नेचुरल, मुफ़्त और बिना इंटरनेट के"
+
+msgid "La más humana · por internet, de pago"
+msgstr "सबसे इंसान जैसी · ऑनलाइन, पेड"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "इस PC की आवाज़ अभी चीनी नहीं बोलती: मुझे चीनी में नेचुरल आवाज़ में सुनने के लिए Fish Audio चुनें।"
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "सुनने के लिए किसी आवाज़ पर क्लिक करें। जो चुनेंगे, वही सेट रहेगी।"
+
+msgid "Mujer"
+msgstr "महिला"
+
+msgid "Hombre"
+msgstr "पुरुष"
+
+msgid "Voz {}"
+msgstr "आवाज़ {}"
+
+msgid "Velocidad"
+msgstr "बोलने की रफ़्तार"
+
+msgid "Por dónde sueno"
+msgstr "मेरी आवाज़ कहाँ से आए"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "मेरी आवाज़ नहीं आ रही? चुनें कि आवाज़ कहाँ से आए:"
+
+msgid "Como Windows"
+msgstr "Windows जैसा"
+
+msgid "Como Windows ({})"
+msgstr "Windows जैसा ({})"
+
+msgid "Más despacio"
+msgstr "धीमी"
+
+msgid "Normal"
+msgstr "सामान्य"
+
+msgid "Más rápido"
+msgstr "तेज़"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "अपनी Fish Audio कुंजी यहाँ पेस्ट करें"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "आपकी कुंजी सेव है · बदलने के लिए दूसरी पेस्ट करें"
+
+msgid "Pegar"
+msgstr "पेस्ट"
+
+msgid "Probar"
+msgstr "जाँचें"
+
+msgid "Probando…"
+msgstr "जाँच हो रही है…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "कुंजी काम कर रही है: Fish Audio के साथ आवाज़ ऐसी लगती है।"
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "यह कुंजी काम नहीं कर रही: इसे fish.audio पर जाँचें।"
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "आपके Fish Audio खाते में बैलेंस नहीं है।"
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "Fish Audio से कनेक्शन नहीं हो पा रहा: इंटरनेट जाँचें।"
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "Fish Audio बोल नहीं पाया: तब तक इस PC की आवाज़ इस्तेमाल होगी।"
+
+msgid "Clave guardada."
+msgstr "कुंजी सेव हो गई।"
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "पहले अपनी कुंजी कॉपी करें, फिर पेस्ट दबाएँ।"
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "कुंजी के बिना इस PC की आवाज़ इस्तेमाल होती है।"
+
+msgid "Quitar la clave"
+msgstr "कुंजी हटाएँ"
+
+msgid "Conseguir una clave"
+msgstr "कुंजी पाएँ"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Fish Audio की आवाज़ (वैकल्पिक): किसी आवाज़ का लिंक पेस्ट करें"
+
+msgid "Su nombre"
+msgstr "इसका नाम"
+
+msgid "Escribe un nombre"
+msgstr "कोई नाम लिखें"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "संगीत या वीडियो चल रहा हो, तो अनुरोध से पहले इसका नाम बोलें।"
+
+msgid "Cómo te llama"
+msgstr "यह आपको क्या कहकर बुलाए"
+
+msgid "Tu nombre (opcional)"
+msgstr "आपका नाम (वैकल्पिक)"
+
+msgid "Su forma de ser"
+msgstr "इसका स्वभाव"
+
+msgid "Cercano"
+msgstr "दोस्ताना"
+
+msgid "Formal"
+msgstr "औपचारिक"
+
+msgid "Divertido"
+msgstr "मज़ेदार"
+
+msgid "Directo"
+msgstr "सीधी बात"
+
+msgid "O descríbela con tus palabras"
+msgstr "या अपने शब्दों में बताएँ"
+
+msgid "Idioma"
+msgstr "भाषा"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "आप जो भाषा चुनें, बोलना, सुनना और लिखना सब उसी में होगा।"
+
+msgid "Rapidez al actuar"
+msgstr "काम की रफ़्तार"
+
+msgid "Equilibrado"
+msgstr "संतुलित"
+
+msgid "Más cuidadoso"
+msgstr "ज़्यादा सावधान"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "तुरंत काम शुरू: रोज़मर्रा के कामों के लिए सबसे अच्छा।"
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "काम से पहले ज़्यादा सोच-विचार: धीमा, पर मुश्किल कामों के लिए बेहतर।"
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "काम से पहले थोड़ा और सोच-विचार।"
+
+msgid "Responder en voz alta"
+msgstr "बोलकर जवाब दें"
+
+msgid "Ver lo que hizo"
+msgstr "देखें इसने क्या किया"
+
+msgid "Opciones avanzadas"
+msgstr "उन्नत विकल्प"
+
+msgid "¡Hola! Empecemos"
+msgstr "नमस्ते! चलिए शुरू करें"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "मैं आपसे किस भाषा में बात करूँ?"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "आप मुझे किस नाम से बुलाना चाहेंगे?"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "मुझे कोई भी नाम दें: मुझे बुलाने के लिए आप यही बोलेंगे।"
+
+msgid "Elige mi voz"
+msgstr "मेरी आवाज़ चुनें"
+
+msgid "Atrás"
+msgstr "पीछे"
+
+msgid "Siguiente"
+msgstr "आगे"
+
+msgid "Empezar"
+msgstr "शुरू करें"
+
+msgid "Cerrar por ahora"
+msgstr "अभी के लिए बंद करें"
+
+msgid "IA"
+msgstr "एआई"
+
+msgid "Quién piensa"
+msgstr "कौन सोचता है"
+
+msgid "Tu suscripción de Claude"
+msgstr "आपकी Claude सदस्यता"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "मुफ़्त मॉडल और आपके खाते"
+
+msgid "Con tu clave"
+msgstr "अपनी कुंजी से"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "OpenAI-संगत पता (/v1 पर ख़त्म होता है)"
+
+msgid "Pega aquí tu clave"
+msgstr "अपनी कुंजी यहाँ पेस्ट करें"
+
+msgid "Descargarlo"
+msgstr "डाउनलोड करें"
+
+msgid "Modelo"
+msgstr "मॉडल"
+
+msgid "Escribe o elige un modelo"
+msgstr "मॉडल लिखें या चुनें"
+
+msgid "Funciona: responde en {} s."
+msgstr "काम करता है: {} सेकंड में जवाब देता है।"
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "यह कुंजी काम नहीं करती: सेवा के पेज पर जाँचें।"
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "उस सेवा से कनेक्शन नहीं: इंटरनेट जाँचें या देखें कि वह चल रही है।"
+
+msgid "No respondió: {}"
+msgstr "जवाब नहीं आया: {}"
+
+msgid "Medir"
+msgstr "मापें"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "जवाब में कितना समय लगता है, यह जानने के लिए «मापें» दबाएँ।"
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "सफल रहे {} काम मैं अब बिना एआई के दोहराता हूँ।"
+
+msgid "Olvidarlas"
+msgstr "भूल जाएँ"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "अभी काम चल रहा है: पूरा होने पर जाँचें।"
+
+msgid "Automático"
+msgstr "स्वचालित"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "गति, सोच और लागत का सबसे अच्छा संतुलन ख़ुद चुनता है।"
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "{} इस्तेमाल हो रहा है: गति, सोच और लागत का सबसे अच्छा संतुलन।"
+
+msgid "Toca para usar el mejor: {}"
+msgstr "सबसे अच्छा इस्तेमाल करने के लिए छुएँ: {}"
+
+msgid "Recomendado"
+msgstr "सुझाया गया"
+
+msgid "En uso"
+msgstr "इस्तेमाल में"
+
+msgid "No sirve para manejar el PC"
+msgstr "PC चलाने के काम का नहीं"
+
+msgid "Gratis"
+msgstr "मुफ़्त"
+
+msgid "Barato"
+msgstr "सस्ता"
+
+msgid "Costo medio"
+msgstr "मध्यम लागत"
+
+msgid "Caro"
+msgstr "महँगा"
+
+msgid "En tu suscripción"
+msgstr "आपकी सदस्यता में"
+
+msgid "Ve la pantalla"
+msgstr "स्क्रीन देखता है"
+
+msgid "No ve la pantalla"
+msgstr "स्क्रीन नहीं देखता"
+
+msgid "Razona"
+msgstr "तर्क करता है"
+
+msgid "En prueba"
+msgstr "परीक्षण में"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "{} मॉडलों में खोजें या कोई और लिखें"
+
+msgid "Escribe un modelo"
+msgstr "मॉडल लिखें"
+
+msgid "Usar «{}»"
+msgstr "“{}” इस्तेमाल करें"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "मॉडलों की सूची ला रहा हूँ…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "चुनने के लिए सबसे अच्छों को माप रहा हूँ ({})…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "मॉडलों की सूची नहीं ला सका: जो चाहिए उसका नाम लिखें।"
+
+msgid "Cambiar de modelo"
+msgstr "मॉडल बदलें"
+
+msgid "Cambiar"
+msgstr "बदलें"
+
+msgid "Volver"
+msgstr "वापस"
+
+msgid "Elegir modelo"
+msgstr "मॉडल चुनें"
+
+msgid "Ahora el mejor es {}"
+msgstr "अभी सबसे अच्छा है {}"
+
+msgid "Para manejar el PC"
+msgstr "PC चलाने के लिए"
+
+msgid "No sirven para manejar el PC"
+msgstr "PC चलाने के काम के नहीं"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI, Gemini और भी"
+
+msgid "Atender al oír su nombre"
+msgstr "अपना नाम सुनते ही जवाब दे"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "“{}” कहें और बताएँ कि क्या चाहिए, कुछ छुए बिना। सुनना आपके PC पर ही होता है: जो उसके नाम से शुरू नहीं होता, वह न सहेजा जाता है न भेजा जाता है।"
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "यह सिर्फ़ शॉर्टकट या माइक्रोफ़ोन दबाने पर सुनता है।"
+
+msgid "Ajustes de {}"
+msgstr "{} की सेटिंग्स"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "“{}” कहें और बताएँ कि क्या चाहिए।"
+
+msgid "Todos los ajustes"
+msgstr "सभी सेटिंग्स"
+
+msgid "Tu suscripción"
+msgstr "आपकी सदस्यता"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude, ChatGPT, Gemini और भी"
+
+msgid "Revisando {}…"
+msgstr "{} की जाँच हो रही है…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "तैयार: यह आपके {} खाते से सोचता है ({})।"
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "अपना {} खाता इस्तेमाल करने के लिए {} इंस्टॉल करें।"
+
+msgid "Instalando {}… {}"
+msgstr "{} इंस्टॉल हो रहा है… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "अपने {} खाते से साइन इन करें ({})।"
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "ब्राउज़र में खुले {} पेज पर साइन इन करें और यहाँ लौट आएँ।"
+
+msgid "No funcionó: {}"
+msgstr "काम नहीं किया: {}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "{} को इंस्टॉल होने के लिए Node.js चाहिए।"
+
+msgid "Instalar"
+msgstr "इंस्टॉल करें"
+
+msgid "Iniciar sesión"
+msgstr "साइन इन करें"
+
+msgid "Descargar Node.js"
+msgstr "Node.js डाउनलोड करें"
+
+msgid "Reintentar"
+msgstr "फिर कोशिश करें"
+
+msgid "Ver los planes de {}"
+msgstr "{} के प्लान देखें"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "{} का पेज खोलें, अपने खाते से साइन इन करें और जो कोड मिले उसे यहाँ चिपकाएँ।"
+
+msgid "Abrir la página"
+msgstr "पेज खोलें"
+
+msgid "Copiar enlace"
+msgstr "लिंक कॉपी करें"
+
+msgid "Enlace copiado"
+msgstr "लिंक कॉपी हो गया"
+
+msgid "Pega aquí el código"
+msgstr "कोड यहाँ चिपकाएँ"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude, Codex, Antigravity और भी"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "{} का पेज खोलें और अपने खाते से साइन इन करें; कोड कॉपी करते ही साइन इन हो जाएगा (या उसे यहाँ चिपकाएँ)।"
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "यह कोड काम नहीं करता: यह किसी और कोशिश का है या इसकी समय-सीमा खत्म हो गई। नया कोड लें।"
+
+msgid "Pedir otro código"
+msgstr "नया कोड लें"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "नाम लिए बिना आदेश मानना"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "सामान्य रूप से बोलें: जो आदेश जैसा लगे वह करता है और बातचीत को छोड़ देता है। यह आपके PC पर सुनता है; केवल शक होने पर AI से पूछता है।"
+
+msgid "Solo las voces que conoce"
+msgstr "सिर्फ़ पहचानी हुई आवाज़ें"
+
+msgid "Olvidar las voces"
+msgstr "आवाज़ें भूल जाएँ"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "अब यह आपकी आवाज़ हर भाषा में पहचानता है: टीवी इसे आदेश नहीं दे सकता। कोई ऑडियो सहेजा नहीं जाता।"
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "आपकी आवाज़ सीख रहा है: {} / {}। कुछ कहने से पहले इसका नाम लें। कोई ऑडियो सहेजा नहीं जाता।"
+
+msgid "Dibujo"
+msgstr "चित्र"
+
+msgid "Guardar"
+msgstr "सहेजें"
+
+msgid "No guardar"
+msgstr "सहेजें नहीं"
+
+msgid "¿Guardar el dibujo?"
+msgstr "चित्र सहेजें?"
+
+msgid "Guardado en {}"
+msgstr "{} में सहेजा गया"
+
+msgid "No pude guardarlo: {}"
+msgstr "सहेजा नहीं जा सका: {}"

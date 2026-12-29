@@ -1,0 +1,1168 @@
+// El panel de ajustes, en su propia ventana (ventana_ajustes.slint): se abre desde «Todos los ajustes» de la
+// tarjeta rápida, diciendo «abre los ajustes» o desde la pastilla.
+// Todo se elige con un toque y se guarda solo; nada de archivos ni atajos.
+//   Voz       · calidad (este PC o Fish Audio), la voz (se oye al tocarla) y la velocidad
+//   Asistente · su nombre, cómo te llama y su forma de ser
+//   IA        · quién piensa (Claude, OpenCode o un servicio con tu clave), el modelo y cuánto tarda
+//   Idioma    · los treinta idiomas, cada uno en su lengua
+//   General   · rapidez al actuar, respuestas en voz alta, registro y salir
+// Rust llena y escucha el global `Preferencias`.
+
+import { Tema, Icono, Trazos } from "tema.slint";
+import { Visor } from "visor.slint";
+import { Preferencias, ModeloIA } from "preferencias.slint";
+import {
+    Etiqueta, Rotulo, Pista, Pastilla, BotonTexto, Enlace, CampoTexto, Interruptor, Tarjeta, RejillaDeIdiomas,
+    SelectorDeSalida, Segmentos, Grupo, Fila, ListaDeVoces,
+} from "piezas.slint";
+
+// Una sección del menú de la izquierda.
+component Seccion inherits Rectangle {
+    in property <string> texto;
+    in property <string> trazo;
+    in property <bool> elegida;
+    callback pulsada();
+    height: 40px;
+    border-radius: 7px;
+    background: root.elegida || ta.has-hover ? Tema.superficie-hover : transparent;
+    accessible-role: tab;
+    accessible-label: root.texto;
+    accessible-action-default => { root.pulsada(); }
+    animate background { duration: 120ms; }
+    HorizontalLayout {
+        padding-left: 13px;
+        padding-right: 8px;
+        spacing: 10px;
+        Icono {
+            y: (parent.height - self.height) / 2;
+            width: 17px;
+            height: 17px;
+            trazo: root.trazo;
+            color: root.elegida ? Tema.texto : Tema.apagado;
+        }
+        Text {
+            text: root.texto;
+            color: root.elegida ? Tema.texto : Tema.texto2;
+            font-size: 13.5px;
+            font-weight: root.elegida ? 700 : 500;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+    }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.pulsada(); }
+    }
+}
+
+component PestanaVoz inherits VerticalLayout {
+    in property <int> idioma;
+    spacing: 10px;
+    alignment: start;
+    Rotulo { text: @tr("Calidad de la voz"); }
+    HorizontalLayout {
+        spacing: 10px;
+        Tarjeta {
+            titulo: @tr("En este PC");
+            detalle: @tr("Natural, gratis y sin internet");
+            trazo: Trazos.equipo;
+            elegida: Preferencias.motor == 0;
+            pulsada => { Preferencias.elegir-motor(0); }
+        }
+        Tarjeta {
+            titulo: "Fish Audio";
+            detalle: @tr("La más humana · por internet, de pago");
+            trazo: Trazos.onda;
+            elegida: Preferencias.motor == 1;
+            pulsada => { Preferencias.elegir-motor(1); }
+        }
+    }
+    // El chino aún no lo habla la voz de este PC.
+    if Preferencias.motor == 0 && (root.idioma == 9 || root.idioma == 29): Pista {
+        text: root.idioma == 29 ? @tr("La voz de este PC aún no habla maltés: te entiendo y te contesto por escrito.")
+            : @tr("La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio.");
+        color: Tema.ambar;
+    }
+    if Preferencias.motor == 0: VerticalLayout {
+        spacing: 6px;
+        ListaDeVoces { }
+        Pista { text: @tr("Toca una voz para oírla. La que elijas queda puesta."); }
+    }
+    if Preferencias.motor == 1: VerticalLayout {
+        spacing: 8px;
+        HorizontalLayout {
+            spacing: 8px;
+            CampoTexto {
+                horizontal-stretch: 1;
+                secreto: true;
+                texto <=> Preferencias.clave;
+                marcador: Preferencias.tiene-clave ? @tr("Tu clave ya está guardada · pega otra para cambiarla") : @tr("Pega aquí tu clave de Fish Audio");
+                aceptado(t) => { Preferencias.guardar-clave(t); }
+            }
+            BotonTexto {
+                texto: @tr("Pegar");
+                pulsado => { Preferencias.pegar-clave(); }
+            }
+            BotonTexto {
+                texto: @tr("Probar");
+                principal: true;
+                trazo: Trazos.reproducir;
+                pulsado => { Preferencias.probar(); }
+            }
+        }
+        Text {
+            font-size: 12px;
+            wrap: word-wrap;
+            text: Preferencias.estado-clave == 1 ? @tr("Probando…")
+                : Preferencias.estado-clave == 2 ? @tr("Funciona: así suena con Fish Audio.")
+                : Preferencias.estado-clave == 3 ? @tr("Esa clave no funciona: revísala en fish.audio.")
+                : Preferencias.estado-clave == 4 ? @tr("Tu cuenta de Fish Audio no tiene saldo.")
+                : Preferencias.estado-clave == 5 ? @tr("Sin conexión con Fish Audio: revisa internet.")
+                : Preferencias.estado-clave == 6 ? @tr("Fish Audio no pudo hablar: mientras, uso la voz de este PC.")
+                : Preferencias.estado-clave == 7 ? @tr("Clave guardada.")
+                : Preferencias.estado-clave == 8 ? @tr("Copia primero tu clave y luego pulsa Pegar.")
+                : Preferencias.tiene-clave ? @tr("Clave guardada.")
+                : @tr("Sin clave hablo con la voz de este PC.");
+            color: Preferencias.estado-clave == 2 || Preferencias.estado-clave == 7 || (Preferencias.estado-clave == 0 && Preferencias.tiene-clave) ? Tema.acento
+                : Preferencias.estado-clave == 1 ? Tema.texto2 : Tema.ambar;
+        }
+        HorizontalLayout {
+            spacing: 16px;
+            height: 18px;
+            alignment: start;
+            Enlace {
+                texto: @tr("Conseguir una clave");
+                pulsado => { Preferencias.pagina-fish(); }
+            }
+            if Preferencias.tiene-clave: Enlace {
+                texto: @tr("Quitar la clave");
+                pulsado => { Preferencias.quitar-clave(); }
+            }
+        }
+        CampoTexto {
+            texto <=> Preferencias.fish-voz;
+            marcador: @tr("Voz de Fish Audio (opcional): pega el enlace de una voz");
+            editado(t) => { Preferencias.cambiar-texto(3, t); }
+        }
+    }
+    Grupo {
+        Fila {
+            trazo: Trazos.onda;
+            titulo: @tr("Velocidad");
+            separador: false;
+            Segmentos {
+                ancho-opcion: 100px;
+                opciones: [@tr("Más despacio"), @tr("Normal"), @tr("Más rápido")];
+                elegida: Preferencias.velocidad;
+                elegir(i) => { Preferencias.elegir-velocidad(i); }
+            }
+        }
+    }
+    Rotulo { text: @tr("Por dónde sueno"); }
+    SelectorDeSalida { alignment: start; }
+}
+
+component PestanaAsistente inherits VerticalLayout {
+    spacing: 8px;
+    alignment: start;
+    Rotulo { text: @tr("Su nombre"); }
+    CampoTexto {
+        texto <=> Preferencias.nombre;
+        marcador: @tr("Escribe un nombre");
+        editado(t) => { Preferencias.cambiar-texto(0, t); }
+    }
+    Pista { text: @tr("Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."); }
+    Rectangle { height: 4px; }
+    Rotulo { text: @tr("Cómo te llama"); }
+    CampoTexto {
+        texto <=> Preferencias.persona;
+        marcador: @tr("Tu nombre (opcional)");
+        editado(t) => { Preferencias.cambiar-texto(1, t); }
+    }
+    Rectangle { height: 4px; }
+    Rotulo { text: @tr("Su forma de ser"); }
+    Segmentos {
+        ancho-opcion: 96px;
+        opciones: [@tr("Cercano"), @tr("Formal"), @tr("Divertido"), @tr("Directo")];
+        elegida: Preferencias.forma;
+        elegir(i) => { Preferencias.elegir-forma(i); }
+    }
+    CampoTexto {
+        varias-lineas: true;
+        texto <=> Preferencias.personalidad;
+        marcador: @tr("O descríbela con tus palabras");
+        editado(t) => { Preferencias.cambiar-texto(2, t); }
+    }
+}
+
+// Los datos de un modelo en una línea: «Gratis · Ve la pantalla · Razona».
+global TextosModelo {
+    public pure function unir(a: string, b: string) -> string {
+        return a == "" ? b : b == "" ? a : a + " · " + b;
+    }
+    public pure function costo(m: ModeloIA) -> string {
+        return m.costo == 1 ? @tr("Gratis") : m.costo == 2 ? @tr("Barato") : m.costo == 3 ? @tr("Costo medio")
+            : m.costo == 4 ? @tr("Caro") : m.costo == 5 ? @tr("En tu suscripción") : "";
+    }
+    public pure function vista(m: ModeloIA) -> string {
+        return m.imagenes == 1 ? @tr("Ve la pantalla") : m.imagenes == 2 ? @tr("No ve la pantalla") : "";
+    }
+    public pure function datos(m: ModeloIA) -> string {
+        return TextosModelo.unir(TextosModelo.unir(TextosModelo.unir(TextosModelo.costo(m), TextosModelo.vista(m)),
+            m.razona ? @tr("Razona") : ""), m.beta ? @tr("En prueba") : "");
+    }
+}
+
+// El modelo en uso, en la pestaña: un toque abre el selector.
+component TarjetaModelo inherits Rectangle {
+    callback pulsada();
+    height: 62px;
+    border-radius: 9px;
+    background: ta.has-hover ? Tema.superficie-hover : Tema.superficie;
+    border-width: 1px;
+    border-color: ta.has-hover ? Tema.linea-fuerte : Tema.linea;
+    accessible-role: button;
+    accessible-label: @tr("Cambiar de modelo");
+    accessible-action-default => { root.pulsada(); }
+    animate background, border-color { duration: 120ms; }
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        spacing: 12px;
+        Rectangle {
+            width: 36px;
+            height: 36px;
+            y: (parent.height - self.height) / 2;
+            border-radius: 7px;
+            background: Tema.superficie-hover;
+            Icono {
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                width: 17px;
+                height: 17px;
+                trazo: Preferencias.automatico-ia ? Trazos.dial : Trazos.chip;
+                color: Tema.texto2;
+            }
+        }
+        VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: center;
+            spacing: 3px;
+            Text {
+                text: Preferencias.automatico-ia ? @tr("Automático") : Preferencias.modelo-en-uso-ia.nombre;
+                color: Tema.texto;
+                font-size: 13.5px;
+                font-weight: 700;
+                overflow: elide;
+            }
+            Text {
+                text: Preferencias.automatico-ia
+                    ? TextosModelo.unir(Preferencias.modelo-en-uso-ia.nombre, TextosModelo.costo(Preferencias.modelo-en-uso-ia))
+                    : TextosModelo.datos(Preferencias.modelo-en-uso-ia);
+                color: Tema.apagado;
+                font-size: 11.5px;
+                overflow: elide;
+            }
+        }
+        if Preferencias.modelo-en-uso-ia.tiempo != "": Text {
+            text: Preferencias.modelo-en-uso-ia.tiempo;
+            color: Tema.texto2;
+            font-size: 12px;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+        Text {
+            text: @tr("Cambiar");
+            color: Tema.texto;
+            font-size: 12.5px;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+        Icono {
+            y: (parent.height - self.height) / 2;
+            width: 14px;
+            height: 14px;
+            trazo: Trazos.adelante;
+            color: Tema.texto;
+        }
+    }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.pulsada(); }
+    }
+}
+
+// Una fila del selector: nombre, datos en una línea, lo que tardó y la marca del elegido.
+component FilaModelo inherits Rectangle {
+    in property <ModeloIA> m;
+    in property <bool> elegida;
+    callback pulsada();
+    height: 50px;
+    border-radius: 7px;
+    background: root.elegida ? Tema.elegido : ta.has-hover ? Tema.superficie-hover : transparent;
+    accessible-role: button;
+    accessible-label: root.m.nombre;
+    accessible-description: TextosModelo.datos(root.m);
+    accessible-action-default => { root.pulsada(); }
+    animate background { duration: 100ms; }
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        spacing: 10px;
+        VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: center;
+            spacing: 3px;
+            Text {
+                text: root.m.nombre;
+                color: root.elegida ? Tema.tinta-elegido : root.m.apto ? Tema.texto : Tema.texto2;
+                font-size: 13px;
+                font-weight: root.elegida ? 700 : 600;
+                overflow: elide;
+            }
+            HorizontalLayout {
+                spacing: 6px;
+                if root.m.recomendado: Text {
+                    text: @tr("Recomendado");
+                    color: root.elegida ? Tema.tinta-elegido : Tema.texto;
+                    font-size: 11.5px;
+                    font-weight: 700;
+                }
+                Text {
+                    horizontal-stretch: 1;
+                    text: TextosModelo.datos(root.m);
+                    color: root.elegida ? Tema.tinta-elegido2 : Tema.apagado;
+                    font-size: 11.5px;
+                    overflow: elide;
+                }
+            }
+        }
+        if root.m.tiempo != "": Text {
+            text: root.m.tiempo;
+            color: root.elegida ? Tema.tinta-elegido2 : Tema.texto2;
+            font-size: 11.5px;
+            vertical-alignment: center;
+        }
+        Rectangle {
+            width: 16px;
+            if root.elegida: Icono {
+                y: (parent.height - self.height) / 2;
+                width: 16px;
+                height: 16px;
+                trazo: Trazos.listo;
+                color: Tema.tinta-elegido;
+            }
+        }
+    }
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.pulsada(); }
+    }
+}
+
+// El título pequeño de un grupo de la lista.
+component TituloGrupo inherits HorizontalLayout {
+    in property <string> texto;
+    padding-left: 12px;
+    padding-top: 8px;
+    height: 26px;
+    Text {
+        text: root.texto;
+        color: Tema.apagado;
+        font-size: 11.5px;
+        font-weight: 600;
+        vertical-alignment: center;
+    }
+}
+
+// El selector de modelos: tapa la pestaña IA. Buscar arriba; «Automático»; los que sirven; los que no.
+// La lista se mueve con la rueda, arrastrándola o con la barra de la derecha.
+component SelectorDeModelo inherits Rectangle {
+    background: Tema.panel;
+    // Los clics no pasan a la pestaña de abajo.
+    TouchArea { }
+    VerticalLayout {
+        spacing: 10px;
+        HorizontalLayout {
+            height: 34px;
+            spacing: 8px;
+            Rectangle {
+                width: 34px;
+                height: 34px;
+                border-radius: 7px;
+                background: volver.has-hover ? Tema.superficie-hover : Tema.superficie;
+                accessible-role: button;
+                accessible-label: @tr("Volver");
+                accessible-action-default => { Preferencias.eligiendo-modelo-ia = false; }
+                Icono {
+                    x: (parent.width - self.width) / 2;
+                    y: (parent.height - self.height) / 2;
+                    width: 16px;
+                    height: 16px;
+                    trazo: Trazos.atras;
+                    color: Tema.texto;
+                }
+                volver := TouchArea {
+                    mouse-cursor: pointer;
+                    clicked => { Preferencias.eligiendo-modelo-ia = false; }
+                }
+            }
+            Text {
+                horizontal-stretch: 1;
+                text: @tr("Elegir modelo");
+                color: Tema.texto;
+                font-size: 15px;
+                font-weight: 700;
+                vertical-alignment: center;
+            }
+        }
+        Rectangle {
+            height: 40px;
+            CampoTexto {
+                width: parent.width;
+                height: parent.height;
+                enfocar: true;
+                texto <=> Preferencias.buscar-ia;
+                marcador: Preferencias.total-ia > 0 ? @tr("Busca entre {} modelos o escribe otro", Preferencias.total-ia) : @tr("Escribe un modelo");
+                editado(t) => { Preferencias.buscar-modelo-ia(t); }
+                aceptado(t) => { Preferencias.cambiar-modelo-ia(t); }
+            }
+        }
+        Rectangle {
+            vertical-stretch: 1;
+            clip: true;
+            lista := Flickable {
+                width: parent.width - 14px;
+                height: parent.height;
+                content-height: filas.preferred-height;
+                filas := VerticalLayout {
+                    width: lista.width;
+                    spacing: 2px;
+                    if Preferencias.buscar-ia == "": Rectangle {
+                        height: 56px;
+                        border-radius: 7px;
+                        background: Preferencias.automatico-ia ? Tema.elegido : auto.has-hover ? Tema.superficie-hover : transparent;
+                        accessible-role: button;
+                        accessible-label: @tr("Automático");
+                        accessible-action-default => { Preferencias.elegir-automatico-ia(); }
+                        HorizontalLayout {
+                            padding-left: 10px;
+                            padding-right: 12px;
+                            spacing: 10px;
+                            Rectangle {
+                                width: 30px;
+                                height: 30px;
+                                y: (parent.height - self.height) / 2;
+                                border-radius: 5px;
+                                background: Preferencias.automatico-ia ? Tema.tinta-elegido.with-alpha(0.1) : Tema.superficie-hover;
+                                Icono {
+                                    x: (parent.width - self.width) / 2;
+                                    y: (parent.height - self.height) / 2;
+                                    width: 15px;
+                                    height: 15px;
+                                    trazo: Trazos.dial;
+                                    color: Preferencias.automatico-ia ? Tema.tinta-elegido : Tema.texto2;
+                                }
+                            }
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                alignment: center;
+                                spacing: 3px;
+                                Text {
+                                    text: @tr("Automático");
+                                    color: Preferencias.automatico-ia ? Tema.tinta-elegido : Tema.texto;
+                                    font-size: 13px;
+                                    font-weight: 700;
+                                }
+                                Text {
+                                    text: Preferencias.recomendado-ia == "" ? @tr("Elige solo el mejor equilibrio entre rapidez, razonamiento y costo.")
+                                        : @tr("Ahora el mejor es {}", Preferencias.recomendado-ia);
+                                    color: Preferencias.automatico-ia ? Tema.tinta-elegido2 : Tema.apagado;
+                                    font-size: 11.5px;
+                                    overflow: elide;
+                                }
+                            }
+                            Rectangle {
+                                width: 16px;
+                                if Preferencias.automatico-ia: Icono {
+                                    y: (parent.height - self.height) / 2;
+                                    width: 16px;
+                                    height: 16px;
+                                    trazo: Trazos.listo;
+                                    color: Tema.tinta-elegido;
+                                }
+                            }
+                        }
+                        auto := TouchArea {
+                            mouse-cursor: pointer;
+                            clicked => { Preferencias.elegir-automatico-ia(); }
+                        }
+                    }
+                    if Preferencias.catalogo-ia.length > 0 && Preferencias.buscar-ia == "": TituloGrupo { texto: @tr("Para manejar el PC"); }
+                    for m in Preferencias.catalogo-ia: FilaModelo {
+                        m: m;
+                        elegida: m.en-uso;
+                        pulsada => { Preferencias.elegir-modelo-ia(m.id); }
+                    }
+                    if Preferencias.usar-ia != "": Rectangle {
+                        height: 44px;
+                        border-radius: 7px;
+                        background: usar.has-hover ? Tema.superficie-hover : transparent;
+                        accessible-role: button;
+                        accessible-label: @tr("Usar «{}»", Preferencias.usar-ia);
+                        accessible-action-default => { Preferencias.elegir-modelo-ia(Preferencias.usar-ia); }
+                        Text {
+                            x: 12px;
+                            width: parent.width - 24px;
+                            height: parent.height;
+                            text: @tr("Usar «{}»", Preferencias.usar-ia);
+                            color: Tema.texto;
+                            font-size: 13px;
+                            font-weight: 600;
+                            vertical-alignment: center;
+                            overflow: elide;
+                        }
+                        usar := TouchArea {
+                            mouse-cursor: pointer;
+                            clicked => { Preferencias.elegir-modelo-ia(Preferencias.usar-ia); }
+                        }
+                    }
+                    if Preferencias.otros-ia.length > 0: TituloGrupo { texto: @tr("No sirven para manejar el PC"); }
+                    for m in Preferencias.otros-ia: FilaModelo {
+                        m: m;
+                        elegida: m.en-uso;
+                        pulsada => { Preferencias.elegir-modelo-ia(m.id); }
+                    }
+                    if Preferencias.lista-ia != 0: HorizontalLayout {
+                        padding-left: 12px;
+                        padding-right: 12px;
+                        min-height: 34px;
+                        Pista {
+                            text: Preferencias.lista-ia == 1 ? @tr("Trayendo la lista de modelos…")
+                                : Preferencias.lista-ia == 3 ? @tr("Midiendo los mejores para elegir ({})…", Preferencias.detalle-lista-ia)
+                                : @tr("No pude traer la lista de modelos: escribe el nombre del que quieras.");
+                            color: Preferencias.lista-ia == 2 ? Tema.ambar : Tema.apagado;
+                        }
+                    }
+                }
+            }
+            // La barra: se arrastra (o se toca) para mover la lista.
+            if lista.content-height > lista.height: barra := Rectangle {
+                x: parent.width - 10px;
+                width: 10px;
+                property <length> recorrido: lista.content-height - lista.height;
+                property <length> alto-pulgar: max(32px, self.height * lista.height / lista.content-height);
+                Rectangle {
+                    x: (parent.width - self.width) / 2;
+                    width: arrastre.has-hover || arrastre.pressed ? 6px : 4px;
+                    border-radius: 1px;
+                    background: arrastre.pressed ? Tema.texto : arrastre.has-hover ? Tema.apagado : Tema.linea-fuerte;
+                    height: barra.alto-pulgar;
+                    y: (barra.height - self.height) * (-lista.content-y / barra.recorrido);
+                    animate width { duration: 100ms; }
+                }
+                arrastre := TouchArea {
+                    property <length> desde;
+                    mouse-cursor: pointer;
+                    pointer-event(e) => {
+                        if (e.kind == PointerEventKind.down) {
+                            // Tocar fuera del pulgar lo lleva ahí; luego se arrastra desde donde quedó.
+                            lista.content-y = max(-barra.recorrido, min(0px, -(self.mouse-y - barra.alto-pulgar / 2) / (barra.height - barra.alto-pulgar) * barra.recorrido));
+                            self.desde = lista.content-y;
+                        }
+                    }
+                    moved => {
+                        if (self.pressed) {
+                            lista.content-y = max(-barra.recorrido, min(0px, self.desde - (self.mouse-y - self.pressed-y) / (barra.height - barra.alto-pulgar) * barra.recorrido));
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+component PestanaIA inherits VerticalLayout {
+    spacing: 8px;
+    Rotulo { text: @tr("Quién piensa"); vertical-stretch: 0; }
+    HorizontalLayout {
+        vertical-stretch: 0;
+        spacing: 8px;
+        Tarjeta {
+            compacta: true;
+            // Las tres del mismo ancho, en cualquier idioma.
+            preferred-width: 100px;
+            horizontal-stretch: 1;
+            titulo: @tr("Tu suscripción");
+            detalle: @tr("Claude, Codex, Antigravity y más");
+            trazo: Trazos.credencial;
+            elegida: Preferencias.cerebro == 0;
+            pulsada => { Preferencias.elegir-cerebro(0); }
+        }
+        Tarjeta {
+            compacta: true;
+            // Las tres del mismo ancho, en cualquier idioma.
+            preferred-width: 100px;
+            horizontal-stretch: 1;
+            titulo: "OpenCode";
+            detalle: @tr("Modelos gratis y tus cuentas");
+            trazo: Trazos.teclado;
+            elegida: Preferencias.cerebro == 1;
+            pulsada => { Preferencias.elegir-cerebro(1); }
+        }
+        Tarjeta {
+            compacta: true;
+            // Las tres del mismo ancho, en cualquier idioma.
+            preferred-width: 100px;
+            horizontal-stretch: 1;
+            titulo: @tr("Con tu clave");
+            detalle: @tr("OpenAI, Gemini y más");
+            trazo: Trazos.llave;
+            elegida: Preferencias.cerebro == 2;
+            pulsada => { Preferencias.elegir-cerebro(2); }
+        }
+    }
+    if Preferencias.cerebro == 0: VerticalLayout {
+        vertical-stretch: 0;
+        spacing: 6px;
+        HorizontalLayout {
+            spacing: 6px;
+            alignment: start;
+            for s[i] in Preferencias.suscripciones-1: Pastilla {
+                texto: s;
+                elegida: Preferencias.suscripcion == i;
+                pulsada => { Preferencias.elegir-suscripcion(i); }
+            }
+        }
+        HorizontalLayout {
+            spacing: 6px;
+            alignment: start;
+            for s[i] in Preferencias.suscripciones-2: Pastilla {
+                texto: s;
+                elegida: Preferencias.suscripcion == i + Preferencias.suscripciones-1.length;
+                pulsada => { Preferencias.elegir-suscripcion(i + Preferencias.suscripciones-1.length); }
+            }
+        }
+        HorizontalLayout {
+            spacing: 10px;
+            min-height: 32px;
+            Text {
+                horizontal-stretch: 1;
+                font-size: 12px;
+                wrap: word-wrap;
+                vertical-alignment: center;
+                color: Preferencias.estado-agente == 7 || Preferencias.estado-agente == 10 ? Tema.peligro : Tema.texto2;
+                text: Preferencias.estado-agente == 1 ? @tr("Revisando {}…", Preferencias.herramienta-agente)
+                    : Preferencias.estado-agente == 2 ? @tr("Listo: piensa con tu cuenta de {} ({}).", Preferencias.empresa-agente, Preferencias.planes-agente)
+                    : Preferencias.estado-agente == 3 ? @tr("Para usar tu cuenta de {}, instala {}.", Preferencias.empresa-agente, Preferencias.herramienta-agente)
+                    : Preferencias.estado-agente == 4 ? @tr("Instalando {}… {}", Preferencias.herramienta-agente, Preferencias.detalle-agente)
+                    : Preferencias.estado-agente == 5 ? @tr("Entra con tu cuenta de {} ({}).", Preferencias.empresa-agente, Preferencias.planes-agente)
+                    : Preferencias.estado-agente == 6 ? @tr("Entra en la página de {} que se abrió en tu navegador y vuelve aquí.", Preferencias.empresa-agente)
+                    : Preferencias.estado-agente == 7 ? @tr("No funcionó: {}", Preferencias.detalle-agente)
+                    : Preferencias.estado-agente == 8 ? @tr("{} necesita Node.js para instalarse.", Preferencias.herramienta-agente)
+                    : Preferencias.estado-agente == 9 ? @tr("Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí).", Preferencias.empresa-agente)
+                    : Preferencias.estado-agente == 10 ? @tr("Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo.")
+                    : "";
+            }
+            if Preferencias.estado-agente == 3 || Preferencias.estado-agente == 5 || Preferencias.estado-agente == 7 || Preferencias.estado-agente == 8 || Preferencias.estado-agente == 10: BotonTexto {
+                principal: Preferencias.estado-agente != 7;
+                texto: Preferencias.estado-agente == 3 ? @tr("Instalar")
+                    : Preferencias.estado-agente == 10 ? @tr("Pedir otro código")
+                    : Preferencias.estado-agente == 5 ? @tr("Iniciar sesión")
+                    : Preferencias.estado-agente == 8 ? @tr("Descargar Node.js")
+                    : @tr("Reintentar");
+                pulsado => { Preferencias.accion-agente(); }
+            }
+        }
+        if Preferencias.estado-agente == 9: HorizontalLayout {
+            spacing: 8px;
+            alignment: start;
+            BotonTexto {
+                principal: true;
+                texto: @tr("Abrir la página");
+                pulsado => { Preferencias.abrir-enlace-agente(); }
+            }
+            BotonTexto {
+                texto: Preferencias.enlace-copiado ? @tr("Enlace copiado") : @tr("Copiar enlace");
+                pulsado => { Preferencias.copiar-enlace-agente(); }
+            }
+        }
+        if Preferencias.estado-agente == 9: HorizontalLayout {
+            spacing: 8px;
+            CampoTexto {
+                horizontal-stretch: 1;
+                texto <=> Preferencias.codigo-agente;
+                marcador: @tr("Pega aquí el código");
+                aceptado(t) => { Preferencias.enviar-codigo-agente(t); }
+            }
+            BotonTexto {
+                texto: @tr("Pegar");
+                pulsado => { Preferencias.pegar-codigo-agente(); }
+            }
+        }
+        HorizontalLayout {
+            height: 18px;
+            alignment: start;
+            Enlace {
+                texto: @tr("Ver los planes de {}", Preferencias.empresa-agente);
+                pulsado => { Preferencias.pagina-agente(); }
+            }
+        }
+    }
+    if Preferencias.cerebro == 2: VerticalLayout {
+        vertical-stretch: 0;
+        spacing: 6px;
+        HorizontalLayout {
+            spacing: 6px;
+            alignment: start;
+            for s[i] in Preferencias.servicios-1: Pastilla {
+                texto: s;
+                elegida: Preferencias.servicio == i;
+                pulsada => { Preferencias.elegir-servicio(i); }
+            }
+        }
+        HorizontalLayout {
+            spacing: 6px;
+            alignment: start;
+            for s[i] in Preferencias.servicios-2: Pastilla {
+                texto: s;
+                elegida: Preferencias.servicio == i + Preferencias.servicios-1.length;
+                pulsada => { Preferencias.elegir-servicio(i + Preferencias.servicios-1.length); }
+            }
+        }
+        HorizontalLayout {
+            spacing: 6px;
+            alignment: start;
+            for s[i] in Preferencias.servicios-3: Pastilla {
+                texto: s;
+                elegida: Preferencias.servicio == i + Preferencias.servicios-1.length + Preferencias.servicios-2.length;
+                pulsada => { Preferencias.elegir-servicio(i + Preferencias.servicios-1.length + Preferencias.servicios-2.length); }
+            }
+        }
+        if Preferencias.servicio == Preferencias.servicios-1.length + Preferencias.servicios-2.length + Preferencias.servicios-3.length - 1: CampoTexto {
+            texto <=> Preferencias.url-ia;
+            marcador: @tr("Dirección compatible con OpenAI (termina en /v1)");
+            editado(t) => { Preferencias.cambiar-url-ia(t); }
+        }
+        if !Preferencias.servicio-local: HorizontalLayout {
+            spacing: 8px;
+            CampoTexto {
+                horizontal-stretch: 1;
+                secreto: true;
+                texto <=> Preferencias.clave-ia;
+                marcador: Preferencias.tiene-clave-ia ? @tr("Tu clave ya está guardada · pega otra para cambiarla") : @tr("Pega aquí tu clave");
+                aceptado(t) => { Preferencias.guardar-clave-ia(t); }
+            }
+            BotonTexto {
+                texto: @tr("Pegar");
+                pulsado => { Preferencias.pegar-clave-ia(); }
+            }
+        }
+        HorizontalLayout {
+            spacing: 16px;
+            height: 18px;
+            alignment: start;
+            Enlace {
+                texto: Preferencias.servicio-local ? @tr("Descargarlo") : @tr("Conseguir una clave");
+                pulsado => { Preferencias.pagina-ia(); }
+            }
+            if Preferencias.tiene-clave-ia && !Preferencias.servicio-local: Enlace {
+                texto: @tr("Quitar la clave");
+                pulsado => { Preferencias.quitar-clave-ia(); }
+            }
+        }
+    }
+    Rectangle { height: 2px; vertical-stretch: 0; }
+    Rotulo { text: @tr("Modelo"); vertical-stretch: 0; }
+    TarjetaModelo {
+        vertical-stretch: 0;
+        pulsada => { Preferencias.abrir-modelos-ia(); }
+    }
+    HorizontalLayout {
+        vertical-stretch: 0;
+        spacing: 10px;
+        Text {
+            horizontal-stretch: 1;
+            font-size: 12px;
+            wrap: word-wrap;
+            vertical-alignment: center;
+            text: Preferencias.estado-ia == 1 ? @tr("Probando…")
+                : Preferencias.estado-ia == 2 ? @tr("Funciona: responde en {} s.", Preferencias.detalle-ia)
+                : Preferencias.estado-ia == 3 ? @tr("Esa clave no funciona: revísala en la página del servicio.")
+                : Preferencias.estado-ia == 4 ? @tr("Sin conexión con ese servicio: revisa internet o que esté abierto.")
+                : Preferencias.estado-ia == 5 ? @tr("No respondió: {}", Preferencias.detalle-ia)
+                : Preferencias.estado-ia == 6 ? @tr("Clave guardada.")
+                : Preferencias.estado-ia == 7 ? @tr("Copia primero tu clave y luego pulsa Pegar.")
+                : Preferencias.estado-ia == 8 ? @tr("Está trabajando: pruébalo cuando termine.")
+                : Preferencias.lista-ia == 3 ? @tr("Midiendo los mejores para elegir ({})…", Preferencias.detalle-lista-ia)
+                : @tr("Pulsa Medir para saber cuánto tarda en responder.");
+            color: Preferencias.estado-ia == 2 || Preferencias.estado-ia == 6 ? Tema.acento
+                : Preferencias.estado-ia == 0 || Preferencias.estado-ia == 1 ? Tema.apagado : Tema.ambar;
+        }
+        BotonTexto {
+            texto: @tr("Medir");
+            trazo: Trazos.rayo;
+            pulsado => { Preferencias.probar-ia(); }
+        }
+    }
+    if Preferencias.recetas > 0: HorizontalLayout {
+        vertical-stretch: 0;
+        spacing: 12px;
+        alignment: start;
+        Pista { text: @tr("Ya repito sin IA {} tareas que salieron bien.", Preferencias.recetas); }
+        Enlace {
+            texto: @tr("Olvidarlas");
+            pulsado => { Preferencias.olvidar-recetas(); }
+        }
+    }
+    Rectangle { vertical-stretch: 1; }
+}
+
+component PestanaIdioma inherits VerticalLayout {
+    in property <int> idioma;
+    callback elegir-idioma(int);
+    spacing: 10px;
+    alignment: start;
+    Pista { text: @tr("Te hablo, te escucho y te escribo en el idioma que elijas."); }
+    RejillaDeIdiomas {
+        idioma: root.idioma;
+        columnas: 4;
+        alto-celda: 38px;
+        hueco: 7px;
+        elegir(i) => { root.elegir-idioma(i); }
+    }
+    if (root.idioma == 9 || root.idioma == 29): Pista {
+        text: root.idioma == 29 ? @tr("La voz de este PC aún no habla maltés: te entiendo y te contesto por escrito.")
+            : @tr("La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio.");
+        color: Tema.ambar;
+    }
+}
+
+component PestanaGeneral inherits VerticalLayout {
+    in property <bool> voz-activa;
+    callback alternar-voz();
+    callback abrir-registro();
+    callback abrir-archivo();
+    callback salir();
+    spacing: 8px;
+    alignment: start;
+    Rotulo { text: @tr("Rapidez al actuar"); }
+    Segmentos {
+        opciones: [@tr("Más rápido"), @tr("Equilibrado"), @tr("Más cuidadoso")];
+        elegida: Preferencias.rapidez;
+        elegir(i) => { Preferencias.elegir-rapidez(i); }
+    }
+    Pista {
+        text: Preferencias.rapidez == 0 ? @tr("Actúa al instante: lo mejor para el día a día.")
+            : Preferencias.rapidez == 2 ? @tr("Piensa más antes de actuar: más lento, para tareas difíciles.")
+            : @tr("Piensa un poco más antes de actuar.");
+    }
+    Rectangle { height: 6px; }
+    Grupo {
+        Fila {
+            trazo: Trazos.parlante;
+            titulo: @tr("Responder en voz alta");
+            Interruptor {
+                etiqueta: @tr("Responder en voz alta");
+                activo: root.voz-activa;
+                cambiado => { root.alternar-voz(); }
+            }
+        }
+        Fila {
+            trazo: Trazos.microfono;
+            titulo: @tr("Atender al oír su nombre");
+            separador: Preferencias.atento-al-nombre;
+            Interruptor {
+                etiqueta: @tr("Atender al oír su nombre");
+                activo: Preferencias.atento-al-nombre;
+                cambiado => { Preferencias.alternar-atento(); }
+            }
+        }
+        if Preferencias.atento-al-nombre: Fila {
+            trazo: Trazos.dialogo;
+            titulo: @tr("Cumplir órdenes sin decir su nombre");
+            separador: Preferencias.sin-nombre && Preferencias.puede-conocer-voces;
+            Interruptor {
+                etiqueta: @tr("Cumplir órdenes sin decir su nombre");
+                activo: Preferencias.sin-nombre;
+                cambiado => { Preferencias.alternar-sin-nombre(); }
+            }
+        }
+        if Preferencias.atento-al-nombre && Preferencias.sin-nombre && Preferencias.puede-conocer-voces: Fila {
+            trazo: Trazos.microfono;
+            titulo: @tr("Solo las voces que conoce");
+            separador: false;
+            Interruptor {
+                etiqueta: @tr("Solo las voces que conoce");
+                activo: Preferencias.solo-conocidas;
+                cambiado => { Preferencias.alternar-solo-conocidas(); }
+            }
+        }
+    }
+    Pista {
+        text: Preferencias.atento-al-nombre && Preferencias.sin-nombre
+            ? @tr("Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA.")
+            : Preferencias.atento-al-nombre
+            ? @tr("Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía.", Preferencias.nombre)
+            : @tr("Solo te escucha al pulsar el atajo o el micrófono.");
+    }
+    if Preferencias.atento-al-nombre && Preferencias.sin-nombre && Preferencias.puede-conocer-voces && Preferencias.solo-conocidas: Pista {
+        text: Preferencias.voces-conocidas > 0
+            ? @tr("Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio.")
+            : @tr("Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio.", Preferencias.voz-aprendida, Preferencias.para-conocerla);
+    }
+    Rectangle { height: 6px; }
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: start;
+        BotonTexto {
+            texto: @tr("Ver lo que hizo");
+            trazo: Trazos.registro;
+            pulsado => { root.abrir-registro(); }
+        }
+        BotonTexto {
+            texto: @tr("Opciones avanzadas");
+            trazo: Trazos.ajustes;
+            pulsado => { root.abrir-archivo(); }
+        }
+        if Preferencias.voces-conocidas > 0 || Preferencias.voz-aprendida > 0: BotonTexto {
+            texto: @tr("Olvidar las voces");
+            trazo: Trazos.microfono;
+            pulsado => { Preferencias.olvidar-voces(); }
+        }
+    }
+    HorizontalLayout {
+        alignment: start;
+        BotonTexto {
+            texto: @tr("Salir de flexDive");
+            peligro: true;
+            trazo: Trazos.apagar;
+            pulsado => { root.salir(); }
+        }
+    }
+}
+
+export component PanelAjustes inherits Rectangle {
+    in property <int> idioma;
+    in property <string> nombre;
+    in property <bool> voz-activa;
+    callback elegir-idioma(int);
+    callback alternar-voz();
+    callback abrir-registro();
+    callback abrir-archivo();
+    callback salir();
+    callback arrastrar();
+
+    property <[string]> titulos: [@tr("Voz"), @tr("Asistente"), @tr("Idioma"), @tr("General"), @tr("IA")];
+
+    border-radius: 12px;
+    clip: true;
+    // Opaco: lo de atrás no se transparenta bajo los textos.
+    background: Tema.panel;
+    border-width: 1px;
+    border-color: Tema.linea-fuerte;
+    drop-shadow-blur: 12px;
+    drop-shadow-offset-y: 3px;
+    drop-shadow-color: Tema.sombra;
+    // Los clics en el fondo del panel no deben llegar a nada de abajo.
+    TouchArea { }
+    // Arriba se arrastra para mover la ventana (los botones de encima siguen funcionando).
+    TouchArea {
+        width: parent.width;
+        height: 58px;
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
+                root.arrastrar();
+            }
+        }
+    }
+
+    FocusScope {
+        init => { self.focus(); }
+        key-pressed(e) => {
+            if (e.text == Key.Escape) {
+                if (Preferencias.eligiendo-modelo-ia) {
+                    Preferencias.eligiendo-modelo-ia = false;
+                } else {
+                    Preferencias.cerrar();
+                }
+                return accept;
+            }
+            return reject;
+        }
+        HorizontalLayout {
+            // ───── a la izquierda: quién es y las secciones ─────
+            Rectangle {
+                width: 196px;
+                background: Tema.panel-lado;
+                VerticalLayout {
+                    padding: 14px;
+                    padding-top: 18px;
+                    spacing: 4px;
+                    HorizontalLayout {
+                        spacing: 10px;
+                        padding-bottom: 14px;
+                        if Preferencias.sonando < 0: Image {
+                            source: @image-url("../assets/flexdive.svg");
+                            width: 38px;
+                            height: 38px;
+                            image-rendering: smooth;
+                        }
+                        if Preferencias.sonando >= 0: Visor {
+                            lado: 38px;
+                            fase: 5;
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            Text {
+                                text: root.nombre == "" ? "flexDive" : root.nombre;
+                                color: Tema.texto;
+                                font-size: 15px;
+                                font-weight: 700;
+                                overflow: elide;
+                            }
+                            Text {
+                                text: @tr("Ajustes");
+                                color: Tema.apagado;
+                                font-size: 11.5px;
+                            }
+                        }
+                    }
+                    Seccion {
+                        texto: root.titulos[0];
+                        trazo: Trazos.parlante;
+                        elegida: Preferencias.pestana == 0;
+                        pulsada => { Preferencias.pestana = 0; }
+                    }
+                    Seccion {
+                        texto: root.titulos[1];
+                        trazo: Trazos.persona;
+                        elegida: Preferencias.pestana == 1;
+                        pulsada => { Preferencias.pestana = 1; }
+                    }
+                    Seccion {
+                        texto: root.titulos[4];
+                        trazo: Trazos.chip;
+                        elegida: Preferencias.pestana == 4;
+                        pulsada => { Preferencias.pestana = 4; }
+                    }
+                    Seccion {
+                        texto: root.titulos[2];
+                        trazo: Trazos.idioma;
+                        elegida: Preferencias.pestana == 2;
+                        pulsada => { Preferencias.pestana = 2; }
+                    }
+                    Seccion {
+                        texto: root.titulos[3];
+                        trazo: Trazos.ajustes;
+                        elegida: Preferencias.pestana == 3;
+                        pulsada => { Preferencias.pestana = 3; }
+                    }
+                    Rectangle { vertical-stretch: 1; }
+                    HorizontalLayout {
+                        spacing: 4px;
+                        padding-bottom: 8px;
+                        Icono {
+                            y: (parent.height - self.height) / 2;
+                            width: 11px;
+                            height: 11px;
+                            trazo: Trazos.listo;
+                            color: Tema.texto2;
+                        }
+                        Pista {
+                            horizontal-stretch: 1;
+                            text: @tr("Los cambios se guardan solos.");
+                            font-size: 11px;
+                        }
+                    }
+                    BotonTexto {
+                        horizontal-stretch: 1;
+                        texto: @tr("Listo");
+                        principal: true;
+                        trazo: Trazos.listo;
+                        pulsado => { Preferencias.cerrar(); }
+                    }
+                }
+            }
+            Rectangle {
+                width: 1px;
+                background: Tema.linea;
+            }
+            // ───── a la derecha: la sección elegida ─────
+            VerticalLayout {
+                horizontal-stretch: 1;
+                padding-left: 20px;
+                padding-right: 16px;
+                padding-top: 14px;
+                padding-bottom: 14px;
+                spacing: 12px;
+                HorizontalLayout {
+                    height: 32px;
+                    Text {
+                        horizontal-stretch: 1;
+                        text: root.titulos[Preferencias.pestana];
+                        color: Tema.texto;
+                        font-size: 19px;
+                        font-weight: 700;
+                        vertical-alignment: center;
+                    }
+                    Rectangle {
+                        width: 32px;
+                        height: 32px;
+                        border-radius: 7px;
+                        background: zona.has-hover ? Tema.superficie-hover : transparent;
+                        accessible-role: button;
+                        accessible-label: @tr("Cerrar los ajustes");
+                        accessible-action-default => { Preferencias.cerrar(); }
+                        Icono {
+                            x: (parent.width - self.width) / 2;
+                            y: (parent.height - self.height) / 2;
+                            width: 16px;
+                            height: 16px;
+                            trazo: Trazos.cerrar;
+                        }
+                        zona := TouchArea {
+                            mouse-cursor: pointer;
+                            clicked => { Preferencias.cerrar(); }
+                        }
+                    }
+                }
+                Rectangle {
+                    vertical-stretch: 1;
+                    if Preferencias.pestana == 0: PestanaVoz {
+                        width: parent.width;
+                        height: parent.height;
+                        idioma: root.idioma;
+                    }
+                    if Preferencias.pestana == 1: PestanaAsistente {
+                        width: parent.width;
+                        height: parent.height;
+                    }
+                    if Preferencias.pestana == 4: PestanaIA {
+                        width: parent.width;
+                        height: parent.height;
+                    }
+                    if Preferencias.pestana == 4 && Preferencias.eligiendo-modelo-ia: SelectorDeModelo {
+                        width: parent.width;
+                        height: parent.height;
+                    }
+                    if Preferencias.pestana == 2: PestanaIdioma {
+                        width: parent.width;
+                        height: parent.height;
+                        idioma: root.idioma;
+                        elegir-idioma(i) => { root.elegir-idioma(i); }
+                    }
+                    if Preferencias.pestana == 3: PestanaGeneral {
+                        width: parent.width;
+                        height: parent.height;
+                        voz-activa: root.voz-activa;
+                        alternar-voz => { root.alternar-voz(); }
+                        abrir-registro => { root.abrir-registro(); }
+                        abrir-archivo => { root.abrir-archivo(); }
+                        salir => { root.salir(); }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+
+msgid "ESCUCHANDO"
+msgstr "ΑΚΟΥΩ"
+
+msgid "PENSANDO"
+msgstr "ΣΚΕΦΤΟΜΑΙ"
+
+msgid "ACTUANDO"
+msgstr "ΔΟΥΛΕΥΩ"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "ΠΕΡΙΜΕΝΩ ΤΗΝ ΑΔΕΙΑ ΣΟΥ"
+
+msgid "HABLANDO"
+msgstr "ΜΙΛΑΩ"
+
+msgid "EN REPOSO"
+msgstr "ΣΕ ΑΝΑΜΟΝΗ"
+
+msgid "Abrir flexDive"
+msgstr "Άνοιγμα του flexDive"
+
+msgid "Revisar el micrófono"
+msgstr "Έλεγξε το μικρόφωνο"
+
+msgid "Hablar"
+msgstr "Μίλα"
+
+msgid "Detener"
+msgstr "Διακοπή"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "Διακοπή αυτού που κάνει (ή Esc δύο φορές)"
+
+msgid "Escuchar"
+msgstr "Ακρόαση"
+
+msgid "Dejar de escuchar"
+msgstr "Διακοπή ακρόασης"
+
+msgid "Silenciar mi voz"
+msgstr "Σίγαση της φωνής μου"
+
+msgid "Activar mi voz"
+msgstr "Ενεργοποίηση φωνής"
+
+msgid "Cerrar flexDive"
+msgstr "Κλείσιμο flexDive"
+
+msgid "Orden"
+msgstr "Αίτημα"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "Σε ακούω… ή γράψε εδώ"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "Γράψε μου τι θέλεις και πάτα Enter"
+
+msgid "Enviar"
+msgstr "Αποστολή"
+
+msgid "Escribir"
+msgstr "Γράψε"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "Πάτα για να γράψεις ή να δεις περισσότερα"
+
+msgid "Pulsa para hablar"
+msgstr "Πάτα για να μιλήσεις"
+
+msgid "Hablar con {}"
+msgstr "Μίλα με: {}"
+
+msgid "o escríbeme lo que necesites"
+msgstr "ή γράψε μου ό,τι χρειάζεσαι"
+
+msgid "Salir de flexDive"
+msgstr "Έξοδος από το flexDive"
+
+msgid "Está viendo tu pantalla"
+msgstr "Βλέπει την οθόνη σου"
+
+msgid "Sí"
+msgstr "Ναι"
+
+msgid "No"
+msgstr "Όχι"
+
+msgid "Ajustes"
+msgstr "Ρυθμίσεις"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "Ρυθμίσεις: φωνή, όνομα, γλώσσα…"
+
+msgid "Cerrar los ajustes"
+msgstr "Κλείσιμο ρυθμίσεων"
+
+msgid "Voz"
+msgstr "Φωνή"
+
+msgid "Asistente"
+msgstr "Βοηθός"
+
+msgid "General"
+msgstr "Γενικά"
+
+msgid "Los cambios se guardan solos."
+msgstr "Οι αλλαγές αποθηκεύονται αυτόματα."
+
+msgid "Listo"
+msgstr "Τέλος"
+
+msgid "Calidad de la voz"
+msgstr "Ποιότητα φωνής"
+
+msgid "En este PC"
+msgstr "Σε αυτό το PC"
+
+msgid "Natural, gratis y sin internet"
+msgstr "Φυσική, δωρεάν και χωρίς ίντερνετ"
+
+msgid "La más humana · por internet, de pago"
+msgstr "Η πιο ανθρώπινη · online, επί πληρωμή"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "Η φωνή αυτού του PC δεν μιλάει ακόμα κινέζικα: για να με ακούς στα κινέζικα με φυσική φωνή, διάλεξε Fish Audio."
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "Πάτα μια φωνή για να την ακούσεις. Όποια διαλέξεις, μένει."
+
+msgid "Mujer"
+msgstr "Γυναίκα"
+
+msgid "Hombre"
+msgstr "Άντρας"
+
+msgid "Voz {}"
+msgstr "Φωνή {}"
+
+msgid "Velocidad"
+msgstr "Ταχύτητα"
+
+msgid "Por dónde sueno"
+msgstr "Από πού ακούγομαι"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "Δεν με ακούς; Διάλεξε από πού θα ακούγομαι:"
+
+msgid "Como Windows"
+msgstr "Όπως τα Windows"
+
+msgid "Como Windows ({})"
+msgstr "Όπως τα Windows ({})"
+
+msgid "Más despacio"
+msgstr "Πιο αργά"
+
+msgid "Normal"
+msgstr "Κανονικά"
+
+msgid "Más rápido"
+msgstr "Πιο γρήγορα"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "Επικόλλησε εδώ το κλειδί σου Fish Audio"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "Το κλειδί σου αποθηκεύτηκε · επικόλλησε άλλο για να το αλλάξεις"
+
+msgid "Pegar"
+msgstr "Επικόλληση"
+
+msgid "Probar"
+msgstr "Δοκιμή"
+
+msgid "Probando…"
+msgstr "Δοκιμή…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "Λειτουργεί: έτσι ακούγομαι με το Fish Audio."
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "Αυτό το κλειδί δεν λειτουργεί: έλεγξέ το στο fish.audio."
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "Ο λογαριασμός σου Fish Audio δεν έχει υπόλοιπο."
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "Δεν υπάρχει σύνδεση με το Fish Audio: έλεγξε το ίντερνετ."
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "Το Fish Audio δεν μπόρεσε να μιλήσει: προς το παρόν χρησιμοποιώ τη φωνή αυτού του PC."
+
+msgid "Clave guardada."
+msgstr "Το κλειδί αποθηκεύτηκε."
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "Αντίγραψε πρώτα το κλειδί σου και μετά πάτα Επικόλληση."
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "Χωρίς κλειδί μιλάω με τη φωνή αυτού του PC."
+
+msgid "Quitar la clave"
+msgstr "Αφαίρεση κλειδιού"
+
+msgid "Conseguir una clave"
+msgstr "Απόκτηση κλειδιού"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Φωνή Fish Audio (προαιρετικά): επικόλλησε τον σύνδεσμο μιας φωνής"
+
+msgid "Su nombre"
+msgstr "Το όνομά του"
+
+msgid "Escribe un nombre"
+msgstr "Γράψε ένα όνομα"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "Όταν παίζει μουσική ή βίντεο, ξεκίνα όσα ζητάς με το όνομά του."
+
+msgid "Cómo te llama"
+msgstr "Πώς σε φωνάζει"
+
+msgid "Tu nombre (opcional)"
+msgstr "Το όνομά σου (προαιρετικά)"
+
+msgid "Su forma de ser"
+msgstr "Το ύφος του"
+
+msgid "Cercano"
+msgstr "Φιλικό"
+
+msgid "Formal"
+msgstr "Επίσημο"
+
+msgid "Divertido"
+msgstr "Διασκεδαστικό"
+
+msgid "Directo"
+msgstr "Άμεσο"
+
+msgid "O descríbela con tus palabras"
+msgstr "Ή περίγραψέ το με δικά σου λόγια"
+
+msgid "Idioma"
+msgstr "Γλώσσα"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "Σου μιλάω, σε ακούω και σου γράφω στη γλώσσα που θα διαλέξεις."
+
+msgid "Rapidez al actuar"
+msgstr "Πόσο γρήγορα ενεργεί"
+
+msgid "Equilibrado"
+msgstr "Ισορροπημένα"
+
+msgid "Más cuidadoso"
+msgstr "Πιο προσεκτικά"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "Ενεργεί αμέσως: ό,τι πρέπει για κάθε μέρα."
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "Σκέφτεται περισσότερο πριν ενεργήσει: πιο αργά, για δύσκολες εργασίες."
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "Σκέφτεται λίγο περισσότερο πριν ενεργήσει."
+
+msgid "Responder en voz alta"
+msgstr "Απάντηση με φωνή"
+
+msgid "Ver lo que hizo"
+msgstr "Δες τι έκανε"
+
+msgid "Opciones avanzadas"
+msgstr "Προηγμένες επιλογές"
+
+msgid "¡Hola! Empecemos"
+msgstr "Γεια! Ας ξεκινήσουμε"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "Σε ποια γλώσσα να σου μιλάω;"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "Πώς θέλεις να με λες;"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "Δώσε μου όποιο όνομα θέλεις: με αυτό θα με φωνάζεις."
+
+msgid "Elige mi voz"
+msgstr "Διάλεξε τη φωνή μου"
+
+msgid "Atrás"
+msgstr "Πίσω"
+
+msgid "Siguiente"
+msgstr "Επόμενο"
+
+msgid "Empezar"
+msgstr "Ξεκίνα"
+
+msgid "Cerrar por ahora"
+msgstr "Κλείσιμο για τώρα"
+
+msgid "IA"
+msgstr "AI"
+
+msgid "Quién piensa"
+msgstr "Ποιος σκέφτεται"
+
+msgid "Tu suscripción de Claude"
+msgstr "Η συνδρομή σου στο Claude"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "Δωρεάν μοντέλα και οι λογαριασμοί σου"
+
+msgid "Con tu clave"
+msgstr "Με το κλειδί σου"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "Διεύθυνση συμβατή με OpenAI (τελειώνει σε /v1)"
+
+msgid "Pega aquí tu clave"
+msgstr "Επικόλλησε εδώ το κλειδί σου"
+
+msgid "Descargarlo"
+msgstr "Λήψη"
+
+msgid "Modelo"
+msgstr "Μοντέλο"
+
+msgid "Escribe o elige un modelo"
+msgstr "Γράψε ή διάλεξε ένα μοντέλο"
+
+msgid "Funciona: responde en {} s."
+msgstr "Λειτουργεί: απαντά σε {} δ."
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "Αυτό το κλειδί δεν λειτουργεί: έλεγξέ το στη σελίδα της υπηρεσίας."
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "Δεν υπάρχει σύνδεση με την υπηρεσία: έλεγξε το ίντερνετ ή αν είναι ανοιχτή."
+
+msgid "No respondió: {}"
+msgstr "Δεν απάντησε: {}"
+
+msgid "Medir"
+msgstr "Μέτρηση"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "Πάτα Μέτρηση για να δεις πόσο αργεί να απαντήσει."
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "Εργασίες που πέτυχαν και επαναλαμβάνω ήδη χωρίς AI: {}."
+
+msgid "Olvidarlas"
+msgstr "Ξέχασέ τες"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "Δουλεύει τώρα: δοκίμασέ το όταν τελειώσει."
+
+msgid "Automático"
+msgstr "Αυτόματα"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Διαλέγει μόνο του την καλύτερη ισορροπία ταχύτητας, σκέψης και κόστους."
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Χρησιμοποιεί {}: την καλύτερη ισορροπία ταχύτητας, σκέψης και κόστους."
+
+msgid "Toca para usar el mejor: {}"
+msgstr "Πάτα για να χρησιμοποιήσεις το καλύτερο: {}"
+
+msgid "Recomendado"
+msgstr "Προτείνεται"
+
+msgid "En uso"
+msgstr "Σε χρήση"
+
+msgid "No sirve para manejar el PC"
+msgstr "Δεν μπορεί να χειριστεί το PC"
+
+msgid "Gratis"
+msgstr "Δωρεάν"
+
+msgid "Barato"
+msgstr "Φθηνό"
+
+msgid "Costo medio"
+msgstr "Μεσαίο κόστος"
+
+msgid "Caro"
+msgstr "Ακριβό"
+
+msgid "En tu suscripción"
+msgstr "Στη συνδρομή σου"
+
+msgid "Ve la pantalla"
+msgstr "Βλέπει την οθόνη"
+
+msgid "No ve la pantalla"
+msgstr "Δεν βλέπει την οθόνη"
+
+msgid "Razona"
+msgstr "Σκέφτεται"
+
+msgid "En prueba"
+msgstr "Δοκιμαστικό"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "Ψάξε σε {} μοντέλα ή γράψε άλλο"
+
+msgid "Escribe un modelo"
+msgstr "Γράψε ένα μοντέλο"
+
+msgid "Usar «{}»"
+msgstr "Χρήση «{}»"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "Φόρτωση της λίστας μοντέλων…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "Μετράω τα καλύτερα για να διαλέξω ({})…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "Δεν μπόρεσα να φορτώσω τη λίστα μοντέλων: γράψε το όνομα αυτού που θέλεις."
+
+msgid "Cambiar de modelo"
+msgstr "Αλλαγή μοντέλου"
+
+msgid "Cambiar"
+msgstr "Αλλαγή"
+
+msgid "Volver"
+msgstr "Πίσω"
+
+msgid "Elegir modelo"
+msgstr "Επιλογή μοντέλου"
+
+msgid "Ahora el mejor es {}"
+msgstr "Το καλύτερο τώρα είναι το {}"
+
+msgid "Para manejar el PC"
+msgstr "Μπορούν να χειριστούν το PC"
+
+msgid "No sirven para manejar el PC"
+msgstr "Δεν μπορούν να χειριστούν το PC"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI, Gemini και άλλα"
+
+msgid "Atender al oír su nombre"
+msgstr "Να απαντά όταν ακούει το όνομά του"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "Πες «{}» και ό,τι χρειάζεσαι, χωρίς να αγγίξεις τίποτα. Ακούει στο PC σου: ό,τι δεν ξεκινά με το όνομά του ούτε αποθηκεύεται ούτε στέλνεται."
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "Σε ακούει μόνο όταν πατάς τη συντόμευση ή το μικρόφωνο."
+
+msgid "Ajustes de {}"
+msgstr "Ρυθμίσεις: {}"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "Πες «{}» και ό,τι χρειάζεσαι."
+
+msgid "Todos los ajustes"
+msgstr "Όλες οι ρυθμίσεις"
+
+msgid "Tu suscripción"
+msgstr "Η συνδρομή σου"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude, ChatGPT, Gemini και άλλα"
+
+msgid "Revisando {}…"
+msgstr "Έλεγχος: {}…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "Έτοιμο: σκέφτεται με τον λογαριασμό σου {} ({})."
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "Για να χρησιμοποιήσεις τον λογαριασμό σου {}, εγκατάστησε το {}."
+
+msgid "Instalando {}… {}"
+msgstr "Εγκατάσταση: {}… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "Συνδέσου με τον λογαριασμό σου {} ({})."
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "Συνδέσου στη σελίδα {} που άνοιξε στο πρόγραμμα περιήγησης και γύρνα εδώ."
+
+msgid "No funcionó: {}"
+msgstr "Δεν λειτούργησε: {}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "Το {} χρειάζεται το Node.js για να εγκατασταθεί."
+
+msgid "Instalar"
+msgstr "Εγκατάσταση"
+
+msgid "Iniciar sesión"
+msgstr "Σύνδεση"
+
+msgid "Descargar Node.js"
+msgstr "Λήψη του Node.js"
+
+msgid "Reintentar"
+msgstr "Δοκίμασε ξανά"
+
+msgid "Ver los planes de {}"
+msgstr "Δες τα πακέτα {}"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "Άνοιξε τη σελίδα {}, συνδέσου με τον λογαριασμό σου και επικόλλησε εδώ τον κωδικό που σου δίνει."
+
+msgid "Abrir la página"
+msgstr "Άνοιγμα σελίδας"
+
+msgid "Copiar enlace"
+msgstr "Αντιγραφή συνδέσμου"
+
+msgid "Enlace copiado"
+msgstr "Ο σύνδεσμος αντιγράφηκε"
+
+msgid "Pega aquí el código"
+msgstr "Επικόλλησε εδώ τον κωδικό"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude, Codex, Antigravity και άλλα"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "Άνοιξε τη σελίδα {} και συνδέσου με τον λογαριασμό σου· μόλις αντιγράψεις τον κωδικό, μπαίνω αμέσως (ή επικόλλησέ τον εδώ)."
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "Αυτός ο κωδικός δεν ισχύει: είναι από άλλη προσπάθεια ή έληξε. Ζήτα καινούριο."
+
+msgid "Pedir otro código"
+msgstr "Ζήτα άλλον κωδικό"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "Εκτέλεση εντολών χωρίς το όνομά του"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "Μίλα κανονικά: εκτελεί ό,τι ακούγεται σαν εντολή και αγνοεί την κουβέντα. Ακούει στον υπολογιστή σου· μόνο αν αμφιβάλλει ρωτά την ΤΝ."
+
+msgid "Solo las voces que conoce"
+msgstr "Μόνο γνωστές φωνές"
+
+msgid "Olvidar las voces"
+msgstr "Διαγραφή φωνών"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "Αναγνωρίζει πλέον τη φωνή σας σε κάθε γλώσσα: η τηλεόραση δεν του δίνει εντολές. Δεν αποθηκεύεται ήχος."
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "Μαθαίνει τη φωνή σας: {} από {}. Πείτε το όνομά του πριν ζητήσετε κάτι. Δεν αποθηκεύεται ήχος."
+
+msgid "Dibujo"
+msgstr "Σχέδιο"
+
+msgid "Guardar"
+msgstr "Αποθήκευση"
+
+msgid "No guardar"
+msgstr "Χωρίς αποθήκευση"
+
+msgid "¿Guardar el dibujo?"
+msgstr "Να αποθηκευτεί το σχέδιο;"
+
+msgid "Guardado en {}"
+msgstr "Αποθηκεύτηκε στο {}"
+
+msgid "No pude guardarlo: {}"
+msgstr "Δεν αποθηκεύτηκε: {}"

@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+
+msgid "ESCUCHANDO"
+msgstr "IN ASCOLTO"
+
+msgid "PENSANDO"
+msgstr "STO PENSANDO"
+
+msgid "ACTUANDO"
+msgstr "AL LAVORO"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "ASPETTO IL TUO OK"
+
+msgid "HABLANDO"
+msgstr "STO PARLANDO"
+
+msgid "EN REPOSO"
+msgstr "A RIPOSO"
+
+msgid "Abrir flexDive"
+msgstr "Apri flexDive"
+
+msgid "Revisar el micrófono"
+msgstr "Controlla il microfono"
+
+msgid "Hablar"
+msgstr "Parla"
+
+msgid "Detener"
+msgstr "Ferma"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "Ferma quello che sta facendo (o Esc due volte)"
+
+msgid "Escuchar"
+msgstr "Avvia ascolto"
+
+msgid "Dejar de escuchar"
+msgstr "Interrompi ascolto"
+
+msgid "Silenciar mi voz"
+msgstr "Silenzia la mia voce"
+
+msgid "Activar mi voz"
+msgstr "Attiva la mia voce"
+
+msgid "Cerrar flexDive"
+msgstr "Chiudi flexDive"
+
+msgid "Orden"
+msgstr "Richiesta"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "Ti ascolto… o scrivi qui"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "Scrivimi una richiesta e premi Enter"
+
+msgid "Enviar"
+msgstr "Invia"
+
+msgid "Escribir"
+msgstr "Scrivi"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "Clicca per scrivere o vedere altro"
+
+msgid "Pulsa para hablar"
+msgstr "Clicca per parlare"
+
+msgid "Hablar con {}"
+msgstr "Parla con {}"
+
+msgid "o escríbeme lo que necesites"
+msgstr "o scrivimi cosa ti serve"
+
+msgid "Salir de flexDive"
+msgstr "Esci da flexDive"
+
+msgid "Está viendo tu pantalla"
+msgstr "Sta guardando il tuo schermo"
+
+msgid "Sí"
+msgstr "Sì"
+
+msgid "No"
+msgstr "No"
+
+msgid "Ajustes"
+msgstr "Impostazioni"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "Impostazioni: voce, nome, lingua…"
+
+msgid "Cerrar los ajustes"
+msgstr "Chiudi le impostazioni"
+
+msgid "Voz"
+msgstr "Voce"
+
+msgid "Asistente"
+msgstr "Assistente"
+
+msgid "General"
+msgstr "Generali"
+
+msgid "Los cambios se guardan solos."
+msgstr "Le modifiche si salvano da sole."
+
+msgid "Listo"
+msgstr "Fatto"
+
+msgid "Calidad de la voz"
+msgstr "Qualità della voce"
+
+msgid "En este PC"
+msgstr "Su questo PC"
+
+msgid "Natural, gratis y sin internet"
+msgstr "Naturale, gratis e senza internet"
+
+msgid "La más humana · por internet, de pago"
+msgstr "La più umana · online, a pagamento"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "La voce di questo PC non parla ancora cinese: per sentirmi in cinese con una voce naturale, scegli Fish Audio."
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "Clicca su una voce per ascoltarla. Quella che scegli resta impostata."
+
+msgid "Mujer"
+msgstr "Donna"
+
+msgid "Hombre"
+msgstr "Uomo"
+
+msgid "Voz {}"
+msgstr "Voce {}"
+
+msgid "Velocidad"
+msgstr "Velocità"
+
+msgid "Por dónde sueno"
+msgstr "Da dove parlo"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "Non mi senti? Scegli da dove parlo:"
+
+msgid "Como Windows"
+msgstr "Come Windows"
+
+msgid "Como Windows ({})"
+msgstr "Come Windows ({})"
+
+msgid "Más despacio"
+msgstr "Più lenta"
+
+msgid "Normal"
+msgstr "Normale"
+
+msgid "Más rápido"
+msgstr "Più veloce"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "Incolla qui la tua chiave di Fish Audio"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "La tua chiave è salvata · incollane un'altra per cambiarla"
+
+msgid "Pegar"
+msgstr "Incolla"
+
+msgid "Probar"
+msgstr "Prova"
+
+msgid "Probando…"
+msgstr "Prova in corso…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "Funziona: ecco come suona con Fish Audio."
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "Questa chiave non funziona: controllala su fish.audio."
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "Il tuo account Fish Audio non ha credito."
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "Nessuna connessione con Fish Audio: controlla internet."
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "Fish Audio non è riuscito a parlare: intanto uso la voce di questo PC."
+
+msgid "Clave guardada."
+msgstr "Chiave salvata."
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "Prima copia la chiave, poi premi Incolla."
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "Senza chiave parlo con la voce di questo PC."
+
+msgid "Quitar la clave"
+msgstr "Rimuovi la chiave"
+
+msgid "Conseguir una clave"
+msgstr "Ottieni una chiave"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Voce di Fish Audio (facoltativa): incolla il link di una voce"
+
+msgid "Su nombre"
+msgstr "Il suo nome"
+
+msgid "Escribe un nombre"
+msgstr "Scrivi un nome"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "Con musica o video in riproduzione, inizia le richieste dicendo il suo nome."
+
+msgid "Cómo te llama"
+msgstr "Come ti chiama"
+
+msgid "Tu nombre (opcional)"
+msgstr "Il tuo nome (facoltativo)"
+
+msgid "Su forma de ser"
+msgstr "La sua personalità"
+
+msgid "Cercano"
+msgstr "Amichevole"
+
+msgid "Formal"
+msgstr "Formale"
+
+msgid "Divertido"
+msgstr "Divertente"
+
+msgid "Directo"
+msgstr "Diretto"
+
+msgid "O descríbela con tus palabras"
+msgstr "Oppure descrivila con parole tue"
+
+msgid "Idioma"
+msgstr "Lingua"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "Ti parlo, ti ascolto e ti scrivo nella lingua che scegli."
+
+msgid "Rapidez al actuar"
+msgstr "Velocità d'azione"
+
+msgid "Equilibrado"
+msgstr "Equilibrato"
+
+msgid "Más cuidadoso"
+msgstr "Più attento"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "Agisce subito: ideale per tutti i giorni."
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "Pensa di più prima di agire: più lento, per compiti difficili."
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "Pensa un po' di più prima di agire."
+
+msgid "Responder en voz alta"
+msgstr "Rispondi ad alta voce"
+
+msgid "Ver lo que hizo"
+msgstr "Vedi cosa ha fatto"
+
+msgid "Opciones avanzadas"
+msgstr "Opzioni avanzate"
+
+msgid "¡Hola! Empecemos"
+msgstr "Ciao! Iniziamo"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "In che lingua ti parlo?"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "Come vuoi chiamarmi?"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "Dammi il nome che vuoi: lo dirai per chiamarmi."
+
+msgid "Elige mi voz"
+msgstr "Scegli la mia voce"
+
+msgid "Atrás"
+msgstr "Indietro"
+
+msgid "Siguiente"
+msgstr "Avanti"
+
+msgid "Empezar"
+msgstr "Inizia"
+
+msgid "Cerrar por ahora"
+msgstr "Chiudi per ora"
+
+msgid "IA"
+msgstr "IA"
+
+msgid "Quién piensa"
+msgstr "Chi ragiona"
+
+msgid "Tu suscripción de Claude"
+msgstr "Il tuo abbonamento Claude"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "Modelli gratuiti e i tuoi account"
+
+msgid "Con tu clave"
+msgstr "Con la tua chiave"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "Indirizzo compatibile con OpenAI (finisce con /v1)"
+
+msgid "Pega aquí tu clave"
+msgstr "Incolla qui la tua chiave"
+
+msgid "Descargarlo"
+msgstr "Scaricalo"
+
+msgid "Modelo"
+msgstr "Modello"
+
+msgid "Escribe o elige un modelo"
+msgstr "Scrivi o scegli un modello"
+
+msgid "Funciona: responde en {} s."
+msgstr "Funziona: risponde in {} s."
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "Questa chiave non funziona: controllala sulla pagina del servizio."
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "Nessuna connessione con quel servizio: controlla internet o che sia aperto."
+
+msgid "No respondió: {}"
+msgstr "Nessuna risposta: {}"
+
+msgid "Medir"
+msgstr "Misura"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "Premi Misura per sapere quanto ci mette a rispondere."
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "Ripeto già senza IA {} attività andate a buon fine."
+
+msgid "Olvidarlas"
+msgstr "Dimenticarle"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "Sta lavorando: provalo quando finisce."
+
+msgid "Automático"
+msgstr "Automatico"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Sceglie da solo il miglior equilibrio tra velocità, ragionamento e costo."
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Usa {}: il miglior equilibrio tra velocità, ragionamento e costo."
+
+msgid "Toca para usar el mejor: {}"
+msgstr "Tocca per usare il migliore: {}"
+
+msgid "Recomendado"
+msgstr "Consigliato"
+
+msgid "En uso"
+msgstr "In uso"
+
+msgid "No sirve para manejar el PC"
+msgstr "Non sa usare il PC"
+
+msgid "Gratis"
+msgstr "Gratis"
+
+msgid "Barato"
+msgstr "Economico"
+
+msgid "Costo medio"
+msgstr "Costo medio"
+
+msgid "Caro"
+msgstr "Costoso"
+
+msgid "En tu suscripción"
+msgstr "Nel tuo abbonamento"
+
+msgid "Ve la pantalla"
+msgstr "Vede lo schermo"
+
+msgid "No ve la pantalla"
+msgstr "Non vede lo schermo"
+
+msgid "Razona"
+msgstr "Ragiona"
+
+msgid "En prueba"
+msgstr "In prova"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "Cerca tra {} modelli o scrivine un altro"
+
+msgid "Escribe un modelo"
+msgstr "Scrivi un modello"
+
+msgid "Usar «{}»"
+msgstr "Usa «{}»"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "Sto caricando l'elenco dei modelli…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "Misuro i migliori per scegliere ({})…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "Non sono riuscito a caricare l'elenco dei modelli: scrivi il nome di quello che vuoi."
+
+msgid "Cambiar de modelo"
+msgstr "Cambia modello"
+
+msgid "Cambiar"
+msgstr "Cambia"
+
+msgid "Volver"
+msgstr "Indietro"
+
+msgid "Elegir modelo"
+msgstr "Scegli un modello"
+
+msgid "Ahora el mejor es {}"
+msgstr "Ora il migliore è {}"
+
+msgid "Para manejar el PC"
+msgstr "Per usare il PC"
+
+msgid "No sirven para manejar el PC"
+msgstr "Non sanno usare il PC"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI, Gemini e altri"
+
+msgid "Atender al oír su nombre"
+msgstr "Rispondere quando sente il suo nome"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "Di' «{}» e cosa ti serve, senza toccare nulla. Ascolta sul tuo PC: ciò che non inizia con il suo nome non viene salvato né inviato."
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "Ti ascolta solo quando premi la scorciatoia o il microfono."
+
+msgid "Ajustes de {}"
+msgstr "Impostazioni di {}"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "Di' «{}» e cosa ti serve."
+
+msgid "Todos los ajustes"
+msgstr "Tutte le impostazioni"
+
+msgid "Tu suscripción"
+msgstr "Il tuo abbonamento"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude, ChatGPT, Gemini e altri"
+
+msgid "Revisando {}…"
+msgstr "Controllo {}…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "Pronto: pensa con il tuo account {} ({})."
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "Per usare il tuo account {}, installa {}."
+
+msgid "Instalando {}… {}"
+msgstr "Installazione di {}… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "Accedi con il tuo account {} ({})."
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "Accedi nella pagina di {} aperta nel browser e poi torna qui."
+
+msgid "No funcionó: {}"
+msgstr "Non ha funzionato: {}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "{} richiede Node.js per l'installazione."
+
+msgid "Instalar"
+msgstr "Installa"
+
+msgid "Iniciar sesión"
+msgstr "Accedi"
+
+msgid "Descargar Node.js"
+msgstr "Scarica Node.js"
+
+msgid "Reintentar"
+msgstr "Riprova"
+
+msgid "Ver los planes de {}"
+msgstr "Vedi i piani di {}"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "Apri la pagina di {}, accedi con il tuo account e incolla qui il codice che ti dà."
+
+msgid "Abrir la página"
+msgstr "Apri la pagina"
+
+msgid "Copiar enlace"
+msgstr "Copia link"
+
+msgid "Enlace copiado"
+msgstr "Link copiato"
+
+msgid "Pega aquí el código"
+msgstr "Incolla qui il codice"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude, Codex, Antigravity e altri"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "Apri la pagina di {} e accedi; appena copi il codice, entro subito (o incollalo qui)."
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "Questo codice non funziona: è di un altro tentativo o è scaduto. Chiedine uno nuovo."
+
+msgid "Pedir otro código"
+msgstr "Ottieni un nuovo codice"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "Eseguire ordini senza dire il suo nome"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "Parla normalmente: esegue ciò che sembra un ordine e ignora le chiacchiere. Ascolta sul tuo PC; solo nel dubbio chiede all'IA."
+
+msgid "Solo las voces que conoce"
+msgstr "Solo le voci che conosce"
+
+msgid "Olvidar las voces"
+msgstr "Dimentica le voci"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "Ora riconosce la tua voce, in qualsiasi lingua: la TV non gli dà ordini. Nessun audio viene salvato."
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "Sto imparando la tua voce: {} di {}. Di' il suo nome prima di chiedere qualcosa. Nessun audio viene salvato."
+
+msgid "Dibujo"
+msgstr "Disegno"
+
+msgid "Guardar"
+msgstr "Salva"
+
+msgid "No guardar"
+msgstr "Non salvare"
+
+msgid "¿Guardar el dibujo?"
+msgstr "Salvare il disegno?"
+
+msgid "Guardado en {}"
+msgstr "Salvato in {}"
+
+msgid "No pude guardarlo: {}"
+msgstr "Non sono riuscito a salvarlo: {}"

@@ -1,0 +1,44 @@
+[package]
+name = "flexdive"
+description = "flexDive: tu asistente de escritorio. Le hablas o le escribes y lo hace en tu PC."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+cerebro.workspace = true
+manos.workspace = true
+nucleo.workspace = true
+plataforma.workspace = true
+serde_json.workspace = true
+voz.workspace = true
+# Solo winit y el renderizado por software: la decisión medida en la Fase 0 (4 MB, 2 % de CPU).
+slint = { version = "~1.19", default-features = false, features = [
+    "std",
+    "compat-1-2",
+    "backend-winit",
+    "renderer-software",
+    "accessibility",
+    "unstable-winit-030",
+] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+slint-build = "~1.19"
+winresource = "0.1"
+
+[dev-dependencies]
+# Solo para la vitrina (dibuja la interfaz fuera de pantalla y la guarda en PNG).
+image = { version = "0.25.10", default-features = false, features = ["png"] }

@@ -1,0 +1,49 @@
+[package]
+name = "manos"
+description = "Las manos de flexDive: abrir, ver, leer la interfaz, hacer clic, escribir y controlar lo que suena. Biblioteca y servidor MCP por stdio."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+base64 = "0.23.1"
+enigo = "0.6.1"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
+nucleo.workspace = true
+rmcp = { version = "3.16.0", features = ["server", "transport-io", "macros"] }
+schemars = "1.2.3"
+plataforma.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread", "io-std", "time", "sync"] }
+xcap = "0.10.2"
+
+# Linux: los controles de otras ventanas (AT-SPI) y lo que suena (MPRIS) van por D-Bus.
+[target.'cfg(target_os = "linux")'.dependencies]
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+libc = "0.2"
+zbus = "5.19.0"
+
+[target.'cfg(windows)'.dependencies]
+uiautomation = "0.26.0"
+windows = { workspace = true, features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Media_Control",
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_Storage_Packaging_Appx",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }

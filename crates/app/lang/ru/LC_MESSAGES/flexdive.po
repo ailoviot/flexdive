@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+msgid "ESCUCHANDO"
+msgstr "СЛУШАЮ"
+
+msgid "PENSANDO"
+msgstr "ДУМАЮ"
+
+msgid "ACTUANDO"
+msgstr "РАБОТАЮ"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "ЖДУ ТВОЕГО РАЗРЕШЕНИЯ"
+
+msgid "HABLANDO"
+msgstr "ГОВОРЮ"
+
+msgid "EN REPOSO"
+msgstr "В ОЖИДАНИИ"
+
+msgid "Abrir flexDive"
+msgstr "Открыть flexDive"
+
+msgid "Revisar el micrófono"
+msgstr "Проверить микрофон"
+
+msgid "Hablar"
+msgstr "Говорить"
+
+msgid "Detener"
+msgstr "Остановить"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "Остановить действие (или дважды Esc)"
+
+msgid "Escuchar"
+msgstr "Слушать"
+
+msgid "Dejar de escuchar"
+msgstr "Перестать слушать"
+
+msgid "Silenciar mi voz"
+msgstr "Выключить мой голос"
+
+msgid "Activar mi voz"
+msgstr "Включить мой голос"
+
+msgid "Cerrar flexDive"
+msgstr "Закрыть flexDive"
+
+msgid "Orden"
+msgstr "Команда"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "Слушаю… или напиши здесь"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "Напиши команду и нажми Enter"
+
+msgid "Enviar"
+msgstr "Отправить"
+
+msgid "Escribir"
+msgstr "Написать"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "Нажми, чтобы написать или увидеть больше"
+
+msgid "Pulsa para hablar"
+msgstr "Нажми, чтобы говорить"
+
+msgid "Hablar con {}"
+msgstr "Говорить с {}"
+
+msgid "o escríbeme lo que necesites"
+msgstr "или напиши, что тебе нужно"
+
+msgid "Salir de flexDive"
+msgstr "Выйти из flexDive"
+
+msgid "Está viendo tu pantalla"
+msgstr "Видит твой экран"
+
+msgid "Sí"
+msgstr "Да"
+
+msgid "No"
+msgstr "Нет"
+
+msgid "Ajustes"
+msgstr "Настройки"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "Настройки: голос, имя, язык…"
+
+msgid "Cerrar los ajustes"
+msgstr "Закрыть настройки"
+
+msgid "Voz"
+msgstr "Голос"
+
+msgid "Asistente"
+msgstr "Ассистент"
+
+msgid "General"
+msgstr "Общие"
+
+msgid "Los cambios se guardan solos."
+msgstr "Изменения сохраняются автоматически."
+
+msgid "Listo"
+msgstr "Готово"
+
+msgid "Calidad de la voz"
+msgstr "Качество голоса"
+
+msgid "En este PC"
+msgstr "На этом ПК"
+
+msgid "Natural, gratis y sin internet"
+msgstr "Естественный, бесплатный, без интернета"
+
+msgid "La más humana · por internet, de pago"
+msgstr "Самый живой · через интернет, платно"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "Голос этого ПК пока не говорит по-китайски: чтобы слышать меня на китайском с естественным голосом, выбери Fish Audio."
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "Нажми на голос, чтобы послушать. Выбранный останется."
+
+msgid "Mujer"
+msgstr "Женский"
+
+msgid "Hombre"
+msgstr "Мужской"
+
+msgid "Voz {}"
+msgstr "Голос {}"
+
+msgid "Velocidad"
+msgstr "Скорость"
+
+msgid "Por dónde sueno"
+msgstr "Куда выводить звук"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "Не слышно меня? Выбери, куда выводить звук:"
+
+msgid "Como Windows"
+msgstr "Как в Windows"
+
+msgid "Como Windows ({})"
+msgstr "Как в Windows ({})"
+
+msgid "Más despacio"
+msgstr "Медленнее"
+
+msgid "Normal"
+msgstr "Обычная"
+
+msgid "Más rápido"
+msgstr "Быстрее"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "Вставь сюда свой ключ Fish Audio"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "Ключ уже сохранён · вставь другой, чтобы заменить его"
+
+msgid "Pegar"
+msgstr "Вставить"
+
+msgid "Probar"
+msgstr "Проверить"
+
+msgid "Probando…"
+msgstr "Проверяю…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "Работает: вот как звучит Fish Audio."
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "Этот ключ не работает: проверь его на fish.audio."
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "На твоём счёте Fish Audio нет средств."
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "Нет связи с Fish Audio: проверь интернет."
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "Fish Audio не отвечает: пока говорю голосом этого ПК."
+
+msgid "Clave guardada."
+msgstr "Ключ сохранён."
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "Сначала скопируй ключ, потом нажми «Вставить»."
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "Без ключа говорю голосом этого ПК."
+
+msgid "Quitar la clave"
+msgstr "Удалить ключ"
+
+msgid "Conseguir una clave"
+msgstr "Получить ключ"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Голос Fish Audio (необязательно): вставь ссылку на голос"
+
+msgid "Su nombre"
+msgstr "Имя ассистента"
+
+msgid "Escribe un nombre"
+msgstr "Введи имя"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "Когда играет музыка или видео, начинай команды с имени ассистента."
+
+msgid "Cómo te llama"
+msgstr "Как к тебе обращаться"
+
+msgid "Tu nombre (opcional)"
+msgstr "Твоё имя (необязательно)"
+
+msgid "Su forma de ser"
+msgstr "Характер"
+
+msgid "Cercano"
+msgstr "Дружелюбный"
+
+msgid "Formal"
+msgstr "Формальный"
+
+msgid "Divertido"
+msgstr "Весёлый"
+
+msgid "Directo"
+msgstr "Прямой"
+
+msgid "O descríbela con tus palabras"
+msgstr "Или опиши его своими словами"
+
+msgid "Idioma"
+msgstr "Язык"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "Говорю, слушаю и пишу на языке, который ты выберешь."
+
+msgid "Rapidez al actuar"
+msgstr "Скорость действий"
+
+msgid "Equilibrado"
+msgstr "Сбалансированно"
+
+msgid "Más cuidadoso"
+msgstr "Внимательнее"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "Действует сразу: лучше всего на каждый день."
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "Дольше думает перед действием: медленнее, для сложных задач."
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "Думает чуть дольше перед действием."
+
+msgid "Responder en voz alta"
+msgstr "Отвечать вслух"
+
+msgid "Ver lo que hizo"
+msgstr "Что было сделано"
+
+msgid "Opciones avanzadas"
+msgstr "Дополнительно"
+
+msgid "¡Hola! Empecemos"
+msgstr "Привет! Начнём"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "На каком языке мне говорить?"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "Как ты хочешь меня называть?"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "Дай мне любое имя: по нему ты будешь меня звать."
+
+msgid "Elige mi voz"
+msgstr "Выбери мой голос"
+
+msgid "Atrás"
+msgstr "Назад"
+
+msgid "Siguiente"
+msgstr "Далее"
+
+msgid "Empezar"
+msgstr "Начать"
+
+msgid "Cerrar por ahora"
+msgstr "Закрыть на время"
+
+msgid "IA"
+msgstr "ИИ"
+
+msgid "Quién piensa"
+msgstr "Кто думает"
+
+msgid "Tu suscripción de Claude"
+msgstr "Твоя подписка Claude"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "Бесплатные модели и твои аккаунты"
+
+msgid "Con tu clave"
+msgstr "Со своим ключом"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "Адрес, совместимый с OpenAI (заканчивается на /v1)"
+
+msgid "Pega aquí tu clave"
+msgstr "Вставь сюда свой ключ"
+
+msgid "Descargarlo"
+msgstr "Скачать"
+
+msgid "Modelo"
+msgstr "Модель"
+
+msgid "Escribe o elige un modelo"
+msgstr "Введи или выбери модель"
+
+msgid "Funciona: responde en {} s."
+msgstr "Работает: отвечает за {} с."
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "Этот ключ не работает: проверь его на странице сервиса."
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "Нет связи с этим сервисом: проверь интернет и запущен ли сервис."
+
+msgid "No respondió: {}"
+msgstr "Нет ответа: {}"
+
+msgid "Medir"
+msgstr "Измерить"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "Нажми «Измерить», чтобы узнать время ответа."
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "Уже повторяю без ИИ удачно выполненные задачи: {}."
+
+msgid "Olvidarlas"
+msgstr "Забыть их"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "Идёт работа: проверь, когда она закончится."
+
+msgid "Automático"
+msgstr "Автоматически"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Автоматически выбирает лучший баланс скорости, мышления и цены."
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Работает {}: лучший баланс скорости, мышления и цены."
+
+msgid "Toca para usar el mejor: {}"
+msgstr "Нажми, чтобы выбрать лучшую: {}"
+
+msgid "Recomendado"
+msgstr "Рекомендуется"
+
+msgid "En uso"
+msgstr "Используется"
+
+msgid "No sirve para manejar el PC"
+msgstr "Не умеет управлять ПК"
+
+msgid "Gratis"
+msgstr "Бесплатно"
+
+msgid "Barato"
+msgstr "Дёшево"
+
+msgid "Costo medio"
+msgstr "Средняя цена"
+
+msgid "Caro"
+msgstr "Дорого"
+
+msgid "En tu suscripción"
+msgstr "В твоей подписке"
+
+msgid "Ve la pantalla"
+msgstr "Видит экран"
+
+msgid "No ve la pantalla"
+msgstr "Не видит экран"
+
+msgid "Razona"
+msgstr "Рассуждает"
+
+msgid "En prueba"
+msgstr "Тестовая"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "Найди среди {} моделей или введи другую"
+
+msgid "Escribe un modelo"
+msgstr "Введи модель"
+
+msgid "Usar «{}»"
+msgstr "Выбрать «{}»"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "Загружаю список моделей…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "Измеряю лучшие модели, чтобы выбрать ({})…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "Не удалось загрузить список моделей: введи название нужной."
+
+msgid "Cambiar de modelo"
+msgstr "Сменить модель"
+
+msgid "Cambiar"
+msgstr "Сменить"
+
+msgid "Volver"
+msgstr "Назад"
+
+msgid "Elegir modelo"
+msgstr "Выбрать модель"
+
+msgid "Ahora el mejor es {}"
+msgstr "Сейчас лучшая — {}"
+
+msgid "Para manejar el PC"
+msgstr "Умеют управлять ПК"
+
+msgid "No sirven para manejar el PC"
+msgstr "Не умеют управлять ПК"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI, Gemini и другие"
+
+msgid "Atender al oír su nombre"
+msgstr "Откликаться на имя"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "Скажи «{}» и что тебе нужно, ничего не нажимая. Речь распознаётся на твоём ПК: всё, что не начинается с имени, не сохраняется и не отправляется."
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "Слушает только после нажатия сочетания клавиш или микрофона."
+
+msgid "Ajustes de {}"
+msgstr "Настройки {}"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "Скажи «{}» и что тебе нужно."
+
+msgid "Todos los ajustes"
+msgstr "Все настройки"
+
+msgid "Tu suscripción"
+msgstr "Твоя подписка"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude, ChatGPT, Gemini и другие"
+
+msgid "Revisando {}…"
+msgstr "Проверяю {}…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "Готово: думает через твой аккаунт {} ({})."
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "Чтобы использовать свой аккаунт {}, установи {}."
+
+msgid "Instalando {}… {}"
+msgstr "Устанавливаю {}… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "Войди в свой аккаунт {} ({})."
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "Войди на странице {}, которая открылась в браузере, и вернись сюда."
+
+msgid "No funcionó: {}"
+msgstr "Не получилось: {}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "Для установки {} нужен Node.js."
+
+msgid "Instalar"
+msgstr "Установить"
+
+msgid "Iniciar sesión"
+msgstr "Войти"
+
+msgid "Descargar Node.js"
+msgstr "Скачать Node.js"
+
+msgid "Reintentar"
+msgstr "Повторить"
+
+msgid "Ver los planes de {}"
+msgstr "Посмотреть тарифы {}"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "Открой страницу {}, войди в свой аккаунт и вставь сюда полученный код."
+
+msgid "Abrir la página"
+msgstr "Открыть страницу"
+
+msgid "Copiar enlace"
+msgstr "Копировать ссылку"
+
+msgid "Enlace copiado"
+msgstr "Ссылка скопирована"
+
+msgid "Pega aquí el código"
+msgstr "Вставь код сюда"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude, Codex, Antigravity и другие"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "Открой страницу {} и войди в свой аккаунт; как только скопируешь код, вход выполнится сам (или вставь его сюда)."
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "Этот код не подходит: он от другой попытки или уже истёк. Запроси новый."
+
+msgid "Pedir otro código"
+msgstr "Получить новый код"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "Выполнять команды без имени"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "Говори как обычно: выполняется то, что звучит как команда, а болтовня пропускается. Всё слушается на твоём ПК; ИИ спрашивают только при сомнении."
+
+msgid "Solo las voces que conoce"
+msgstr "Только знакомые голоса"
+
+msgid "Olvidar las voces"
+msgstr "Забыть голоса"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "Теперь узнаёт ваш голос на любом языке: телевизор не может отдавать команды. Звук не сохраняется."
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "Запоминает ваш голос: {} из {}. Называйте имя, прежде чем о чём-то попросить. Звук не сохраняется."
+
+msgid "Dibujo"
+msgstr "Рисунок"
+
+msgid "Guardar"
+msgstr "Сохранить"
+
+msgid "No guardar"
+msgstr "Не сохранять"
+
+msgid "¿Guardar el dibujo?"
+msgstr "Сохранить рисунок?"
+
+msgid "Guardado en {}"
+msgstr "Сохранено в {}"
+
+msgid "No pude guardarlo: {}"
+msgstr "Не удалось сохранить: {}"

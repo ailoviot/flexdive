@@ -1,0 +1,27 @@
+[workspace]
+resolver = "3"
+members = ["crates/nucleo", "crates/plataforma", "crates/manos", "crates/cerebro", "crates/voz", "crates/app"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+publish = false
+license = "Propietaria"
+
+[workspace.dependencies]
+nucleo = { path = "crates/nucleo" }
+plataforma = { path = "crates/plataforma" }
+manos = { path = "crates/manos" }
+cerebro = { path = "crates/cerebro" }
+voz = { path = "crates/voz" }
+anyhow = "1.0.105"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+windows = "0.101.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

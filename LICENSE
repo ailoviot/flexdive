@@ -1,0 +1,26 @@
+Copyright (c) 2026 ailoviot. Todos los derechos reservados. / All rights reserved.
+
+ESPAÑOL
+Este código se publica solo para que se pueda leer. Salvo lo que permiten los
+Términos de Servicio de GitHub (verlo y hacer un «fork» dentro de GitHub), no se
+concede permiso para usarlo, copiarlo, modificarlo, distribuirlo, sublicenciarlo
+ni venderlo, entero o en parte, sin autorización previa y por escrito del titular.
+El nombre flexDive y su logo tampoco se pueden usar sin esa autorización.
+
+ENGLISH
+This source code is published for viewing only. Except as allowed by the GitHub
+Terms of Service (viewing it and forking it within GitHub), no permission is
+granted to use, copy, modify, distribute, sublicense or sell it, in whole or in
+part, without the prior written permission of the copyright holder. The flexDive
+name and logo may not be used without that permission either.
+
+SIN GARANTÍA / NO WARRANTY
+Se ofrece «tal cual», sin garantía de ningún tipo.
+Provided "as is", without warranty of any kind.
+
+TERCEROS / THIRD PARTIES
+sonido/miniaudio.h es de David Reid y conserva su licencia (dominio público o
+MIT-0), al final de ese archivo. Las demás bibliotecas se descargan aparte y
+conservan las suyas. / sonido/miniaudio.h is by David Reid and keeps its own
+license (public domain or MIT-0), at the end of that file. All other libraries
+are downloaded separately and keep theirs.

@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+
+msgid "ESCUCHANDO"
+msgstr "LUISTERT"
+
+msgid "PENSANDO"
+msgstr "DENKT NA"
+
+msgid "ACTUANDO"
+msgstr "AAN HET WERK"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "WACHT OP JE TOESTEMMING"
+
+msgid "HABLANDO"
+msgstr "PRAAT"
+
+msgid "EN REPOSO"
+msgstr "IN RUST"
+
+msgid "Abrir flexDive"
+msgstr "flexDive openen"
+
+msgid "Revisar el micrófono"
+msgstr "Microfoon controleren"
+
+msgid "Hablar"
+msgstr "Praten"
+
+msgid "Detener"
+msgstr "Stoppen"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "Stoppen met de taak (of twee keer Esc)"
+
+msgid "Escuchar"
+msgstr "Luisteren"
+
+msgid "Dejar de escuchar"
+msgstr "Niet meer luisteren"
+
+msgid "Silenciar mi voz"
+msgstr "Mijn stem dempen"
+
+msgid "Activar mi voz"
+msgstr "Mijn stem aanzetten"
+
+msgid "Cerrar flexDive"
+msgstr "flexDive sluiten"
+
+msgid "Orden"
+msgstr "Opdracht"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "Ik luister… of typ hier"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "Typ een opdracht en druk op Enter"
+
+msgid "Enviar"
+msgstr "Versturen"
+
+msgid "Escribir"
+msgstr "Typen"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "Klik om te typen of meer te zien"
+
+msgid "Pulsa para hablar"
+msgstr "Klik om te praten"
+
+msgid "Hablar con {}"
+msgstr "Praat met {}"
+
+msgid "o escríbeme lo que necesites"
+msgstr "of typ wat je nodig hebt"
+
+msgid "Salir de flexDive"
+msgstr "flexDive afsluiten"
+
+msgid "Está viendo tu pantalla"
+msgstr "Kijkt mee op je scherm"
+
+msgid "Sí"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nee"
+
+msgid "Ajustes"
+msgstr "Instellingen"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "Instellingen: stem, naam, taal…"
+
+msgid "Cerrar los ajustes"
+msgstr "Instellingen sluiten"
+
+msgid "Voz"
+msgstr "Stem"
+
+msgid "Asistente"
+msgstr "Assistent"
+
+msgid "General"
+msgstr "Algemeen"
+
+msgid "Los cambios se guardan solos."
+msgstr "Wijzigingen worden automatisch opgeslagen."
+
+msgid "Listo"
+msgstr "Klaar"
+
+msgid "Calidad de la voz"
+msgstr "Stemkwaliteit"
+
+msgid "En este PC"
+msgstr "Op deze pc"
+
+msgid "Natural, gratis y sin internet"
+msgstr "Natuurlijk, gratis en zonder internet"
+
+msgid "La más humana · por internet, de pago"
+msgstr "Het menselijkst · online, betaald"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "De stem van deze pc spreekt nog geen Chinees: kies Fish Audio om mij met een natuurlijke stem Chinees te horen spreken."
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "Tik op een stem om die te horen. De stem die je kiest, blijft ingesteld."
+
+msgid "Mujer"
+msgstr "Vrouw"
+
+msgid "Hombre"
+msgstr "Man"
+
+msgid "Voz {}"
+msgstr "Stem {}"
+
+msgid "Velocidad"
+msgstr "Snelheid"
+
+msgid "Por dónde sueno"
+msgstr "Waar je me hoort"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "Hoor je me niet? Kies waar mijn geluid uitkomt:"
+
+msgid "Como Windows"
+msgstr "Zoals Windows"
+
+msgid "Como Windows ({})"
+msgstr "Zoals Windows ({})"
+
+msgid "Más despacio"
+msgstr "Langzamer"
+
+msgid "Normal"
+msgstr "Normaal"
+
+msgid "Más rápido"
+msgstr "Sneller"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "Plak hier je Fish Audio-sleutel"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "Je sleutel is opgeslagen · plak een andere om hem te wijzigen"
+
+msgid "Pegar"
+msgstr "Plakken"
+
+msgid "Probar"
+msgstr "Testen"
+
+msgid "Probando…"
+msgstr "Testen…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "Het werkt: zo klink ik met Fish Audio."
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "Die sleutel werkt niet: controleer hem op fish.audio."
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "Er staat geen tegoed op je Fish Audio-account."
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "Geen verbinding met Fish Audio: controleer je internet."
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "Fish Audio kon niet praten: ik gebruik zolang de stem van deze pc."
+
+msgid "Clave guardada."
+msgstr "Sleutel opgeslagen."
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "Kopieer eerst je sleutel en klik dan op Plakken."
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "Zonder sleutel praat ik met de stem van deze pc."
+
+msgid "Quitar la clave"
+msgstr "Sleutel verwijderen"
+
+msgid "Conseguir una clave"
+msgstr "Een sleutel aanvragen"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Stem van Fish Audio (optioneel): plak de link van een stem"
+
+msgid "Su nombre"
+msgstr "Naam"
+
+msgid "Escribe un nombre"
+msgstr "Typ een naam"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "Speelt er muziek of een video? Begin je opdrachten dan met de naam van je assistent."
+
+msgid "Cómo te llama"
+msgstr "Hoe ik je noem"
+
+msgid "Tu nombre (opcional)"
+msgstr "Je naam (optioneel)"
+
+msgid "Su forma de ser"
+msgstr "Karakter"
+
+msgid "Cercano"
+msgstr "Vriendelijk"
+
+msgid "Formal"
+msgstr "Formeel"
+
+msgid "Divertido"
+msgstr "Grappig"
+
+msgid "Directo"
+msgstr "Direct"
+
+msgid "O descríbela con tus palabras"
+msgstr "Of beschrijf het in je eigen woorden"
+
+msgid "Idioma"
+msgstr "Taal"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "Ik praat, luister en schrijf in de taal die je kiest."
+
+msgid "Rapidez al actuar"
+msgstr "Hoe snel ik handel"
+
+msgid "Equilibrado"
+msgstr "Gebalanceerd"
+
+msgid "Más cuidadoso"
+msgstr "Zorgvuldiger"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "Gaat meteen aan de slag: het beste voor alledaagse taken."
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "Denkt langer na: trager, voor moeilijke taken."
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "Denkt iets langer na voor het begint."
+
+msgid "Responder en voz alta"
+msgstr "Hardop antwoorden"
+
+msgid "Ver lo que hizo"
+msgstr "Bekijken wat er is gedaan"
+
+msgid "Opciones avanzadas"
+msgstr "Geavanceerde opties"
+
+msgid "¡Hola! Empecemos"
+msgstr "Hoi! Laten we beginnen"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "Welke taal zal ik spreken?"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "Hoe wil je me noemen?"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "Geef me een naam die je leuk vindt: daarmee roep je me."
+
+msgid "Elige mi voz"
+msgstr "Kies mijn stem"
+
+msgid "Atrás"
+msgstr "Terug"
+
+msgid "Siguiente"
+msgstr "Volgende"
+
+msgid "Empezar"
+msgstr "Beginnen"
+
+msgid "Cerrar por ahora"
+msgstr "Voor nu sluiten"
+
+msgid "IA"
+msgstr "AI"
+
+msgid "Quién piensa"
+msgstr "Wie het denkwerk doet"
+
+msgid "Tu suscripción de Claude"
+msgstr "Je Claude-abonnement"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "Gratis modellen en je accounts"
+
+msgid "Con tu clave"
+msgstr "Met je eigen sleutel"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "Adres dat werkt met OpenAI (eindigt op /v1)"
+
+msgid "Pega aquí tu clave"
+msgstr "Plak hier je sleutel"
+
+msgid "Descargarlo"
+msgstr "Downloaden"
+
+msgid "Modelo"
+msgstr "Model"
+
+msgid "Escribe o elige un modelo"
+msgstr "Typ of kies een model"
+
+msgid "Funciona: responde en {} s."
+msgstr "Het werkt: antwoordt in {} s."
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "Die sleutel werkt niet: controleer hem op de pagina van de dienst."
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "Geen verbinding met die dienst: controleer je internet en of de dienst actief is."
+
+msgid "No respondió: {}"
+msgstr "Geen antwoord: {}"
+
+msgid "Medir"
+msgstr "Meten"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "Klik op Meten om te zien hoelang een antwoord duurt."
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "Ik herhaal al {} geslaagde taken zonder AI."
+
+msgid "Olvidarlas"
+msgstr "Vergeten"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "Nog bezig: test het als de taak klaar is."
+
+msgid "Automático"
+msgstr "Automatisch"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Kiest zelf de beste balans tussen snelheid, denkvermogen en kosten."
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Gebruikt {}: de beste balans tussen snelheid, denkvermogen en kosten."
+
+msgid "Toca para usar el mejor: {}"
+msgstr "Tik om het beste te gebruiken: {}"
+
+msgid "Recomendado"
+msgstr "Aanbevolen"
+
+msgid "En uso"
+msgstr "In gebruik"
+
+msgid "No sirve para manejar el PC"
+msgstr "Kan de pc niet bedienen"
+
+msgid "Gratis"
+msgstr "Gratis"
+
+msgid "Barato"
+msgstr "Goedkoop"
+
+msgid "Costo medio"
+msgstr "Gemiddelde prijs"
+
+msgid "Caro"
+msgstr "Duur"
+
+msgid "En tu suscripción"
+msgstr "In je abonnement"
+
+msgid "Ve la pantalla"
+msgstr "Ziet het scherm"
+
+msgid "No ve la pantalla"
+msgstr "Ziet het scherm niet"
+
+msgid "Razona"
+msgstr "Redeneert"
+
+msgid "En prueba"
+msgstr "Preview"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "Zoek in {} modellen of typ een ander"
+
+msgid "Escribe un modelo"
+msgstr "Typ een model"
+
+msgid "Usar «{}»"
+msgstr "“{}” gebruiken"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "Modellenlijst ophalen…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "De beste modellen meten om te kiezen ({})…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "De modellenlijst kon niet worden opgehaald: typ de naam van het model dat je wilt."
+
+msgid "Cambiar de modelo"
+msgstr "Ander model kiezen"
+
+msgid "Cambiar"
+msgstr "Wijzigen"
+
+msgid "Volver"
+msgstr "Terug"
+
+msgid "Elegir modelo"
+msgstr "Model kiezen"
+
+msgid "Ahora el mejor es {}"
+msgstr "De beste is nu {}"
+
+msgid "Para manejar el PC"
+msgstr "Kunnen de pc bedienen"
+
+msgid "No sirven para manejar el PC"
+msgstr "Kunnen de pc niet bedienen"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI, Gemini en meer"
+
+msgid "Atender al oír su nombre"
+msgstr "Reageren op de naam"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "Zeg “{}” en wat je nodig hebt, zonder iets aan te raken. Het luisteren gebeurt op je pc: wat niet met de naam begint, wordt niet opgeslagen of verstuurd."
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "Luistert alleen als je op de sneltoets of de microfoon drukt."
+
+msgid "Ajustes de {}"
+msgstr "Instellingen van {}"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "Zeg “{}” en wat je nodig hebt."
+
+msgid "Todos los ajustes"
+msgstr "Alle instellingen"
+
+msgid "Tu suscripción"
+msgstr "Je abonnement"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude, ChatGPT, Gemini en meer"
+
+msgid "Revisando {}…"
+msgstr "{} controleren…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "Klaar: ik denk nu met je {}-account ({})."
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "Installeer om je {}-account te gebruiken eerst {}."
+
+msgid "Instalando {}… {}"
+msgstr "{} installeren… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "Log in met je {}-account ({})."
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "Log in op de pagina van {} die in je browser is geopend en kom dan hier terug."
+
+msgid "No funcionó: {}"
+msgstr "Het is niet gelukt: {}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "{} heeft Node.js nodig om te installeren."
+
+msgid "Instalar"
+msgstr "Installeren"
+
+msgid "Iniciar sesión"
+msgstr "Inloggen"
+
+msgid "Descargar Node.js"
+msgstr "Node.js downloaden"
+
+msgid "Reintentar"
+msgstr "Opnieuw proberen"
+
+msgid "Ver los planes de {}"
+msgstr "Abonnementen van {} bekijken"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "Open de pagina van {}, log in met je account en plak hier de code die je krijgt."
+
+msgid "Abrir la página"
+msgstr "Pagina openen"
+
+msgid "Copiar enlace"
+msgstr "Link kopiëren"
+
+msgid "Enlace copiado"
+msgstr "Link gekopieerd"
+
+msgid "Pega aquí el código"
+msgstr "Plak hier de code"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude, Codex, Antigravity en meer"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "Open de pagina van {} en log in met je account; zodra je de code kopieert, log ik in (of plak hem hier)."
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "Die code werkt niet: hij is van een andere poging of verlopen. Vraag een nieuwe aan."
+
+msgid "Pedir otro código"
+msgstr "Nieuwe code aanvragen"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "Opdrachten uitvoeren zonder naam"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "Praat gewoon: wat als een opdracht klinkt, wordt uitgevoerd en gebabbel wordt genegeerd. Het luistert op je pc; alleen bij twijfel wordt de AI gevraagd."
+
+msgid "Solo las voces que conoce"
+msgstr "Alleen bekende stemmen"
+
+msgid "Olvidar las voces"
+msgstr "Stemmen vergeten"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "Herkent nu je stem, in elke taal: de tv kan geen opdrachten geven. Er wordt geen geluid opgeslagen."
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "Leert je stem: {} van {}. Zeg de naam voordat je iets vraagt. Er wordt geen geluid opgeslagen."
+
+msgid "Dibujo"
+msgstr "Tekening"
+
+msgid "Guardar"
+msgstr "Opslaan"
+
+msgid "No guardar"
+msgstr "Niet opslaan"
+
+msgid "¿Guardar el dibujo?"
+msgstr "Tekening opslaan?"
+
+msgid "Guardado en {}"
+msgstr "Opgeslagen in {}"
+
+msgid "No pude guardarlo: {}"
+msgstr "Opslaan is niet gelukt: {}"

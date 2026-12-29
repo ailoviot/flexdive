@@ -1,0 +1,56 @@
+// La ventana de ajustes (y la bienvenida de la primera vez): propia y centrada, sin colgar de la cápsula. Se mueve
+// arrastrándola por arriba y se cierra con «Listo», la X, Esc o Alt+F4, como cualquier otra.
+// Tiene su propio global `Preferencias` (cada ventana de Slint tiene el suyo): Rust llena y escucha este.
+
+import { Tema } from "tema.slint";
+import { Preferencias } from "preferencias.slint";
+import { PanelAjustes } from "ajustes.slint";
+import { PanelBienvenida } from "bienvenida.slint";
+
+export component VentanaAjustes inherits Window {
+    // El nombre que le diste (vacío hasta la bienvenida).
+    in property <string> nombre;
+    in property <int> idioma;
+    in property <bool> voz-activa: true;
+    callback elegir-idioma(int);
+    callback alternar-voz();
+    callback abrir-registro();
+    callback abrir-archivo();
+    callback salir();
+    // Pulsaste la parte de arriba: Windows la mueve con el ratón.
+    callback arrastrar();
+
+    title: Preferencias.bienvenida ? "flexDive" : @tr("Ajustes de {}", root.nombre == "" ? "flexDive" : root.nombre);
+    icon: @image-url("../assets/flexdive.png");
+    no-frame: true;
+    background: transparent;
+    default-font-family: Tema.fuente;
+    // Aire alrededor del panel para su sombra.
+    property <length> margen: 14px;
+
+    if !Preferencias.bienvenida: PanelAjustes {
+        x: root.margen;
+        y: root.margen;
+        width: root.width - 2 * root.margen;
+        height: root.height - 2 * root.margen;
+        idioma: root.idioma;
+        nombre: root.nombre;
+        voz-activa: root.voz-activa;
+        elegir-idioma(i) => { root.elegir-idioma(i); }
+        alternar-voz => { root.alternar-voz(); }
+        abrir-registro => { root.abrir-registro(); }
+        abrir-archivo => { root.abrir-archivo(); }
+        salir => { root.salir(); }
+        arrastrar => { root.arrastrar(); }
+    }
+
+    if Preferencias.bienvenida: PanelBienvenida {
+        x: root.margen;
+        y: root.margen;
+        width: root.width - 2 * root.margen;
+        height: root.height - 2 * root.margen;
+        idioma: root.idioma;
+        elegir-idioma(i) => { root.elegir-idioma(i); }
+        arrastrar => { root.arrastrar(); }
+    }
+}

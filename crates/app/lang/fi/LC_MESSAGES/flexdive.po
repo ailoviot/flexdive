@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fi\n"
+
+msgid "ESCUCHANDO"
+msgstr "KUUNTELEN"
+
+msgid "PENSANDO"
+msgstr "MIETIN"
+
+msgid "ACTUANDO"
+msgstr "TOIMIN"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "ODOTAN LUPAASI"
+
+msgid "HABLANDO"
+msgstr "PUHUN"
+
+msgid "EN REPOSO"
+msgstr "VALMIUDESSA"
+
+msgid "Abrir flexDive"
+msgstr "Avaa flexDive"
+
+msgid "Revisar el micrófono"
+msgstr "Tarkista mikrofoni"
+
+msgid "Hablar"
+msgstr "Puhu"
+
+msgid "Detener"
+msgstr "Pysäytä"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "Keskeytä toiminto (tai Esc kahdesti)"
+
+msgid "Escuchar"
+msgstr "Kuuntele"
+
+msgid "Dejar de escuchar"
+msgstr "Lopeta kuuntelu"
+
+msgid "Silenciar mi voz"
+msgstr "Mykistä ääneni"
+
+msgid "Activar mi voz"
+msgstr "Ota ääneni käyttöön"
+
+msgid "Cerrar flexDive"
+msgstr "Sulje flexDive"
+
+msgid "Orden"
+msgstr "Pyyntö"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "Kuuntelen… tai kirjoita tähän"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "Kirjoita pyyntö ja paina Enter"
+
+msgid "Enviar"
+msgstr "Lähetä"
+
+msgid "Escribir"
+msgstr "Kirjoita"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "Kirjoita tai näytä lisää napsauttamalla"
+
+msgid "Pulsa para hablar"
+msgstr "Puhu napsauttamalla"
+
+msgid "Hablar con {}"
+msgstr "Puhu avustajalle {}"
+
+msgid "o escríbeme lo que necesites"
+msgstr "tai kirjoita, mitä tarvitset"
+
+msgid "Salir de flexDive"
+msgstr "Lopeta flexDive"
+
+msgid "Está viendo tu pantalla"
+msgstr "Katson näyttöäsi"
+
+msgid "Sí"
+msgstr "Kyllä"
+
+msgid "No"
+msgstr "Ei"
+
+msgid "Ajustes"
+msgstr "Asetukset"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "Asetukset: ääni, nimi, kieli…"
+
+msgid "Cerrar los ajustes"
+msgstr "Sulje asetukset"
+
+msgid "Voz"
+msgstr "Ääni"
+
+msgid "Asistente"
+msgstr "Avustaja"
+
+msgid "General"
+msgstr "Yleiset"
+
+msgid "Los cambios se guardan solos."
+msgstr "Muutokset tallentuvat itsestään."
+
+msgid "Listo"
+msgstr "Valmis"
+
+msgid "Calidad de la voz"
+msgstr "Äänen laatu"
+
+msgid "En este PC"
+msgstr "Tällä tietokoneella"
+
+msgid "Natural, gratis y sin internet"
+msgstr "Luonnollinen, ilmainen, toimii ilman nettiä"
+
+msgid "La más humana · por internet, de pago"
+msgstr "Kaikkein aidoin · netin kautta, maksullinen"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "Tämän tietokoneen ääni ei puhu vielä kiinaa. Jos haluat kuulla minut kiinaksi luonnollisella äänellä, valitse Fish Audio."
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "Kuuntele ääni napauttamalla. Viimeksi valittu jää käyttöön."
+
+msgid "Mujer"
+msgstr "Nainen"
+
+msgid "Hombre"
+msgstr "Mies"
+
+msgid "Voz {}"
+msgstr "Ääni {}"
+
+msgid "Velocidad"
+msgstr "Nopeus"
+
+msgid "Por dónde sueno"
+msgstr "Mistä ääneni kuuluu"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "Etkö kuule minua? Valitse, mistä ääneni kuuluu:"
+
+msgid "Como Windows"
+msgstr "Sama kuin Windowsissa"
+
+msgid "Como Windows ({})"
+msgstr "Sama kuin Windowsissa ({})"
+
+msgid "Más despacio"
+msgstr "Hitaammin"
+
+msgid "Normal"
+msgstr "Normaali"
+
+msgid "Más rápido"
+msgstr "Nopeammin"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "Liitä Fish Audio -avaimesi tähän"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "Avaimesi on tallennettu · vaihda se liittämällä uusi"
+
+msgid "Pegar"
+msgstr "Liitä"
+
+msgid "Probar"
+msgstr "Kokeile"
+
+msgid "Probando…"
+msgstr "Kokeillaan…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "Toimii: tältä kuulostaa Fish Audio."
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "Avain ei toimi: tarkista se osoitteessa fish.audio."
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "Fish Audio -tililläsi ei ole saldoa."
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "Fish Audioon ei saada yhteyttä: tarkista netti."
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "Fish Audio ei pystynyt puhumaan, joten käytän nyt tämän tietokoneen ääntä."
+
+msgid "Clave guardada."
+msgstr "Avain tallennettu."
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "Kopioi ensin avaimesi ja paina sitten Liitä."
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "Ilman avainta käytän tämän tietokoneen ääntä."
+
+msgid "Quitar la clave"
+msgstr "Poista avain"
+
+msgid "Conseguir una clave"
+msgstr "Hanki avain"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Fish Audio -ääni (valinnainen): liitä äänen linkki"
+
+msgid "Su nombre"
+msgstr "Avustajan nimi"
+
+msgid "Escribe un nombre"
+msgstr "Kirjoita nimi"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "Kun musiikki tai video soi, aloita pyyntösi sanomalla avustajan nimi."
+
+msgid "Cómo te llama"
+msgstr "Millä nimellä sinua kutsutaan"
+
+msgid "Tu nombre (opcional)"
+msgstr "Nimesi (valinnainen)"
+
+msgid "Su forma de ser"
+msgstr "Avustajan luonne"
+
+msgid "Cercano"
+msgstr "Ystävällinen"
+
+msgid "Formal"
+msgstr "Muodollinen"
+
+msgid "Divertido"
+msgstr "Hauska"
+
+msgid "Directo"
+msgstr "Suora"
+
+msgid "O descríbela con tus palabras"
+msgstr "Tai kuvaile sitä omin sanoin"
+
+msgid "Idioma"
+msgstr "Kieli"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "Puhun, kuuntelen ja kirjoitan valitsemallasi kielellä."
+
+msgid "Rapidez al actuar"
+msgstr "Toiminnan nopeus"
+
+msgid "Equilibrado"
+msgstr "Tasapainoinen"
+
+msgid "Más cuidadoso"
+msgstr "Huolellisempi"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "Toimii heti: paras arjen askareisiin."
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "Miettii enemmän ennen kuin toimii: hitaampi, vaikeisiin tehtäviin."
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "Miettii vähän enemmän ennen kuin toimii."
+
+msgid "Responder en voz alta"
+msgstr "Vastaa ääneen"
+
+msgid "Ver lo que hizo"
+msgstr "Katso, mitä tehtiin"
+
+msgid "Opciones avanzadas"
+msgstr "Lisäasetukset"
+
+msgid "¡Hola! Empecemos"
+msgstr "Hei! Aloitetaan"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "Mitä kieltä puhun sinulle?"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "Millä nimellä haluat kutsua minua?"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "Anna minulle mikä tahansa nimi: kutsut minua sillä."
+
+msgid "Elige mi voz"
+msgstr "Valitse ääneni"
+
+msgid "Atrás"
+msgstr "Takaisin"
+
+msgid "Siguiente"
+msgstr "Seuraava"
+
+msgid "Empezar"
+msgstr "Aloita"
+
+msgid "Cerrar por ahora"
+msgstr "Sulje toistaiseksi"
+
+msgid "IA"
+msgstr "Tekoäly"
+
+msgid "Quién piensa"
+msgstr "Kuka ajattelee"
+
+msgid "Tu suscripción de Claude"
+msgstr "Claude-tilauksesi"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "Ilmaiset mallit ja omat tilisi"
+
+msgid "Con tu clave"
+msgstr "Omalla avaimella"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "OpenAI-yhteensopiva osoite (lopussa /v1)"
+
+msgid "Pega aquí tu clave"
+msgstr "Liitä avaimesi tähän"
+
+msgid "Descargarlo"
+msgstr "Lataa se"
+
+msgid "Modelo"
+msgstr "Malli"
+
+msgid "Escribe o elige un modelo"
+msgstr "Kirjoita tai valitse malli"
+
+msgid "Funciona: responde en {} s."
+msgstr "Toimii: vastaa {} sekunnissa."
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "Avain ei toimi: tarkista se palvelun sivulta."
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "Palveluun ei saada yhteyttä: tarkista netti tai että palvelu on käynnissä."
+
+msgid "No respondió: {}"
+msgstr "Ei vastausta: {}"
+
+msgid "Medir"
+msgstr "Mittaa"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "Paina Mittaa, niin näet, kuinka nopeasti se vastaa."
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "Toistan jo ilman tekoälyä {} hyvin onnistunutta tehtävää."
+
+msgid "Olvidarlas"
+msgstr "Unohda ne"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "Avustaja on työn touhussa: kokeile, kun se on valmis."
+
+msgid "Automático"
+msgstr "Automaattinen"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Valitsee itse parhaan tasapainon nopeuden, päättelyn ja hinnan välillä."
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Käytössä {}: paras tasapaino nopeuden, päättelyn ja hinnan välillä."
+
+msgid "Toca para usar el mejor: {}"
+msgstr "Ota paras käyttöön napauttamalla: {}"
+
+msgid "Recomendado"
+msgstr "Suositeltu"
+
+msgid "En uso"
+msgstr "Käytössä"
+
+msgid "No sirve para manejar el PC"
+msgstr "Ei osaa käyttää tietokonetta"
+
+msgid "Gratis"
+msgstr "Ilmainen"
+
+msgid "Barato"
+msgstr "Edullinen"
+
+msgid "Costo medio"
+msgstr "Keskihintainen"
+
+msgid "Caro"
+msgstr "Kallis"
+
+msgid "En tu suscripción"
+msgstr "Sisältyy tilaukseesi"
+
+msgid "Ve la pantalla"
+msgstr "Näkee näytön"
+
+msgid "No ve la pantalla"
+msgstr "Ei näe näyttöä"
+
+msgid "Razona"
+msgstr "Päättelee"
+
+msgid "En prueba"
+msgstr "Esiversio"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "Hae {} mallista tai kirjoita jokin muu"
+
+msgid "Escribe un modelo"
+msgstr "Kirjoita malli"
+
+msgid "Usar «{}»"
+msgstr "Käytä: ”{}”"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "Haetaan malliluetteloa…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "Mitataan parhaita vaihtoehtoja ({})…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "Malliluetteloa ei saatu haettua: kirjoita haluamasi mallin nimi."
+
+msgid "Cambiar de modelo"
+msgstr "Vaihda mallia"
+
+msgid "Cambiar"
+msgstr "Vaihda"
+
+msgid "Volver"
+msgstr "Takaisin"
+
+msgid "Elegir modelo"
+msgstr "Valitse malli"
+
+msgid "Ahora el mejor es {}"
+msgstr "Paras juuri nyt: {}"
+
+msgid "Para manejar el PC"
+msgstr "Osaavat käyttää tietokonetta"
+
+msgid "No sirven para manejar el PC"
+msgstr "Eivät osaa käyttää tietokonetta"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI, Gemini ja muut"
+
+msgid "Atender al oír su nombre"
+msgstr "Reagoi nimeensä"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "Sano ”{}” ja mitä tarvitset, koskematta mihinkään. Kuuntelu tapahtuu tietokoneellasi: jos puhe ei ala avustajan nimellä, sitä ei tallenneta eikä lähetetä."
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "Kuuntelee vain, kun painat pikanäppäintä tai mikrofonia."
+
+msgid "Ajustes de {}"
+msgstr "Asetukset: {}"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "Sano ”{}” ja mitä tarvitset."
+
+msgid "Todos los ajustes"
+msgstr "Kaikki asetukset"
+
+msgid "Tu suscripción"
+msgstr "Tilauksesi"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude, ChatGPT, Gemini ja muut"
+
+msgid "Revisando {}…"
+msgstr "Tarkistetaan: {}…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "Valmista: ajattelee {}-tililläsi ({})."
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "Jos haluat käyttää {}-tiliäsi, asenna {}."
+
+msgid "Instalando {}… {}"
+msgstr "Asennetaan {}… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "Kirjaudu {}-tilillesi ({})."
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "Kirjaudu selaimeesi avautuneella {}-sivulla ja palaa sitten tänne."
+
+msgid "No funcionó: {}"
+msgstr "Ei onnistunut: {}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "{} tarvitsee asennukseen Node.js:n."
+
+msgid "Instalar"
+msgstr "Asenna"
+
+msgid "Iniciar sesión"
+msgstr "Kirjaudu sisään"
+
+msgid "Descargar Node.js"
+msgstr "Lataa Node.js"
+
+msgid "Reintentar"
+msgstr "Yritä uudelleen"
+
+msgid "Ver los planes de {}"
+msgstr "Näytä {}-tilaukset"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "Avaa {}-sivu, kirjaudu tilillesi ja liitä saamasi koodi tähän."
+
+msgid "Abrir la página"
+msgstr "Avaa sivu"
+
+msgid "Copiar enlace"
+msgstr "Kopioi linkki"
+
+msgid "Enlace copiado"
+msgstr "Linkki kopioitu"
+
+msgid "Pega aquí el código"
+msgstr "Liitä koodi tähän"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude, Codex, Antigravity ja muut"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "Avaa {}-sivu ja kirjaudu tilillesi. Kun kopioit koodin, kirjaudun heti (tai liitä se tähän)."
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "Koodi ei kelpaa: se on toisesta yrityksestä tai vanhentunut. Pyydä uusi."
+
+msgid "Pedir otro código"
+msgstr "Pyydä uusi koodi"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "Tottele käskyjä ilman nimeä"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "Puhu normaalisti: käskyltä kuulostavat asiat tehdään ja jutustelu ohitetaan. Kuuntelu tapahtuu tietokoneellasi; tekoälyltä kysytään vain epäselvissä tilanteissa."
+
+msgid "Solo las voces que conoce"
+msgstr "Vain tutut äänet"
+
+msgid "Olvidar las voces"
+msgstr "Unohda äänet"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "Tunnistaa nyt äänesi millä tahansa kielellä: televisio ei anna sille käskyjä. Ääntä ei tallenneta."
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "Opettelee ääntäsi: {} / {}. Sano sen nimi ennen kuin pyydät jotain. Ääntä ei tallenneta."
+
+msgid "Dibujo"
+msgstr "Piirros"
+
+msgid "Guardar"
+msgstr "Tallenna"
+
+msgid "No guardar"
+msgstr "Älä tallenna"
+
+msgid "¿Guardar el dibujo?"
+msgstr "Tallennetaanko piirros?"
+
+msgid "Guardado en {}"
+msgstr "Tallennettu: {}"
+
+msgid "No pude guardarlo: {}"
+msgstr "Tallennus ei onnistunut: {}"

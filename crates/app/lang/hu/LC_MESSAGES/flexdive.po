@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hu\n"
+
+msgid "ESCUCHANDO"
+msgstr "FIGYELEK"
+
+msgid "PENSANDO"
+msgstr "GONDOLKODOM"
+
+msgid "ACTUANDO"
+msgstr "DOLGOZOM"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "AZ ENGEDÉLYEDRE VÁROK"
+
+msgid "HABLANDO"
+msgstr "BESZÉLEK"
+
+msgid "EN REPOSO"
+msgstr "KÉSZENLÉTBEN"
+
+msgid "Abrir flexDive"
+msgstr "A flexDive megnyitása"
+
+msgid "Revisar el micrófono"
+msgstr "Mikrofon ellenőrzése"
+
+msgid "Hablar"
+msgstr "Beszéd"
+
+msgid "Detener"
+msgstr "Leállítás"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "A művelet leállítása (vagy kétszer Esc)"
+
+msgid "Escuchar"
+msgstr "Figyelés"
+
+msgid "Dejar de escuchar"
+msgstr "Figyelés leállítása"
+
+msgid "Silenciar mi voz"
+msgstr "Hangom némítása"
+
+msgid "Activar mi voz"
+msgstr "Hangom bekapcsolása"
+
+msgid "Cerrar flexDive"
+msgstr "A flexDive bezárása"
+
+msgid "Orden"
+msgstr "Kérés"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "Hallgatlak… vagy írj ide"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "Írj be egy kérést, és nyomj Entert"
+
+msgid "Enviar"
+msgstr "Küldés"
+
+msgid "Escribir"
+msgstr "Írás"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "Kattints az íráshoz vagy a részletekhez"
+
+msgid "Pulsa para hablar"
+msgstr "Kattints, és beszélj"
+
+msgid "Hablar con {}"
+msgstr "Beszélgetés: {}"
+
+msgid "o escríbeme lo que necesites"
+msgstr "vagy írd meg, mire van szükséged"
+
+msgid "Salir de flexDive"
+msgstr "Kilépés a flexDive-ból"
+
+msgid "Está viendo tu pantalla"
+msgstr "Látja a képernyődet"
+
+msgid "Sí"
+msgstr "Igen"
+
+msgid "No"
+msgstr "Nem"
+
+msgid "Ajustes"
+msgstr "Beállítások"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "Beállítások: hang, név, nyelv…"
+
+msgid "Cerrar los ajustes"
+msgstr "Beállítások bezárása"
+
+msgid "Voz"
+msgstr "Hang"
+
+msgid "Asistente"
+msgstr "Asszisztens"
+
+msgid "General"
+msgstr "Általános"
+
+msgid "Los cambios se guardan solos."
+msgstr "A módosítások automatikusan mentődnek."
+
+msgid "Listo"
+msgstr "Kész"
+
+msgid "Calidad de la voz"
+msgstr "Hangminőség"
+
+msgid "En este PC"
+msgstr "Ezen a gépen"
+
+msgid "Natural, gratis y sin internet"
+msgstr "Természetes, ingyenes, internet nélkül is"
+
+msgid "La más humana · por internet, de pago"
+msgstr "A legemberibb · online, fizetős"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "A gép hangja még nem tud kínaiul: ha természetes hangon szeretnél kínaiul hallani, válaszd a Fish Audiót."
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "Koppints egy hangra, hogy meghallgasd. Amelyiket választod, az marad."
+
+msgid "Mujer"
+msgstr "Női"
+
+msgid "Hombre"
+msgstr "Férfi"
+
+msgid "Voz {}"
+msgstr "{}. hang"
+
+msgid "Velocidad"
+msgstr "Sebesség"
+
+msgid "Por dónde sueno"
+msgstr "Hol szóljak"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "Nem hallasz? Válaszd ki, hol szóljak:"
+
+msgid "Como Windows"
+msgstr "Mint a Windows"
+
+msgid "Como Windows ({})"
+msgstr "Mint a Windows ({})"
+
+msgid "Más despacio"
+msgstr "Lassabb"
+
+msgid "Normal"
+msgstr "Normál"
+
+msgid "Más rápido"
+msgstr "Gyorsabb"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "Illeszd be ide a Fish Audio-kulcsodat"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "A kulcsod mentve van · a cseréhez illessz be egy másikat"
+
+msgid "Pegar"
+msgstr "Beillesztés"
+
+msgid "Probar"
+msgstr "Kipróbálás"
+
+msgid "Probando…"
+msgstr "Próba…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "Működik: így szól a Fish Audióval."
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "Ez a kulcs nem működik: ellenőrizd a fish.audio oldalon."
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "Nincs egyenleg a Fish Audio-fiókodon."
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "A Fish Audio nem érhető el: ellenőrizd az internetet."
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "A Fish Audio nem tudott megszólalni: addig a gép hangját használom."
+
+msgid "Clave guardada."
+msgstr "Kulcs mentve."
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "Előbb másold ki a kulcsodat, aztán nyomd meg a Beillesztés gombot."
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "Kulcs nélkül a gép hangján beszélek."
+
+msgid "Quitar la clave"
+msgstr "Kulcs törlése"
+
+msgid "Conseguir una clave"
+msgstr "Kulcs beszerzése"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Fish Audio-hang (nem kötelező): illeszd be egy hang linkjét"
+
+msgid "Su nombre"
+msgstr "A neve"
+
+msgid "Escribe un nombre"
+msgstr "Írj be egy nevet"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "Ha zene vagy videó szól, a nevével kezdd a kéréseidet."
+
+msgid "Cómo te llama"
+msgstr "Hogyan szólítson"
+
+msgid "Tu nombre (opcional)"
+msgstr "A neved (nem kötelező)"
+
+msgid "Su forma de ser"
+msgstr "A stílusa"
+
+msgid "Cercano"
+msgstr "Barátságos"
+
+msgid "Formal"
+msgstr "Hivatalos"
+
+msgid "Divertido"
+msgstr "Vicces"
+
+msgid "Directo"
+msgstr "Lényegre törő"
+
+msgid "O descríbela con tus palabras"
+msgstr "Vagy írd le a saját szavaiddal"
+
+msgid "Idioma"
+msgstr "Nyelv"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "A választott nyelven beszélek, figyelek és írok neked."
+
+msgid "Rapidez al actuar"
+msgstr "Milyen gyorsan cselekszik"
+
+msgid "Equilibrado"
+msgstr "Kiegyensúlyozott"
+
+msgid "Más cuidadoso"
+msgstr "Megfontoltabb"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "Azonnal cselekszik: a mindennapokra a legjobb."
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "Többet gondolkodik, mielőtt cselekszik: lassabb, nehéz feladatokhoz."
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "Kicsit többet gondolkodik, mielőtt cselekszik."
+
+msgid "Responder en voz alta"
+msgstr "Válasz hangosan"
+
+msgid "Ver lo que hizo"
+msgstr "Mit csinált"
+
+msgid "Opciones avanzadas"
+msgstr "Speciális beállítások"
+
+msgid "¡Hola! Empecemos"
+msgstr "Szia! Kezdjük"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "Milyen nyelven beszéljek?"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "Hogy szeretnél hívni?"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "Bármilyen nevet adhatsz: ezen fogsz szólítani."
+
+msgid "Elige mi voz"
+msgstr "Válassz nekem hangot"
+
+msgid "Atrás"
+msgstr "Vissza"
+
+msgid "Siguiente"
+msgstr "Tovább"
+
+msgid "Empezar"
+msgstr "Kezdés"
+
+msgid "Cerrar por ahora"
+msgstr "Egyelőre bezárom"
+
+msgid "IA"
+msgstr "MI"
+
+msgid "Quién piensa"
+msgstr "Ki gondolkodik"
+
+msgid "Tu suscripción de Claude"
+msgstr "A Claude-előfizetésed"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "Ingyenes modellek és a fiókjaid"
+
+msgid "Con tu clave"
+msgstr "A saját kulcsoddal"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "OpenAI-kompatibilis cím (a vége /v1)"
+
+msgid "Pega aquí tu clave"
+msgstr "Illeszd be ide a kulcsodat"
+
+msgid "Descargarlo"
+msgstr "Letöltés"
+
+msgid "Modelo"
+msgstr "Modell"
+
+msgid "Escribe o elige un modelo"
+msgstr "Írj be vagy válassz egy modellt"
+
+msgid "Funciona: responde en {} s."
+msgstr "Működik: {} mp alatt válaszol."
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "Ez a kulcs nem működik: ellenőrizd a szolgáltatás oldalán."
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "A szolgáltatás nem érhető el: ellenőrizd az internetet, vagy hogy fut-e."
+
+msgid "No respondió: {}"
+msgstr "Nem válaszolt: {}"
+
+msgid "Medir"
+msgstr "Mérés"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "Nyomd meg a Mérés gombot, és kiderül, mennyi idő alatt válaszol."
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "Már {} jól sikerült feladatot ismétlek MI nélkül."
+
+msgid "Olvidarlas"
+msgstr "Elfelejtés"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "Most dolgozik: próbáld ki, ha végzett."
+
+msgid "Automático"
+msgstr "Automatikus"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Magától a sebesség, a gondolkodás és az ár legjobb egyensúlyát választja."
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Most használt: {} – a sebesség, a gondolkodás és az ár legjobb egyensúlya."
+
+msgid "Toca para usar el mejor: {}"
+msgstr "Koppints a legjobb használatához: {}"
+
+msgid "Recomendado"
+msgstr "Ajánlott"
+
+msgid "En uso"
+msgstr "Használatban"
+
+msgid "No sirve para manejar el PC"
+msgstr "Nem tudja kezelni a gépet"
+
+msgid "Gratis"
+msgstr "Ingyenes"
+
+msgid "Barato"
+msgstr "Olcsó"
+
+msgid "Costo medio"
+msgstr "Közepes árú"
+
+msgid "Caro"
+msgstr "Drága"
+
+msgid "En tu suscripción"
+msgstr "Az előfizetésedben"
+
+msgid "Ve la pantalla"
+msgstr "Látja a képernyőt"
+
+msgid "No ve la pantalla"
+msgstr "Nem látja a képernyőt"
+
+msgid "Razona"
+msgstr "Gondolkodik"
+
+msgid "En prueba"
+msgstr "Előzetes"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "Keress {} modell között, vagy írj be másikat"
+
+msgid "Escribe un modelo"
+msgstr "Írj be egy modellt"
+
+msgid "Usar «{}»"
+msgstr "Használat: „{}”"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "A modellek listájának betöltése…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "A legjobbak mérése a választáshoz ({})…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "Nem sikerült betölteni a modellek listáját: írd be, melyiket szeretnéd."
+
+msgid "Cambiar de modelo"
+msgstr "Modell váltása"
+
+msgid "Cambiar"
+msgstr "Váltás"
+
+msgid "Volver"
+msgstr "Vissza"
+
+msgid "Elegir modelo"
+msgstr "Modell választása"
+
+msgid "Ahora el mejor es {}"
+msgstr "Most ez a legjobb: {}"
+
+msgid "Para manejar el PC"
+msgstr "Tudják kezelni a gépet"
+
+msgid "No sirven para manejar el PC"
+msgstr "Nem tudják kezelni a gépet"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI, Gemini és mások"
+
+msgid "Atender al oír su nombre"
+msgstr "Figyeljen a nevére"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "Mondd: „{}”, és amit szeretnél, anélkül, hogy bármihez hozzáérnél. A gépeden figyel: ami nem a nevével kezdődik, azt nem menti és nem küldi el."
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "Csak akkor figyel, ha megnyomod a gyorsbillentyűt vagy a mikrofont."
+
+msgid "Ajustes de {}"
+msgstr "{} – beállítások"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "Mondd: „{}”, és amit szeretnél."
+
+msgid "Todos los ajustes"
+msgstr "Minden beállítás"
+
+msgid "Tu suscripción"
+msgstr "Az előfizetésed"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude, ChatGPT, Gemini és mások"
+
+msgid "Revisando {}…"
+msgstr "Ellenőrzés: {}…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "Kész: a saját {}-fiókoddal gondolkodik ({})."
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "A saját {}-fiókod használatához telepítsd ezt: {}."
+
+msgid "Instalando {}… {}"
+msgstr "Telepítés: {}… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "Jelentkezz be a saját {}-fiókoddal ({})."
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "Jelentkezz be a böngésződben megnyílt {}-oldalon, aztán gyere vissza ide."
+
+msgid "No funcionó: {}"
+msgstr "Nem sikerült: {}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "{}: a telepítéshez Node.js szükséges."
+
+msgid "Instalar"
+msgstr "Telepítés"
+
+msgid "Iniciar sesión"
+msgstr "Bejelentkezés"
+
+msgid "Descargar Node.js"
+msgstr "Node.js letöltése"
+
+msgid "Reintentar"
+msgstr "Újra"
+
+msgid "Ver los planes de {}"
+msgstr "{}-csomagok"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "Nyisd meg ezt az oldalt: {}, jelentkezz be a fiókoddal, és illeszd be ide a kapott kódot."
+
+msgid "Abrir la página"
+msgstr "Oldal megnyitása"
+
+msgid "Copiar enlace"
+msgstr "Link másolása"
+
+msgid "Enlace copiado"
+msgstr "Link másolva"
+
+msgid "Pega aquí el código"
+msgstr "Illeszd be ide a kódot"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude, Codex, Antigravity és mások"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "Nyisd meg ezt az oldalt: {}, és jelentkezz be; amint kimásolod a kódot, azonnal belépek (vagy illeszd be ide)."
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "Ez a kód nem jó: egy másik próbálkozáshoz tartozik, vagy lejárt. Kérj újat."
+
+msgid "Pedir otro código"
+msgstr "Új kód kérése"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "Parancsok teljesítése név nélkül"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "Beszélj természetesen: ami parancsnak hangzik, azt teljesíti, a csevegést figyelmen kívül hagyja. A gépeden hallgat; csak kétség esetén kérdezi meg az MI-t."
+
+msgid "Solo las voces que conoce"
+msgstr "Csak az ismert hangok"
+
+msgid "Olvidar las voces"
+msgstr "Hangok elfelejtése"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "Már bármilyen nyelven felismeri a hangod: a tévé nem adhat neki parancsot. Hangot nem ment."
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "Tanulja a hangod: {} / {}. Mondd ki a nevét, mielőtt kérsz valamit. Hangot nem ment."
+
+msgid "Dibujo"
+msgstr "Rajz"
+
+msgid "Guardar"
+msgstr "Mentés"
+
+msgid "No guardar"
+msgstr "Ne mentse"
+
+msgid "¿Guardar el dibujo?"
+msgstr "Elmentsem a rajzot?"
+
+msgid "Guardado en {}"
+msgstr "Mentve ide: {}"
+
+msgid "No pude guardarlo: {}"
+msgstr "Nem sikerült menteni: {}"

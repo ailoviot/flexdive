@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh\n"
+
+msgid "ESCUCHANDO"
+msgstr "聆听中"
+
+msgid "PENSANDO"
+msgstr "思考中"
+
+msgid "ACTUANDO"
+msgstr "执行中"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "等待你的许可"
+
+msgid "HABLANDO"
+msgstr "说话中"
+
+msgid "EN REPOSO"
+msgstr "待机中"
+
+msgid "Abrir flexDive"
+msgstr "打开 flexDive"
+
+msgid "Revisar el micrófono"
+msgstr "检查麦克风"
+
+msgid "Hablar"
+msgstr "说话"
+
+msgid "Detener"
+msgstr "停止"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "停止当前操作（或按两次 Esc）"
+
+msgid "Escuchar"
+msgstr "开始聆听"
+
+msgid "Dejar de escuchar"
+msgstr "停止聆听"
+
+msgid "Silenciar mi voz"
+msgstr "关闭语音回复"
+
+msgid "Activar mi voz"
+msgstr "开启语音回复"
+
+msgid "Cerrar flexDive"
+msgstr "关闭 flexDive"
+
+msgid "Orden"
+msgstr "指令"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "我在听…也可以在这里输入"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "输入指令，按 Enter 发送"
+
+msgid "Enviar"
+msgstr "发送"
+
+msgid "Escribir"
+msgstr "输入"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "点击输入或查看更多"
+
+msgid "Pulsa para hablar"
+msgstr "点击说话"
+
+msgid "Hablar con {}"
+msgstr "和{}对话"
+
+msgid "o escríbeme lo que necesites"
+msgstr "或者输入你的需求"
+
+msgid "Salir de flexDive"
+msgstr "退出 flexDive"
+
+msgid "Está viendo tu pantalla"
+msgstr "正在查看你的屏幕"
+
+msgid "Sí"
+msgstr "是"
+
+msgid "No"
+msgstr "否"
+
+msgid "Ajustes"
+msgstr "设置"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "设置：声音、名字、语言…"
+
+msgid "Cerrar los ajustes"
+msgstr "关闭设置"
+
+msgid "Voz"
+msgstr "声音"
+
+msgid "Asistente"
+msgstr "助手"
+
+msgid "General"
+msgstr "通用"
+
+msgid "Los cambios se guardan solos."
+msgstr "更改会自动保存。"
+
+msgid "Listo"
+msgstr "完成"
+
+msgid "Calidad de la voz"
+msgstr "语音质量"
+
+msgid "En este PC"
+msgstr "在这台 PC 上"
+
+msgid "Natural, gratis y sin internet"
+msgstr "自然、免费、无需联网"
+
+msgid "La más humana · por internet, de pago"
+msgstr "最像真人 · 需联网，付费"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "这台 PC 的语音暂不支持中文：想听我用自然的声音说中文，请选择 Fish Audio。"
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "点击一个声音即可试听，选中的会一直保留。"
+
+msgid "Mujer"
+msgstr "女声"
+
+msgid "Hombre"
+msgstr "男声"
+
+msgid "Voz {}"
+msgstr "声音 {}"
+
+msgid "Velocidad"
+msgstr "语速"
+
+msgid "Por dónde sueno"
+msgstr "声音输出"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "听不到我吗？选择声音从哪里播放："
+
+msgid "Como Windows"
+msgstr "跟随 Windows"
+
+msgid "Como Windows ({})"
+msgstr "跟随 Windows（{}）"
+
+msgid "Más despacio"
+msgstr "较慢"
+
+msgid "Normal"
+msgstr "正常"
+
+msgid "Más rápido"
+msgstr "较快"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "在这里粘贴你的 Fish Audio 密钥"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "密钥已保存 · 粘贴新的密钥即可更换"
+
+msgid "Pegar"
+msgstr "粘贴"
+
+msgid "Probar"
+msgstr "试听"
+
+msgid "Probando…"
+msgstr "正在试听…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "可以用了：这就是 Fish Audio 的声音。"
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "这个密钥不可用：请到 fish.audio 检查。"
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "你的 Fish Audio 账户余额不足。"
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "无法连接 Fish Audio：请检查网络。"
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "Fish Audio 暂时无法发声：先用这台 PC 的声音。"
+
+msgid "Clave guardada."
+msgstr "密钥已保存。"
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "请先复制密钥，再点“粘贴”。"
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "没有密钥时，我用这台 PC 的声音说话。"
+
+msgid "Quitar la clave"
+msgstr "移除密钥"
+
+msgid "Conseguir una clave"
+msgstr "获取密钥"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Fish Audio 声音（可选）：粘贴声音链接"
+
+msgid "Su nombre"
+msgstr "它的名字"
+
+msgid "Escribe un nombre"
+msgstr "输入名字"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "播放音乐或视频时，先叫它的名字再说指令。"
+
+msgid "Cómo te llama"
+msgstr "它怎么称呼你"
+
+msgid "Tu nombre (opcional)"
+msgstr "你的名字（可选）"
+
+msgid "Su forma de ser"
+msgstr "它的性格"
+
+msgid "Cercano"
+msgstr "亲切"
+
+msgid "Formal"
+msgstr "正式"
+
+msgid "Divertido"
+msgstr "风趣"
+
+msgid "Directo"
+msgstr "直接"
+
+msgid "O descríbela con tus palabras"
+msgstr "或者用你自己的话描述"
+
+msgid "Idioma"
+msgstr "语言"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "你选哪种语言，我就用它和你说话、听你说、给你写。"
+
+msgid "Rapidez al actuar"
+msgstr "执行速度"
+
+msgid "Equilibrado"
+msgstr "均衡"
+
+msgid "Más cuidadoso"
+msgstr "更谨慎"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "立即行动：日常使用的最佳选择。"
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "行动前多想一想：较慢，适合复杂任务。"
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "行动前稍微多想一下。"
+
+msgid "Responder en voz alta"
+msgstr "用语音回答"
+
+msgid "Ver lo que hizo"
+msgstr "查看它做了什么"
+
+msgid "Opciones avanzadas"
+msgstr "高级选项"
+
+msgid "¡Hola! Empecemos"
+msgstr "你好！我们开始吧"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "我该用哪种语言和你交流？"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "你想怎么称呼我？"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "给我起个你喜欢的名字，叫这个名字就能呼唤我。"
+
+msgid "Elige mi voz"
+msgstr "选择我的声音"
+
+msgid "Atrás"
+msgstr "上一步"
+
+msgid "Siguiente"
+msgstr "下一步"
+
+msgid "Empezar"
+msgstr "开始使用"
+
+msgid "Cerrar por ahora"
+msgstr "暂时关闭"
+
+msgid "IA"
+msgstr "AI"
+
+msgid "Quién piensa"
+msgstr "由谁思考"
+
+msgid "Tu suscripción de Claude"
+msgstr "你的 Claude 订阅"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "免费模型和你的账号"
+
+msgid "Con tu clave"
+msgstr "用你的密钥"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "兼容 OpenAI 的地址（以 /v1 结尾）"
+
+msgid "Pega aquí tu clave"
+msgstr "在这里粘贴你的密钥"
+
+msgid "Descargarlo"
+msgstr "下载"
+
+msgid "Modelo"
+msgstr "模型"
+
+msgid "Escribe o elige un modelo"
+msgstr "输入或选择模型"
+
+msgid "Funciona: responde en {} s."
+msgstr "可以用：{} 秒内回复。"
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "这个密钥无效：请在服务页面上检查。"
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "连不上这个服务：请检查网络或它是否已打开。"
+
+msgid "No respondió: {}"
+msgstr "没有回复：{}"
+
+msgid "Medir"
+msgstr "测速"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "点“测速”看看它回复要多久。"
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "已有 {} 个成功的任务我能不用 AI 直接重做。"
+
+msgid "Olvidarlas"
+msgstr "忘掉它们"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "正在工作：等它做完再测试。"
+
+msgid "Automático"
+msgstr "自动"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "自动挑选速度、推理和成本最均衡的模型。"
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "正在用 {}：速度、推理和成本最均衡。"
+
+msgid "Toca para usar el mejor: {}"
+msgstr "点一下改用最佳的：{}"
+
+msgid "Recomendado"
+msgstr "推荐"
+
+msgid "En uso"
+msgstr "使用中"
+
+msgid "No sirve para manejar el PC"
+msgstr "不能用来操作电脑"
+
+msgid "Gratis"
+msgstr "免费"
+
+msgid "Barato"
+msgstr "便宜"
+
+msgid "Costo medio"
+msgstr "价格中等"
+
+msgid "Caro"
+msgstr "较贵"
+
+msgid "En tu suscripción"
+msgstr "含在订阅里"
+
+msgid "Ve la pantalla"
+msgstr "能看屏幕"
+
+msgid "No ve la pantalla"
+msgstr "看不到屏幕"
+
+msgid "Razona"
+msgstr "会推理"
+
+msgid "En prueba"
+msgstr "测试版"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "在 {} 个模型中搜索，或输入别的"
+
+msgid "Escribe un modelo"
+msgstr "输入模型名称"
+
+msgid "Usar «{}»"
+msgstr "使用“{}”"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "正在获取模型列表…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "正在测速最好的几个，以便挑选（{}）…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "没能获取模型列表：请输入你想用的模型名称。"
+
+msgid "Cambiar de modelo"
+msgstr "更换模型"
+
+msgid "Cambiar"
+msgstr "更换"
+
+msgid "Volver"
+msgstr "返回"
+
+msgid "Elegir modelo"
+msgstr "选择模型"
+
+msgid "Ahora el mejor es {}"
+msgstr "目前最佳：{}"
+
+msgid "Para manejar el PC"
+msgstr "可以操作电脑"
+
+msgid "No sirven para manejar el PC"
+msgstr "不能用来操作电脑"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI、Gemini 等"
+
+msgid "Atender al oír su nombre"
+msgstr "听到名字就回应"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "说“{}”再说你需要什么，什么都不用点。只在你的电脑上听：不是以名字开头的话既不保存也不发送。"
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "只有按下快捷键或麦克风时才会听。"
+
+msgid "Ajustes de {}"
+msgstr "{} 的设置"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "说“{}”，再说你需要什么。"
+
+msgid "Todos los ajustes"
+msgstr "全部设置"
+
+msgid "Tu suscripción"
+msgstr "你的订阅"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude、ChatGPT、Gemini 等"
+
+msgid "Revisando {}…"
+msgstr "正在检查 {}…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "就绪：使用你的 {} 账户思考（{}）。"
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "要使用你的 {} 账户，请安装 {}。"
+
+msgid "Instalando {}… {}"
+msgstr "正在安装 {}… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "用你的 {} 账户登录（{}）。"
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "在浏览器中打开的 {} 页面登录，然后回到这里。"
+
+msgid "No funcionó: {}"
+msgstr "没有成功：{}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "安装 {} 需要 Node.js。"
+
+msgid "Instalar"
+msgstr "安装"
+
+msgid "Iniciar sesión"
+msgstr "登录"
+
+msgid "Descargar Node.js"
+msgstr "下载 Node.js"
+
+msgid "Reintentar"
+msgstr "重试"
+
+msgid "Ver los planes de {}"
+msgstr "查看 {} 的方案"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "打开 {} 的页面，用你的账户登录，然后把它给你的代码粘贴到这里。"
+
+msgid "Abrir la página"
+msgstr "打开页面"
+
+msgid "Copiar enlace"
+msgstr "复制链接"
+
+msgid "Enlace copiado"
+msgstr "链接已复制"
+
+msgid "Pega aquí el código"
+msgstr "在此粘贴代码"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude、Codex、Antigravity 等"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "打开 {} 的页面并用你的账户登录；你一复制代码我就登录（也可以粘贴到这里）。"
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "这个代码不能用：它来自另一次尝试或已过期。请获取新的代码。"
+
+msgid "Pedir otro código"
+msgstr "获取新代码"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "不叫名字也执行指令"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "正常说话即可：听起来像指令的会执行，闲聊会忽略。在你的电脑上收听，只有拿不准时才询问 AI。"
+
+msgid "Solo las voces que conoce"
+msgstr "只听认识的声音"
+
+msgid "Olvidar las voces"
+msgstr "忘记这些声音"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "无论说哪种语言，都能认出你的声音：电视无法对它下命令。不保存录音。"
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "正在学习你的声音：{} / {}。提要求前先叫它的名字。不保存录音。"
+
+msgid "Dibujo"
+msgstr "绘图"
+
+msgid "Guardar"
+msgstr "保存"
+
+msgid "No guardar"
+msgstr "不保存"
+
+msgid "¿Guardar el dibujo?"
+msgstr "要保存这幅画吗？"
+
+msgid "Guardado en {}"
+msgstr "已保存到 {}"
+
+msgid "No pude guardarlo: {}"
+msgstr "无法保存：{}"

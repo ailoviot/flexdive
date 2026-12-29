@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sv\n"
+
+msgid "ESCUCHANDO"
+msgstr "LYSSNAR"
+
+msgid "PENSANDO"
+msgstr "TÄNKER"
+
+msgid "ACTUANDO"
+msgstr "ARBETAR"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "VÄNTAR PÅ DITT OK"
+
+msgid "HABLANDO"
+msgstr "PRATAR"
+
+msgid "EN REPOSO"
+msgstr "I VILA"
+
+msgid "Abrir flexDive"
+msgstr "Öppna flexDive"
+
+msgid "Revisar el micrófono"
+msgstr "Kontrollera mikrofonen"
+
+msgid "Hablar"
+msgstr "Prata"
+
+msgid "Detener"
+msgstr "Stoppa"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "Stoppa det som pågår (eller Esc två gånger)"
+
+msgid "Escuchar"
+msgstr "Lyssna"
+
+msgid "Dejar de escuchar"
+msgstr "Sluta lyssna"
+
+msgid "Silenciar mi voz"
+msgstr "Stäng av min röst"
+
+msgid "Activar mi voz"
+msgstr "Sätt på min röst"
+
+msgid "Cerrar flexDive"
+msgstr "Stäng flexDive"
+
+msgid "Orden"
+msgstr "Uppgift"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "Jag lyssnar… eller skriv här"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "Skriv en uppgift och tryck på Enter"
+
+msgid "Enviar"
+msgstr "Skicka"
+
+msgid "Escribir"
+msgstr "Skriv"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "Klicka för att skriva eller se mer"
+
+msgid "Pulsa para hablar"
+msgstr "Klicka för att prata"
+
+msgid "Hablar con {}"
+msgstr "Prata med {}"
+
+msgid "o escríbeme lo que necesites"
+msgstr "eller skriv vad du behöver"
+
+msgid "Salir de flexDive"
+msgstr "Avsluta flexDive"
+
+msgid "Está viendo tu pantalla"
+msgstr "Tittar på din skärm"
+
+msgid "Sí"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nej"
+
+msgid "Ajustes"
+msgstr "Inställningar"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "Inställningar: röst, namn, språk…"
+
+msgid "Cerrar los ajustes"
+msgstr "Stäng inställningarna"
+
+msgid "Voz"
+msgstr "Röst"
+
+msgid "Asistente"
+msgstr "Assistent"
+
+msgid "General"
+msgstr "Allmänt"
+
+msgid "Los cambios se guardan solos."
+msgstr "Ändringar sparas automatiskt."
+
+msgid "Listo"
+msgstr "Klar"
+
+msgid "Calidad de la voz"
+msgstr "Röstkvalitet"
+
+msgid "En este PC"
+msgstr "På den här datorn"
+
+msgid "Natural, gratis y sin internet"
+msgstr "Naturlig, gratis och utan internet"
+
+msgid "La más humana · por internet, de pago"
+msgstr "Den mest mänskliga · via internet, kostar"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "Datorns egen röst talar inte kinesiska än: välj Fish Audio för att höra mig på kinesiska med naturlig röst."
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "Tryck på en röst för att höra den. Den du väljer används sedan."
+
+msgid "Mujer"
+msgstr "Kvinna"
+
+msgid "Hombre"
+msgstr "Man"
+
+msgid "Voz {}"
+msgstr "Röst {}"
+
+msgid "Velocidad"
+msgstr "Hastighet"
+
+msgid "Por dónde sueno"
+msgstr "Var jag hörs"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "Hör du mig inte? Välj var jag ska höras:"
+
+msgid "Como Windows"
+msgstr "Som Windows"
+
+msgid "Como Windows ({})"
+msgstr "Som Windows ({})"
+
+msgid "Más despacio"
+msgstr "Långsammare"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Más rápido"
+msgstr "Snabbare"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "Klistra in din Fish Audio-nyckel här"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "Din nyckel är sparad · klistra in en annan för att byta"
+
+msgid "Pegar"
+msgstr "Klistra in"
+
+msgid "Probar"
+msgstr "Testa"
+
+msgid "Probando…"
+msgstr "Testar…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "Det fungerar: så här låter jag med Fish Audio."
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "Nyckeln fungerar inte: kontrollera den på fish.audio."
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "Det finns inga pengar på ditt Fish Audio-konto."
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "Ingen kontakt med Fish Audio: kontrollera internet."
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "Fish Audio kunde inte prata: så länge använder jag datorns egen röst."
+
+msgid "Clave guardada."
+msgstr "Nyckeln är sparad."
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "Kopiera nyckeln först och tryck sedan på Klistra in."
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "Utan nyckel pratar jag med datorns egen röst."
+
+msgid "Quitar la clave"
+msgstr "Ta bort nyckeln"
+
+msgid "Conseguir una clave"
+msgstr "Skaffa en nyckel"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Röst från Fish Audio (valfritt): klistra in länken till en röst"
+
+msgid "Su nombre"
+msgstr "Namn"
+
+msgid "Escribe un nombre"
+msgstr "Skriv ett namn"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "När musik eller en video spelas: börja med att säga assistentens namn."
+
+msgid "Cómo te llama"
+msgstr "Vad jag kallar dig"
+
+msgid "Tu nombre (opcional)"
+msgstr "Ditt namn (valfritt)"
+
+msgid "Su forma de ser"
+msgstr "Personlighet"
+
+msgid "Cercano"
+msgstr "Vänlig"
+
+msgid "Formal"
+msgstr "Formell"
+
+msgid "Divertido"
+msgstr "Rolig"
+
+msgid "Directo"
+msgstr "Rak"
+
+msgid "O descríbela con tus palabras"
+msgstr "Eller beskriv den med egna ord"
+
+msgid "Idioma"
+msgstr "Språk"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "Jag pratar, lyssnar och skriver på det språk du väljer."
+
+msgid "Rapidez al actuar"
+msgstr "Hur snabbt jag agerar"
+
+msgid "Equilibrado"
+msgstr "Balanserad"
+
+msgid "Más cuidadoso"
+msgstr "Noggrannare"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "Agerar direkt: bäst för vardagliga uppgifter."
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "Tänker mer först: långsammare, för svåra uppgifter."
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "Tänker lite mer först."
+
+msgid "Responder en voz alta"
+msgstr "Svara högt"
+
+msgid "Ver lo que hizo"
+msgstr "Se vad som gjordes"
+
+msgid "Opciones avanzadas"
+msgstr "Avancerade alternativ"
+
+msgid "¡Hola! Empecemos"
+msgstr "Hej! Då sätter vi igång"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "Vilket språk ska jag prata?"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "Vad vill du kalla mig?"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "Ge mig vilket namn du vill: det säger du för att kalla på mig."
+
+msgid "Elige mi voz"
+msgstr "Välj min röst"
+
+msgid "Atrás"
+msgstr "Tillbaka"
+
+msgid "Siguiente"
+msgstr "Nästa"
+
+msgid "Empezar"
+msgstr "Kom igång"
+
+msgid "Cerrar por ahora"
+msgstr "Stäng så länge"
+
+msgid "IA"
+msgstr "AI"
+
+msgid "Quién piensa"
+msgstr "Vem som tänker"
+
+msgid "Tu suscripción de Claude"
+msgstr "Din Claude-prenumeration"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "Gratismodeller och dina konton"
+
+msgid "Con tu clave"
+msgstr "Med din egen nyckel"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "OpenAI-kompatibel adress (slutar på /v1)"
+
+msgid "Pega aquí tu clave"
+msgstr "Klistra in din nyckel här"
+
+msgid "Descargarlo"
+msgstr "Ladda ner"
+
+msgid "Modelo"
+msgstr "Modell"
+
+msgid "Escribe o elige un modelo"
+msgstr "Skriv eller välj en modell"
+
+msgid "Funciona: responde en {} s."
+msgstr "Det fungerar: svarar på {} s."
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "Nyckeln fungerar inte: kontrollera den på tjänstens sida."
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "Ingen kontakt med tjänsten: kontrollera internet och att den är igång."
+
+msgid "No respondió: {}"
+msgstr "Inget svar: {}"
+
+msgid "Medir"
+msgstr "Mät"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "Tryck på Mät för att se hur lång tid ett svar tar."
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "Jag upprepar redan {} lyckade uppgifter utan AI."
+
+msgid "Olvidarlas"
+msgstr "Glöm dem"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "Upptagen just nu: testa när uppgiften är klar."
+
+msgid "Automático"
+msgstr "Automatiskt"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Väljer själv den bästa balansen mellan snabbhet, tankeförmåga och kostnad."
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Använder {}: den bästa balansen mellan snabbhet, tankeförmåga och kostnad."
+
+msgid "Toca para usar el mejor: {}"
+msgstr "Tryck för att använda den bästa: {}"
+
+msgid "Recomendado"
+msgstr "Rekommenderas"
+
+msgid "En uso"
+msgstr "Används"
+
+msgid "No sirve para manejar el PC"
+msgstr "Kan inte styra datorn"
+
+msgid "Gratis"
+msgstr "Gratis"
+
+msgid "Barato"
+msgstr "Billig"
+
+msgid "Costo medio"
+msgstr "Mellanpris"
+
+msgid "Caro"
+msgstr "Dyr"
+
+msgid "En tu suscripción"
+msgstr "I din prenumeration"
+
+msgid "Ve la pantalla"
+msgstr "Ser skärmen"
+
+msgid "No ve la pantalla"
+msgstr "Ser inte skärmen"
+
+msgid "Razona"
+msgstr "Resonerar"
+
+msgid "En prueba"
+msgstr "Testversion"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "Sök bland {} modeller eller skriv en annan"
+
+msgid "Escribe un modelo"
+msgstr "Skriv en modell"
+
+msgid "Usar «{}»"
+msgstr "Använd ”{}”"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "Hämtar listan med modeller…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "Mäter de bästa för att kunna välja ({})…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "Det gick inte att hämta listan med modeller: skriv namnet på den du vill ha."
+
+msgid "Cambiar de modelo"
+msgstr "Byt modell"
+
+msgid "Cambiar"
+msgstr "Byt"
+
+msgid "Volver"
+msgstr "Tillbaka"
+
+msgid "Elegir modelo"
+msgstr "Välj modell"
+
+msgid "Ahora el mejor es {}"
+msgstr "Bäst just nu är {}"
+
+msgid "Para manejar el PC"
+msgstr "Kan styra datorn"
+
+msgid "No sirven para manejar el PC"
+msgstr "Kan inte styra datorn"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI, Gemini och fler"
+
+msgid "Atender al oír su nombre"
+msgstr "Svara på sitt namn"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "Säg ”{}” och vad du behöver, utan att röra något. Lyssnandet sker på din dator: det som inte börjar med namnet varken sparas eller skickas."
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "Lyssnar bara när du trycker på kortkommandot eller mikrofonen."
+
+msgid "Ajustes de {}"
+msgstr "Inställningar för {}"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "Säg ”{}” och vad du behöver."
+
+msgid "Todos los ajustes"
+msgstr "Alla inställningar"
+
+msgid "Tu suscripción"
+msgstr "Din prenumeration"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude, ChatGPT, Gemini och fler"
+
+msgid "Revisando {}…"
+msgstr "Kontrollerar {}…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "Klart: jag tänker med ditt {}-konto ({})."
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "För att använda ditt {}-konto behöver du installera {}."
+
+msgid "Instalando {}… {}"
+msgstr "Installerar {}… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "Logga in med ditt {}-konto ({})."
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "Logga in på sidan från {} som öppnades i webbläsaren och kom sedan tillbaka hit."
+
+msgid "No funcionó: {}"
+msgstr "Det gick inte: {}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "{} behöver Node.js för att installeras."
+
+msgid "Instalar"
+msgstr "Installera"
+
+msgid "Iniciar sesión"
+msgstr "Logga in"
+
+msgid "Descargar Node.js"
+msgstr "Ladda ner Node.js"
+
+msgid "Reintentar"
+msgstr "Försök igen"
+
+msgid "Ver los planes de {}"
+msgstr "Se prenumerationer från {}"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "Öppna sidan från {}, logga in med ditt konto och klistra in koden du får här."
+
+msgid "Abrir la página"
+msgstr "Öppna sidan"
+
+msgid "Copiar enlace"
+msgstr "Kopiera länk"
+
+msgid "Enlace copiado"
+msgstr "Länken är kopierad"
+
+msgid "Pega aquí el código"
+msgstr "Klistra in koden här"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude, Codex, Antigravity och fler"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "Öppna sidan från {} och logga in med ditt konto. När du kopierar koden loggar jag in direkt (eller klistra in den här)."
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "Koden fungerar inte: den är från ett annat försök eller har gått ut. Be om en ny."
+
+msgid "Pedir otro código"
+msgstr "Hämta en ny kod"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "Utför order utan att höra namnet"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "Prata som vanligt: det som låter som en order utförs och småprat ignoreras. Lyssnandet sker på din dator; bara vid tvekan tillfrågas AI:n."
+
+msgid "Solo las voces que conoce"
+msgstr "Bara röster den känner"
+
+msgid "Olvidar las voces"
+msgstr "Glöm rösterna"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "Den känner nu igen din röst på alla språk: tv:n kan inte ge den order. Inget ljud sparas."
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "Lär sig din röst: {} av {}. Säg namnet innan du ber om något. Inget ljud sparas."
+
+msgid "Dibujo"
+msgstr "Teckning"
+
+msgid "Guardar"
+msgstr "Spara"
+
+msgid "No guardar"
+msgstr "Spara inte"
+
+msgid "¿Guardar el dibujo?"
+msgstr "Vill du spara teckningen?"
+
+msgid "Guardado en {}"
+msgstr "Sparat i {}"
+
+msgid "No pude guardarlo: {}"
+msgstr "Det gick inte att spara: {}"

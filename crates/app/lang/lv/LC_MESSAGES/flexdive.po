@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lv\n"
+
+msgid "ESCUCHANDO"
+msgstr "KLAUSOS"
+
+msgid "PENSANDO"
+msgstr "DOMĀJU"
+
+msgid "ACTUANDO"
+msgstr "STRĀDĀJU"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "GAIDU TAVU ATĻAUJU"
+
+msgid "HABLANDO"
+msgstr "RUNĀJU"
+
+msgid "EN REPOSO"
+msgstr "GAIDSTĀVĒ"
+
+msgid "Abrir flexDive"
+msgstr "Atvērt flexDive"
+
+msgid "Revisar el micrófono"
+msgstr "Pārbaudīt mikrofonu"
+
+msgid "Hablar"
+msgstr "Runāt"
+
+msgid "Detener"
+msgstr "Apturēt"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "Apturēt darbību (vai divreiz Esc)"
+
+msgid "Escuchar"
+msgstr "Klausīties"
+
+msgid "Dejar de escuchar"
+msgstr "Beigt klausīties"
+
+msgid "Silenciar mi voz"
+msgstr "Izslēgt manu balsi"
+
+msgid "Activar mi voz"
+msgstr "Ieslēgt manu balsi"
+
+msgid "Cerrar flexDive"
+msgstr "Aizvērt flexDive"
+
+msgid "Orden"
+msgstr "Lūgums"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "Klausos… vai raksti šeit"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "Uzraksti lūgumu un nospied Enter"
+
+msgid "Enviar"
+msgstr "Sūtīt"
+
+msgid "Escribir"
+msgstr "Rakstīt"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "Noklikšķini, lai rakstītu vai redzētu vairāk"
+
+msgid "Pulsa para hablar"
+msgstr "Noklikšķini, lai runātu"
+
+msgid "Hablar con {}"
+msgstr "Runāt ar palīgu {}"
+
+msgid "o escríbeme lo que necesites"
+msgstr "vai uzraksti, ko tev vajag"
+
+msgid "Salir de flexDive"
+msgstr "Iziet no flexDive"
+
+msgid "Está viendo tu pantalla"
+msgstr "Redzu tavu ekrānu"
+
+msgid "Sí"
+msgstr "Jā"
+
+msgid "No"
+msgstr "Nē"
+
+msgid "Ajustes"
+msgstr "Iestatījumi"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "Iestatījumi: balss, vārds, valoda…"
+
+msgid "Cerrar los ajustes"
+msgstr "Aizvērt iestatījumus"
+
+msgid "Voz"
+msgstr "Balss"
+
+msgid "Asistente"
+msgstr "Palīgs"
+
+msgid "General"
+msgstr "Vispārīgi"
+
+msgid "Los cambios se guardan solos."
+msgstr "Izmaiņas saglabājas pašas."
+
+msgid "Listo"
+msgstr "Gatavs"
+
+msgid "Calidad de la voz"
+msgstr "Balss kvalitāte"
+
+msgid "En este PC"
+msgstr "Šajā datorā"
+
+msgid "Natural, gratis y sin internet"
+msgstr "Dabiska, bez maksas un bez interneta"
+
+msgid "La más humana · por internet, de pago"
+msgstr "Viscilvēciskākā · internetā, par maksu"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "Šī datora balss vēl nerunā ķīniski. Lai dzirdētu mani ķīniski ar dabisku balsi, izvēlies Fish Audio."
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "Pieskaries balsij, lai to dzirdētu. Izvēlētā paliks iestatīta."
+
+msgid "Mujer"
+msgstr "Sieviete"
+
+msgid "Hombre"
+msgstr "Vīrietis"
+
+msgid "Voz {}"
+msgstr "{}. balss"
+
+msgid "Velocidad"
+msgstr "Ātrums"
+
+msgid "Por dónde sueno"
+msgstr "Kur es skanu"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "Nedzirdi mani? Izvēlies, kur man skanēt:"
+
+msgid "Como Windows"
+msgstr "Kā sistēmā Windows"
+
+msgid "Como Windows ({})"
+msgstr "Kā sistēmā Windows ({})"
+
+msgid "Más despacio"
+msgstr "Lēnāk"
+
+msgid "Normal"
+msgstr "Normāli"
+
+msgid "Más rápido"
+msgstr "Ātrāk"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "Ielīmē šeit savu Fish Audio atslēgu"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "Tava atslēga ir saglabāta · ielīmē citu, lai to mainītu"
+
+msgid "Pegar"
+msgstr "Ielīmēt"
+
+msgid "Probar"
+msgstr "Izmēģināt"
+
+msgid "Probando…"
+msgstr "Izmēģinu…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "Darbojas: tā skan Fish Audio."
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "Šī atslēga nedarbojas: pārbaudi to vietnē fish.audio."
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "Tavā Fish Audio kontā nav naudas."
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "Nav savienojuma ar Fish Audio: pārbaudi internetu."
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "Fish Audio nevarēja runāt: pagaidām izmantoju šī datora balsi."
+
+msgid "Clave guardada."
+msgstr "Atslēga saglabāta."
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "Vispirms nokopē atslēgu, tad nospied Ielīmēt."
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "Bez atslēgas runāju ar šī datora balsi."
+
+msgid "Quitar la clave"
+msgstr "Noņemt atslēgu"
+
+msgid "Conseguir una clave"
+msgstr "Iegūt atslēgu"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Fish Audio balss (neobligāti): ielīmē balss saiti"
+
+msgid "Su nombre"
+msgstr "Palīga vārds"
+
+msgid "Escribe un nombre"
+msgstr "Ieraksti vārdu"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "Kad skan mūzika vai video, sāc lūgumu ar palīga vārdu."
+
+msgid "Cómo te llama"
+msgstr "Kā tevi uzrunāt"
+
+msgid "Tu nombre (opcional)"
+msgstr "Tavs vārds (neobligāti)"
+
+msgid "Su forma de ser"
+msgstr "Palīga raksturs"
+
+msgid "Cercano"
+msgstr "Draudzīgs"
+
+msgid "Formal"
+msgstr "Formāls"
+
+msgid "Divertido"
+msgstr "Jautrs"
+
+msgid "Directo"
+msgstr "Tiešs"
+
+msgid "O descríbela con tus palabras"
+msgstr "Vai apraksti to saviem vārdiem"
+
+msgid "Idioma"
+msgstr "Valoda"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "Runāšu, klausīšos un rakstīšu tavā izvēlētajā valodā."
+
+msgid "Rapidez al actuar"
+msgstr "Darbības ātrums"
+
+msgid "Equilibrado"
+msgstr "Līdzsvaroti"
+
+msgid "Más cuidadoso"
+msgstr "Rūpīgāk"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "Rīkojas uzreiz: vislabāk ikdienas lietām."
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "Pirms rīcības domā vairāk: lēnāk, grūtiem uzdevumiem."
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "Pirms rīcības domā mazliet vairāk."
+
+msgid "Responder en voz alta"
+msgstr "Atbildēt balsī"
+
+msgid "Ver lo que hizo"
+msgstr "Skatīt paveikto"
+
+msgid "Opciones avanzadas"
+msgstr "Papildu opcijas"
+
+msgid "¡Hola! Empecemos"
+msgstr "Sveiki! Sāksim"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "Kādā valodā man runāt?"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "Kā tu gribi mani saukt?"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "Dod man jebkuru vārdu: ar to tu mani sauksi."
+
+msgid "Elige mi voz"
+msgstr "Izvēlies manu balsi"
+
+msgid "Atrás"
+msgstr "Atpakaļ"
+
+msgid "Siguiente"
+msgstr "Tālāk"
+
+msgid "Empezar"
+msgstr "Sākt"
+
+msgid "Cerrar por ahora"
+msgstr "Pagaidām aizvērt"
+
+msgid "IA"
+msgstr "MI"
+
+msgid "Quién piensa"
+msgstr "Kurš domā"
+
+msgid "Tu suscripción de Claude"
+msgstr "Tavs Claude abonements"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "Bezmaksas modeļi un tavi konti"
+
+msgid "Con tu clave"
+msgstr "Ar tavu atslēgu"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "Ar OpenAI saderīga adrese (beidzas ar /v1)"
+
+msgid "Pega aquí tu clave"
+msgstr "Ielīmē šeit savu atslēgu"
+
+msgid "Descargarlo"
+msgstr "Lejupielādēt"
+
+msgid "Modelo"
+msgstr "Modelis"
+
+msgid "Escribe o elige un modelo"
+msgstr "Ieraksti vai izvēlies modeli"
+
+msgid "Funciona: responde en {} s."
+msgstr "Darbojas: atbild {} s laikā."
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "Šī atslēga nedarbojas: pārbaudi to pakalpojuma lapā."
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "Nav savienojuma ar šo pakalpojumu: pārbaudi internetu un to, vai tas ir palaists."
+
+msgid "No respondió: {}"
+msgstr "Neatbildēja: {}"
+
+msgid "Medir"
+msgstr "Izmērīt"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "Nospied Izmērīt, lai uzzinātu, cik ātri tas atbild."
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "Bez MI jau atkārtoju izdevušos uzdevumus: {}."
+
+msgid "Olvidarlas"
+msgstr "Aizmirst tos"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "Palīgs strādā: izmēģini, kad tas pabeigs."
+
+msgid "Automático"
+msgstr "Automātiski"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Pats izvēlas labāko līdzsvaru starp ātrumu, spriešanu un cenu."
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Lieto {}: labākais līdzsvars starp ātrumu, spriešanu un cenu."
+
+msgid "Toca para usar el mejor: {}"
+msgstr "Pieskaries, lai lietotu labāko: {}"
+
+msgid "Recomendado"
+msgstr "Ieteicams"
+
+msgid "En uso"
+msgstr "Tiek lietots"
+
+msgid "No sirve para manejar el PC"
+msgstr "Neprot vadīt datoru"
+
+msgid "Gratis"
+msgstr "Bez maksas"
+
+msgid "Barato"
+msgstr "Lēts"
+
+msgid "Costo medio"
+msgstr "Vidēja cena"
+
+msgid "Caro"
+msgstr "Dārgs"
+
+msgid "En tu suscripción"
+msgstr "Tavā abonementā"
+
+msgid "Ve la pantalla"
+msgstr "Redz ekrānu"
+
+msgid "No ve la pantalla"
+msgstr "Neredz ekrānu"
+
+msgid "Razona"
+msgstr "Spriež"
+
+msgid "En prueba"
+msgstr "Izmēģinājums"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "Meklē starp {} modeļiem vai ieraksti citu"
+
+msgid "Escribe un modelo"
+msgstr "Ieraksti modeli"
+
+msgid "Usar «{}»"
+msgstr "Lietot “{}”"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "Iegūstu modeļu sarakstu…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "Mēru labākos, lai izvēlētos ({})…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "Neizdevās iegūt modeļu sarakstu: ieraksti vajadzīgā modeļa nosaukumu."
+
+msgid "Cambiar de modelo"
+msgstr "Mainīt modeli"
+
+msgid "Cambiar"
+msgstr "Mainīt"
+
+msgid "Volver"
+msgstr "Atpakaļ"
+
+msgid "Elegir modelo"
+msgstr "Izvēlēties modeli"
+
+msgid "Ahora el mejor es {}"
+msgstr "Pašlaik labākais ir {}"
+
+msgid "Para manejar el PC"
+msgstr "Prot vadīt datoru"
+
+msgid "No sirven para manejar el PC"
+msgstr "Neprot vadīt datoru"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI, Gemini un citi"
+
+msgid "Atender al oír su nombre"
+msgstr "Atsaukties uz savu vārdu"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "Saki “{}” un to, ko tev vajag, neko neaiztiekot. Klausīšanās notiek tavā datorā: tas, kas nesākas ar palīga vārdu, netiek ne saglabāts, ne nosūtīts."
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "Klausās tikai tad, kad nospied saīsni vai mikrofonu."
+
+msgid "Ajustes de {}"
+msgstr "Iestatījumi: {}"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "Saki “{}” un to, ko tev vajag."
+
+msgid "Todos los ajustes"
+msgstr "Visi iestatījumi"
+
+msgid "Tu suscripción"
+msgstr "Tavs abonements"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude, ChatGPT, Gemini un citi"
+
+msgid "Revisando {}…"
+msgstr "Pārbaudu: {}…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "Gatavs: domā ar tavu {} kontu ({})."
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "Lai lietotu savu {} kontu, instalē {}."
+
+msgid "Instalando {}… {}"
+msgstr "Instalēju {}… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "Piesakies ar savu {} kontu ({})."
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "Piesakies {} lapā, kas atvērās tavā pārlūkā, un atgriezies šeit."
+
+msgid "No funcionó: {}"
+msgstr "Neizdevās: {}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "{} instalēšanai ir vajadzīgs Node.js."
+
+msgid "Instalar"
+msgstr "Instalēt"
+
+msgid "Iniciar sesión"
+msgstr "Pieteikties"
+
+msgid "Descargar Node.js"
+msgstr "Lejupielādēt Node.js"
+
+msgid "Reintentar"
+msgstr "Mēģināt vēlreiz"
+
+msgid "Ver los planes de {}"
+msgstr "Skatīt {} plānus"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "Atver {} lapu, piesakies ar savu kontu un ielīmē šeit kodu, ko tur saņemsi."
+
+msgid "Abrir la página"
+msgstr "Atvērt lapu"
+
+msgid "Copiar enlace"
+msgstr "Kopēt saiti"
+
+msgid "Enlace copiado"
+msgstr "Saite nokopēta"
+
+msgid "Pega aquí el código"
+msgstr "Ielīmē kodu šeit"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude, Codex, Antigravity un citi"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "Atver {} lapu un piesakies ar savu kontu. Kad nokopēsi kodu, uzreiz pieteikšos (vai ielīmē to šeit)."
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "Šis kods neder: tas ir no cita mēģinājuma vai ir beidzies. Pieprasi jaunu."
+
+msgid "Pedir otro código"
+msgstr "Pieprasīt jaunu kodu"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "Izpildīt komandas bez vārda"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "Runā kā parasti: tiek izpildīts tas, kas izklausās pēc komandas, bet pļāpas tiek ignorētas. Klausās tavā datorā; tikai šaubu gadījumā jautā MI."
+
+msgid "Solo las voces que conoce"
+msgstr "Tikai pazīstamas balsis"
+
+msgid "Olvidar las voces"
+msgstr "Aizmirst balsis"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "Tagad atpazīst jūsu balsi jebkurā valodā: televizors tam nepavēl. Skaņa netiek saglabāta."
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "Mācās jūsu balsi: {} no {}. Pirms kaut ko lūdzat, pasakiet tā vārdu. Skaņa netiek saglabāta."
+
+msgid "Dibujo"
+msgstr "Zīmējums"
+
+msgid "Guardar"
+msgstr "Saglabāt"
+
+msgid "No guardar"
+msgstr "Nesaglabāt"
+
+msgid "¿Guardar el dibujo?"
+msgstr "Vai saglabāt zīmējumu?"
+
+msgid "Guardado en {}"
+msgstr "Saglabāts: {}"
+
+msgid "No pude guardarlo: {}"
+msgstr "Neizdevās saglabāt: {}"

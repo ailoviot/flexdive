@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "ESCUCHANDO"
+msgstr "LISTENING"
+
+msgid "PENSANDO"
+msgstr "THINKING"
+
+msgid "ACTUANDO"
+msgstr "WORKING"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "WAITING FOR YOUR OK"
+
+msgid "HABLANDO"
+msgstr "SPEAKING"
+
+msgid "EN REPOSO"
+msgstr "IDLE"
+
+msgid "Abrir flexDive"
+msgstr "Open flexDive"
+
+msgid "Revisar el micrófono"
+msgstr "Check the microphone"
+
+msgid "Hablar"
+msgstr "Talk"
+
+msgid "Detener"
+msgstr "Stop"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "Stop what it's doing (or Esc twice)"
+
+msgid "Escuchar"
+msgstr "Listen"
+
+msgid "Dejar de escuchar"
+msgstr "Stop listening"
+
+msgid "Silenciar mi voz"
+msgstr "Mute my voice"
+
+msgid "Activar mi voz"
+msgstr "Turn my voice on"
+
+msgid "Cerrar flexDive"
+msgstr "Close flexDive"
+
+msgid "Orden"
+msgstr "Request"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "I'm listening… or type here"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "Type a request and press Enter"
+
+msgid "Enviar"
+msgstr "Send"
+
+msgid "Escribir"
+msgstr "Type"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "Click to type or see more"
+
+msgid "Pulsa para hablar"
+msgstr "Click to talk"
+
+msgid "Hablar con {}"
+msgstr "Talk to {}"
+
+msgid "o escríbeme lo que necesites"
+msgstr "or type what you need"
+
+msgid "Salir de flexDive"
+msgstr "Quit flexDive"
+
+msgid "Está viendo tu pantalla"
+msgstr "Viewing your screen"
+
+msgid "Sí"
+msgstr "Yes"
+
+msgid "No"
+msgstr "No"
+
+msgid "Ajustes"
+msgstr "Settings"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "Settings: voice, name, language…"
+
+msgid "Cerrar los ajustes"
+msgstr "Close settings"
+
+msgid "Voz"
+msgstr "Voice"
+
+msgid "Asistente"
+msgstr "Assistant"
+
+msgid "General"
+msgstr "General"
+
+msgid "Los cambios se guardan solos."
+msgstr "Changes are saved automatically."
+
+msgid "Listo"
+msgstr "Done"
+
+msgid "Calidad de la voz"
+msgstr "Voice quality"
+
+msgid "En este PC"
+msgstr "On this PC"
+
+msgid "Natural, gratis y sin internet"
+msgstr "Natural, free and offline"
+
+msgid "La más humana · por internet, de pago"
+msgstr "The most human · online, paid"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "This PC's voice doesn't speak Chinese yet: to hear me in Chinese with a natural voice, choose Fish Audio."
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "Tap a voice to hear it. The one you pick stays."
+
+msgid "Mujer"
+msgstr "Woman"
+
+msgid "Hombre"
+msgstr "Man"
+
+msgid "Voz {}"
+msgstr "Voice {}"
+
+msgid "Velocidad"
+msgstr "Speed"
+
+msgid "Por dónde sueno"
+msgstr "Where I sound"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "Can't hear me? Choose where I play:"
+
+msgid "Como Windows"
+msgstr "Same as Windows"
+
+msgid "Como Windows ({})"
+msgstr "Same as Windows ({})"
+
+msgid "Más despacio"
+msgstr "Slower"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Más rápido"
+msgstr "Faster"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "Paste your Fish Audio key here"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "Your key is saved · paste another to change it"
+
+msgid "Pegar"
+msgstr "Paste"
+
+msgid "Probar"
+msgstr "Try it"
+
+msgid "Probando…"
+msgstr "Trying…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "It works: this is how it sounds with Fish Audio."
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "That key doesn't work: check it on fish.audio."
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "Your Fish Audio account has no credit."
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "Can't reach Fish Audio: check your internet."
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "Fish Audio couldn't speak: meanwhile I use this PC's voice."
+
+msgid "Clave guardada."
+msgstr "Key saved."
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "Copy your key first, then press Paste."
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "Without a key I use this PC's voice."
+
+msgid "Quitar la clave"
+msgstr "Remove the key"
+
+msgid "Conseguir una clave"
+msgstr "Get a key"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Fish Audio voice (optional): paste a voice link"
+
+msgid "Su nombre"
+msgstr "Its name"
+
+msgid "Escribe un nombre"
+msgstr "Type a name"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "With music or a video playing, start your requests by saying its name."
+
+msgid "Cómo te llama"
+msgstr "What it calls you"
+
+msgid "Tu nombre (opcional)"
+msgstr "Your name (optional)"
+
+msgid "Su forma de ser"
+msgstr "Its personality"
+
+msgid "Cercano"
+msgstr "Friendly"
+
+msgid "Formal"
+msgstr "Formal"
+
+msgid "Divertido"
+msgstr "Fun"
+
+msgid "Directo"
+msgstr "Direct"
+
+msgid "O descríbela con tus palabras"
+msgstr "Or describe it in your own words"
+
+msgid "Idioma"
+msgstr "Language"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "I'll speak, listen and write in the language you choose."
+
+msgid "Rapidez al actuar"
+msgstr "How fast it acts"
+
+msgid "Equilibrado"
+msgstr "Balanced"
+
+msgid "Más cuidadoso"
+msgstr "More careful"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "Acts right away: best for everyday tasks."
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "Thinks more before acting: slower, for hard tasks."
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "Thinks a little more before acting."
+
+msgid "Responder en voz alta"
+msgstr "Answer out loud"
+
+msgid "Ver lo que hizo"
+msgstr "See what it did"
+
+msgid "Opciones avanzadas"
+msgstr "Advanced options"
+
+msgid "¡Hola! Empecemos"
+msgstr "Hi! Let's get started"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "Which language should I speak?"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "What would you like to call me?"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "Give me any name you like: you'll say it to call me."
+
+msgid "Elige mi voz"
+msgstr "Choose my voice"
+
+msgid "Atrás"
+msgstr "Back"
+
+msgid "Siguiente"
+msgstr "Next"
+
+msgid "Empezar"
+msgstr "Get started"
+
+msgid "Cerrar por ahora"
+msgstr "Close for now"
+
+msgid "IA"
+msgstr "AI"
+
+msgid "Quién piensa"
+msgstr "Who does the thinking"
+
+msgid "Tu suscripción de Claude"
+msgstr "Your Claude subscription"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "Free models and your accounts"
+
+msgid "Con tu clave"
+msgstr "With your key"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "OpenAI-compatible address (ends in /v1)"
+
+msgid "Pega aquí tu clave"
+msgstr "Paste your key here"
+
+msgid "Descargarlo"
+msgstr "Download it"
+
+msgid "Modelo"
+msgstr "Model"
+
+msgid "Escribe o elige un modelo"
+msgstr "Type or pick a model"
+
+msgid "Funciona: responde en {} s."
+msgstr "It works: replies in {} s."
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "That key doesn't work: check it on the service's page."
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "Can't reach that service: check your internet or that it's running."
+
+msgid "No respondió: {}"
+msgstr "No reply: {}"
+
+msgid "Medir"
+msgstr "Measure"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "Press Measure to see how long it takes to reply."
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "I already repeat {} tasks that went well, without AI."
+
+msgid "Olvidarlas"
+msgstr "Forget them"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "It's busy: test it when it finishes."
+
+msgid "Automático"
+msgstr "Automatic"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Picks the best balance of speed, reasoning and cost by itself."
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Using {}: the best balance of speed, reasoning and cost."
+
+msgid "Toca para usar el mejor: {}"
+msgstr "Tap to use the best one: {}"
+
+msgid "Recomendado"
+msgstr "Recommended"
+
+msgid "En uso"
+msgstr "In use"
+
+msgid "No sirve para manejar el PC"
+msgstr "Can't operate the PC"
+
+msgid "Gratis"
+msgstr "Free"
+
+msgid "Barato"
+msgstr "Cheap"
+
+msgid "Costo medio"
+msgstr "Mid-priced"
+
+msgid "Caro"
+msgstr "Expensive"
+
+msgid "En tu suscripción"
+msgstr "In your subscription"
+
+msgid "Ve la pantalla"
+msgstr "Sees the screen"
+
+msgid "No ve la pantalla"
+msgstr "Can't see the screen"
+
+msgid "Razona"
+msgstr "Reasons"
+
+msgid "En prueba"
+msgstr "Preview"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "Search {} models or type another"
+
+msgid "Escribe un modelo"
+msgstr "Type a model"
+
+msgid "Usar «{}»"
+msgstr "Use “{}”"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "Getting the list of models…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "Measuring the best ones to choose ({})…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "Couldn't get the list of models: type the name of the one you want."
+
+msgid "Cambiar de modelo"
+msgstr "Change model"
+
+msgid "Cambiar"
+msgstr "Change"
+
+msgid "Volver"
+msgstr "Back"
+
+msgid "Elegir modelo"
+msgstr "Choose a model"
+
+msgid "Ahora el mejor es {}"
+msgstr "The best right now is {}"
+
+msgid "Para manejar el PC"
+msgstr "Can operate the PC"
+
+msgid "No sirven para manejar el PC"
+msgstr "Can't operate the PC"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI, Gemini and more"
+
+msgid "Atender al oír su nombre"
+msgstr "Answer when it hears its name"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "Say “{}” and what you need, without touching anything. It listens on your PC: anything that doesn't start with its name is neither saved nor sent."
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "It only listens when you press the shortcut or the microphone."
+
+msgid "Ajustes de {}"
+msgstr "{} settings"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "Say “{}” and what you need."
+
+msgid "Todos los ajustes"
+msgstr "All settings"
+
+msgid "Tu suscripción"
+msgstr "Your subscription"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude, ChatGPT, Gemini and more"
+
+msgid "Revisando {}…"
+msgstr "Checking {}…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "Ready: it thinks with your {} account ({})."
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "To use your {} account, install {}."
+
+msgid "Instalando {}… {}"
+msgstr "Installing {}… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "Sign in with your {} account ({})."
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "Sign in on the {} page that opened in your browser, then come back here."
+
+msgid "No funcionó: {}"
+msgstr "It didn't work: {}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "{} needs Node.js to install."
+
+msgid "Instalar"
+msgstr "Install"
+
+msgid "Iniciar sesión"
+msgstr "Sign in"
+
+msgid "Descargar Node.js"
+msgstr "Get Node.js"
+
+msgid "Reintentar"
+msgstr "Try again"
+
+msgid "Ver los planes de {}"
+msgstr "See {} plans"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "Open the {} page, sign in with your account and paste here the code it gives you."
+
+msgid "Abrir la página"
+msgstr "Open the page"
+
+msgid "Copiar enlace"
+msgstr "Copy link"
+
+msgid "Enlace copiado"
+msgstr "Link copied"
+
+msgid "Pega aquí el código"
+msgstr "Paste the code here"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude, Codex, Antigravity and more"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "Open the {} page and sign in; as soon as you copy the code, I sign in (or paste it here)."
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "That code doesn't work: it's from another attempt or it expired. Ask for a new one."
+
+msgid "Pedir otro código"
+msgstr "Get a new code"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "Follow orders without hearing its name"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "Speak normally: it follows what sounds like an order and ignores the chatter. It listens on your PC; only when in doubt does it ask the AI."
+
+msgid "Solo las voces que conoce"
+msgstr "Only voices it knows"
+
+msgid "Olvidar las voces"
+msgstr "Forget voices"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "It now recognizes your voice, in any language: the TV can't give it orders. No audio is saved."
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "Learning your voice: {} of {}. Say its name before asking for something. No audio is saved."
+
+msgid "Dibujo"
+msgstr "Drawing"
+
+msgid "Guardar"
+msgstr "Save"
+
+msgid "No guardar"
+msgstr "Don't save"
+
+msgid "¿Guardar el dibujo?"
+msgstr "Save the drawing?"
+
+msgid "Guardado en {}"
+msgstr "Saved in {}"
+
+msgid "No pude guardarlo: {}"
+msgstr "Couldn't save it: {}"

@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hr\n"
+
+msgid "ESCUCHANDO"
+msgstr "SLUŠAM"
+
+msgid "PENSANDO"
+msgstr "RAZMIŠLJAM"
+
+msgid "ACTUANDO"
+msgstr "RADIM"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "ČEKAM TVOJE DOPUŠTENJE"
+
+msgid "HABLANDO"
+msgstr "GOVORIM"
+
+msgid "EN REPOSO"
+msgstr "U MIROVANJU"
+
+msgid "Abrir flexDive"
+msgstr "Otvori flexDive"
+
+msgid "Revisar el micrófono"
+msgstr "Provjeri mikrofon"
+
+msgid "Hablar"
+msgstr "Govori"
+
+msgid "Detener"
+msgstr "Zaustavi"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "Zaustavi radnju (ili dvaput Esc)"
+
+msgid "Escuchar"
+msgstr "Slušaj"
+
+msgid "Dejar de escuchar"
+msgstr "Prestani slušati"
+
+msgid "Silenciar mi voz"
+msgstr "Isključi moj glas"
+
+msgid "Activar mi voz"
+msgstr "Uključi moj glas"
+
+msgid "Cerrar flexDive"
+msgstr "Zatvori flexDive"
+
+msgid "Orden"
+msgstr "Naredba"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "Slušam te… ili piši ovdje"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "Upiši naredbu i pritisni Enter"
+
+msgid "Enviar"
+msgstr "Pošalji"
+
+msgid "Escribir"
+msgstr "Piši"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "Klikni za pisanje ili više mogućnosti"
+
+msgid "Pulsa para hablar"
+msgstr "Klikni za razgovor"
+
+msgid "Hablar con {}"
+msgstr "Razgovor: {}"
+
+msgid "o escríbeme lo que necesites"
+msgstr "ili napiši što ti treba"
+
+msgid "Salir de flexDive"
+msgstr "Izađi iz aplikacije flexDive"
+
+msgid "Está viendo tu pantalla"
+msgstr "Vidi tvoj zaslon"
+
+msgid "Sí"
+msgstr "Da"
+
+msgid "No"
+msgstr "Ne"
+
+msgid "Ajustes"
+msgstr "Postavke"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "Postavke: glas, ime, jezik…"
+
+msgid "Cerrar los ajustes"
+msgstr "Zatvori postavke"
+
+msgid "Voz"
+msgstr "Glas"
+
+msgid "Asistente"
+msgstr "Asistent"
+
+msgid "General"
+msgstr "Općenito"
+
+msgid "Los cambios se guardan solos."
+msgstr "Promjene se spremaju automatski."
+
+msgid "Listo"
+msgstr "Gotovo"
+
+msgid "Calidad de la voz"
+msgstr "Kvaliteta glasa"
+
+msgid "En este PC"
+msgstr "Na ovom računalu"
+
+msgid "Natural, gratis y sin internet"
+msgstr "Prirodan, besplatan i bez interneta"
+
+msgid "La más humana · por internet, de pago"
+msgstr "Najprirodniji · putem interneta, plaća se"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "Glas ovog računala još ne govori kineski: da me čuješ na kineskom s prirodnim glasom, odaberi Fish Audio."
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "Dodirni glas da ga čuješ. Odabrani ostaje."
+
+msgid "Mujer"
+msgstr "Ženski"
+
+msgid "Hombre"
+msgstr "Muški"
+
+msgid "Voz {}"
+msgstr "Glas {}"
+
+msgid "Velocidad"
+msgstr "Brzina"
+
+msgid "Por dónde sueno"
+msgstr "Gdje se čujem"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "Ne čuješ me? Odaberi gdje se čujem:"
+
+msgid "Como Windows"
+msgstr "Kao u Windowsima"
+
+msgid "Como Windows ({})"
+msgstr "Kao u Windowsima ({})"
+
+msgid "Más despacio"
+msgstr "Sporije"
+
+msgid "Normal"
+msgstr "Normalno"
+
+msgid "Más rápido"
+msgstr "Brže"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "Zalijepi ovdje svoj ključ za Fish Audio"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "Ključ je već spremljen · zalijepi drugi za promjenu"
+
+msgid "Pegar"
+msgstr "Zalijepi"
+
+msgid "Probar"
+msgstr "Isprobaj"
+
+msgid "Probando…"
+msgstr "Isprobavam…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "Radi: ovako zvuči uz Fish Audio."
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "Taj ključ ne radi: provjeri ga na fish.audio."
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "Na tvom računu za Fish Audio nema sredstava."
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "Nema veze s uslugom Fish Audio: provjeri internet."
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "Fish Audio trenutačno ne radi: zasad koristim glas ovog računala."
+
+msgid "Clave guardada."
+msgstr "Ključ je spremljen."
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "Prvo kopiraj ključ, a zatim pritisni „Zalijepi”."
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "Bez ključa govorim glasom ovog računala."
+
+msgid "Quitar la clave"
+msgstr "Ukloni ključ"
+
+msgid "Conseguir una clave"
+msgstr "Nabavi ključ"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Glas za Fish Audio (neobavezno): zalijepi poveznicu na glas"
+
+msgid "Su nombre"
+msgstr "Ime asistenta"
+
+msgid "Escribe un nombre"
+msgstr "Upiši ime"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "Dok svira glazba ili videozapis, započni naredbe imenom asistenta."
+
+msgid "Cómo te llama"
+msgstr "Kako da te zove"
+
+msgid "Tu nombre (opcional)"
+msgstr "Tvoje ime (neobavezno)"
+
+msgid "Su forma de ser"
+msgstr "Osobnost"
+
+msgid "Cercano"
+msgstr "Prijateljska"
+
+msgid "Formal"
+msgstr "Formalna"
+
+msgid "Divertido"
+msgstr "Zabavna"
+
+msgid "Directo"
+msgstr "Izravna"
+
+msgid "O descríbela con tus palabras"
+msgstr "Ili je opiši svojim riječima"
+
+msgid "Idioma"
+msgstr "Jezik"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "Govorim, slušam i pišem na jeziku koji odabereš."
+
+msgid "Rapidez al actuar"
+msgstr "Brzina djelovanja"
+
+msgid "Equilibrado"
+msgstr "Uravnoteženo"
+
+msgid "Más cuidadoso"
+msgstr "Pažljivije"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "Djeluje odmah: najbolje za svaki dan."
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "Više razmišlja prije djelovanja: sporije, za teške zadatke."
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "Malo više razmišlja prije djelovanja."
+
+msgid "Responder en voz alta"
+msgstr "Odgovaraj naglas"
+
+msgid "Ver lo que hizo"
+msgstr "Pogledaj što je učinjeno"
+
+msgid "Opciones avanzadas"
+msgstr "Napredne mogućnosti"
+
+msgid "¡Hola! Empecemos"
+msgstr "Bok! Krenimo"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "Na kojem jeziku da govorim?"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "Kako me želiš zvati?"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "Daj mi ime koje god želiš: njime ćeš me dozvati."
+
+msgid "Elige mi voz"
+msgstr "Odaberi moj glas"
+
+msgid "Atrás"
+msgstr "Natrag"
+
+msgid "Siguiente"
+msgstr "Dalje"
+
+msgid "Empezar"
+msgstr "Započni"
+
+msgid "Cerrar por ahora"
+msgstr "Zasad zatvori"
+
+msgid "IA"
+msgstr "AI"
+
+msgid "Quién piensa"
+msgstr "Tko razmišlja"
+
+msgid "Tu suscripción de Claude"
+msgstr "Tvoja pretplata na Claude"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "Besplatni modeli i tvoji računi"
+
+msgid "Con tu clave"
+msgstr "S tvojim ključem"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "Adresa kompatibilna s OpenAI-jem (završava na /v1)"
+
+msgid "Pega aquí tu clave"
+msgstr "Zalijepi ključ ovdje"
+
+msgid "Descargarlo"
+msgstr "Preuzmi"
+
+msgid "Modelo"
+msgstr "Model"
+
+msgid "Escribe o elige un modelo"
+msgstr "Upiši ili odaberi model"
+
+msgid "Funciona: responde en {} s."
+msgstr "Radi: odgovara za {} s."
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "Taj ključ ne radi: provjeri ga na stranici usluge."
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "Nema veze s tom uslugom: provjeri internet i je li pokrenuta."
+
+msgid "No respondió: {}"
+msgstr "Nema odgovora: {}"
+
+msgid "Medir"
+msgstr "Izmjeri"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "Pritisni „Izmjeri” da vidiš koliko brzo odgovara."
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "Uspjele zadatke već ponavljam bez AI-ja: {}."
+
+msgid "Olvidarlas"
+msgstr "Zaboravi ih"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "Trenutačno radi: isprobaj kad završi."
+
+msgid "Automático"
+msgstr "Automatski"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Automatski bira najbolji omjer brzine, zaključivanja i cijene."
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Koristi {}: najbolji omjer brzine, zaključivanja i cijene."
+
+msgid "Toca para usar el mejor: {}"
+msgstr "Dodirni za najbolji model: {}"
+
+msgid "Recomendado"
+msgstr "Preporučeno"
+
+msgid "En uso"
+msgstr "U upotrebi"
+
+msgid "No sirve para manejar el PC"
+msgstr "Ne može upravljati računalom"
+
+msgid "Gratis"
+msgstr "Besplatno"
+
+msgid "Barato"
+msgstr "Jeftino"
+
+msgid "Costo medio"
+msgstr "Srednja cijena"
+
+msgid "Caro"
+msgstr "Skupo"
+
+msgid "En tu suscripción"
+msgstr "U tvojoj pretplati"
+
+msgid "Ve la pantalla"
+msgstr "Vidi zaslon"
+
+msgid "No ve la pantalla"
+msgstr "Ne vidi zaslon"
+
+msgid "Razona"
+msgstr "Zaključuje"
+
+msgid "En prueba"
+msgstr "Probni"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "Pretraži modele ({}) ili upiši drugi"
+
+msgid "Escribe un modelo"
+msgstr "Upiši model"
+
+msgid "Usar «{}»"
+msgstr "Koristi „{}”"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "Dohvaćam popis modela…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "Mjerim najbolje modele za odabir ({})…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "Popis modela nije dohvaćen: upiši naziv onoga koji želiš."
+
+msgid "Cambiar de modelo"
+msgstr "Promijeni model"
+
+msgid "Cambiar"
+msgstr "Promijeni"
+
+msgid "Volver"
+msgstr "Natrag"
+
+msgid "Elegir modelo"
+msgstr "Odaberi model"
+
+msgid "Ahora el mejor es {}"
+msgstr "Trenutačno je najbolji {}"
+
+msgid "Para manejar el PC"
+msgstr "Mogu upravljati računalom"
+
+msgid "No sirven para manejar el PC"
+msgstr "Ne mogu upravljati računalom"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI, Gemini i drugi"
+
+msgid "Atender al oír su nombre"
+msgstr "Odazovi se na svoje ime"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "Reci „{}” i što ti treba, bez ikakvog dodirivanja. Sluša na tvom računalu: ono što ne počinje imenom ne sprema se i ne šalje."
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "Sluša te samo kad pritisneš prečac ili mikrofon."
+
+msgid "Ajustes de {}"
+msgstr "Postavke: {}"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "Reci „{}” i što ti treba."
+
+msgid "Todos los ajustes"
+msgstr "Sve postavke"
+
+msgid "Tu suscripción"
+msgstr "Tvoja pretplata"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude, ChatGPT, Gemini i drugi"
+
+msgid "Revisando {}…"
+msgstr "Provjeravam: {}…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "Spremno: razmišlja uz tvoj račun za {} ({})."
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "Za korištenje svog računa za {} instaliraj {}."
+
+msgid "Instalando {}… {}"
+msgstr "Instaliram {}… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "Prijavi se svojim računom za {} ({})."
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "Prijavi se na stranici {} koja se otvorila u pregledniku i vrati se ovamo."
+
+msgid "No funcionó: {}"
+msgstr "Nije uspjelo: {}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "Za instalaciju {} potreban je Node.js."
+
+msgid "Instalar"
+msgstr "Instaliraj"
+
+msgid "Iniciar sesión"
+msgstr "Prijavi se"
+
+msgid "Descargar Node.js"
+msgstr "Preuzmi Node.js"
+
+msgid "Reintentar"
+msgstr "Pokušaj ponovno"
+
+msgid "Ver los planes de {}"
+msgstr "Pogledaj planove za {}"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "Otvori stranicu {}, prijavi se svojim računom i ovdje zalijepi kôd koji dobiješ."
+
+msgid "Abrir la página"
+msgstr "Otvori stranicu"
+
+msgid "Copiar enlace"
+msgstr "Kopiraj poveznicu"
+
+msgid "Enlace copiado"
+msgstr "Poveznica je kopirana"
+
+msgid "Pega aquí el código"
+msgstr "Zalijepi kôd ovdje"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude, Codex, Antigravity i drugi"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "Otvori stranicu {} i prijavi se svojim računom; čim kopiraš kôd, prijavit ću te (ili ga zalijepi ovdje)."
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "Taj kôd ne vrijedi: iz drugog je pokušaja ili je istekao. Zatraži novi."
+
+msgid "Pedir otro código"
+msgstr "Zatraži novi kôd"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "Izvršavaj naredbe bez imena"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "Govori normalno: izvršava ono što zvuči kao naredba, a čavrljanje zanemaruje. Sluša na tvom računalu; samo kad nije sigurno, pita AI."
+
+msgid "Solo las voces que conoce"
+msgstr "Samo poznati glasovi"
+
+msgid "Olvidar las voces"
+msgstr "Zaboravi glasove"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "Sada prepoznaje vaš glas na svakom jeziku: televizor mu ne može naređivati. Zvuk se ne sprema."
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "Uči vaš glas: {} od {}. Recite njegovo ime prije nego što nešto zatražite. Zvuk se ne sprema."
+
+msgid "Dibujo"
+msgstr "Crtež"
+
+msgid "Guardar"
+msgstr "Spremi"
+
+msgid "No guardar"
+msgstr "Ne spremaj"
+
+msgid "¿Guardar el dibujo?"
+msgstr "Spremiti crtež?"
+
+msgid "Guardado en {}"
+msgstr "Spremljeno u {}"
+
+msgid "No pude guardarlo: {}"
+msgstr "Nisam uspio spremiti: {}"

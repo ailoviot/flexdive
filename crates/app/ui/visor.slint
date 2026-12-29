@@ -1,0 +1,64 @@
+// El visor: la «cara» de flexDive. Una pantallita de 5 × 5 puntos, como la de un aparato, que dice qué hace por
+// la forma y el movimiento, no solo por el color. Escuchando sube y baja con tu voz; pensando lo recorre una
+// diagonal; actuando avanzan flechas; si espera tu permiso muestra «?»; hablando ondula.
+// Fases: 0 reposo · 1 escuchando · 2 pensando · 3 actuando · 4 permiso · 5 hablando
+
+import { Tema } from "tema.slint";
+
+export component Visor inherits Rectangle {
+    in property <int> fase;
+    in property <bool> animar: true;
+    in property <length> lado: 28px;
+    // El nivel de tu voz (0 a 1): las columnas crecen cuando hablas.
+    in property <float> nivel;
+
+    width: root.lado;
+    height: root.lado;
+    border-radius: max(4px, root.lado * 0.14);
+    background: Tema.visor;
+
+    // En reposo no se mueve nada: tampoco gasta.
+    property <duration> reloj: root.animar && root.fase != 0 ? animation-tick() : 0ms;
+    property <color> tinte: Tema.tono(root.fase);
+    property <length> borde: root.lado * 0.13;
+    property <length> paso: (root.lado - 2 * root.borde) / 5;
+    property <length> punto: root.paso * 0.74;
+    property <[float]> reposo: [
+        0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0,
+        0, 1, 1, 1, 0,
+        0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0,
+    ];
+    property <[float]> permiso: [
+        0, 1, 1, 1, 0,
+        0, 0, 0, 1, 0,
+        0, 0, 1, 1, 0,
+        0, 0, 0, 0, 0,
+        0, 0, 1, 0, 0,
+    ];
+
+    animate tinte { duration: 200ms; }
+
+    for i in 25: Rectangle {
+        property <int> columna: mod(i, 5);
+        property <int> fila: floor(i / 5);
+        property <float> al-centro: abs(self.fila - 2);
+        // Cuánto sube su columna, desde la fila del medio.
+        property <float> altura: root.fase == 1
+            ? 0.5 + 0.35 * sin(360deg * (root.reloj / 1500ms) - self.columna * 65deg) + min(1, root.nivel * 1.8) * (1.75 - 0.6 * abs(self.columna - 2) + 0.35 * sin(360deg * (root.reloj / 380ms) + self.columna * 140deg))
+            : 1.15 + 1.1 * sin(360deg * (root.reloj / 620ms) + self.columna * 95deg);
+        // 0 apagado, 1 encendido.
+        property <float> luz: root.fase == 0 ? root.reposo[i]
+            : root.fase == 4 ? root.permiso[i] * (0.8 + 0.2 * sin(360deg * (root.reloj / 1600ms)))
+            : root.fase == 2 ? 1 - 0.34 * mod(root.reloj / 95ms + 9 - self.columna - self.fila, 9)
+            : root.fase == 3 ? 1 - 0.42 * mod(root.reloj / 110ms + 10 - self.columna - self.al-centro, 5)
+            : self.altura - self.al-centro + 0.55;
+        x: root.borde + self.columna * root.paso + (root.paso - self.width) / 2;
+        y: root.borde + self.fila * root.paso + (root.paso - self.height) / 2;
+        width: root.punto;
+        height: root.punto;
+        border-radius: root.punto * 0.28;
+        background: root.tinte.with-alpha(clamp(self.luz, 0.13, 1));
+    }
+}

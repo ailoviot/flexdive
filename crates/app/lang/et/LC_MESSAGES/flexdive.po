@@ -1,0 +1,583 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: et\n"
+
+msgid "ESCUCHANDO"
+msgstr "KUULAN"
+
+msgid "PENSANDO"
+msgstr "MÕTLEN"
+
+msgid "ACTUANDO"
+msgstr "TEGUTSEN"
+
+msgid "ESPERANDO TU PERMISO"
+msgstr "OOTAN SINU LUBA"
+
+msgid "HABLANDO"
+msgstr "RÄÄGIN"
+
+msgid "EN REPOSO"
+msgstr "OOTEL"
+
+msgid "Abrir flexDive"
+msgstr "Ava flexDive"
+
+msgid "Revisar el micrófono"
+msgstr "Kontrolli mikrofoni"
+
+msgid "Hablar"
+msgstr "Räägi"
+
+msgid "Detener"
+msgstr "Peata"
+
+msgid "Detener lo que hace (o Esc dos veces)"
+msgstr "Peata tegevus (või kaks korda Esc)"
+
+msgid "Escuchar"
+msgstr "Kuula"
+
+msgid "Dejar de escuchar"
+msgstr "Lõpeta kuulamine"
+
+msgid "Silenciar mi voz"
+msgstr "Vaigista minu hääl"
+
+msgid "Activar mi voz"
+msgstr "Lülita minu hääl sisse"
+
+msgid "Cerrar flexDive"
+msgstr "Sulge flexDive"
+
+msgid "Orden"
+msgstr "Soov"
+
+msgid "Te escucho… o escribe aquí"
+msgstr "Kuulan sind… või kirjuta siia"
+
+msgid "Escríbeme una orden y pulsa Enter"
+msgstr "Kirjuta oma soov ja vajuta Enter"
+
+msgid "Enviar"
+msgstr "Saada"
+
+msgid "Escribir"
+msgstr "Kirjuta"
+
+msgid "Pulsa para escribir o ver más"
+msgstr "Klõpsa, et kirjutada või rohkem näha"
+
+msgid "Pulsa para hablar"
+msgstr "Klõpsa, et rääkida"
+
+msgid "Hablar con {}"
+msgstr "Räägi abilisega {}"
+
+msgid "o escríbeme lo que necesites"
+msgstr "või kirjuta, mida vajad"
+
+msgid "Salir de flexDive"
+msgstr "Välju flexDive'ist"
+
+msgid "Está viendo tu pantalla"
+msgstr "Vaatan su ekraani"
+
+msgid "Sí"
+msgstr "Jah"
+
+msgid "No"
+msgstr "Ei"
+
+msgid "Ajustes"
+msgstr "Sätted"
+
+msgid "Ajustes: voz, nombre, idioma…"
+msgstr "Sätted: hääl, nimi, keel…"
+
+msgid "Cerrar los ajustes"
+msgstr "Sulge sätted"
+
+msgid "Voz"
+msgstr "Hääl"
+
+msgid "Asistente"
+msgstr "Abiline"
+
+msgid "General"
+msgstr "Üldine"
+
+msgid "Los cambios se guardan solos."
+msgstr "Muudatused salvestuvad ise."
+
+msgid "Listo"
+msgstr "Valmis"
+
+msgid "Calidad de la voz"
+msgstr "Hääle kvaliteet"
+
+msgid "En este PC"
+msgstr "Selles arvutis"
+
+msgid "Natural, gratis y sin internet"
+msgstr "Loomulik, tasuta ja internetita"
+
+msgid "La más humana · por internet, de pago"
+msgstr "Kõige inimlikum · interneti kaudu, tasuline"
+
+msgid "La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio."
+msgstr "Selle arvuti hääl ei räägi veel hiina keelt. Kui tahad mind kuulda hiina keeles loomuliku häälega, vali Fish Audio."
+
+msgid "Toca una voz para oírla. La que elijas queda puesta."
+msgstr "Puuduta häält, et seda kuulata. Sinu valitu jääb kehtima."
+
+msgid "Mujer"
+msgstr "Naine"
+
+msgid "Hombre"
+msgstr "Mees"
+
+msgid "Voz {}"
+msgstr "Hääl {}"
+
+msgid "Velocidad"
+msgstr "Kiirus"
+
+msgid "Por dónde sueno"
+msgstr "Kust ma kostan"
+
+msgid "¿No me oyes? Elige por dónde sueno:"
+msgstr "Kas sa ei kuule mind? Vali, kust ma kostan:"
+
+msgid "Como Windows"
+msgstr "Nagu Windowsis"
+
+msgid "Como Windows ({})"
+msgstr "Nagu Windowsis ({})"
+
+msgid "Más despacio"
+msgstr "Aeglasemalt"
+
+msgid "Normal"
+msgstr "Tavaline"
+
+msgid "Más rápido"
+msgstr "Kiiremini"
+
+msgid "Pega aquí tu clave de Fish Audio"
+msgstr "Kleebi siia oma Fish Audio võti"
+
+msgid "Tu clave ya está guardada · pega otra para cambiarla"
+msgstr "Sinu võti on salvestatud · muutmiseks kleebi uus"
+
+msgid "Pegar"
+msgstr "Kleebi"
+
+msgid "Probar"
+msgstr "Proovi"
+
+msgid "Probando…"
+msgstr "Proovin…"
+
+msgid "Funciona: así suena con Fish Audio."
+msgstr "Töötab: nii kõlab Fish Audio."
+
+msgid "Esa clave no funciona: revísala en fish.audio."
+msgstr "See võti ei tööta: kontrolli seda lehel fish.audio."
+
+msgid "Tu cuenta de Fish Audio no tiene saldo."
+msgstr "Sinu Fish Audio kontol pole raha."
+
+msgid "Sin conexión con Fish Audio: revisa internet."
+msgstr "Fish Audioga pole ühendust: kontrolli internetti."
+
+msgid "Fish Audio no pudo hablar: mientras, uso la voz de este PC."
+msgstr "Fish Audio ei saanud rääkida: seni kasutan selle arvuti häält."
+
+msgid "Clave guardada."
+msgstr "Võti on salvestatud."
+
+msgid "Copia primero tu clave y luego pulsa Pegar."
+msgstr "Kopeeri kõigepealt oma võti ja vajuta siis Kleebi."
+
+msgid "Sin clave hablo con la voz de este PC."
+msgstr "Ilma võtmeta räägin selle arvuti häälega."
+
+msgid "Quitar la clave"
+msgstr "Eemalda võti"
+
+msgid "Conseguir una clave"
+msgstr "Hangi võti"
+
+msgid "Voz de Fish Audio (opcional): pega el enlace de una voz"
+msgstr "Fish Audio hääl (valikuline): kleebi hääle link"
+
+msgid "Su nombre"
+msgstr "Abilise nimi"
+
+msgid "Escribe un nombre"
+msgstr "Kirjuta nimi"
+
+msgid "Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre."
+msgstr "Kui muusika või video mängib, alusta oma soovi abilise nimega."
+
+msgid "Cómo te llama"
+msgstr "Kuidas ta sind kutsub"
+
+msgid "Tu nombre (opcional)"
+msgstr "Sinu nimi (valikuline)"
+
+msgid "Su forma de ser"
+msgstr "Abilise iseloom"
+
+msgid "Cercano"
+msgstr "Sõbralik"
+
+msgid "Formal"
+msgstr "Ametlik"
+
+msgid "Divertido"
+msgstr "Lõbus"
+
+msgid "Directo"
+msgstr "Otsekohene"
+
+msgid "O descríbela con tus palabras"
+msgstr "Või kirjelda seda oma sõnadega"
+
+msgid "Idioma"
+msgstr "Keel"
+
+msgid "Te hablo, te escucho y te escribo en el idioma que elijas."
+msgstr "Räägin, kuulan ja kirjutan sinu valitud keeles."
+
+msgid "Rapidez al actuar"
+msgstr "Tegutsemise kiirus"
+
+msgid "Equilibrado"
+msgstr "Tasakaalus"
+
+msgid "Más cuidadoso"
+msgstr "Hoolikam"
+
+msgid "Actúa al instante: lo mejor para el día a día."
+msgstr "Tegutseb kohe: parim igapäevasteks asjadeks."
+
+msgid "Piensa más antes de actuar: más lento, para tareas difíciles."
+msgstr "Mõtleb enne tegutsemist rohkem: aeglasem, raskete ülesannete jaoks."
+
+msgid "Piensa un poco más antes de actuar."
+msgstr "Mõtleb enne tegutsemist natuke rohkem."
+
+msgid "Responder en voz alta"
+msgstr "Vasta valjusti"
+
+msgid "Ver lo que hizo"
+msgstr "Vaata, mida tehti"
+
+msgid "Opciones avanzadas"
+msgstr "Täpsemad sätted"
+
+msgid "¡Hola! Empecemos"
+msgstr "Tere! Alustame"
+
+msgid "¿En qué idioma te hablo?"
+msgstr "Mis keeles ma sinuga räägin?"
+
+msgid "¿Cómo quieres llamarme?"
+msgstr "Kuidas sa tahad mind kutsuda?"
+
+msgid "Ponme el nombre que quieras: lo dirás para llamarme."
+msgstr "Pane mulle mis tahes nimi: sellega sa mind kutsudki."
+
+msgid "Elige mi voz"
+msgstr "Vali minu hääl"
+
+msgid "Atrás"
+msgstr "Tagasi"
+
+msgid "Siguiente"
+msgstr "Edasi"
+
+msgid "Empezar"
+msgstr "Alusta"
+
+msgid "Cerrar por ahora"
+msgstr "Sulge praeguseks"
+
+msgid "IA"
+msgstr "Tehisaru"
+
+msgid "Quién piensa"
+msgstr "Kes mõtleb"
+
+msgid "Tu suscripción de Claude"
+msgstr "Sinu Claude'i tellimus"
+
+msgid "Modelos gratis y tus cuentas"
+msgstr "Tasuta mudelid ja sinu kontod"
+
+msgid "Con tu clave"
+msgstr "Sinu võtmega"
+
+msgid "OpenAI, Gemini, Groq, Ollama…"
+msgstr "OpenAI, Gemini, Groq, Ollama…"
+
+msgid "Dirección compatible con OpenAI (termina en /v1)"
+msgstr "OpenAI-ga ühilduv aadress (lõpus /v1)"
+
+msgid "Pega aquí tu clave"
+msgstr "Kleebi siia oma võti"
+
+msgid "Descargarlo"
+msgstr "Laadi alla"
+
+msgid "Modelo"
+msgstr "Mudel"
+
+msgid "Escribe o elige un modelo"
+msgstr "Kirjuta või vali mudel"
+
+msgid "Funciona: responde en {} s."
+msgstr "Töötab: vastab {} sekundiga."
+
+msgid "Esa clave no funciona: revísala en la página del servicio."
+msgstr "See võti ei tööta: kontrolli seda teenuse lehel."
+
+msgid "Sin conexión con ese servicio: revisa internet o que esté abierto."
+msgstr "Selle teenusega pole ühendust: kontrolli internetti või kas teenus töötab."
+
+msgid "No respondió: {}"
+msgstr "Vastust ei tulnud: {}"
+
+msgid "Medir"
+msgstr "Mõõda"
+
+msgid "Pulsa Medir para saber cuánto tarda en responder."
+msgstr "Vajuta Mõõda, et näha, kui kiiresti see vastab."
+
+msgid "Ya repito sin IA {} tareas que salieron bien."
+msgstr "Kordan juba tehisaruta õnnestunud ülesandeid: {}."
+
+msgid "Olvidarlas"
+msgstr "Unusta need"
+
+msgid "Está trabajando: pruébalo cuando termine."
+msgstr "Abiline töötab praegu: proovi siis, kui ta lõpetab."
+
+msgid "Automático"
+msgstr "Automaatne"
+
+msgid "Elige solo el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Valib ise parima tasakaalu kiiruse, arutlusvõime ja hinna vahel."
+
+msgid "Usa {}: el mejor equilibrio entre rapidez, razonamiento y costo."
+msgstr "Kasutusel {}: parim tasakaal kiiruse, arutlusvõime ja hinna vahel."
+
+msgid "Toca para usar el mejor: {}"
+msgstr "Puuduta, et kasutada parimat: {}"
+
+msgid "Recomendado"
+msgstr "Soovitatav"
+
+msgid "En uso"
+msgstr "Kasutusel"
+
+msgid "No sirve para manejar el PC"
+msgstr "Ei oska arvutit juhtida"
+
+msgid "Gratis"
+msgstr "Tasuta"
+
+msgid "Barato"
+msgstr "Odav"
+
+msgid "Costo medio"
+msgstr "Keskmise hinnaga"
+
+msgid "Caro"
+msgstr "Kallis"
+
+msgid "En tu suscripción"
+msgstr "Sinu tellimuses"
+
+msgid "Ve la pantalla"
+msgstr "Näeb ekraani"
+
+msgid "No ve la pantalla"
+msgstr "Ei näe ekraani"
+
+msgid "Razona"
+msgstr "Arutleb"
+
+msgid "En prueba"
+msgstr "Eelversioon"
+
+msgid "Busca entre {} modelos o escribe otro"
+msgstr "Otsi {} mudeli seast või kirjuta muu"
+
+msgid "Escribe un modelo"
+msgstr "Kirjuta mudel"
+
+msgid "Usar «{}»"
+msgstr "Kasuta: „{}“"
+
+msgid "Trayendo la lista de modelos…"
+msgstr "Laadin mudelite loendit…"
+
+msgid "Midiendo los mejores para elegir ({})…"
+msgstr "Mõõdan valimiseks parimaid ({})…"
+
+msgid "No pude traer la lista de modelos: escribe el nombre del que quieras."
+msgstr "Mudelite loendit ei õnnestunud laadida: kirjuta soovitud mudeli nimi."
+
+msgid "Cambiar de modelo"
+msgstr "Vaheta mudelit"
+
+msgid "Cambiar"
+msgstr "Vaheta"
+
+msgid "Volver"
+msgstr "Tagasi"
+
+msgid "Elegir modelo"
+msgstr "Vali mudel"
+
+msgid "Ahora el mejor es {}"
+msgstr "Praegu on parim {}"
+
+msgid "Para manejar el PC"
+msgstr "Oskavad arvutit juhtida"
+
+msgid "No sirven para manejar el PC"
+msgstr "Ei oska arvutit juhtida"
+
+msgid "OpenAI, Gemini y más"
+msgstr "OpenAI, Gemini ja teised"
+
+msgid "Atender al oír su nombre"
+msgstr "Reageeri oma nimele"
+
+msgid "Di «{}» y lo que necesites, sin tocar nada. Escucha en tu PC: lo que no empieza con su nombre no se guarda ni se envía."
+msgstr "Ütle „{}“ ja mida vajad, ilma midagi puudutamata. Kuulamine toimub sinu arvutis: mis ei alga abilise nimega, seda ei salvestata ega saadeta."
+
+msgid "Solo te escucha al pulsar el atajo o el micrófono."
+msgstr "Kuulab ainult siis, kui vajutad kiirklahvi või mikrofoni."
+
+msgid "Ajustes de {}"
+msgstr "Sätted: {}"
+
+msgid "Di «{}» y lo que necesites."
+msgstr "Ütle „{}“ ja mida vajad."
+
+msgid "Todos los ajustes"
+msgstr "Kõik sätted"
+
+msgid "Tu suscripción"
+msgstr "Sinu tellimus"
+
+msgid "Claude, ChatGPT, Gemini y más"
+msgstr "Claude, ChatGPT, Gemini ja teised"
+
+msgid "Revisando {}…"
+msgstr "Kontrollin: {}…"
+
+msgid "Listo: piensa con tu cuenta de {} ({})."
+msgstr "Valmis: mõtleb sinu {} kontoga ({})."
+
+msgid "Para usar tu cuenta de {}, instala {}."
+msgstr "Oma {} konto kasutamiseks installi {}."
+
+msgid "Instalando {}… {}"
+msgstr "Installin: {}… {}"
+
+msgid "Entra con tu cuenta de {} ({})."
+msgstr "Logi sisse oma {} kontoga ({})."
+
+msgid "Entra en la página de {} que se abrió en tu navegador y vuelve aquí."
+msgstr "Logi sisse {} lehel, mis avanes su brauseris, ja tule siia tagasi."
+
+msgid "No funcionó: {}"
+msgstr "Ei õnnestunud: {}"
+
+msgid "{} necesita Node.js para instalarse."
+msgstr "{} vajab installimiseks Node.js-i."
+
+msgid "Instalar"
+msgstr "Installi"
+
+msgid "Iniciar sesión"
+msgstr "Logi sisse"
+
+msgid "Descargar Node.js"
+msgstr "Laadi alla Node.js"
+
+msgid "Reintentar"
+msgstr "Proovi uuesti"
+
+msgid "Ver los planes de {}"
+msgstr "Vaata {} pakette"
+
+msgid "Abre la página de {}, entra con tu cuenta y pega aquí el código que te da."
+msgstr "Ava {} leht, logi oma kontoga sisse ja kleebi siia kood, mille seal saad."
+
+msgid "Abrir la página"
+msgstr "Ava leht"
+
+msgid "Copiar enlace"
+msgstr "Kopeeri link"
+
+msgid "Enlace copiado"
+msgstr "Link on kopeeritud"
+
+msgid "Pega aquí el código"
+msgstr "Kleebi kood siia"
+
+msgid "Claude, Codex, Antigravity y más"
+msgstr "Claude, Codex, Antigravity ja teised"
+
+msgid "Abre la página de {} y entra con tu cuenta; cuando copies el código, entro al momento (o pégalo aquí)."
+msgstr "Ava {} leht ja logi oma kontoga sisse. Kui kopeerid koodi, login kohe sisse (või kleebi see siia)."
+
+msgid "Ese código no sirve: es de otro intento o ya venció. Pide uno nuevo."
+msgstr "See kood ei sobi: see on teisest katsest või aegunud. Küsi uus."
+
+msgid "Pedir otro código"
+msgstr "Küsi uus kood"
+
+msgid "Cumplir órdenes sin decir su nombre"
+msgstr "Täida käske ilma nimeta"
+
+msgid "Habla normal: cumple lo que suena a orden y deja pasar la charla. Escucha en tu PC; solo si duda le pregunta a la IA."
+msgstr "Räägi tavaliselt: täidetakse see, mis kõlab käsuna, ja jutuajamine jäetakse tähelepanuta. Kuulatakse sinu arvutis; ainult kahtluse korral küsitakse tehisintellektilt."
+
+msgid "Solo las voces que conoce"
+msgstr "Ainult tuttavad hääled"
+
+msgid "Olvidar las voces"
+msgstr "Unusta hääled"
+
+msgid "Ya reconoce tu voz, en cualquier idioma: la tele no le da órdenes. No guarda audio."
+msgstr "Tunneb nüüd su häält igas keeles: teler talle käske ei anna. Heli ei salvestata."
+
+msgid "Aprendiendo tu voz: {} de {}. Di su nombre antes de pedirle algo. No guarda audio."
+msgstr "Õpib su häält: {} / {}. Ütle enne palumist tema nimi. Heli ei salvestata."
+
+msgid "Dibujo"
+msgstr "Joonistus"
+
+msgid "Guardar"
+msgstr "Salvesta"
+
+msgid "No guardar"
+msgstr "Ära salvesta"
+
+msgid "¿Guardar el dibujo?"
+msgstr "Kas salvestada joonistus?"
+
+msgid "Guardado en {}"
+msgstr "Salvestatud: {}"
+
+msgid "No pude guardarlo: {}"
+msgstr "Salvestamine ebaõnnestus: {}"

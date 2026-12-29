@@ -1,0 +1,235 @@
+// La bienvenida de la primera vez, en tres toques: el idioma, el nombre que tú le pones y su voz.
+// Hasta que le pongas nombre se abre sola al arrancar. Rust revisa el nombre y guarda todo.
+
+import { Tema, Icono, Trazos } from "tema.slint";
+import { Visor } from "visor.slint";
+import { Preferencias } from "preferencias.slint";
+import { Pista, BotonTexto, CampoTexto, Pastilla, RejillaDeVoces, RejillaDeIdiomas, SelectorDeSalida } from "piezas.slint";
+
+// Los tres pasos, como rayitas.
+component Pasos inherits HorizontalLayout {
+    in property <int> paso;
+    spacing: 6px;
+    alignment: center;
+    for p[i] in 3: Rectangle {
+        width: i == root.paso ? 30px : 14px;
+        height: 4px;
+        border-radius: 1px;
+        background: i <= root.paso ? Tema.elegido : Tema.hueco;
+        animate width { duration: 220ms; easing: ease-out; }
+    }
+}
+
+export component PanelBienvenida inherits Rectangle {
+    in property <int> idioma;
+    callback elegir-idioma(int);
+    callback arrastrar();
+
+    property <int> paso: Preferencias.paso;
+    property <bool> con-nombre: Preferencias.nombre != "";
+
+    border-radius: 12px;
+    clip: true;
+    background: Tema.panel;
+    border-width: 1px;
+    border-color: Tema.linea-fuerte;
+    drop-shadow-blur: 12px;
+    drop-shadow-offset-y: 3px;
+    drop-shadow-color: Tema.sombra;
+    // Los clics en el fondo del panel no deben llegar a nada de abajo.
+    TouchArea { }
+    // Arriba se arrastra para mover la ventana (los botones de encima siguen funcionando).
+    TouchArea {
+        width: parent.width;
+        height: 58px;
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
+                root.arrastrar();
+            }
+        }
+    }
+
+    FocusScope {
+        init => { self.focus(); }
+        key-pressed(e) => {
+            if (e.text == Key.Escape) {
+                Preferencias.cerrar-bienvenida();
+                return accept;
+            }
+            return reject;
+        }
+        VerticalLayout {
+            padding-left: 26px;
+            padding-right: 26px;
+            padding-top: 14px;
+            padding-bottom: 16px;
+            spacing: 12px;
+            // Arriba: los pasos y la X (cerrar por ahora).
+            HorizontalLayout {
+                height: 30px;
+                Rectangle { width: 30px; }
+                Pasos {
+                    horizontal-stretch: 1;
+                    paso: root.paso;
+                }
+                Rectangle {
+                    width: 30px;
+                    height: 30px;
+                    border-radius: 7px;
+                    background: zona.has-hover ? Tema.superficie-hover : transparent;
+                    accessible-role: button;
+                    accessible-label: @tr("Cerrar por ahora");
+                    accessible-action-default => { Preferencias.cerrar-bienvenida(); }
+                    Icono {
+                        x: (parent.width - self.width) / 2;
+                        y: (parent.height - self.height) / 2;
+                        width: 15px;
+                        height: 15px;
+                        trazo: Trazos.cerrar;
+                    }
+                    zona := TouchArea {
+                        mouse-cursor: pointer;
+                        clicked => { Preferencias.cerrar-bienvenida(); }
+                    }
+                }
+            }
+            // El ser de flexDive, grande.
+            HorizontalLayout {
+                alignment: center;
+                // Quieta, el logo; mientras suena una voz de muestra, el visor con la onda.
+                if Preferencias.sonando < 0: Image {
+                    source: @image-url("../assets/flexdive.svg");
+                    width: 62px;
+                    height: 62px;
+                    image-rendering: smooth;
+                }
+                if Preferencias.sonando >= 0: Visor {
+                    lado: 62px;
+                    fase: 5;
+                }
+            }
+            VerticalLayout {
+                spacing: 4px;
+                Text {
+                    text: root.paso == 0 ? @tr("¡Hola! Empecemos")
+                        : root.paso == 1 ? @tr("¿Cómo quieres llamarme?")
+                        : @tr("Elige mi voz");
+                    color: Tema.texto;
+                    font-size: 22px;
+                    font-weight: 700;
+                    horizontal-alignment: center;
+                }
+                Text {
+                    text: root.paso == 0 ? @tr("¿En qué idioma te hablo?")
+                        : root.paso == 1 ? @tr("Ponme el nombre que quieras: lo dirás para llamarme.")
+                        : @tr("Toca una voz para oírla. La que elijas queda puesta.");
+                    color: Tema.texto2;
+                    font-size: 13.5px;
+                    wrap: word-wrap;
+                    horizontal-alignment: center;
+                }
+            }
+            Rectangle {
+                vertical-stretch: 1;
+                // 0 · idioma
+                if root.paso == 0: RejillaDeIdiomas {
+                    y: 4px;
+                    width: parent.width;
+                    idioma: root.idioma;
+                    columnas: 5;
+                    alto-celda: 36px;
+                    hueco: 7px;
+                    elegir(i) => { root.elegir-idioma(i); }
+                }
+                // 1 · nombre
+                if root.paso == 1: VerticalLayout {
+                    y: 6px;
+                    width: parent.width;
+                    height: self.preferred-height;
+                    spacing: 12px;
+                    HorizontalLayout {
+                        alignment: center;
+                        CampoTexto {
+                            width: 340px;
+                            grande: true;
+                            enfocar: true;
+                            texto <=> Preferencias.nombre;
+                            marcador: @tr("Escribe un nombre");
+                            editado(t) => { Preferencias.cambiar-texto(0, t); }
+                            aceptado(t) => {
+                                if (t != "") {
+                                    Preferencias.siguiente();
+                                }
+                            }
+                        }
+                    }
+                    HorizontalLayout {
+                        alignment: center;
+                        spacing: 8px;
+                        for s in ["Aura", "Atlas", "Luna", "Leo", "Iris", "Kai", "Sol"]: Pastilla {
+                            texto: s;
+                            elegida: Preferencias.nombre == s;
+                            pulsada => {
+                                Preferencias.nombre = s;
+                                Preferencias.cambiar-texto(0, s);
+                            }
+                        }
+                    }
+                    Pista {
+                        text: @tr("Con música o un vídeo sonando, empieza tus órdenes diciendo su nombre.");
+                        horizontal-alignment: center;
+                    }
+                }
+                // 2 · voz
+                if root.paso == 2: VerticalLayout {
+                    y: 2px;
+                    width: parent.width;
+                    height: self.preferred-height;
+                    spacing: 10px;
+                    HorizontalLayout {
+                        alignment: center;
+                        RejillaDeVoces { }
+                    }
+                    // ¿No suena? Casi siempre es que Windows manda el sonido a otra salida (la tele, el monitor).
+                    Pista {
+                        text: @tr("¿No me oyes? Elige por dónde sueno:");
+                        horizontal-alignment: center;
+                    }
+                    SelectorDeSalida { alignment: center; }
+                }
+            }
+            if root.paso == 2 && (root.idioma == 9 || root.idioma == 29): Pista {
+                text: root.idioma == 29 ? @tr("La voz de este PC aún no habla maltés: te entiendo y te contesto por escrito.")
+            : @tr("La voz de este PC aún no habla chino: para oírme en chino con voz natural, elige Fish Audio.");
+                color: Tema.ambar;
+                horizontal-alignment: center;
+            }
+            // Abajo: atrás y seguir.
+            HorizontalLayout {
+                height: 40px;
+                spacing: 10px;
+                if root.paso > 0: BotonTexto {
+                    texto: @tr("Atrás");
+                    trazo: Trazos.atras;
+                    pulsado => { Preferencias.paso = root.paso - 1; }
+                }
+                Rectangle { horizontal-stretch: 1; }
+                if root.paso < 2: BotonTexto {
+                    min-width: 200px;
+                    texto: @tr("Siguiente");
+                    principal: true;
+                    trazo: Trazos.enviar;
+                    habilitado: root.paso != 1 || root.con-nombre;
+                    pulsado => { Preferencias.siguiente(); }
+                }
+                if root.paso == 2: BotonTexto {
+                    min-width: 200px;
+                    texto: @tr("Empezar");
+                    principal: true;
+                    trazo: Trazos.listo;
+                    pulsado => { Preferencias.empezar(); }
+                }
+            }
+        }
+    }
+}
