@@ -211,7 +211,7 @@ impl Controlador {
         let sigue = self.pasar_a_otro(sin_cupo);
         if !sigue && sin_sesion {
             // Nadie más puede: la sección IA de los ajustes, con el botón para entrar con tu cuenta.
-            super::enviar(|c| c.abrir_ajustes_en(4));
+            super::enviar(|c| c.abrir_ajustes_en(super::PESTANA_IA));
         }
         sigue
     }

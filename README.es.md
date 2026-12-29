@@ -2,10 +2,46 @@
 <h1 align="center">flexDive</h1>
 <p align="center"><b>Háblale a tu computador. Él hace el trabajo.</b></p>
 <p align="center"><a href="README.md">English</a> · <b>Español</b></p>
+<p align="center"><b><a href="#instalar">⬇ Descargar para Windows y Linux</a></b></p>
 
 flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con tus palabras y lo hace con tu ratón, tu teclado y tus propios programas, delante de ti.
 
 > «Abre YouTube y pon algo de jazz» · «Cierra esa pestaña» · «Dibuja una casa con un árbol» · «Busca vuelos a Cartagena»
+
+## Instalar
+
+| Tu sistema | Descarga | Ten en cuenta |
+|---|---|---|
+| **Windows** 10 u 11 | **[flexDive-Windows.exe](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows.exe)** (0,8 GB) | Se usa a diario en Windows 11; en Windows 10 no se ha probado |
+| **Linux** | **[flexDive-Linux.tar.xz](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux.tar.xz)** (0,9 GB) | Primera versión. Ubuntu 24.04, Debian 13, Fedora 40 o más nuevos |
+| **Mac** | Todavía no | Compila, pero allí aún no oye ni maneja programas. [Mira las versiones](https://github.com/ailoviot/flexdive/releases) |
+
+El oído y la voz ya vienen dentro: no hay que descargar nada más. Necesitas un PC de 64 bits con AVX2 (Intel desde 2013, AMD desde 2015), 2,5 GB libres en el disco y, mejor, 8 GB de memoria.
+
+**Windows**
+
+1. Descarga el archivo y ábrelo.
+2. Si sale «Windows protegió su PC», pulsa **Más información › Ejecutar de todas formas**. Aparece porque el instalador todavía no tiene firma digital.
+3. Sigue los pasos. No pide permisos de administrador.
+
+Para actualizar, instala la versión nueva encima: tu configuración se conserva. Para quitarlo, ve a **Configuración › Aplicaciones**.
+
+**Linux**
+
+Abre una terminal en la carpeta donde lo descargaste:
+
+```
+tar -xf flexDive-Linux.tar.xz
+./flexDive/instalar.sh
+```
+
+Después busca flexDive en tus aplicaciones. No usa `sudo`, y si falta una biblioteca del sistema te dice cuál. En GNOME con Wayland, ábrelo una vez, cierra tu sesión y vuelve a entrar. Para quitarlo: `./flexDive/instalar.sh --quitar`.
+
+**La primera vez**
+
+1. Elige tu idioma, ponle nombre a tu asistente y escoge su voz.
+2. En **Ajustes › IA**, elige quién piensa: una suscripción que ya tengas o la clave de un proveedor. Algunas suscripciones necesitan además [Node.js](https://nodejs.org); flexDive te avisa. Las órdenes simples funcionan sin ninguna IA.
+3. Di su nombre y pídele algo: *«Luna, abre la calculadora»*.
 
 ## Qué lo hace distinto
 
@@ -38,8 +74,6 @@ El núcleo no sabe nada de Windows, de Linux ni de ninguna IA, así que se prueb
 | Windows 11 | Se usa a diario |
 | Linux (X11, y GNOME con Wayland) | Funciona en escritorios de prueba. Faltan KDE y equipos físicos |
 | macOS (Apple Silicon) | Compila y pasa las pruebas. Todavía no maneja programas |
-
-Todavía no hay un instalador para descargar.
 
 ## Compilarlo
 

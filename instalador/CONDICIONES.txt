@@ -1,0 +1,51 @@
+﻿flexDive · Condiciones / Terms
+
+ESPAÑOL
+flexDive es código abierto: puedes usarlo, copiarlo, cambiarlo y compartirlo con la licencia GNU AGPL v3 (carpeta «licencias»). Se entrega sin garantía. El código está en https://github.com/ailoviot/flexdive
+
+Al usarlo ten en cuenta:
+- Maneja el ratón, el teclado y tus programas. Esc dos veces lo frena.
+- Cuando una orden necesita IA, su texto y una captura de la pantalla van al proveedor que elijas, con las condiciones de ese proveedor. El audio del micrófono no sale del equipo.
+- La voz natural es una voz artificial, hecha con el modelo Supertonic 3, de Supertone Inc. Su licencia (BigScience Open RAIL-M) prohíbe los usos que están al final, en inglés, y quien comparta el modelo debe mantener esa prohibición.
+
+ENGLISH
+flexDive is open source: you may use, copy, change and share it under the GNU AGPL v3 (see the "licencias" folder). It comes without warranty. Source code: https://github.com/ailoviot/flexdive
+
+When you use it, keep in mind:
+- It controls your mouse, your keyboard and your apps. Pressing Esc twice stops it.
+- When a request needs AI, its text and a screenshot go to the provider you choose, under that provider's terms. Microphone audio never leaves your device.
+- The natural voice is an artificial voice made with the Supertonic 3 model by Supertone Inc. Its license (BigScience Open RAIL-M) forbids the uses listed below, and anyone who shares the model must keep that restriction.
+
+SUPERTONIC 3 · USE RESTRICTIONS
+You agree not to use the Model or Derivatives of the Model:
+(a) In any way that violates any applicable national, federal, state, local or international law
+or regulation;
+(b) For the purpose of exploiting, harming or attempting to exploit or harm minors in any
+way;
+(c) To generate or disseminate verifiably false information and/or content with the purpose of
+harming others;
+(d) To generate or disseminate personal identifiable information that can be used to harm an
+individual;
+(e) To generate or disseminate information and/or content (e.g. images, code, posts, articles),
+and place the information and/or content in any context (e.g. bot generating tweets)
+without expressly and intelligibly disclaiming that the information and/or content is
+machine generated;
+(f) To defame, disparage or otherwise harass others;
+(g) To impersonate or attempt to impersonate (e.g. deepfakes) others without their consent;
+(h) For fully automated decision making that adversely impacts an individual’s legal rights or
+otherwise creates or modifies a binding, enforceable obligation;
+(i) For any use intended to or which has the effect of discriminating against or harming
+individuals or groups based on online or offline social behavior or known or predicted
+personal or personality characteristics;
+(j) To exploit any of the vulnerabilities of a specific group of persons based on their age,
+social, physical or mental characteristics, in order to materially distort the behavior of a
+person pertaining to that group in a manner that causes or is likely to cause that person or
+another person physical or psychological harm;
+(k) For any use intended to or which has the effect of discriminating against individuals or
+groups based on legally protected characteristics or categories;
+(l) To provide medical advice and medical results interpretation;
+(m) To generate or disseminate information for the purpose to be used for administration of
+justice, law enforcement, immigration or asylum processes, such as predicting an
+individual will commit fraud/crime commitment (e.g. by text profiling, drawing causal
+relationships between assertions made in documents, indiscriminate and
+arbitrarily-targeted use).

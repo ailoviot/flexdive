@@ -1,2 +1,3 @@
 # De otro autor: no cuenta como código de flexDive.
 sonido/miniaudio.h linguist-vendored
+*.sh text eol=lf

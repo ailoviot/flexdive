@@ -301,6 +301,9 @@ fn armar_cerebro(c: &Config, rutas: &Rutas) -> Result<Arc<dyn Cerebro>, String> 
     armar_con(c, rutas, cerebro::instrucciones::para(c))
 }
 
+/// La sección «IA» de los ajustes.
+const PESTANA_IA: i32 = 4;
+
 /// Lo mismo, con otras instrucciones (la IA que dibuja).
 fn armar_con(c: &Config, rutas: &Rutas, instrucciones: String) -> Result<Arc<dyn Cerebro>, String> {
     let opcional = |s: &str| Some(s.trim().to_string()).filter(|m| !m.is_empty());
@@ -767,7 +770,8 @@ impl Controlador {
         }
         // Tus clics llegan a la cápsula aunque deje pasar los de las manos.
         raton::vigilar(|r| enviar(move |c| c.del_raton(r)));
-        if self.nota.is_none() {
+        // Sin una IA todavía, la bienvenida va primero igual: al terminar lleva a elegirla.
+        if self.nota.is_none() && self.config.nombre_elegido {
             if let Err(e) = &self.cerebro {
                 self.nota = Some((Quien::Aviso, e.clone()));
             }
@@ -775,7 +779,7 @@ impl Controlador {
         // En silencio, salvo la primera vez (se presenta) o si hay algo que arreglar. Mientras no le hayas
         // puesto nombre, se abre la bienvenida (idioma, nombre y voz).
         let hay_aviso = matches!(self.nota, Some((Quien::Aviso, _)));
-        if !self.config.nombre_elegido && !hay_aviso {
+        if !self.config.nombre_elegido {
             self.abrir_bienvenida();
         } else {
             if self.primera_vez && !hay_aviso {
@@ -1091,7 +1095,11 @@ impl Controlador {
         }
         let cerebro = match &self.cerebro {
             Ok(c) => c.clone(),
-            Err(e) => return Some(Entrada::Cerebro(EventoCerebro::Fallo(e.clone()))),
+            Err(e) => {
+                // Falta elegir quién piensa: además de decirlo, se abre donde se elige.
+                enviar(|c| c.abrir_ajustes_en(PESTANA_IA));
+                return Some(Entrada::Cerebro(EventoCerebro::Fallo(e.clone())));
+            }
         };
         // Si el proceso aún está con otra cosa, se frena (y queda listo con la misma conversación).
         if self.cerebro_ocupado {

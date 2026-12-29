@@ -184,11 +184,23 @@ impl Controlador {
         self.preferencias().set_bienvenida(false);
         let _ = self.ajustes_ui.hide();
         manos::sistema::anotar("BIENVENIDA", &format!("nombre elegido: «{}»", self.config.asistente));
-        let saludo = self.saludo();
-        self.nota = Some((Quien::Asistente, saludo.clone()));
+        let mut saludo = self.saludo();
+        // Lo que se avisó al arrancar (volver a entrar en la sesión, en GNOME) no se pierde por el saludo.
+        if !matches!(self.nota, Some((Quien::Aviso, _))) {
+            self.nota = Some((Quien::Asistente, saludo.clone()));
+        }
+        // Sin una IA todavía: lo dice y abre donde se elige.
+        let falta_ia = self.cerebro.as_ref().err().cloned();
+        if let Some(e) = &falta_ia {
+            saludo = format!("{saludo} {e}");
+        }
         self.poner_modo(Modo::Estado);
         self.pintar();
         self.decir(&saludo);
+        if falta_ia.is_some() {
+            self.abrir_ajustes_en(super::PESTANA_IA);
+            return;
+        }
         // Desde ya, atenta a su nombre: el saludo lo explica.
         self.revisar_atento();
     }
