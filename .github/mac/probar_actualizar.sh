@@ -13,10 +13,14 @@ rm -rf "$A"; cp -R "$L/flexDive.app" /Applications/; cp target/release/flexdive 
 sed -i '' "s/$nueva/0.0.9/g" "$A/Contents/Info.plist"; codesign --force --sign - "$A"; "$A/Contents/MacOS/flexdive" --version
 printf 'idioma = "es"\nasistente = "Luna"\nnombre_elegido = true\n' > "$D/flexdive.toml"; rm -f "$D/registro-de-acciones.txt"
 (cd "$L" && exec python3 -c '
-import http.server,os
+import http.server,os,socketserver
 class S(http.server.SimpleHTTPRequestHandler):
     def translate_path(s,p): return os.path.join(os.getcwd(),os.path.basename(p))
-http.server.ThreadingHTTPServer(("127.0.0.1",8777),S).serve_forever()') & S=$!
+class T(http.server.ThreadingHTTPServer):
+    # La de fábrica pregunta el nombre del equipo, y en un Mac eso puede tardar medio minuto.
+    def server_bind(s): socketserver.TCPServer.server_bind(s); s.server_name,s.server_port="local",8777
+T(("127.0.0.1",8777),S).serve_forever()') & S=$!
+for n in $(seq 1 60); do curl -fsS -m 2 http://127.0.0.1:8777/actualizacion.json && break; sleep 1; done; echo "servidor listo en el intento $n"
 open --env FLEXDIVE_VERSIONES=http://127.0.0.1:8777 --env FLEXDIVE_ACTUALIZAR=1 "$A"
 es() { [ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$A/Contents/Info.plist")" = "$nueva" ] && [ ! -d "$D/actualizacion" ] && pgrep -x flexdive >/dev/null; }
 for n in $(seq 1 90); do es && break; sleep 1; done; sleep 6; screencapture -x "$F/actualizada.png"; kill $S

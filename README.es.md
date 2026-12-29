@@ -2,7 +2,7 @@
 <h1 align="center">flexDive</h1>
 <p align="center"><b>Háblale a tu computador. Él hace el trabajo.</b></p>
 <p align="center"><a href="README.md">English</a> · <b>Español</b></p>
-<p align="center"><b><a href="#instalar">⬇ Descargar para Windows y Linux</a></b></p>
+<p align="center"><b><a href="#instalar">⬇ Descargar para Windows, Mac y Linux</a></b></p>
 
 flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con tus palabras y lo hace con tu ratón, tu teclado y tus propios programas, delante de ti.
 
@@ -40,9 +40,9 @@ flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con 
 |---|---|---|
 | **Windows** 10 u 11 | **[flexDive-Windows.exe](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows.exe)** (0,8 GB) | Se usa a diario en Windows 11; en Windows 10 no se ha probado |
 | **Linux** | **[flexDive-Linux.tar.xz](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux.tar.xz)** (0,9 GB) | Primera versión. Ubuntu 24.04, Debian 13, Fedora 40 o más nuevos |
-| **Mac** | Todavía no | En camino: ya se instala, maneja programas y entiende la voz en un Mac de prueba, pero falta probarlo en uno físico. [Mira las versiones](https://github.com/ailoviot/flexdive/releases) |
+| **Mac** con chip de Apple (M1 o más nuevo) | **[flexDive-Mac.dmg](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac.dmg)** (0,8 GB) | Versión preliminar. Funciona en un Mac de prueba (macOS 15), pero nadie la ha usado aún en uno físico: faltan por probar el micrófono, el altavoz y los permisos. [Cuéntanos cómo te va](https://github.com/ailoviot/flexdive/issues) |
 
-El oído y la voz ya vienen dentro: no hay que descargar nada más. Necesitas un PC de 64 bits con AVX2 (Intel desde 2013, AMD desde 2015), 2,5 GB libres en el disco y, mejor, 8 GB de memoria.
+El oído y la voz ya vienen dentro: no hay que descargar nada más. Necesitas un Mac con chip de Apple o un PC de 64 bits con AVX2 (Intel desde 2013, AMD desde 2015), 2,5 GB libres en el disco y, mejor, 8 GB de memoria.
 
 **Windows**
 
@@ -50,7 +50,14 @@ El oído y la voz ya vienen dentro: no hay que descargar nada más. Necesitas un
 2. Si sale «Windows protegió su PC», pulsa **Más información › Ejecutar de todas formas**. Aparece porque el instalador todavía no tiene firma digital.
 3. Sigue los pasos. No pide permisos de administrador.
 
-Para actualizar, instala la versión nueva encima: tu configuración se conserva. Para quitarlo, ve a **Configuración › Aplicaciones**.
+Para quitarlo, ve a **Configuración › Aplicaciones**.
+
+**Mac**
+
+1. Abre `flexDive-Mac.dmg` y arrastra flexDive a **Aplicaciones**.
+2. Ábrelo. macOS dirá que no puede verificarlo, porque todavía no está firmado con una cuenta de Apple. Pulsa **Listo**.
+3. Ve a **Ajustes del Sistema › Privacidad y seguridad**, baja y pulsa **Abrir igualmente**. Solo se hace una vez.
+4. Acepta los permisos que te pida: micrófono para oírte, y accesibilidad y grabación de pantalla para usar tus programas.
 
 **Linux**
 
@@ -62,6 +69,12 @@ tar -xf flexDive-Linux.tar.xz
 ```
 
 Después busca flexDive en tus aplicaciones. No usa `sudo`, y si falta una biblioteca del sistema te dice cuál. En GNOME con Wayland, ábrelo una vez, cierra tu sesión y vuelve a entrar. Para quitarlo: `./flexDive/instalar.sh --quitar`.
+
+**Versiones nuevas**
+
+flexDive se actualiza solo, en los tres sistemas. Mira una vez al día si hay una versión nueva y te avisa. Ve a **Ajustes › Versión** y pulsa **Actualizar**: descarga solo lo que cambió, se vuelve a abrir y conserva tu configuración. Si algo falla, vuelve a la versión que tenías. Cada versión va firmada, y flexDive rechaza las que no son nuestras. En el Mac, macOS puede pedirte otra vez los permisos después de actualizar.
+
+Las versiones 0.1.0 y 0.1.1 todavía no sabían hacerlo: instala la actual encima, por última vez.
 
 **La primera vez**
 
@@ -99,7 +112,7 @@ El núcleo no sabe nada de Windows, de Linux ni de ninguna IA, así que se prueb
 |---|---|
 | Windows 11 | Se usa a diario |
 | Linux (X11, y GNOME con Wayland) | Funciona en escritorios de prueba. Faltan KDE y equipos físicos |
-| macOS (Apple Silicon) | En un Mac de prueba (macOS 15) maneja TextEdit y Safari, y los motores de voz entienden y hablan. La aplicación se instala y abre. Falta probar el micrófono y los permisos en un Mac físico |
+| macOS (chip de Apple) | Versión preliminar. En un Mac de prueba (macOS 15) se instala, abre, maneja TextEdit y Safari, y los motores de voz entienden y hablan. Falta probar el micrófono, el altavoz y los permisos en un Mac físico |
 
 ## Compilarlo
 
