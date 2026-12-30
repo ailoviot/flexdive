@@ -40,7 +40,7 @@ flexDive is a voice assistant for your desktop. You say what you want in your ow
 |---|---|---|
 | **Windows** 10 or 11 | **[flexDive-Windows.exe](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows.exe)** (0.17 GB) | Used every day on Windows 11; not tested on Windows 10 |
 | **Linux** | **[flexDive-Linux.tar.xz](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux.tar.xz)** (0.17 GB) | Early version. Ubuntu 24.04, Debian 13, Fedora 40 or newer |
-| **Mac** with Apple chip (M1 or newer) | **[flexDive-Mac.dmg](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac.dmg)** (0.17 GB) | Preview. It works on a test Mac (macOS 15), but nobody has tried it on a physical one yet: microphone, speaker and permissions are untested. [Tell us how it goes](https://github.com/ailoviot/flexdive/issues) |
+| **Mac** with Apple chip (M1 or newer) | **[flexDive-Mac.dmg](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac.dmg)** (0.18 GB) | Preview. It works on a test Mac (macOS 15), but nobody has tried it on a physical one yet: microphone, speaker and permissions are untested. [Tell us how it goes](https://github.com/ailoviot/flexdive/issues) |
 
 The voice is included. The speech recognition for your language downloads by itself while you set up the rest: 0.47 GB for European languages and 0.19 GB for the other five. Until it arrives you can type, and it tells you when it can hear you.
 

@@ -40,7 +40,7 @@ flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con 
 |---|---|---|
 | **Windows** 10 u 11 | **[flexDive-Windows.exe](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows.exe)** (0,17 GB) | Se usa a diario en Windows 11; en Windows 10 no se ha probado |
 | **Linux** | **[flexDive-Linux.tar.xz](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux.tar.xz)** (0,17 GB) | Primera versión. Ubuntu 24.04, Debian 13, Fedora 40 o más nuevos |
-| **Mac** con chip de Apple (M1 o más nuevo) | **[flexDive-Mac.dmg](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac.dmg)** (0,17 GB) | Versión preliminar. Funciona en un Mac de prueba (macOS 15), pero nadie la ha usado aún en uno físico: faltan por probar el micrófono, el altavoz y los permisos. [Cuéntanos cómo te va](https://github.com/ailoviot/flexdive/issues) |
+| **Mac** con chip de Apple (M1 o más nuevo) | **[flexDive-Mac.dmg](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac.dmg)** (0,18 GB) | Versión preliminar. Funciona en un Mac de prueba (macOS 15), pero nadie la ha usado aún en uno físico: faltan por probar el micrófono, el altavoz y los permisos. [Cuéntanos cómo te va](https://github.com/ailoviot/flexdive/issues) |
 
 La voz viene dentro. El oído de tu idioma se descarga solo mientras configuras lo demás: 0,47 GB en los idiomas europeos y 0,19 GB en los otros cinco. Mientras llega, puedes escribirle, y te avisa cuando ya te oye.
 
