@@ -14,15 +14,21 @@ flexDive is a voice assistant for your desktop. You say what you want in your ow
 
 ![flexDive designs a flange with a bored hub and six bolt holes in FreeCAD from one spoken command](docs/windows.gif)
 
-<sub>The voice in the test is synthetic. We added the text at the bottom, because a GIF has no sound. Results depend on the AI you choose and can vary between attempts.</sub>
+**A PowerPoint presentation.** It writes three slides and uses Designer to pick a look for each one: 36 seconds.
 
-**Speak to it in any language you like.** Four commands in English, Spanish, French and German, with no setting changed and no AI. Recorded on Linux (GNOME), in real time; the commands are typed here, and you can say them too.
+![flexDive prepares three PowerPoint slides about solar energy from one spoken command](docs/powerpoint.gif)
 
-![flexDive draws a circle, a star, a triangle and a heart from commands in four languages](docs/linux.gif)
+**An Excel budget.** Data, 28 formulas, formatting and a chart in 39 seconds. Excel shows it two warnings along the way; it closes them and carries on.
 
-**The same on a Mac.** Italian, Portuguese, English and Spanish on a GitHub test Mac, at real speed. We cut the one second where it says that Mac had no hearing model installed.
+![flexDive builds a restaurant budget in Excel with formulas and a chart](docs/excel.gif)
 
-![flexDive draws four shapes on macOS from commands in four languages](docs/mac.gif)
+**A Word report.** With headings and a table, in 28 seconds.
+
+![flexDive writes a Word report about Colombian coffee](docs/word.gif)
+
+<sub>The voice in the test is synthetic. We added the text at the bottom, because GIFs have no sound, and hid the account details. The Office ones are spoken in Spanish and start with a blank document already open; part of the work is sped up, as each one says. Results depend on the AI you choose and can vary between attempts.</sub>
+
+**Speak to it in any language you like.** It understands 30 languages and speaks 28 of them. It works on Windows, Mac and Linux.
 
 **The interface changes language too.** There are 30, one click away:
 

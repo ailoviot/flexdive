@@ -14,15 +14,21 @@ flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con 
 
 ![flexDive diseña en FreeCAD una brida con cuello perforado y seis agujeros a partir de una orden por voz](docs/windows.es.gif)
 
-<sub>La voz de la prueba es sintética. El texto de abajo lo añadimos nosotros, porque el GIF no tiene sonido. El resultado depende de la IA que elijas y puede cambiar de un intento a otro.</sub>
+**Una presentación en PowerPoint.** Escribe tres diapositivas y elige con el Diseñador un diseño para cada una: 36 segundos.
 
-**Le hablas en el idioma que quieras.** Cuatro órdenes en inglés, español, francés y alemán, sin cambiar ningún ajuste y sin IA. Grabado en Linux (GNOME), a velocidad real; aquí las órdenes van escritas, y también puedes decirlas.
+![flexDive prepara en PowerPoint tres diapositivas sobre energía solar a partir de una orden por voz](docs/powerpoint.es.gif)
 
-![flexDive dibuja un círculo, una estrella, un triángulo y un corazón con órdenes en cuatro idiomas](docs/linux.gif)
+**Un presupuesto en Excel.** Datos, 28 fórmulas, formato y gráfico en 39 segundos. Por el camino Excel le muestra dos avisos; los cierra y sigue.
 
-**En el Mac, igual.** Italiano, portugués, inglés y español en un Mac de prueba de GitHub, a velocidad real. Quitamos el segundo en que avisa que ese Mac no tenía instalado el oído.
+![flexDive arma en Excel el presupuesto de un restaurante con fórmulas y gráfico](docs/excel.es.gif)
 
-![flexDive dibuja cuatro figuras en macOS con órdenes en cuatro idiomas](docs/mac.gif)
+**Un informe en Word.** Con títulos y una tabla, en 28 segundos.
+
+![flexDive escribe en Word un informe sobre el café de Colombia](docs/word.es.gif)
+
+<sub>La voz de la prueba es sintética. El texto de abajo lo añadimos nosotros, porque los GIF no tienen sonido, y tapamos los datos de la cuenta. Las de Office empiezan con un documento en blanco ya abierto y parte del trabajo se ve acelerado, como dice cada una. El resultado depende de la IA que elijas y puede cambiar de un intento a otro.</sub>
+
+**Le hablas en el idioma que quieras.** Entiende 30 idiomas y responde en voz alta en 28. Funciona en Windows, Mac y Linux.
 
 **La interfaz también cambia de idioma.** Hay 30, y se cambia con un toque:
 
