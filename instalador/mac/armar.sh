@@ -20,6 +20,12 @@ for n in 16 32 128 256 512; do
 done
 iconutil -c icns "$i" -o "$c/Resources/flexDive.icns"
 
+# hdiutil a veces falla con «Resource busy» mientras el sistema revisa los archivos recién copiados: se reintenta.
+imagen() {
+  for n in 1 2 3 4 5; do hdiutil create -volname flexDive -srcfolder "$t" -format ULFO -ov "$1" && return; df -h "$t" | tail -1; sleep $((n * 5)); done
+  return 1
+}
+
 # El Mac más viejo en el que arrancan todas sus piezas.
 minimo=$(for f in "$c"/MacOS/*; do otool -l "$f" | awk '/LC_BUILD_VERSION/{b=1} b&&/minos/{print $2; b=0}'; done | sort -V | tail -1)
 sed -e "s/@VERSION@/$version/g" -e "s/@MINIMO@/$minimo/" "$aqui/Info.plist" > "$c/Info.plist"
@@ -31,11 +37,11 @@ find "$c/MacOS" -type f ! -name flexdive -print0 | xargs -0 -n1 codesign --force
 codesign --force --sign - "$app"; codesign --verify --deep --strict "$app"
 
 ln -s /Applications "$t/Applications"; rm -rf "$i"
-hdiutil create -quiet -volname flexDive -srcfolder "$t" -format ULFO -ov "$salida/flexDive-Mac.dmg"
+imagen "$salida/flexDive-Mac.dmg"
 python3 "$raiz/instalador/actualizacion.py" "$c" Resources/voz "$salida/flexDive-Mac-actualizacion.tar.gz"
 rm -rf "$salida/flexDive.app"; cp -a "$app" "$salida/"
 # La ligera: la misma sin los oídos (flexDive los baja a la biblioteca de la persona) y vuelta a firmar.
 rm -r "$c/Resources/voz/parakeet" "$c/Resources/voz/ggml-small-q5_1.bin"
 codesign --force --sign - "$app"; codesign --verify --deep --strict "$app"
-hdiutil create -quiet -volname flexDive -srcfolder "$t" -format ULFO -ov "$salida/flexDive-Mac-ligero.dmg"; rm -rf "$t"
+imagen "$salida/flexDive-Mac-ligero.dmg"; rm -rf "$t"
 echo "macOS $minimo o más nuevo"; du -sh "$salida"/*; shasum -a 256 "$salida/flexDive-Mac.dmg"
