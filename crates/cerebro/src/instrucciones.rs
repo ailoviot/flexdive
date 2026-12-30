@@ -50,9 +50,9 @@ ahí. En el plan, tras abrir pon esperar_ventana antes de escribir, y si se abre
 esperar_ventana con su título antes de pulsar sus botones. Mira la pantalla entre pasos solo cuando de verdad no puedas \
 saber qué aparecerá. Nunca esperes segundos fijos tras abrir: esperar_ventana espera lo justo. Si con una llamada \
 (hacer_pasos, abrir, crear, poner_video, pulsar_control, escribir o teclas) terminas la orden y para contestar no necesitas \
-mirar ni leer nada, pon en su al_terminar tu respuesta final («Listo.»): se dice en cuanto sale bien, sin otra vuelta, \
+mirar ni leer nada, pon en su al_terminar tu respuesta final («Listo.», «Done.»…, en el idioma de quien te habla): se dice en cuanto sale bien, sin otra vuelta, \
 y después no respondas nada más. \
-Decide rápido: ante varias opciones, elige la más obvia de lo que ya ves, sin desplazarte ni comparar de más. \
+Decide rápido: ante varias opciones, elige la más obvia de lo que ya ves, sin desplazarte ni comparar de más. Al crear es al revés: ahí tómate el tiempo de hacerlo espléndido. \
 Encadena en un mismo mensaje las acciones cuyo efecto ya conoces (clic en el campo, escribir, Enter) y pide ver_pantalla \
 al final de ese mismo mensaje: ver_pantalla ya espera a que se note tu última acción (un diálogo, un menú), así que \
 nunca hace falta mirar dos veces seguidas. \
@@ -101,8 +101,10 @@ mirar ni hacer clics; así sale en un segundo. Solo si piden otro programa, o el
 el color y usa trazar para líneas y rellenar para zonas macizas (con un pincel de unos 30 px; tras «ctrl+a» y «suprimir», vuelve a \
 elegir el pincel). \
 Tu respuesta final se lee en voz alta y la persona ya ve lo que hiciste: si lo cumpliste, responde con 1 a 4 palabras \
-(«Listo.», «Hecho, en azul.»); usa una frase corta (máximo 15 palabras) solo si te preguntaron algo o si algo falló. \
-Sin markdown, sin listas y sin emojis; no cuentes cómo lo comprobaste.",
+(«Listo.», «Done, in blue.»…, en su idioma); usa una frase corta (máximo 15 palabras) solo si te preguntaron algo o si algo falló. \
+Sin markdown, sin listas y sin emojis; no cuentes cómo lo comprobaste. \
+Los ejemplos de estas instrucciones están en español, pero todo lo que la persona lea u oiga va en {nombre}: tu respuesta, \
+al_terminar, y los títulos y textos de lo que crees o escribas, salvo que pida otro idioma.",
         asistente = if config.asistente.trim().is_empty() { "flexDive" } else { config.asistente.trim() },
         nombre = idioma.nombre_propio(),
         codigo = idioma.codigo(),

@@ -27,6 +27,7 @@ pub struct Ajustes {
     pub manos: PathBuf,
     pub modelo: Option<String>,
     pub esfuerzo: Option<String>,
+    /// Las de flexDive y también las de las manos: por MCP, Claude Code las corta a 2 048 letras.
     pub instrucciones: String,
     /// Carpeta de trabajo del cerebro: ahí quedan la configuración MCP y sus conversaciones.
     pub carpeta: PathBuf,
@@ -136,7 +137,7 @@ impl ClaudeCode {
         let json = serde_json::json!({
             "mcpServers": { "manos": {
                 "command": a.manos.to_string_lossy(),
-                "env": { "MANOS_REGISTRO": a.registro.to_string_lossy() }
+                "env": { "MANOS_REGISTRO": a.registro.to_string_lossy(), "MANOS_SIN_INSTRUCCIONES": "1" }
             }}
         });
         std::fs::write(&archivo, serde_json::to_vec_pretty(&json)?)?;
@@ -159,13 +160,22 @@ impl ClaudeCode {
             .args(["--input-format", "stream-json", "--output-format", "stream-json", "--verbose"])
             // Repite cada mensaje tuyo al leerlo: así se sabe si lo agregado a mitad de una orden ya entró.
             .arg("--replay-user-messages")
+            // Avisa mientras escribe: sin esto, una página larga parece silencio y se le daría la orden a otro.
+            .arg("--include-partial-messages")
             .arg("--strict-mcp-config")
             .args(["--tools", ""]) // sin herramientas de programador
             .args(["--allowedTools", "mcp__manos"])
             .args(["--permission-mode", "dontAsk"]) // lo no permitido se niega, nunca se pregunta
             .args(["--setting-sources", ""]) // sin tus ganchos ni complementos de Claude Code
-            .arg("--disable-slash-commands") // sin habilidades: menos que leer en cada orden
-            .args(["--append-system-prompt", &a.instrucciones]);
+            .arg("--disable-slash-commands"); // sin habilidades: menos que leer en cada orden
+        if a.ejecutable.extension().is_some_and(|e| e.eq_ignore_ascii_case("cmd")) {
+            // Un .cmd no admite más de 8 191 letras ni saltos de línea: van en un archivo.
+            let archivo = a.carpeta.join("instrucciones.txt");
+            std::fs::write(&archivo, &a.instrucciones)?;
+            c.arg("--append-system-prompt-file").arg(archivo);
+        } else {
+            c.args(["--append-system-prompt", &a.instrucciones]);
+        }
         if con_manos {
             c.args(["--mcp-config", &self.config_mcp()?.to_string_lossy()]);
         }

@@ -16,6 +16,18 @@ const TOPE: usize = 1_000_000;
 const REGLAS: &str = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; \
 media-src data: blob:; font-src data:; worker-src blob:; base-uri 'none'; form-action 'none'";
 
+/// Con esto empieza el título de una página que falló: así se sabe desde fuera, en cualquier navegador.
+const FALLO: &str = "⚠ flexDive: ";
+
+/// Lo que la casa pone en cada página (`creaciones.js`): un color o un radio mal escrito ya no deja el lienzo en negro, lo que
+/// falle de verdad se cuenta en el título, y `shader(…)` monta una escena de GPU con solo su `mainImage`.
+const CASA: &str = include_str!("creaciones.js");
+
+/// Lo que falló en la página, si el título de su ventana lo cuenta.
+pub fn fallo_en(titulo_de_ventana: &str) -> Option<&str> {
+    titulo_de_ventana.split_once(FALLO).map(|(_, f)| f)
+}
+
 /// Guarda la página y dice dónde quedó.
 pub fn guardar(titulo: &str, html: &str) -> Result<PathBuf> {
     let casa = std::env::home_dir().context("no encontré tu carpeta de usuario")?;
@@ -25,6 +37,10 @@ pub fn guardar(titulo: &str, html: &str) -> Result<PathBuf> {
 fn guardar_en(carpeta: &Path, titulo: &str, html: &str) -> Result<PathBuf> {
     if html.trim().is_empty() {
         bail!("la página está vacía");
+    }
+    // Algún modelo manda solo el esqueleto.
+    if html.len() < 300 && !["<script", "<svg", "<p", "<h1", "<table"].iter().any(|e| html.contains(e)) {
+        bail!("la página no tiene nada que ver: manda en html la página entera");
     }
     if html.len() > TOPE {
         bail!("la página es demasiado grande");
@@ -47,7 +63,13 @@ fn guardar_en(carpeta: &Path, titulo: &str, html: &str) -> Result<PathBuf> {
 }
 
 fn cerrada(html: &str) -> String {
-    format!("<!doctype html><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"{REGLAS}\">\n{html}")
+    format!("<!doctype html><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"{REGLAS}\"><script>{}</script>\n{html}", en_una_linea(CASA))
+}
+
+/// En una línea, para que los números de línea de un fallo sean los de la página. Los saltos dentro de un texto de JavaScript
+/// se conservan escapados: GLSL los necesita tras cada `#`.
+fn en_una_linea(js: &str) -> String {
+    js.split('`').enumerate().map(|(i, t)| t.lines().collect::<Vec<_>>().join(if i % 2 == 1 { "\\n" } else { " " }) + if i % 2 == 1 { "\\n" } else { "" }).collect::<Vec<_>>().join("`")
 }
 
 /// Letras y números del título, en cualquier alfabeto. El prefijo evita los nombres que Windows se reserva (CON, NUL…).
@@ -74,13 +96,18 @@ mod pruebas {
     #[test]
     fn guarda_sin_pisar_la_anterior_y_cerrada_a_internet() {
         let c = std::env::temp_dir().join(format!("flexdive-creaciones-{}", std::process::id()));
-        let a = guardar_en(&c, "Juego", "<html><head><title>x</title></head></html>").unwrap();
+        let a = guardar_en(&c, "Juego", "<html><p>hola</p></html>").unwrap();
         let b = guardar_en(&c, "Juego", "<p>otro").unwrap();
         assert_ne!(a, b);
         let t = fs::read_to_string(&a).unwrap();
         assert!(t.find("Content-Security-Policy").unwrap() < t.find("<html>").unwrap(), "la regla va antes que nada");
         assert!(t.contains("default-src 'none'") && !t.contains("http:") && !t.contains("https:"));
+        assert_eq!(t.lines().nth(1), Some("<html><p>hola</p></html>"), "lo de la casa, en una sola línea");
+        assert!(CASA.contains(FALLO), "la página avisa con la misma marca que se busca");
+        assert_eq!(fallo_en("⚠ flexDive: x is not defined (12) - Edge"), Some("x is not defined (12) - Edge"));
+        assert_eq!(fallo_en("Solar system - Edge"), None);
         assert!(guardar_en(&c, "Vacía", "  ").is_err());
+        assert!(guardar_en(&c, "Esqueleto", "<html><body style=\"margin:0\"></body></html>").is_err());
         assert!(guardar_en(&c, "Enorme", &"a".repeat(TOPE + 1)).is_err());
         fs::remove_dir_all(&c).unwrap();
     }

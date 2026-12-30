@@ -292,6 +292,8 @@ const OTRA_PERSONA: Duration = Duration::from_secs(12);
 const VOZ_DE_FONDO: Duration = Duration::from_secs(120);
 /// Sin ninguna señal de la IA durante este tiempo, se da por caída (los modelos lentos piensan hasta ~30 s).
 const SIN_SENALES_IA: Duration = Duration::from_secs(40);
+/// Un agente que escribe una página entera sin ir avisando.
+const ESCRIBE_LARGO: Duration = Duration::from_secs(90);
 /// Mientras las manos hacen algo (un plan largo, una espera) se le da más margen.
 const SIN_SENALES_HERRAMIENTA: Duration = Duration::from_secs(120);
 
@@ -377,7 +379,7 @@ fn armar_con(c: &Config, rutas: &Rutas, instrucciones: String) -> Result<Arc<dyn
                 manos: rutas.manos.clone(),
                 modelo: opcional(&modelo),
                 esfuerzo: opcional(&c.cerebro.esfuerzo),
-                instrucciones,
+                instrucciones: format!("{instrucciones}\n\n{}", manos::herramientas::instrucciones()),
                 carpeta: rutas.cerebro.clone(),
                 registro: rutas.registro.clone(),
             })))
@@ -943,9 +945,11 @@ impl Controlador {
         if id != self.corrida.load(Ordering::SeqCst) {
             return;
         }
-        self.ultima_senal = Some((Instant::now(), matches!(e, EventoCerebro::Usa { .. })));
+        // Escribiendo algo largo, el silencio empieza a contar más tarde.
+        let espera = if e == EventoCerebro::EscribeLargo { ESCRIBE_LARGO } else { Duration::ZERO };
+        self.ultima_senal = Some((Instant::now() + espera, matches!(e, EventoCerebro::Usa { .. })));
         // Está pensando o escribiendo: solo cuenta como señal de vida.
-        if matches!(e, EventoCerebro::Piensa | EventoCerebro::Escribe(_)) {
+        if matches!(e, EventoCerebro::Piensa | EventoCerebro::EscribeLargo | EventoCerebro::Escribe(_)) {
             return;
         }
         self.relevador.anota(&e);

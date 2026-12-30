@@ -806,7 +806,7 @@ fn varias_llamadas_en_un_mensaje_van_en_orden() {
     let tipos: Vec<String> = ev
         .iter()
         .map(|e| match e {
-            EventoCerebro::Listo { .. } | EventoCerebro::Piensa | EventoCerebro::Escribe(_) => "Listo".to_string(),
+            EventoCerebro::Listo { .. } | EventoCerebro::Piensa | EventoCerebro::EscribeLargo | EventoCerebro::Escribe(_) => "Listo".to_string(),
             EventoCerebro::Dice(t) => format!("Dice {t}"),
             EventoCerebro::Usa { herramienta, .. } => format!("Usa {herramienta}"),
             EventoCerebro::Resultado { texto, .. } => format!("Resultado {}", texto.lines().next().unwrap_or("")),
