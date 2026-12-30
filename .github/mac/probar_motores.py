@@ -6,7 +6,7 @@ motores, modelos = map(os.path.abspath, sys.argv[1:3])
 hilos = str(min(6, max(1, os.cpu_count() - 1)))
 FRASES = [
     ("es", "Abre el navegador y busca recetas de arroz con pollo."),
-    ("en", "Open the calculator and add twenty five plus forty."),
+    ("en", "Open the browser and look for a chicken and rice recipe."),
     ("fr", "Ouvre la fenêtre et cherche une chanson tranquille."),
     ("de", "Öffne den Browser und suche nach dem Wetter in Berlin."),
 ]

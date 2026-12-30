@@ -38,11 +38,15 @@ flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con 
 
 | Tu sistema | Descarga | Ten en cuenta |
 |---|---|---|
-| **Windows** 10 u 11 | **[flexDive-Windows.exe](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows.exe)** (0,8 GB) | Se usa a diario en Windows 11; en Windows 10 no se ha probado |
-| **Linux** | **[flexDive-Linux.tar.xz](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux.tar.xz)** (0,9 GB) | Primera versión. Ubuntu 24.04, Debian 13, Fedora 40 o más nuevos |
-| **Mac** con chip de Apple (M1 o más nuevo) | **[flexDive-Mac.dmg](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac.dmg)** (0,8 GB) | Versión preliminar. Funciona en un Mac de prueba (macOS 15), pero nadie la ha usado aún en uno físico: faltan por probar el micrófono, el altavoz y los permisos. [Cuéntanos cómo te va](https://github.com/ailoviot/flexdive/issues) |
+| **Windows** 10 u 11 | **[flexDive-Windows.exe](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows.exe)** (0,17 GB) | Se usa a diario en Windows 11; en Windows 10 no se ha probado |
+| **Linux** | **[flexDive-Linux.tar.xz](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux.tar.xz)** (0,17 GB) | Primera versión. Ubuntu 24.04, Debian 13, Fedora 40 o más nuevos |
+| **Mac** con chip de Apple (M1 o más nuevo) | **[flexDive-Mac.dmg](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac.dmg)** (0,17 GB) | Versión preliminar. Funciona en un Mac de prueba (macOS 15), pero nadie la ha usado aún en uno físico: faltan por probar el micrófono, el altavoz y los permisos. [Cuéntanos cómo te va](https://github.com/ailoviot/flexdive/issues) |
 
-El oído y la voz ya vienen dentro: no hay que descargar nada más. Necesitas un Mac con chip de Apple o un PC de 64 bits con AVX2 (Intel desde 2013, AMD desde 2015), 2,5 GB libres en el disco y, mejor, 8 GB de memoria.
+La voz viene dentro. El oído de tu idioma se descarga solo mientras configuras lo demás: 0,47 GB en los idiomas europeos y 0,19 GB en los otros cinco. Mientras llega, puedes escribirle, y te avisa cuando ya te oye.
+
+¿Un equipo sin internet? Usa la versión completa, con todo dentro (0,8 a 0,9 GB): [Windows](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows-offline.exe) · [Linux](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux-offline.tar.xz) · [Mac](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac-offline.dmg).
+
+Necesitas un Mac con chip de Apple o un PC de 64 bits con AVX2 (Intel desde 2013, AMD desde 2015), 2,5 GB libres en el disco y, mejor, 8 GB de memoria.
 
 **Windows**
 
