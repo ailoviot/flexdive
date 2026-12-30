@@ -40,8 +40,7 @@ if __name__ == "__main__":
         shutil.copyfile(bajados / a, salida / a)
     (salida / "FLEXDIVE-AGPL-3.0.txt").write_text(leer(RAIZ / "LICENSE"), encoding="utf-8")
     (salida / "WHISPER-Y-SILERO.txt").write_text(
-        "whisper.cpp / ggml\n\n" + leer(RAIZ / "oido/whisper.cpp/LICENSE") + "\nWhisper (modelo / model)\n\nMIT License\n\nCopyright (c) 2022 OpenAI\n\n" + MIT
-        + "\nSilero VAD (modelo / model)\n\nMIT License\n\nCopyright (c) 2020-present Silero Team\n\n" + MIT, encoding="utf-8")
+        "whisper.cpp / ggml\n\n" + leer(RAIZ / "oido/whisper.cpp/LICENSE") + "\nSilero VAD (modelo / model)\n\nMIT License\n\nCopyright (c) 2020-present Silero Team\n\n" + MIT, encoding="utf-8")
     texto = bibliotecas(metadatos)
     assert "Apache License" in texto and "MIT License" in texto
     (salida / "BIBLIOTECAS-RUST.txt").write_text(texto, encoding="utf-8")

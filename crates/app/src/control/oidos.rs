@@ -1,5 +1,5 @@
-//! El instalador ligero no trae los oídos: se bajan solos, primero el de tu idioma y luego el de respaldo. Mientras tanto
-//! flexDive habla y se le escribe; en cuanto puede oír, lo dice.
+//! El instalador ligero no trae los oídos: se bajan solos, el de tu idioma. Mientras tanto flexDive
+//! habla y se le escribe; en cuanto puede oír, lo dice.
 
 use std::sync::Arc;
 use std::thread;
@@ -48,7 +48,10 @@ impl Controlador {
         if de_prueba || self.bienvenida_abierta() && self.preferencias().get_paso() == 0 || !self.config.nombre_elegido && !self.bienvenida_abierta() {
             return;
         }
-        let Some(falta) = catalogo::pendiente(self.config.idioma, |o| self.tiene(o)) else { return };
+        let Some(falta) = catalogo::pendiente(self.config.idioma, |o| self.tiene(o)) else {
+            self.quitar_whisper();
+            return;
+        };
         if let Some((oido, corte)) = &self.oidos.bajando {
             // Cambiaste de idioma: lo otro puede esperar (lo bajado no se pierde).
             if *oido != falta {
@@ -79,6 +82,16 @@ impl Controlador {
             let cortado = corte.cortado();
             enviar(move |c| c.oido_bajado(falta, r, cortado));
         });
+    }
+
+    /// El oído de antes (190 MB) ya no hace falta cuando está el del idioma: no se queda ocupando sitio.
+    fn quitar_whisper(&self) {
+        for archivo in ["ggml-small-q5_1.bin", "ggml-small-q5_1.bin.parte"] {
+            let ruta = self.rutas.oidos.join(archivo);
+            if ruta.is_file() && std::fs::remove_file(&ruta).is_ok() {
+                manos::sistema::anotar("OÍDO", &format!("borré {archivo}: ya no se usa"));
+            }
+        }
     }
 
     fn avance_oido(&mut self, porcentaje: i32) {
@@ -112,14 +125,14 @@ impl Controlador {
         if self.hay_oido() && std::mem::take(&mut self.oidos.espera) {
             self.ya_oye();
         } else if oido == Oido::de(self.config.idioma) && self.tiene(oido) && self.atento && !self.conversando {
-            // Oía con el de respaldo: pasa al suyo.
+            // Oía con el de antes: pasa al suyo.
             self.oido.cerrar();
             self.revisar_atento();
         }
         self.revisar_oidos();
     }
 
-    /// Lo que se cuenta mientras no puede oír; vacío si ya puede (el de respaldo llega sin decir nada).
+    /// Lo que se cuenta mientras no puede oír; vacío si ya puede.
     fn aviso_de_descarga(&self) -> String {
         let idioma = self.config.idioma;
         if self.hay_oido() || self.oidos.bajando.is_none() && self.oidos.fallos == 0 {

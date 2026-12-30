@@ -71,7 +71,7 @@ pub struct AjustesOido {
     /// empieza a la vez. `None`: solo Whisper, como antes.
     pub rapido: Option<(PathBuf, PathBuf)>,
     /// El rápido es de fiar en este idioma (Parakeet): su texto vale siempre y Whisper ni se carga, así no compiten
-    /// por el procesador. Si no arranca, Whisper toma el relevo.
+    /// por el procesador. Si no arranca y Whisper está, toma el relevo.
     pub rapido_basta: bool,
     /// Para saber quién habla: `escucha.exe` y el modelo de la huella. `None`: no se mira.
     pub huella: Option<(PathBuf, PathBuf)>,
@@ -257,14 +257,16 @@ impl Oido {
             // La huella que ya se calcula de lo dicho hasta la última pausa.
             let mut huella_adelantada = None;
             // Si el rápido no arranca (falta el modelo), se sigue solo con el preciso, como antes.
-            let mut rapido = ajustes
-                .rapido
-                .as_ref()
-                .and_then(|(exe, modelo)| {
-                    // Solo él transcribe: usa todos los hilos del oído.
-                    let hilos = if ajustes.rapido_basta { ajustes.hilos } else { HILOS_RAPIDO.min(ajustes.hilos) };
-                    Motor::arrancar(exe, modelo, &ajustes.idioma, hilos).ok()
-                });
+            let arrancado = ajustes.rapido.as_ref().map(|(exe, modelo)| {
+                // Solo él transcribe: usa todos los hilos del oído.
+                let hilos = if ajustes.rapido_basta { ajustes.hilos } else { HILOS_RAPIDO.min(ajustes.hilos) };
+                Motor::arrancar(exe, modelo, &ajustes.idioma, hilos)
+            });
+            let mut rapido = match arrancado {
+                // Es el único que hay: se dice por qué falló y se vuelve a intentar.
+                Some(Err(e)) if !ajustes.modelo.is_file() => return f(e),
+                otro => otro.and_then(Result::ok),
+            };
             // ¿Un solo oído? Sí con un rápido de fiar, y también si no arrancó: `primero` ya usa entonces Whisper.
             let uno_solo = ajustes.rapido_basta || rapido.is_none();
             let pedir = |audio: &[f32]| -> EnCurso {

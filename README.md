@@ -64,7 +64,7 @@ flexDive is a voice assistant for your desktop. You say what you want in your ow
 | **Linux** | **[flexDive-Linux.tar.xz](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux.tar.xz)** (0.17 GB) | Early version. Ubuntu 24.04, Debian 13, Fedora 40 or newer |
 | **Mac** with Apple chip (M1 or newer) | **[flexDive-Mac.dmg](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac.dmg)** (0.18 GB) | Preview. It works on a test Mac (macOS 15), but nobody has tried it on a physical one yet: microphone, speaker and permissions are untested. [Tell us how it goes](https://github.com/ailoviot/flexdive/issues) |
 
-The voice is included. The speech recognition for your language downloads by itself while you set up the rest: 0.47 GB for European languages and 0.19 GB for the other five. Until it arrives you can type, and it tells you when it can hear you.
+The voice is included. The speech recognition for your language downloads by itself while you set up the rest: 0.47 GB for European languages and 0.04 GB for Arabic, Chinese, Hindi, Japanese and Korean. Until it arrives you can type, and it tells you when it can hear you.
 
 No internet on that computer? Use the full version, with everything included (0.8 to 0.9 GB): [Windows](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows-offline.exe) · [Linux](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux-offline.tar.xz) · [Mac](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac-offline.dmg).
 
@@ -145,8 +145,8 @@ The core knows nothing about Windows, Linux or any AI provider, so it can be tes
 You need [Rust](https://rustup.rs). This builds the app and the hands, and runs the tests:
 
 ```
-cargo build --release -p flexdive -p manos --bins
-cargo test -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive --lib --bins --tests
+cargo build --release -p flexdive -p manos -p ligero --bins
+cargo test -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive -p ligero --lib --bins --tests
 ```
 
 <details>
@@ -156,9 +156,11 @@ The three speech engines are in C++ and are built with CMake. Each `CMakeLists.t
 
 | Folder | Program | Put this in place first |
 |---|---|---|
-| `oido` | `oido`: Whisper and voice detection | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 1.8.3 in `oido/whisper.cpp`, with `oido/whisper.patch` applied |
+| `oido` | `oido`: voice detection | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 1.8.3 in `oido/whisper.cpp`, with `oido/whisper.patch` applied |
 | `escucha` | `escucha`: fast listening and speaker recognition | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) 2.0.4 in `boca/sherpa` |
 | `boca` | `boca`: natural voice | the same sherpa-onnx |
+
+Arabic, Chinese, Hindi, Japanese and Korean use a fourth one, `ligero`. It is in Rust, in `crates/ligero`, with [TinyASR](https://github.com/dkaraush/tinyasr) in `vendor/tinyasr`.
 
 Put the programs next to `flexdive`, and the models in `datos/voz`. The expected names are in [`rutas.rs`](crates/app/src/rutas.rs), and where each model comes from is in [TERCEROS.txt](TERCEROS.txt).
 

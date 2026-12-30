@@ -158,7 +158,7 @@ impl Idioma {
         matches!(self, Idioma::Ja | Idioma::Zh)
     }
 
-    /// Los que entiende Parakeet, el oído rápido y preciso (los europeos); los demás van con Whisper.
+    /// Los que entiende Parakeet, el oído rápido y preciso (los europeos); los demás van con el ligero (TinyASR).
     pub fn europeo(self) -> bool {
         !matches!(self, Idioma::Ar | Idioma::Hi | Idioma::Ja | Idioma::Zh | Idioma::Ko)
     }

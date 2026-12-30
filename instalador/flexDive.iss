@@ -100,7 +100,6 @@ Source: "licencias\WHISPER-Y-SILERO.txt"; DestDir: "{app}\licencias"; Flags: ign
 Source: "{#Voz}\ggml-silero-v5.1.2.bin"; DestDir: "{app}\datos\voz"; Flags: ignoreversion
 Source: "{#Huella}"; DestDir: "{app}\datos\voz"; DestName: "huella.onnx"; Flags: ignoreversion
 #ifndef Ligero
-Source: "{#Voz}\ggml-small-q5_1.bin"; DestDir: "{app}\datos\voz"; Flags: ignoreversion
 Source: "{#Voz}\parakeet\encoder.int8.onnx"; DestDir: "{app}\datos\voz\parakeet"; Flags: ignoreversion
 Source: "{#Voz}\parakeet\decoder.int8.onnx"; DestDir: "{app}\datos\voz\parakeet"; Flags: ignoreversion
 Source: "{#Voz}\parakeet\joiner.int8.onnx"; DestDir: "{app}\datos\voz\parakeet"; Flags: ignoreversion
@@ -110,6 +109,7 @@ Source: "{#Ligeros}\ar.tzf"; DestDir: "{app}\datos\voz\ligero"; Flags: ignorever
 Source: "{#Ligeros}\hi-mr-ur.tzf"; DestDir: "{app}\datos\voz\ligero"; Flags: ignoreversion
 Source: "{#Ligeros}\ja.tzf"; DestDir: "{app}\datos\voz\ligero"; Flags: ignoreversion
 Source: "{#Ligeros}\ko.tzf"; DestDir: "{app}\datos\voz\ligero"; Flags: ignoreversion
+Source: "{#Ligeros}\zh.tzf"; DestDir: "{app}\datos\voz\ligero"; Flags: ignoreversion
 #endif
 Source: "{#Voz}\natural\duration_predictor.int8.onnx"; DestDir: "{app}\datos\voz\natural"; Flags: ignoreversion
 Source: "{#Voz}\natural\text_encoder.int8.onnx"; DestDir: "{app}\datos\voz\natural"; Flags: ignoreversion

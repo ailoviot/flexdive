@@ -10,7 +10,7 @@ for p in flexdive manos ligero; do cp "$1/$p" "$c/MacOS/"; done
 for p in oido escucha boca; do cp "$2/$p" "$c/MacOS/"; done
 cp -a "$2"/*.dylib "$c/MacOS/"
 # Los modelos: los mismos archivos que en Windows y Linux.
-cp -R "$3"/. "$c/Resources/voz/"
+cp -R "$3"/. "$c/Resources/voz/"; rm -f "$c/Resources/voz/ggml-small-q5_1.bin"
 cp -R "$4" "$c/Resources/licencias"; cp "$raiz"/instalador/{LICENCIAS,CONDICIONES}.txt "$c/Resources/"
 
 i=$t/flexDive.iconset; mkdir "$i"
@@ -41,7 +41,7 @@ imagen "$salida/flexDive-Mac.dmg"
 python3 "$raiz/instalador/actualizacion.py" "$c" Resources/voz "$salida/flexDive-Mac-actualizacion.tar.gz"
 rm -rf "$salida/flexDive.app"; cp -a "$app" "$salida/"
 # La ligera: la misma sin los oídos (flexDive los baja a la biblioteca de la persona) y vuelta a firmar.
-rm -r "$c/Resources/voz/parakeet" "$c/Resources/voz/ligero" "$c/Resources/voz/ggml-small-q5_1.bin"
+rm -r "$c/Resources/voz/parakeet" "$c/Resources/voz/ligero"
 codesign --force --sign - "$app"; codesign --verify --deep --strict "$app"
 imagen "$salida/flexDive-Mac-ligero.dmg"; rm -rf "$t"
 echo "macOS $minimo o más nuevo"; du -sh "$salida"/*; shasum -a 256 "$salida/flexDive-Mac.dmg"

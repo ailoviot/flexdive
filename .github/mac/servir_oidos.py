@@ -1,9 +1,9 @@
 """Hace de GitHub para los oídos: redirige, reanuda y limita la velocidad. servir(puerto, MB/s) -> lista de pedidos."""
 import http.server, os, struct, tempfile, zlib, socketserver, threading, time
 V=r'D:\ControDesk\programa\datos\voz'
-N={'parakeet-README.md':r'parakeet\README.md','parakeet-tokens.txt':r'parakeet\tokens.txt','parakeet-joiner.int8.onnx':r'parakeet\joiner.int8.onnx','parakeet-decoder.int8.onnx':r'parakeet\decoder.int8.onnx','parakeet-encoder.int8.onnx.gz':r'parakeet\encoder.int8.onnx','whisper-small-q5_1.bin':'ggml-small-q5_1.bin'}
+N={'parakeet-README.md':r'parakeet\README.md','parakeet-tokens.txt':r'parakeet\tokens.txt','parakeet-joiner.int8.onnx':r'parakeet\joiner.int8.onnx','parakeet-decoder.int8.onnx':r'parakeet\decoder.int8.onnx','parakeet-encoder.int8.onnx.gz':r'parakeet\encoder.int8.onnx'}
 # Los ligeros se sirven tal como se van a publicar.
-LIGEROS=os.environ.get('LIGEROS', r'D:\ControDesk\descargas\oidos-ligeros'); L={f'tinyasr-{m}.tzf.gz' for m in ('ar','hi-mr-ur','ja','ko')}
+LIGEROS=os.environ.get('LIGEROS', r'D:\ControDesk\descargas\oidos-ligeros'); L={f'tinyasr-{m}.tzf.gz' for m in ('ar','hi-mr-ur','ja','ko','zh')}
 MIDE=449608573  # lo que dice nucleo::oidos
 def comprimido(modelo, mide):
     """El modelo en gzip con el tamaño exacto del publicado: cada zlib comprime distinto, y lo que falta se rellena con bloques vacíos."""

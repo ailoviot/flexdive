@@ -51,7 +51,6 @@ boca.wait(10)
 
 for nombre, orden in [
     ("escucha (Parakeet)", lambda i: (f"{motores}/escucha", f"{modelos}/parakeet", i, hilos)),
-    ("oido (Whisper)", lambda i: (f"{motores}/oido", f"{modelos}/ggml-small-q5_1.bin", i, hilos)),
 ]:
     for (idioma, frase), audio in zip(FRASES, audios):
         p = abrir(*orden(idioma))

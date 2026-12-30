@@ -55,7 +55,7 @@ jobs:
       - name: Traer los oídos ligeros
         run: |
           mkdir -p modelos/ligero && cd modelos
-          for m in ar hi-mr-ur ja ko; do [ -f ligero/$m.tzf ] || curl -fsSL "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/$m.tzf.gz" | gunzip > ligero/$m.tzf; done
+          for m in ar hi-mr-ur ja ko zh; do [ -f ligero/$m.tzf ] || curl -fsSL "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/$m.tzf.gz" | gunzip > ligero/$m.tzf; done
           shasum -a 256 -c ../instalador/modelos-ligeros.txt
       - name: Hablar y entender
         run: ls modelos && python3 .github/mac/probar_motores.py motores modelos

@@ -7,9 +7,9 @@ t=$(mktemp -d); d=$t/flexDive; mkdir -p "$d/datos/voz/parakeet" "$d/datos/voz/na
 for a in flexdive manos ligero; do strip -o "$d/$a" "$1/$a"; done
 for a in oido escucha boca; do strip -o "$d/$a" "$2/$a"; done
 cp "$2"/lib{onnxruntime,sherpa-onnx-c-api}.so "$d/"
-cp "$3"/{ggml-silero-v5.1.2.bin,ggml-small-q5_1.bin} "$d/datos/voz/"; cp "$4" "$d/datos/voz/huella.onnx"
+cp "$3"/ggml-silero-v5.1.2.bin "$d/datos/voz/"; cp "$4" "$d/datos/voz/huella.onnx"
 cp "$3"/parakeet/{encoder.int8.onnx,decoder.int8.onnx,joiner.int8.onnx,tokens.txt,README.md} "$d/datos/voz/parakeet/"
-cp "$7"/{ar,hi-mr-ur,ja,ko}.tzf "$d/datos/voz/ligero/"
+cp "$7"/{ar,hi-mr-ur,ja,ko,zh}.tzf "$d/datos/voz/ligero/"
 cp "$3"/natural/{duration_predictor,text_encoder,vector_estimator,vocoder}.int8.onnx "$3"/natural/{tts.json,unicode_indexer.bin,voice.bin,LICENSE} "$d/datos/voz/natural/"
 cp -r "$5" "$d/licencias"; cp "$raiz/crates/app/assets/flexdive.png" "$d/"
 for a in LICENCIAS CONDICIONES; do tr -d '\r' < "$raiz/instalador/$a.txt" > "$d/$a.txt"; done
@@ -20,5 +20,5 @@ chmod 755 "$d"/{flexdive,manos,ligero,oido,escucha,boca,instalar.sh}; find "$d" 
 if LC_ALL=C grep -rlaE '/home/[a-z]+/|Users[\\/]+User' "$d"/{flexdive,manos,ligero,oido,escucha,boca}; then echo "aviso: esos programas llevan una ruta de quien los compiló"; fi
 tar -C "$t" --owner=0 --group=0 -cf - flexDive | xz -T5 -1 > "$6"; python3 "$raiz/instalador/actualizacion.py" "$d" datos/voz "$(dirname "$6")/flexDive-Linux-actualizacion.tar.gz"
 # El ligero: lo mismo sin los oídos, que flexDive baja solo.
-rm -r "$d/datos/voz/parakeet" "$d/datos/voz/ligero" "$d/datos/voz/ggml-small-q5_1.bin"; tar -C "$t" --owner=0 --group=0 -cf - flexDive | xz -T5 -6 > "${6%.tar.xz}-ligero.tar.xz"; rm -r "$t"; ls -la "${6%.tar.xz}-ligero.tar.xz"
+rm -r "$d/datos/voz/parakeet" "$d/datos/voz/ligero"; tar -C "$t" --owner=0 --group=0 -cf - flexDive | xz -T5 -6 > "${6%.tar.xz}-ligero.tar.xz"; rm -r "$t"; ls -la "${6%.tar.xz}-ligero.tar.xz"
 echo "paquetes: $paquetes"; ls -la "$6"
