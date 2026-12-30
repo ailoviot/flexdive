@@ -68,6 +68,25 @@ pub fn ocupado() -> bool {
     nombre().is_ok_and(|n| ["wait", "watch", "progress", "left_ptr_watch", "half-busy"].contains(&n.as_str()))
 }
 
+/// Espera a que el programa de esa ventana acabe lo que hace y vuelva a atender, como mucho `tope`: mientras calcula
+/// puede tirar lo que se le teclea.
+pub fn esperar_atencion(id: isize, tope: std::time::Duration) {
+    use std::time::{Duration, Instant};
+    let fin = Instant::now() + tope;
+    // Desde cuándo está libre, si estuvo ocupado: algunos contestan a mitad del cálculo y vuelven a él.
+    let mut libre: Option<Instant> = None;
+    while Instant::now() < fin {
+        // Preguntar ya espera la respuesta.
+        let antes = Instant::now();
+        if colgada(id) || antes.elapsed() > Duration::from_millis(30) {
+            libre = Some(Instant::now());
+        } else if libre.is_none_or(|l| l.elapsed() >= Duration::from_millis(60)) {
+            return;
+        }
+        std::thread::sleep(Duration::from_millis(5));
+    }
+}
+
 /// ¿No responde?
 pub fn colgada(id: isize) -> bool {
     if let Some(g) = gnome() {

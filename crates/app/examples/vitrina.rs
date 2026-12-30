@@ -413,7 +413,7 @@ fn main() {
         v.retratar_ajustes(n);
     }
     p.set_version("0.1.2".into());
-    p.set_version_nueva("0.1.3".into());
+    p.set_version_nueva("0.1.4".into());
     p.set_megas_version(18);
     p.set_estado_version(3);
     p.set_pestana(5);

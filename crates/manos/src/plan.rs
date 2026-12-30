@@ -31,8 +31,13 @@ pub trait Escritorio {
     fn controles(&mut self, nombre: &str) -> Result<Lectura>;
     /// ¿La pantalla está quieta y nada carga? Se mira solo cuando la ventana ya no cambia.
     fn pantalla_quieta(&mut self) -> bool;
+    /// Vuelve cuando el programa de delante atiende, como mucho en `ms`.
+    fn esperar_atencion(&mut self, ms: u64);
     /// Clic izquierdo en píxeles reales de la pantalla.
     fn clic(&mut self, x: i32, y: i32) -> Result<()>;
+    fn doble_clic(&mut self, x: i32, y: i32) -> Result<()>;
+    /// La rueda sobre un punto real de la pantalla: positivo baja.
+    fn desplazar(&mut self, x: i32, y: i32, pasos: i32) -> Result<()>;
     /// Arrastra con el botón izquierdo por puntos reales de la pantalla, sosteniendo `mantener`.
     fn arrastrar(&mut self, puntos: &[(i32, i32)], mantener: &[Tecla]) -> Result<()>;
     fn escribir(&mut self, texto: &str) -> Result<()>;
@@ -107,8 +112,17 @@ impl Escritorio for EscritorioReal {
         self.vista = Some((Instant::now(), ahora));
         quieta
     }
+    fn esperar_atencion(&mut self, ms: u64) {
+        sistema::esperar_atencion(ms);
+    }
     fn clic(&mut self, x: i32, y: i32) -> Result<()> {
         sistema::clic(x, y, Boton::Izquierdo, false)
+    }
+    fn doble_clic(&mut self, x: i32, y: i32) -> Result<()> {
+        sistema::clic(x, y, Boton::Izquierdo, true)
+    }
+    fn desplazar(&mut self, x: i32, y: i32, pasos: i32) -> Result<()> {
+        sistema::desplazar(x, y, pasos)
     }
     fn arrastrar(&mut self, puntos: &[(i32, i32)], mantener: &[Tecla]) -> Result<()> {
         sistema::arrastrar(puntos, Boton::Izquierdo, mantener)
@@ -184,6 +198,10 @@ pub fn ejecutar(
         }
         let que = paso.describir();
         let t0 = e.ahora_ms();
+        // Un programa ocupado con el paso anterior puede tirar el siguiente.
+        if i > 0 && usa_raton_o_teclas(paso) {
+            e.esperar_atencion(aj.atencion_ms);
+        }
         let salida = hacer_paso(paso, marco, aj, e);
         let tardo = segundos_es(e.ahora_ms().saturating_sub(t0));
         let linea = match &salida {
@@ -247,6 +265,14 @@ pub fn ejecutar(
     Resultado { fin, texto, captura }
 }
 
+fn usa_raton_o_teclas(paso: &PasoPlan) -> bool {
+    use PasoPlan::*;
+    matches!(
+        paso,
+        Escribir { .. } | Teclas { .. } | Clic { .. } | DobleClic { .. } | Desplazar { .. } | Arrastrar { .. }
+    )
+}
+
 fn hacer_paso(paso: &PasoPlan, marco: &Marco, aj: &AjustesPlan, e: &mut impl Escritorio) -> Salida {
     let hecho = match paso {
         PasoPlan::Abrir { objetivo } => e.abrir(objetivo).map(Some),
@@ -260,6 +286,15 @@ fn hacer_paso(paso: &PasoPlan, marco: &Marco, aj: &AjustesPlan, e: &mut impl Esc
         PasoPlan::Clic { x, y } => {
             let (rx, ry) = marco.a_pantalla(*x, *y);
             e.clic(rx, ry).map(|_| None)
+        }
+        PasoPlan::DobleClic { x, y } => {
+            let (rx, ry) = marco.a_pantalla(*x, *y);
+            e.doble_clic(rx, ry).map(|_| None)
+        }
+        PasoPlan::Desplazar { pasos, en } => {
+            let (x, y) = en.unwrap_or((marco.ancho as i32 / 2, marco.alto as i32 / 2));
+            let (rx, ry) = marco.a_pantalla(x, y);
+            e.desplazar(rx, ry, *pasos).map(|_| None)
         }
         PasoPlan::Arrastrar { puntos, mantener, .. } => {
             let reales: Vec<(i32, i32)> = puntos.iter().map(|&(x, y)| marco.a_pantalla(x, y)).collect();
@@ -418,6 +453,9 @@ mod pruebas {
     /// Un escritorio de mentira: no toca nada y su reloj solo avanza cuando el plan actúa o espera.
     #[derive(Default)]
     struct Falso {
+        /// Cuánto calcula tras cada clic, y hasta cuándo: mientras, pierde los clics.
+        calcula_ms: u64,
+        ocupado_hasta: u64,
         reloj: u64,
         /// La persona pulsa Esc dos veces en este momento.
         frenar_en: Option<u64>,
@@ -500,9 +538,25 @@ mod pruebas {
             self.reloj += 30;
             self.reloj >= self.movida_hasta
         }
+        fn esperar_atencion(&mut self, ms: u64) {
+            self.reloj = self.reloj.max(self.ocupado_hasta.min(self.reloj + ms));
+        }
         fn clic(&mut self, x: i32, y: i32) -> Result<()> {
+            if self.reloj < self.ocupado_hasta {
+                self.hecho.push(format!("perdido {x},{y}"));
+                return Ok(());
+            }
             self.reloj += 80;
+            self.ocupado_hasta = self.reloj + self.calcula_ms;
             self.hecho.push(format!("clic {x},{y}"));
+            Ok(())
+        }
+        fn doble_clic(&mut self, x: i32, y: i32) -> Result<()> {
+            self.hecho.push(format!("doble {x},{y}"));
+            Ok(())
+        }
+        fn desplazar(&mut self, x: i32, y: i32, pasos: i32) -> Result<()> {
+            self.hecho.push(format!("rueda {x},{y} {pasos}"));
             Ok(())
         }
         fn arrastrar(&mut self, puntos: &[(i32, i32)], mantener: &[Tecla]) -> Result<()> {
@@ -554,6 +608,14 @@ mod pruebas {
 
     fn correr(e: &mut Falso, plan: &[PasoPlan], ver_al_final: bool) -> Resultado {
         ejecutar(plan, &marco(), ver_al_final, &AJUSTES_PLAN, e)
+    }
+
+    #[test]
+    fn un_programa_ocupado_no_pierde_el_paso_siguiente() {
+        let mut e = Falso { calcula_ms: 400, ..Default::default() };
+        let r = correr(&mut e, &[PasoPlan::Clic { x: 10, y: 10 }, PasoPlan::Clic { x: 20, y: 20 }], false);
+        assert_eq!(r.fin, Fin::Hecho, "{}", r.texto);
+        assert_eq!(e.hecho, ["clic 20,20", "clic 40,40"]);
     }
 
     #[test]

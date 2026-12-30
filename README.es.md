@@ -6,15 +6,15 @@
 
 flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con tus palabras y lo hace con tu ratón, tu teclado y tus propios programas, delante de ti.
 
-> «Abre YouTube y pon algo de jazz» · «Cierra esa pestaña» · «Dibuja una casa con un árbol» · «Busca vuelos a Cartagena»
+> «Abre YouTube y pon algo de jazz» · «Cierra esa pestaña» · «Diseña una brida de 120 milímetros» · «Busca vuelos a Cartagena»
 
 ## Míralo trabajar
 
-**Se lo dices y lo hace en tus programas.** Dos órdenes por voz en Windows 11: abrir Paint lo resuelve en tu computador, y la casa la imagina la IA. A velocidad real, con un corte entre las dos órdenes.
+**Se lo dices y lo hace en tus programas.** Una sola orden por voz en Windows 11 y flexDive modela la pieza en FreeCAD con el ratón y el teclado: nueve cilindros con sus medidas, uniones y cortes. Una toma de 85 segundos desde la orden, con FreeCAD ya abierto; el trabajo se ve a 6×.
 
-![flexDive abre Paint y dibuja una casa con un árbol a partir de dos órdenes por voz](docs/windows.gif)
+![flexDive diseña en FreeCAD una brida con cuello perforado y seis agujeros a partir de una orden por voz](docs/windows.es.gif)
 
-<sub>Las voces de la prueba son sintéticas. El texto de abajo lo añadimos nosotros, porque el GIF no tiene sonido.</sub>
+<sub>La voz de la prueba es sintética. El texto de abajo lo añadimos nosotros, porque el GIF no tiene sonido. El resultado depende de la IA que elijas y puede cambiar de un intento a otro.</sub>
 
 **Le hablas en el idioma que quieras.** Cuatro órdenes en inglés, español, francés y alemán, sin cambiar ningún ajuste y sin IA. Grabado en Linux (GNOME), a velocidad real; aquí las órdenes van escritas, y también puedes decirlas.
 

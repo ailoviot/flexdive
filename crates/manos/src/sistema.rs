@@ -216,6 +216,17 @@ pub fn ocupado() -> bool {
     escritorio::ocupado()
 }
 
+/// Cuánto se espera, como mucho, a que un programa ocupado atienda antes de un clic.
+const ATENCION_MS: u64 = 3_000;
+
+/// Espera a que el programa de delante atienda antes de darle más ratón o teclas, como mucho `ms`.
+pub fn esperar_atencion(ms: u64) {
+    let id = escritorio::activa();
+    if id != 0 {
+        escritorio::esperar_atencion(id, Duration::from_millis(ms));
+    }
+}
+
 /// ¿Dos capturas iguales? (salvo detalles: un cursor que parpadea, un reloj). Mira una de cada 8×8 posiciones.
 pub fn parecidas(a: &image::RgbaImage, b: &image::RgbaImage) -> bool {
     if a.dimensions() != b.dimensions() {
@@ -789,6 +800,8 @@ pub fn clic(x: i32, y: i32, boton: Boton, doble: bool) -> Result<()> {
     let mut e = teclado()?;
     e.move_mouse(x, y, Coordinate::Abs).map_err(|e| anyhow!("{e}"))?;
     thread::sleep(Duration::from_millis(70));
+    // Aquí y no antes de mover: el programa ya tuvo tiempo de empezar lo que pidió el clic anterior.
+    esperar_atencion(ATENCION_MS);
     let b = match boton {
         Boton::Izquierdo => Button::Left,
         Boton::Derecho => Button::Right,
