@@ -601,6 +601,23 @@ pub fn abrir_programa(nombre: &str) -> Result<Option<String>> {
     Ok(Some(p.nombre.clone()))
 }
 
+/// El navegador de las pruebas y grabaciones (`FLEXDIVE_NAVEGADOR_PRUEBA`: programa y argumentos separados por «|»): así no
+/// se tocan ni se ven las pestañas de quien prueba.
+fn navegador_de_prueba() -> Option<String> {
+    std::env::var("FLEXDIVE_NAVEGADOR_PRUEBA").ok().filter(|s| !s.is_empty())
+}
+
+fn lanzar(archivo: &str, argumentos: Option<&str>) -> bool {
+    let pagina = ["http://", "https://"].iter().any(|p| archivo.starts_with(p)) || archivo.ends_with(".html");
+    match navegador_de_prueba().filter(|_| pagina) {
+        Some(n) => {
+            let mut partes = n.split('|');
+            std::process::Command::new(partes.next().unwrap_or_default()).args(partes).arg(archivo).spawn().is_ok()
+        }
+        None => inicio::abrir(archivo, argumentos),
+    }
+}
+
 pub fn abrir(objetivo: &str, argumentos: Option<&str>) -> Result<String> {
     abrir_nueva(objetivo, argumentos, false)
 }
@@ -627,7 +644,7 @@ pub fn abrir_nueva(objetivo: &str, argumentos: Option<&str>, nueva: bool) -> Res
     let archivo = web.unwrap_or_else(|| objetivo.trim().to_string());
     let _turno = es_web.then(crate::aperturas::turno);
     // El sitio ya está abierto: se va a la página en su misma pestaña. Otra, solo si la piden.
-    if es_web && !nueva {
+    if es_web && !nueva && navegador_de_prueba().is_none() {
         match crate::navegador::ir(&archivo, false) {
             Ok(Some(dicho)) => {
                 crate::aperturas::apuntar(&archivo);
@@ -646,7 +663,7 @@ pub fn abrir_nueva(objetivo: &str, argumentos: Option<&str>, nueva: bool) -> Res
         anotar("YA ABIERTO", &archivo);
         return Ok(format!("Ya se acaba de abrir: {archivo}"));
     }
-    if inicio::abrir(&archivo, argumentos) {
+    if lanzar(&archivo, argumentos) {
         if es_web {
             crate::aperturas::apuntar(&archivo);
         }
@@ -674,7 +691,7 @@ pub fn abrir_pagina(url: &str) {
             return;
         }
         crate::aperturas::apuntar(&sitio);
-        anotar("PÁGINA", &if inicio::abrir(&url, None) { sitio } else { format!("el sistema no pudo abrir {sitio}") });
+        anotar("PÁGINA", &if lanzar(&url, None) { sitio } else { format!("el sistema no pudo abrir {sitio}") });
     });
 }
 
@@ -823,7 +840,7 @@ pub fn escribir(texto: &str) -> Result<()> {
     let letras: Vec<char> = texto.chars().collect();
     for tramo in letras.chunks(entrada::TRAMO) {
         exigir_permiso()?;
-        e.text(&tramo.iter().collect::<String>()).map_err(|e| anyhow!("{e}"))?;
+        entrada::escribir(&mut e, &tramo.iter().collect::<String>()).map_err(|e| anyhow!("{e}"))?;
     }
     anotar("ESCRIBIR", &recortar(texto, 80));
     marcar_accion();

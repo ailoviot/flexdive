@@ -10,6 +10,7 @@
 pub use so::lienzo;
 
 pub mod aperturas;
+pub mod creaciones;
 pub mod dominio;
 pub mod herramientas;
 #[cfg(not(windows))]

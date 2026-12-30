@@ -293,6 +293,7 @@ pub fn cierra_la_orden(herramienta: &str, error: bool, resultado: &str) -> bool 
         // «Paint ya estaba abierto» también la cierra; que hubiera que buscarlo en Inicio, no.
         "abrir" => r.starts_with("Abierto") || r.contains("ya estaba abierto") || r.starts_with("Ya se acaba de abrir"),
         "dibujar" => r.starts_with("Dibujadas"),
+        "crear" => r.starts_with("Creado"),
         "poner_video" | "teclas" | "pulsar_control" | "escribir" | "cerrar_pestana" => !r.to_lowercase().contains("no pude"),
         _ => false,
     }
