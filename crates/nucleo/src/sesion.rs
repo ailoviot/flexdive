@@ -293,6 +293,7 @@ pub fn cierra_la_orden(herramienta: &str, error: bool, resultado: &str) -> bool 
         // «Paint ya estaba abierto» también la cierra; que hubiera que buscarlo en Inicio, no.
         "abrir" => r.starts_with("Abierto") || r.contains("ya estaba abierto") || r.starts_with("Ya se acaba de abrir"),
         "dibujar" => r.starts_with("Dibujadas"),
+        "crear" => r.starts_with("Creado"),
         "poner_video" | "teclas" | "pulsar_control" | "escribir" | "cerrar_pestana" => !r.to_lowercase().contains("no pude"),
         _ => false,
     }
@@ -844,7 +845,7 @@ entero. Lo que pasó:\n{informe})",
                     let texto = self.en_duda.take().unwrap_or_default();
                     self.mostrar(Fase::Pensando, Quien::Persona, texto);
                 }
-                EventoCerebro::Listo { .. } | EventoCerebro::Piensa | EventoCerebro::Escribe(_) => {}
+                EventoCerebro::Listo { .. } | EventoCerebro::Piensa | EventoCerebro::EscribeLargo | EventoCerebro::Escribe(_) => {}
             }
         }
         // Lo que llegue después de frenar es eco de un proceso que se está cerrando.
@@ -859,7 +860,7 @@ entero. Lo que pasó:\n{informe})",
                 }
                 vec![]
             }
-            EventoCerebro::Piensa | EventoCerebro::Escribe(_) => vec![],
+            EventoCerebro::Piensa | EventoCerebro::EscribeLargo | EventoCerebro::Escribe(_) => vec![],
             EventoCerebro::Dice(texto) => {
                 let texto = pasos::recortar(&texto, 160);
                 if !texto.is_empty() && !es_ruido(&texto) {

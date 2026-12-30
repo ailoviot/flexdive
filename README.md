@@ -6,11 +6,27 @@
 
 flexDive is a voice assistant for your desktop. You say what you want in your own words, and it uses your mouse, your keyboard and your own apps to do it, in front of you.
 
-> "Open YouTube and play some jazz" · "Close that tab" · "Design a 120-millimetre flange" · "Search for flights to Cartagena"
+> "Create a black hole in 3D" · "Open YouTube and play some jazz" · "Close that tab" · "Design a 120-millimetre flange" · "Search for flights to Cartagena"
 
 ## See it work
 
-**You say it, and it does it in your own apps.** One spoken command on Windows 11, in Spanish, and flexDive models the part in FreeCAD with the mouse and keyboard: nine cylinders with their dimensions, unions and cuts. A single take, 85 seconds from the command, with FreeCAD already open; the work is shown at 6×.
+**Ask for something that doesn't exist yet.** "Create a black hole in 3D." Ten seconds later it is on screen, in real time: drag to orbit, scroll to zoom.
+
+![flexDive creates a real-time 3D black hole from one spoken command](docs/blackhole.webp)
+
+**Or a stormy ocean at sunset.** 15 seconds.
+
+![flexDive creates a moving 3D ocean at sunset from one spoken command](docs/ocean.webp)
+
+**Or a whole game.** One sentence, one minute, and you are flying.
+
+![flexDive creates a playable 3D asteroid game from one spoken command](docs/game.webp)
+
+**Real work: a circuit board ready for the factory.** "Export the Gerber files for manufacturing and show the board in 3D." flexDive drives KiCad, answers its warnings, and leaves the 24 manufacturing files in 32 seconds.
+
+![flexDive exports the manufacturing files of a circuit board in KiCad and opens it in 3D](docs/kicad.webp)
+
+**A mechanical part, from its measurements.** One spoken command on Windows 11, in Spanish, and flexDive models the flange in FreeCAD with the mouse and keyboard: nine cylinders with their dimensions, unions and cuts. A single take, 85 seconds from the command, with FreeCAD already open; the work is shown at 6×.
 
 ![flexDive designs a flange with a bored hub and six bolt holes in FreeCAD from one spoken command](docs/windows.gif)
 
@@ -26,7 +42,7 @@ flexDive is a voice assistant for your desktop. You say what you want in your ow
 
 ![flexDive writes a Word report about Colombian coffee](docs/word.gif)
 
-<sub>The voice in the test is synthetic. We added the text at the bottom, because GIFs have no sound, and hid the account details. The Office ones are spoken in Spanish and start with a blank document already open; part of the work is sped up, as each one says. Results depend on the AI you choose and can vary between attempts.</sub>
+<sub>The voice in the test is synthetic. We added the text at the bottom, because GIFs have no sound, and hid the account details. The Office ones are spoken in Spanish and start with a blank document already open; part of the work is sped up, as each one says. In the ocean and game clips we also cut a few seconds between the work and the result, and in the game our recorder presses real keys. The board is [RoyalBlue54L Feather](https://www.crowdsupply.com/lords-boards/royalblue54l-feather), an open design (CERN-OHL-P) that comes with KiCad, already open at the start. Results depend on the AI you choose and can vary between attempts.</sub>
 
 **Speak to it in any language you like.** It understands 30 languages and speaks 28 of them. It works on Windows, Mac and Linux.
 

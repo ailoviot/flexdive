@@ -15,6 +15,10 @@ pub enum Entrada {
     Gnome(&'static Gnome),
 }
 
+pub fn escribir(e: &mut Entrada, texto: &str) -> InputResult<()> {
+    e.text(texto)
+}
+
 pub fn tomar() -> Result<Entrada> {
     if let Some(g) = gnome() {
         return Ok(Entrada::Gnome(g));

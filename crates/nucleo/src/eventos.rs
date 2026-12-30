@@ -11,6 +11,8 @@ pub enum EventoCerebro {
     Piensa,
     /// Lo que va escribiendo de su respuesta, a trozos (también es señal de vida).
     Escribe(String),
+    /// Empezó a escribir algo largo y no volverá a dar señales hasta acabarlo.
+    EscribeLargo,
     /// Va a usar una herramienta.
     Usa { herramienta: String, entrada: Value },
     /// Lo que devolvió la herramienta.

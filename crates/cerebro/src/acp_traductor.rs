@@ -264,6 +264,10 @@ impl Turno {
                     }
                 }
                 let estado = u.get("status").and_then(Value::as_str).unwrap_or("");
+                // Estos agentes anuncian la herramienta y callan hasta tenerla escrita entera.
+                if tipo == "tool_call" && estado == "pending" && llamada.nombre.ends_with("__crear") {
+                    eventos.push(EventoCerebro::EscribeLargo);
+                }
                 if !llamada.anunciada && matches!(estado, "in_progress" | "completed" | "failed") {
                     llamada.anunciada = true;
                     let entrada = if llamada.entrada.is_null() { json!({}) } else { llamada.entrada.clone() };
@@ -812,6 +816,13 @@ mod pruebas {
         let e: Value = serde_json::from_str(respuesta_error(&json!(9), -32601, "no permitido").trim()).unwrap();
         assert_eq!(e["error"]["message"], "no permitido");
         assert!(aviso("session/cancel", json!({"sessionId": "s"})).contains("\"method\":\"session/cancel\""));
+    }
+
+    #[test]
+    fn crear_avisa_que_va_para_largo() {
+        let u = |n: &str| json!({"sessionUpdate":"tool_call","toolCallId":"a","name":n,"status":"pending","rawInput":{}});
+        assert_eq!(Turno::nuevo().actualizar(&u("manos_crear")), vec![EventoCerebro::EscribeLargo]);
+        assert_eq!(Turno::nuevo().actualizar(&u("manos_esperar")), vec![]);
     }
 
     #[test]

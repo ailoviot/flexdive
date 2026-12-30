@@ -42,6 +42,7 @@ pub fn describir(herramienta: &str, entrada: &Value, idioma: Idioma) -> Option<P
         "clic" => paso(t(idioma, Clave::Clic).into()),
         "pulsar_control" => paso(con(idioma, Clave::ClicEn, &recortar(cadena(entrada, "nombre").unwrap_or("?"), 40))),
         "poner_video" => paso(con(idioma, Clave::PoniendoEnYouTube, &recortar(cadena(entrada, "consulta").unwrap_or(""), 40))),
+        "crear" => paso(recortar(cadena(entrada, "titulo").unwrap_or("…"), 40)),
         "hacer_pasos" => {
             let n = entrada.get("pasos").and_then(Value::as_array).map_or(0, Vec::len);
             paso(con(idioma, Clave::HaciendoPasos, &n.to_string()))

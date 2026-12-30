@@ -33,6 +33,8 @@ pub fn traducir(linea: &str) -> Vec<EventoCerebro> {
                 _ => None,
             })
             .collect(),
+        // Llega a trozos mientras escribe (una página entera tarda medio minuto): es su señal de vida.
+        "stream_event" => vec![EventoCerebro::Piensa],
         "user" => bloques(&v)
             .filter(|b| b.get("type").and_then(Value::as_str) == Some("tool_result"))
             .map(|b| EventoCerebro::Resultado {
@@ -118,6 +120,12 @@ mod pruebas {
         assert_eq!(traducir(ok), vec![EventoCerebro::Termino { respuesta: "Listo".into(), error: false, segundos: 33.0, turnos: 11 }]);
         let mal = r#"{"type":"result","subtype":"error_max_turns","is_error":false,"num_turns":50}"#;
         assert!(matches!(traducir(mal)[0], EventoCerebro::Termino { error: true, .. }));
+    }
+
+    #[test]
+    fn escribir_algo_largo_es_senal_de_vida() {
+        let l = r#"{"type":"stream_event","event":{"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"<canvas>"}}}"#;
+        assert_eq!(traducir(l), vec![EventoCerebro::Piensa]);
     }
 
     #[test]

@@ -1,13 +1,17 @@
 //! El ratón y el teclado, por `enigo`. Los atajos de Windows ya llegan traducidos (`dominio::atajo_en_mac`).
 
 use anyhow::{Result, anyhow, bail};
-use enigo::{Enigo, Settings};
+use enigo::{Enigo, InputResult, Keyboard, Settings};
 use plataforma::mac::ax;
 
 /// Cuántas letras se escriben de una vez, entre freno y freno.
 pub const TRAMO: usize = 40;
 
 pub type Entrada = Enigo;
+
+pub fn escribir(e: &mut Entrada, texto: &str) -> InputResult<()> {
+    e.text(texto)
+}
 
 pub fn tomar() -> Result<Entrada> {
     // Sin el permiso, el sistema se traga las teclas sin decir nada.
