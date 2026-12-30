@@ -24,6 +24,8 @@ pub fn ocupado() -> bool {
     false
 }
 
+pub fn esperar_atencion(_id: isize, _tope: std::time::Duration) {}
+
 pub fn colgada(_id: isize) -> bool {
     false
 }

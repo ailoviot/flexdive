@@ -6,15 +6,15 @@
 
 flexDive is a voice assistant for your desktop. You say what you want in your own words, and it uses your mouse, your keyboard and your own apps to do it, in front of you.
 
-> "Open YouTube and play some jazz" · "Close that tab" · "Draw a house with a tree" · "Search for flights to Cartagena"
+> "Open YouTube and play some jazz" · "Close that tab" · "Design a 120-millimetre flange" · "Search for flights to Cartagena"
 
 ## See it work
 
-**You say it, and it does it in your own apps.** Two spoken commands on Windows 11, in Spanish: "open Paint" is solved on your computer, and "draw a house with a tree" is imagined by the AI. In real time, with one cut between the two commands.
+**You say it, and it does it in your own apps.** One spoken command on Windows 11, in Spanish, and flexDive models the part in FreeCAD with the mouse and keyboard: nine cylinders with their dimensions, unions and cuts. A single take, 85 seconds from the command, with FreeCAD already open; the work is shown at 6×.
 
-![flexDive opens Paint and draws a house with a tree from two spoken commands](docs/windows.gif)
+![flexDive designs a flange with a bored hub and six bolt holes in FreeCAD from one spoken command](docs/windows.gif)
 
-<sub>The voice in the test is synthetic. We added the text at the bottom, because a GIF has no sound.</sub>
+<sub>The voice in the test is synthetic. We added the text at the bottom, because a GIF has no sound. Results depend on the AI you choose and can vary between attempts.</sub>
 
 **Speak to it in any language you like.** Four commands in English, Spanish, French and German, with no setting changed and no AI. Recorded on Linux (GNOME), in real time; the commands are typed here, and you can say them too.
 

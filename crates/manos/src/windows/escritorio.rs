@@ -2,16 +2,18 @@
 
 use std::ffi::c_void;
 use std::thread;
+use std::time::{Duration, Instant};
 
-use windows::Win32::Foundation::{CloseHandle, HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
+use windows::Win32::Foundation::{CloseHandle, HANDLE, HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
 use windows::Win32::Graphics::Dwm::{DWMWA_CLOAKED, DwmGetWindowAttribute};
 use windows::Win32::Storage::Packaging::Appx::GetApplicationUserModelId;
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::SystemInformation::GetLocalTime;
 use windows::Win32::System::Threading::{
-    AttachThreadInput, GetCurrentThreadId, OpenProcess, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION,
+    AttachThreadInput, GetCurrentThreadId, OpenProcess, OpenThread, THREAD_QUERY_LIMITED_INFORMATION, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION,
     QueryFullProcessImageNameW,
 };
+use windows::Win32::System::WindowsProgramming::QueryThreadCycleTime;
 use windows::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
 use windows::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE;
 use windows::Win32::UI::WindowsAndMessaging::{
@@ -19,7 +21,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     GetCursorPos, GetForegroundWindow, GetMessageW, GetWindow, GetWindowLongPtrW, GetWindowRect,
     GetWindowThreadProcessId, IDC_APPSTARTING, IDC_WAIT, InternalGetWindowText, IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible,
     KBDLLHOOKSTRUCT, LLKHF_INJECTED, LoadCursorW, MSG, PostMessageW, SW_RESTORE, SetForegroundWindow, SetWindowsHookExW,
-    ShowWindow, WH_KEYBOARD_LL, WM_CLOSE, WM_KEYDOWN, WM_SYSKEYDOWN, WS_EX_TOOLWINDOW,
+    SMTO_ABORTIFHUNG, SendMessageTimeoutW, ShowWindow, WH_KEYBOARD_LL, WM_CLOSE, WM_KEYDOWN, WM_NULL, WM_SYSKEYDOWN, WS_EX_TOOLWINDOW,
 };
 use windows::core::{BOOL, PCWSTR, PWSTR};
 
@@ -83,6 +85,80 @@ pub fn ocupado() -> bool {
         }
         [IDC_WAIT, IDC_APPSTARTING].into_iter().any(|id| LoadCursorW(None, id).is_ok_and(|c| c == info.hCursor))
     }
+}
+
+/// Espera a que el programa de esa ventana acabe lo que hace y vuelva a atender, como mucho `tope`. Mientras calcula,
+/// un programa puede tirar o entender mal lo que se le teclea (FreeCAD al crear una pieza, 29-12: «ctrl+a» le llegaba
+/// como «a» y se perdían medidas).
+pub fn esperar_atencion(id: isize, tope: Duration) {
+    let fin = Instant::now() + tope;
+    let hilo = Hilo::de(id);
+    let trabaja_hasta = Instant::now() + TRABAJO_MAX;
+    // Desde cuándo está libre, si estuvo ocupado: algunos contestan a mitad del cálculo y vuelven a él.
+    let mut libre: Option<Instant> = None;
+    loop {
+        let antes = Instant::now();
+        if antes >= fin {
+            return;
+        }
+        // Un mensaje vacío: vuelve cuando su hilo lo recoge, en menos de un milisegundo si está libre.
+        let ms = (fin - antes).as_millis() as u32;
+        unsafe { SendMessageTimeoutW(hwnd(id), WM_NULL, WPARAM(0), LPARAM(0), SMTO_ABORTIFHUNG, ms, None) };
+        let tarde = antes.elapsed() > PRONTO || con_reloj();
+        if tarde || hilo.as_ref().is_some_and(|h| h.trabaja() && Instant::now() < trabaja_hasta) {
+            libre = Some(Instant::now());
+        } else if libre.is_none_or(|l| l.elapsed() >= CALMA) {
+            return;
+        }
+        thread::sleep(Duration::from_millis(5));
+    }
+}
+
+/// Como mucho se espera esto a un hilo que contesta pero no para: puede ser un vídeo o un juego, que nunca paran.
+const TRABAJO_MAX: Duration = Duration::from_millis(500);
+
+/// El hilo que lee el ratón y el teclado de una ventana. Mientras redibuja puede contestar que está libre y no leerlos.
+struct Hilo(HANDLE);
+
+impl Hilo {
+    fn de(id: isize) -> Option<Self> {
+        let hilo = unsafe { GetWindowThreadProcessId(hwnd(id), None) };
+        (hilo != 0).then(|| unsafe { OpenThread(THREAD_QUERY_LIMITED_INFORMATION, false, hilo) }.ok().map(Hilo))?
+    }
+
+    /// ¿Pasó calculando más de la mitad de los últimos milisegundos?
+    #[cfg(target_arch = "x86_64")]
+    fn trabaja(&self) -> bool {
+        let gasto = || {
+            let mut c = 0u64;
+            unsafe { QueryThreadCycleTime(self.0, &mut c) }.is_ok().then(|| (c, unsafe { std::arch::x86_64::_rdtsc() }))
+        };
+        let Some((c0, t0)) = gasto() else { return false };
+        thread::sleep(Duration::from_millis(8));
+        gasto().is_some_and(|(c1, t1)| c1.saturating_sub(c0) * 2 > t1.saturating_sub(t0))
+    }
+
+    #[cfg(not(target_arch = "x86_64"))]
+    fn trabaja(&self) -> bool {
+        false
+    }
+}
+
+impl Drop for Hilo {
+    fn drop(&mut self) {
+        let _ = unsafe { CloseHandle(self.0) };
+    }
+}
+
+/// Un programa libre contesta antes de esto.
+const PRONTO: Duration = Duration::from_millis(15);
+/// Después de estar ocupado, tiene que seguir libre este tiempo.
+const CALMA: Duration = Duration::from_millis(60);
+
+/// ¿El puntero es el reloj de espera?
+fn con_reloj() -> bool {
+    let mut info = CURSORINFO { cbSize: std::mem::size_of::<CURSORINFO>() as u32, ..Default::default() };
+    unsafe { GetCursorInfo(&mut info).is_ok() && LoadCursorW(None, IDC_WAIT).is_ok_and(|c| c == info.hCursor) }
 }
 
 /// ¿No responde a Windows?

@@ -621,6 +621,8 @@ pub struct AjustesPlan {
     pub espera_enfocar_ms: u64,
     /// Tope de la espera de cualquier paso.
     pub espera_max_ms: u64,
+    /// Cuánto se espera, entre dos pasos, a que el programa acabe lo que hacía y vuelva a atender.
+    pub atencion_ms: u64,
     /// Tope de `esperar`.
     pub esperar_max_ms: u64,
     /// Cada cuánto se vuelve a mirar si ya está la ventana o el control.
@@ -645,6 +647,7 @@ pub const AJUSTES_PLAN: AjustesPlan = AjustesPlan {
     espera_control_ms: 5_000,
     espera_enfocar_ms: 2_000,
     espera_max_ms: 30_000,
+    atencion_ms: 3_000,
     esperar_max_ms: 10_000,
     sondeo_ms: 130,
     gracia_parecido_ms: 400,
@@ -723,6 +726,9 @@ pub enum PasoPlan {
     Teclas { combinacion: String, teclas: Vec<Tecla> },
     /// En el marco de la última captura.
     Clic { x: i32, y: i32 },
+    DobleClic { x: i32, y: i32 },
+    /// La rueda sobre un punto del marco (sin él, el centro): positivo baja, negativo sube.
+    Desplazar { pasos: i32, en: Option<(i32, i32)> },
     /// Pulsa el botón izquierdo en el primer punto, pasa por los demás y suelta en el último (puntos en el marco
     /// de la última captura). `teclas`: lo que se pidió sostener, tal cual («shift»); `mantener`, esas teclas.
     Arrastrar { puntos: Vec<(i32, i32)>, teclas: String, mantener: Vec<Tecla> },
@@ -744,6 +750,8 @@ impl PasoPlan {
             }
             PasoPlan::Teclas { combinacion, .. } => format!("teclas «{}»", combinacion.trim()),
             PasoPlan::Clic { x, y } => format!("clic ({x}, {y})"),
+            PasoPlan::DobleClic { x, y } => format!("doble_clic ({x}, {y})"),
+            PasoPlan::Desplazar { pasos, .. } => format!("desplazar {pasos}"),
             PasoPlan::Arrastrar { puntos, teclas, .. } => {
                 let (a, z) = (puntos.first().copied().unwrap_or_default(), puntos.last().copied().unwrap_or_default());
                 let mut s = format!("arrastrar ({}, {}) → ({}, {})", a.0, a.1, z.0, z.1);
@@ -760,7 +768,7 @@ impl PasoPlan {
     }
 }
 
-const ACCIONES: &str = "abrir, enfocar, esperar_ventana, pulsar, esperar_control, escribir, teclas, clic, arrastrar o esperar";
+const ACCIONES: &str = "abrir, enfocar, esperar_ventana, pulsar, esperar_control, escribir, teclas, clic, doble_clic, desplazar, arrastrar o esperar";
 
 /// Otros nombres con que el cerebro puede llamar a una acción.
 const ALIAS_DE_ACCION: &[(&str, &str)] = &[
@@ -782,6 +790,9 @@ const ALIAS_DE_ACCION: &[(&str, &str)] = &[
     ("keys", "teclas"),
     ("hotkey", "teclas"),
     ("click", "clic"),
+    ("doble", "doble_clic"),
+    ("double_click", "doble_clic"),
+    ("scroll", "desplazar"),
     ("arrastra", "arrastrar"),
     ("drag", "arrastrar"),
     ("espera", "esperar"),
@@ -922,10 +933,16 @@ fn validar_paso(c: &PasoCrudo, aj: &AjustesPlan, marco: Option<&Marco>) -> Resul
             }
             PasoPlan::Teclas { combinacion, teclas }
         }
-        "clic" => match (c.x, c.y) {
-            (Some(x), Some(y)) => PasoPlan::Clic { x, y },
-            _ => return Err("clic necesita x e y (en el marco de la última captura)".to_string()),
+        "clic" | "doble_clic" => match (c.x, c.y) {
+            (Some(x), Some(y)) if accion == "clic" => PasoPlan::Clic { x, y },
+            (Some(x), Some(y)) => PasoPlan::DobleClic { x, y },
+            _ => return Err(format!("{accion} necesita x e y (en el marco de la última captura)")),
         },
+        "desplazar" => {
+            let pasos = valor("los pasos de rueda: positivo baja, negativo sube")?;
+            let pasos: i32 = pasos.parse().map_err(|_| format!("desplazar necesita un número de pasos, no «{pasos}»"))?;
+            PasoPlan::Desplazar { pasos: pasos.clamp(-30, 30), en: c.x.zip(c.y) }
+        }
         "arrastrar" => {
             let puntos: Vec<(i32, i32)> = c.puntos.as_deref().unwrap_or_default().iter().map(|[x, y]| (*x, *y)).collect();
             if puntos.len() < 2 {
@@ -1419,6 +1436,25 @@ mod pruebas_de_planes {
         assert_eq!(plan[1], PasoPlan::Clic { x: 1, y: 2 });
         assert!(matches!(plan[2], PasoPlan::Pulsar { .. }));
         assert_eq!(plan[3], PasoPlan::Esperar { ms: 2_000 });
+    }
+
+    #[test]
+    fn doble_clic_y_rueda_en_un_plan() {
+        let plan = validar_plan(
+            &[
+                PasoCrudo { x: Some(5), y: Some(7), ..paso("doble", None) },
+                PasoCrudo { x: Some(5), y: Some(7), ..paso("scroll", Some("-4")) },
+                paso("desplazar", Some("99")),
+            ],
+            &AJUSTES_PLAN,
+        );
+        let esperado = [
+            PasoPlan::DobleClic { x: 5, y: 7 },
+            PasoPlan::Desplazar { pasos: -4, en: Some((5, 7)) },
+            PasoPlan::Desplazar { pasos: 30, en: None },
+        ];
+        assert_eq!(plan.unwrap(), esperado);
+        assert!(validar_plan(&[paso("desplazar", Some("abajo"))], &AJUSTES_PLAN).is_err());
     }
 
     #[test]
