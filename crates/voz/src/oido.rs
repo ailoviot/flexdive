@@ -1,6 +1,6 @@
 //! El oído de flexDive: micrófono abierto (con cancelación de eco y de ruido), detector de voz neuronal
-//! (Silero) y dos reconocedores locales: el rápido (Omnilingual, ~0,2 s por frase) y el preciso (Whisper). Mientras está abierto, cada frase que dices llega como un evento, también mientras
-//! flexDive trabaja o habla: si empiezas a hablar encima, llega `Empezo` y la app se calla al instante.
+//! (Silero) y el reconocedor local del idioma (Parakeet o TinyASR). Quien viene de una versión vieja oye con Whisper
+//! mientras llega el suyo. Mientras está abierto, cada frase que dices llega como un evento, también mientras flexDive trabaja o habla: si empiezas a hablar encima, llega `Empezo` y la app se calla al instante.
 //! Nada sale del PC: el audio se transcribe aquí mismo.
 
 use std::path::PathBuf;
@@ -113,7 +113,7 @@ struct Escucha {
 /// Lo que hace el motor, en orden.
 enum Trabajo {
     /// Lo dicho hasta una pausa corta (por si la frase termina ahí).
-    Adelanto { pausa: u64, audio: Vec<f32> },
+    Adelanto { frase: u64, pausa: u64, audio: Vec<f32> },
     /// Los últimos segundos de una voz que no para: ¿la llamas en medio?
     Sondeo { frase: u64, hasta: u32, audio: Vec<f32> },
     /// Lo que dijo la voz más cercana mientras otra seguía de fondo.
@@ -128,6 +128,30 @@ enum Aviso {
     Llamada { frase: u64, hasta: u32 },
     /// Ya se sabe qué pediste.
     Termina { frase: u64 },
+    /// Esa frase es para ella: puede ser larga.
+    Tuya { frase: u64 },
+}
+
+/// La frase que empezó siendo para ella.
+struct Tuya {
+    frase: u64,
+    /// Empezó por su nombre, no solo con algo parecido a una orden.
+    nombrada: bool,
+}
+
+impl Tuya {
+    /// `texto`: el principio de la frase. `None` si no es para ella.
+    fn si_lo_es(frase: u64, texto: &str, asistente: &str) -> Option<Tuya> {
+        nucleo::llamada::es_tuya(texto, asistente)
+            .then(|| Tuya { frase, nombrada: nucleo::conversacion::empieza_con_nombre(texto, asistente) })
+    }
+}
+
+/// Lo ya transcrito de una orden larga que sigue: el audio hasta esa pausa y su texto.
+#[derive(Default)]
+struct Fijado {
+    audio: Vec<f32>,
+    texto: String,
 }
 
 /// La llamada que se está siguiendo dentro de una voz que no para.
@@ -150,9 +174,12 @@ const SEGUNDOS_ORDEN_LARGA: f32 = 3.0;
 /// Frases más cortas que esto se transcriben enteras aunque suene algo (una orden dura 2-5 s: «cierra esa
 /// canción que no me gustó» 3,6 s, el 21-12). Mirar antes el principio les sumaba ~0,9 s.
 const SEGUNDOS_FRASE_CORTA: f32 = 5.0;
-/// Una frase que empezó siendo para ella («Aura, necesito que…») no se sondea durante este rato: es tuya entera. Más
-/// allá, ya puede ser la tele, que empezó con algo parecido a una orden.
+/// Una frase que empezó por su nombre es tuya entera y no se sondea. Si solo empezó con algo parecido a una orden, no
+/// se sondea durante este rato: más allá, ya puede ser la tele.
 const VENTANAS_TUYA: u32 = 8_000 / 32;
+/// De una orden larga, cada vez que en una pausa hay más de esto sin fijar, se fija lo transcrito y desde ahí solo se
+/// transcribe lo nuevo: al callar, 35 s de voz ya no cuestan 2,4 s (30-12).
+const SEGUNDOS_POR_PARTE: f32 = 15.0;
 /// Tras llamarla con la tele puesta, lo que digas durante este rato vale sin repetir su nombre.
 const SIGUES_CON_ELLA: std::time::Duration = std::time::Duration::from_secs(15);
 
@@ -290,6 +317,20 @@ impl Oido {
                     None => esperar(pedir(audio)),
                 }
             };
+            // Una frase entera, o de la que ya está fijada solo lo nuevo. En una pausa (`fijar`) se guarda lo hecho.
+            let mut fijado = Fijado::default();
+            let mut entera = |primero: &mut dyn FnMut(&[f32]) -> Result<motor::Transcripcion, FalloOido>, audio: &[f32], fijar: bool| {
+                if !audio.starts_with(&fijado.audio) {
+                    fijado = Fijado::default();
+                }
+                let nuevo = &audio[fijado.audio.len()..];
+                let mut t = primero(&crate::cercana::sin_lo_de_alrededor(nuevo))?;
+                t.texto = nucleo::llamada::unir(&fijado.texto, &t.texto);
+                if fijar && nuevo.len() as f32 > SEGUNDOS_POR_PARTE * hz {
+                    fijado = Fijado { audio: audio.to_vec(), texto: t.texto.clone() };
+                }
+                Ok::<_, FalloOido>(t)
+            };
             // La última transcripción adelantada: si la frase terminó en esa pausa, su audio es idéntico.
             let mut guardada: Option<(Vec<f32>, motor::Transcripcion)> = None;
             // Con el rápido: lo que el preciso ya empezó en esa pausa, por si la frase termina ahí y va a la IA.
@@ -297,7 +338,7 @@ impl Oido {
             let idioma = nucleo::Idioma::desde_codigo(&ajustes.idioma).unwrap_or(nucleo::Idioma::Es);
             // La llamada en medio de otra voz, y la frase que empezó siendo para ella (esa no se sondea).
             let mut seguida: Option<Seguida> = None;
-            let mut tuya: Option<u64> = None;
+            let mut tuya: Option<Tuya> = None;
             let mut llamada_en: Option<std::time::Instant> = None;
             while let Ok(siguiente) = rx.recv() {
                 // Lo que se juntó mientras transcribía: de los adelantos solo sirve el último, y solo si no hay
@@ -311,7 +352,7 @@ impl Oido {
                     }
                     match trabajo {
                         Trabajo::Adelanto { .. } if i + 1 < n => {}
-                        Trabajo::Adelanto { pausa, audio } => {
+                        Trabajo::Adelanto { frase, pausa, audio } => {
                             // Con el oído doble, el preciso empieza ya con este audio (la frase suele acabar en esta
                             // pausa), a la vez que el rápido: si lo rápido basta, lo del preciso se descarta.
                             if hay_rapido && !uno_solo {
@@ -321,12 +362,20 @@ impl Oido {
                                 especulado = Some(pedir(&audio));
                             }
                             huella_adelantada = Some((audio.len(), huellas.pedir(&audio)));
-                            match primero(&crate::cercana::sin_lo_de_alrededor(&audio)) {
+                            match entera(&mut primero, &audio, true) {
                                 Ok(t) => {
                                     let texto = motor::limpiar(&t, &ajustes.pista);
                                     let completa = texto.as_deref().is_some_and(|x| !nucleo::conversacion::frase_incompleta(x));
                                     if let Ok(mut v) = veredicto_motor.lock() {
                                         *v = Some((pausa, completa));
+                                    }
+                                    // «Luna,» y una pausa: la frase entera es para ella, también lo que siga.
+                                    if tuya.as_ref().is_none_or(|x| x.frase != frase) {
+                                        let dicho = nucleo::llamada::con_su_nombre_bien(&t.texto, &ajustes.asistente, idioma, false);
+                                        if let Some(x) = Tuya::si_lo_es(frase, &dicho, &ajustes.asistente) {
+                                            tuya = Some(x);
+                                            let _ = tx_aviso.send(Aviso::Tuya { frase });
+                                        }
                                     }
                                     guardada = Some((audio, t));
                                 }
@@ -335,7 +384,7 @@ impl Oido {
                         }
                         Trabajo::Sondeo { .. } if i + 1 < n => {}
                         Trabajo::Sondeo { frase, hasta, audio } => {
-                            if (tuya == Some(frase) && hasta < VENTANAS_TUYA)
+                            if tuya.as_ref().is_some_and(|x| x.frase == frase && (x.nombrada || hasta < VENTANAS_TUYA))
                                 || seguida.as_ref().is_some_and(|s| s.frase == frase && s.pedido.is_some())
                             {
                                 continue;
@@ -346,9 +395,12 @@ impl Oido {
                             };
                             let texto = nucleo::llamada::con_su_nombre_bien(&texto, &ajustes.asistente, idioma, false);
                             // Solo cuenta si el sondeo trae la frase desde el principio (los demás empiezan a media voz).
-                            if (audio.len() / VENTANA) as u32 >= hasta && nucleo::llamada::es_tuya(&texto, &ajustes.asistente) {
-                                tuya = Some(frase);
-                                continue;
+                            if (audio.len() / VENTANA) as u32 >= hasta {
+                                if let Some(x) = Tuya::si_lo_es(frase, &texto, &ajustes.asistente) {
+                                    tuya = Some(x);
+                                    let _ = tx_aviso.send(Aviso::Tuya { frase });
+                                    continue;
+                                }
                             }
                             let Some(desde) = nucleo::llamada::desde_su_nombre(&texto, &ajustes.asistente, false) else {
                                 if let Some(s) = seguida.as_mut().filter(|s| s.frase == frase) {
@@ -372,7 +424,7 @@ impl Oido {
                             }
                         }
                         Trabajo::Cercana { frase, audio } => {
-                            if tuya == Some(frase) || seguida.as_ref().is_some_and(|s| s.frase == frase && s.pedido.is_some()) {
+                            if tuya.as_ref().is_some_and(|x| x.frase == frase) || seguida.as_ref().is_some_and(|s| s.frase == frase && s.pedido.is_some()) {
                                 continue;
                             }
                             // A la vez que se transcribe, para no esperarla después.
@@ -438,7 +490,7 @@ impl Oido {
                             };
                             let (t, adelantada) = match guardada.take() {
                                 Some((ya, t)) if ya == audio => (t, true),
-                                _ => match primero(&crate::cercana::sin_lo_de_alrededor(&audio)) {
+                                _ => match entera(&mut primero, &audio, false) {
                                     Ok(t) => (t, false),
                                     Err(e) => return f(e),
                                 },
@@ -574,7 +626,7 @@ impl Oido {
                 }
                 EventoVoz::Pausa(audio) => {
                     if let Some(pausa) = pausa {
-                        let _ = tx.send(Trabajo::Adelanto { pausa, audio });
+                        let _ = tx.send(Trabajo::Adelanto { frase, pausa, audio });
                     }
                 }
                 EventoVoz::Descartada => avisar(EventoOido::Nada),
@@ -639,6 +691,7 @@ impl Oido {
                         match aviso {
                             Aviso::Llamada { frase, hasta } => neuronal.llamada(frase, hasta),
                             Aviso::Termina { frase } => neuronal.terminar(frase),
+                            Aviso::Tuya { frase } => neuronal.es_tuya(frase),
                         }
                     }
                     ventana.extend_from_slice(tramo);

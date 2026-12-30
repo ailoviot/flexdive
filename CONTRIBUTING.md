@@ -3,7 +3,7 @@
 ## English
 
 1. For anything big, open an issue first so we can agree on it.
-2. Keep system-specific code inside `windows/`, `linux/` or `otros/`. Code and comments are in Spanish.
+2. Keep system-specific code inside `windows/`, `linux/`, `mac/` or `otros/`. Code and comments are in Spanish.
 3. Add a test and make sure they all pass (the command is in the [README](README.md#build-it)).
 4. Never include keys, recordings or personal data.
 
@@ -12,7 +12,7 @@
 ## Español
 
 1. Para algo grande, abre primero un issue y nos ponemos de acuerdo.
-2. Lo propio de cada sistema va en `windows/`, `linux/` u `otros/`. El código y los comentarios van en español.
+2. Lo propio de cada sistema va en `windows/`, `linux/`, `mac/` u `otros/`. El código y los comentarios van en español.
 3. Agrega una prueba y comprueba que todas pasen (el comando está en el [README](README.es.md#compilarlo)).
 4. Nunca incluyas claves, grabaciones ni datos personales.
 

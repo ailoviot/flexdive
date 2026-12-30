@@ -27,13 +27,13 @@ TEXTOS = {
     "es": {
         "titulo": "Arquitectura de flexDive",
         "tu": ("Tú", "Le hablas o le escribes"),
-        "so": ("Windows · Linux · macOS", "Windows a diario; los otros, en desarrollo"),
+        "so": ("Windows · Linux · macOS", "A diario en Windows; los otros, en pruebas"),
         "pc": "TU COMPUTADOR",
         "programa": ("PROGRAMA", "flexdive", "un solo proceso"),
         "capsula": ("Cápsula y ajustes", "Rust · Slint", "crates/app", ["Lo que ves: te escucha, muestra", "cada paso y tiene el botón Detener."]),
         "nucleo": ("Núcleo", "Rust · no depende del sistema", "crates/nucleo", ["Separa una orden de una charla, en", "30 idiomas. Lo simple va sin IA."]),
         "cerebro": ("Cerebro", "Rust · HTTP y ACP", "crates/cerebro", ["Habla con la IA que elijas y sigue", "con otra si se acaba el cupo."]),
-        "oido": ("Oído", "C++ · en tu equipo", "oido · escucha", ["Pasa tu voz a texto y", "reconoce quién habla."]),
+        "oido": ("Oído", "C++ y Rust · en tu equipo", "oido·escucha·ligero", ["Detecta tu voz, la pasa a", "texto y sabe quién habla."]),
         "voz": ("Voz", "C++ · en tu equipo", "boca", ["Te responde con una", "voz natural."]),
         "manos": ("Manos", "Rust · servidor MCP", "crates/manos", ["Ventanas, botones, ratón", "y teclado. Esc Esc frena."]),
         "programas": ("Tus programas", "los que ya usas", "", ["Navegador, música,", "documentos, dibujo…"]),
@@ -46,7 +46,8 @@ TEXTOS = {
         "pie_datos": "las claves van aparte, en tu usuario o en el llavero del sistema · el audio no se guarda",
         "red": "INTERNET · CUANDO HACE FALTA",
         "ia": ("La IA que elijas", "suscripción o clave propia", "Claude · Codex · Gemini · DeepSeek · otras", "Recibe la orden y lo que se ve en pantalla"),
-        "fish": ("Fish Audio · opcional", "Otra voz, de pago; apagada si no la eliges"),
+        "fish": ("Fish Audio", "Otra voz, si la eliges"),
+        "github": ("GitHub", "Versiones y modelos"),
         "viaje": "CÓMO VIAJA UNA ORDEN",
         "pasos": [("Te oye", "sin subir tu audio", "microfono"), ("Entiende", "¿es para mí?", "nucleo"), ("Decide", "sola o con la IA", "chispa"),
                   ("Actúa", "en tus programas", "cursor"), ("Responde", "con voz y texto", "altavoz")],
@@ -54,13 +55,13 @@ TEXTOS = {
     "en": {
         "titulo": "flexDive architecture",
         "tu": ("You", "Talk or type to it"),
-        "so": ("Windows · Linux · macOS", "Windows daily; the others in progress"),
+        "so": ("Windows · Linux · macOS", "Windows daily; the others in testing"),
         "pc": "YOUR COMPUTER",
         "programa": ("PROGRAM", "flexdive", "a single process"),
         "capsula": ("Capsule and settings", "Rust · Slint", "crates/app", ["What you see: it listens, shows", "each step and has a Stop button."]),
         "nucleo": ("Core", "Rust · OS-independent", "crates/nucleo", ["Tells a command from small talk in", "30 languages. Simple ones skip AI."]),
         "cerebro": ("Brain", "Rust · HTTP and ACP", "crates/cerebro", ["Talks to the AI you choose, and to", "another one if its quota runs out."]),
-        "oido": ("Ears", "C++ · on your device", "oido · escucha", ["Turn speech into text and", "recognize who is talking."]),
+        "oido": ("Ears", "C++ and Rust · local", "oido·escucha·ligero", ["Detect your voice, turn it", "to text, know who talks."]),
         "voz": ("Voice", "C++ · on your device", "boca", ["Answers you with a", "natural voice."]),
         "manos": ("Hands", "Rust · MCP server", "crates/manos", ["Windows, buttons, mouse and", "keyboard. Esc Esc stops it."]),
         "programas": ("Your apps", "the ones you use", "", ["Browser, music,", "documents, drawing…"]),
@@ -73,7 +74,8 @@ TEXTOS = {
         "pie_datos": "keys are kept apart, in your user account or the system keyring · audio is never stored",
         "red": "INTERNET · ONLY WHEN NEEDED",
         "ia": ("The AI you choose", "subscription or your own key", "Claude · Codex · Gemini · DeepSeek · others", "Gets the command and what is on screen"),
-        "fish": ("Fish Audio · optional", "Another voice, paid; off unless you pick it"),
+        "fish": ("Fish Audio", "Extra voice, if you pick it"),
+        "github": ("GitHub", "Updates and models"),
         "viaje": "HOW A COMMAND TRAVELS",
         "pasos": [("Hears you", "audio stays local", "microfono"), ("Understands", "is it for me?", "nucleo"), ("Decides", "alone or with AI", "chispa"),
                   ("Acts", "in your apps", "cursor"), ("Answers", "voice and text", "altavoz")],
@@ -177,7 +179,8 @@ def dibujo(idioma):
     ia, fish = t["ia"], t["fish"]
     a(caja(646, 564, 362, 84)); a(icono(659, 577, "chispa", VERDE)); a(texto(697, 584, ia[0], 13.5, TINTA, 700)); a(texto(697, 601, ia[1], 11, VERDE, 600))
     a(texto(697, 617, ia[2], 10.5, VERDE, letra=FIJA)); a(texto(697, 636, ia[3], 11, "#475569"))
-    a(caja(646, 660, 362, 54, True)); a(icono(659, 673, "altavoz", GRIS)); a(texto(697, 683, fish[0], 13, TINTA, 700)); a(texto(697, 701, fish[1], 11, "#475569"))
+    for x, w, ic, (nombre, que), opcional in ((646, 172, "disco", t["github"], False), (828, 180, "altavoz", fish, True)):
+        a(caja(x, 660, w, 54, opcional)); a(icono(x + 10, 673, ic, GRIS if opcional else VERDE)); a(texto(x + 46, 683, nombre, 13, TINTA, 700)); a(texto(x + 46, 701, que, 10.5, "#475569"))
     # El viaje
     for i, (nombre, detalle, ic) in enumerate(t["pasos"]):
         x = 56 + i * 196

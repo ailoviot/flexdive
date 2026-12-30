@@ -62,11 +62,11 @@ flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con 
 |---|---|---|
 | **Windows** 10 u 11 | **[flexDive-Windows.exe](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows.exe)** (0,17 GB) | Se usa a diario en Windows 11; en Windows 10 no se ha probado |
 | **Linux** | **[flexDive-Linux.tar.xz](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux.tar.xz)** (0,17 GB) | Primera versión. Ubuntu 24.04, Debian 13, Fedora 40 o más nuevos |
-| **Mac** con chip de Apple (M1 o más nuevo) | **[flexDive-Mac.dmg](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac.dmg)** (0,18 GB) | Versión preliminar. Funciona en un Mac de prueba (macOS 15), pero nadie la ha usado aún en uno físico: faltan por probar el micrófono, el altavoz y los permisos. [Cuéntanos cómo te va](https://github.com/ailoviot/flexdive/issues) |
+| **Mac** con chip de Apple (M1 o más nuevo) | **[flexDive-Mac.dmg](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac.dmg)** (0,17 GB) | Versión preliminar. Funciona en un Mac de prueba (macOS 15), pero nadie la ha usado aún en uno físico: faltan por probar el micrófono, el altavoz y los permisos. [Cuéntanos cómo te va](https://github.com/ailoviot/flexdive/issues) |
 
 La voz viene dentro. El oído de tu idioma se descarga solo mientras configuras lo demás: 0,47 GB en los idiomas europeos y 0,04 GB en árabe, chino, hindi, japonés y coreano. Mientras llega, puedes escribirle, y te avisa cuando ya te oye.
 
-¿Un equipo sin internet? Usa la versión completa, con todo dentro (0,8 a 0,9 GB): [Windows](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows-offline.exe) · [Linux](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux-offline.tar.xz) · [Mac](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac-offline.dmg).
+¿Un equipo sin internet? Usa la versión completa, con todo dentro (unos 0,8 GB): [Windows](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows-offline.exe) · [Linux](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux-offline.tar.xz) · [Mac](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac-offline.dmg).
 
 Necesitas un Mac con chip de Apple o un PC de 64 bits con AVX2 (Intel desde 2013, AMD desde 2015), 2,5 GB libres en el disco y, mejor, 8 GB de memoria.
 
@@ -106,7 +106,7 @@ Las versiones 0.1.0 y 0.1.1 todavía no sabían hacerlo: instala la actual encim
 
 1. Elige tu idioma, ponle nombre a tu asistente y escoge su voz.
 2. En **Ajustes › IA**, elige quién piensa: una suscripción que ya tengas o la clave de un proveedor. Algunas suscripciones necesitan además [Node.js](https://nodejs.org); flexDive te avisa. Las órdenes simples funcionan sin ninguna IA.
-3. Di su nombre y pídele algo: *«Luna, abre la calculadora»*.
+3. Di su nombre y pídele algo: *«Luna, abre la calculadora»*. No hace falta que seas breve: una orden puede durar hasta un minuto, y espera a que termines.
 
 ## Qué lo hace distinto
 
@@ -124,11 +124,30 @@ Las versiones 0.1.0 y 0.1.1 todavía no sabían hacerlo: instala la actual encim
 
 ![Arquitectura de flexDive](docs/arquitectura.es.svg)
 
-1. El **oído** pasa tu voz a texto y distingue quién habla.
+1. El **oído** detecta que hablas, lo pasa a texto y distingue quién habla. Las órdenes largas se van pasando a texto mientras las dices, para que la respuesta no tarde más.
 2. El **núcleo** decide si era una orden. Si es simple, va directo a las manos.
 3. El **cerebro** consulta a tu IA cuando hace falta pensar, y recibe los pasos.
 4. Las **manos** hacen los pasos en tus programas y anotan cada uno.
 5. La **voz** te cuenta cómo quedó.
+
+**Cada idioma usa el oído que mejor lo entiende.** Todos funcionan en tu computador:
+
+| Idiomas | Reconocedor de voz | Descarga |
+|---|---|---|
+| 25 idiomas europeos | [Parakeet v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | 467 MB |
+| Árabe, chino, hindi, japonés y coreano | [TinyASR](https://github.com/dkaraush/tinyasr) | 31 a 39 MB cada uno |
+
+**Dónde vive cada pieza:**
+
+| Carpeta | Qué hace |
+|---|---|
+| `crates/app` | La cápsula, los ajustes, las actualizaciones y el hilo que une todo |
+| `crates/nucleo` | El núcleo: entiende las órdenes, lleva la conversación y decide. No tiene ventanas, red ni archivos |
+| `crates/cerebro` | Habla con cada IA, por suscripción o con clave, y convierte su respuesta en pasos |
+| `crates/manos` | Un programa aparte que mueve el ratón, escribe y lee las ventanas. Habla [MCP](https://modelcontextprotocol.io) |
+| `crates/voz` | Abre el micrófono, quita el eco y coordina el oído y la voz |
+| `oido`, `escucha`, `boca`, `crates/ligero` | Los motores de voz. Cada uno es un programa propio: si uno falla, flexDive sigue abierto y lo vuelve a arrancar |
+| `crates/plataforma` | Lo que cambia de un sistema a otro: red, llavero, portapapeles y procesos |
 
 El núcleo no sabe nada de Windows, de Linux ni de ninguna IA, así que se prueba solo. Lo que depende del sistema vive en carpetas `windows/`, `linux/`, `mac/` u `otros/`, y una prueba falla si se sale de ahí.
 
