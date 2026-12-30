@@ -707,7 +707,7 @@ impl Controlador {
     fn pagina_ia(&mut self) {
         let i = ajustes::indice_de_servicio(&self.config.cerebro.api_url);
         if let Some(s) = SERVICIOS.get(i).filter(|s| !s.pagina.is_empty()) {
-            let _ = manos::sistema::abrir(s.pagina, None);
+            manos::sistema::abrir_pagina(s.pagina);
         }
     }
 

@@ -213,7 +213,12 @@ export component PanelBienvenida inherits Rectangle {
                     trazo: Trazos.atras;
                     pulsado => { Preferencias.paso = root.paso - 1; }
                 }
-                Rectangle { horizontal-stretch: 1; }
+                if Preferencias.aviso-oido == "": Rectangle { horizontal-stretch: 1; }
+                if Preferencias.aviso-oido != "": Pista {
+                    horizontal-stretch: 1;
+                    text: Preferencias.aviso-oido;
+                    horizontal-alignment: center;
+                }
                 if root.paso < 2: BotonTexto {
                     min-width: 200px;
                     texto: @tr("Siguiente");

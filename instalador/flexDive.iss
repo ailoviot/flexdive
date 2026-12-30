@@ -1,4 +1,5 @@
-﻿; El instalador de flexDive: un solo archivo, sin permisos de administrador y sin internet.
+﻿; El instalador de flexDive: un solo archivo y sin permisos de administrador. El completo no necesita internet; el ligero
+; (/DLigero) va sin los oídos y flexDive baja el de tu idioma al abrirse por primera vez.
 ; Se arma con instalador/armar.py. Aquí va, uno por uno, TODO lo que entra: nada de comodines sobre datos\, donde
 ; viven la configuración, el registro, las recetas y las voces aprendidas de quien lo usa.
 #define Programa "..\target\release"
@@ -19,7 +20,11 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.17763
 OutputDir=salida
+#ifdef Ligero
+OutputBaseFilename=flexDive-Ligero
+#else
 OutputBaseFilename=flexDive-Instalador
+#endif
 SetupIconFile=..\crates\app\assets\flexdive.ico
 UninstallDisplayIcon={app}\flexdive.exe
 Compression=lzma2/normal
@@ -91,13 +96,15 @@ Source: "licencias\SLINT-GPL-3.0.txt"; DestDir: "{app}\licencias"; Flags: ignore
 Source: "licencias\SUPERTONIC-3.txt"; DestDir: "{app}\licencias"; Flags: ignoreversion
 Source: "licencias\WHISPER-Y-SILERO.txt"; DestDir: "{app}\licencias"; Flags: ignoreversion
 Source: "{#Voz}\ggml-silero-v5.1.2.bin"; DestDir: "{app}\datos\voz"; Flags: ignoreversion
-Source: "{#Voz}\ggml-small-q5_1.bin"; DestDir: "{app}\datos\voz"; Flags: ignoreversion
 Source: "{#Huella}"; DestDir: "{app}\datos\voz"; DestName: "huella.onnx"; Flags: ignoreversion
+#ifndef Ligero
+Source: "{#Voz}\ggml-small-q5_1.bin"; DestDir: "{app}\datos\voz"; Flags: ignoreversion
 Source: "{#Voz}\parakeet\encoder.int8.onnx"; DestDir: "{app}\datos\voz\parakeet"; Flags: ignoreversion
 Source: "{#Voz}\parakeet\decoder.int8.onnx"; DestDir: "{app}\datos\voz\parakeet"; Flags: ignoreversion
 Source: "{#Voz}\parakeet\joiner.int8.onnx"; DestDir: "{app}\datos\voz\parakeet"; Flags: ignoreversion
 Source: "{#Voz}\parakeet\tokens.txt"; DestDir: "{app}\datos\voz\parakeet"; Flags: ignoreversion
 Source: "{#Voz}\parakeet\README.md"; DestDir: "{app}\datos\voz\parakeet"; Flags: ignoreversion
+#endif
 Source: "{#Voz}\natural\duration_predictor.int8.onnx"; DestDir: "{app}\datos\voz\natural"; Flags: ignoreversion
 Source: "{#Voz}\natural\text_encoder.int8.onnx"; DestDir: "{app}\datos\voz\natural"; Flags: ignoreversion
 Source: "{#Voz}\natural\vector_estimator.int8.onnx"; DestDir: "{app}\datos\voz\natural"; Flags: ignoreversion
@@ -128,6 +135,9 @@ end;
 { Los datos de quien lo usa solo se borran si dice que sí (en silencio, se conservan). }
 procedure CurUninstallStepChanged(Paso: TUninstallStep);
 begin
+  { Los oídos bajados son del programa, no de la persona. }
+  if Paso = usPostUninstall then
+    DelTree(ExpandConstant('{app}\datos\voz'), True, True, True);
   if (Paso = usPostUninstall) and DirExists(ExpandConstant('{app}\datos')) then
     if SuppressibleMsgBox(CustomMessage('BorrarDatos'), mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) = IDYES then
     begin

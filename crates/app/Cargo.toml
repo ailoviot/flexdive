@@ -13,6 +13,8 @@ manos.workspace = true
 nucleo.workspace = true
 plataforma.workspace = true
 serde_json.workspace = true
+# Los oídos se bajan comprimidos.
+flate2 = "1"
 voz.workspace = true
 # Solo winit y el renderizado por software: la decisión medida en la Fase 0 (4 MB, 2 % de CPU).
 slint = { version = "~1.19", default-features = false, features = [

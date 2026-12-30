@@ -57,6 +57,12 @@ pub enum Clave {
     VuelveAEntrar,
     HayVersion,
     YaActualizada,
+    /// Con el instalador ligero: cuánto lleva la descarga de su oído.
+    BajandoOido,
+    /// Esa descarga no avanza; se sigue intentando.
+    OidoSinInternet,
+    /// Terminó de bajarlo: `{x}` es su nombre.
+    YaTeOigo,
     MuestraDeVoz,
     AquiEsta,
     Cerrado,
@@ -633,6 +639,45 @@ fn fila(c: Clave) -> [&'static str; 11] {
             "好了，现在是版本{x}。",
             "다 됐어요. 이제 {x} 버전이에요.",
         ],
+        BajandoOido => [
+            "Estoy descargando mi oído: {x} %. Mientras tanto, escríbeme.",
+            "I'm downloading my hearing: {x}%. Meanwhile, type to me.",
+            "Je télécharge mon ouïe : {x} %. En attendant, écrivez-moi.",
+            "Sto scaricando il mio udito: {x}%. Intanto, scrivimi.",
+            "Ich lade mein Gehör herunter: {x} %. Schreib mir solange.",
+            "Estou baixando minha audição: {x}%. Enquanto isso, escreva para mim.",
+            "أقوم بتنزيل نموذج السمع: {x}٪. اكتب لي في هذه الأثناء.",
+            "सुनने की क्षमता डाउनलोड हो रही है: {x}%। तब तक मुझे लिखकर बताएँ।",
+            "聞き取り機能をダウンロードしています：{x}%。それまでは文字で入力してください。",
+            "正在下载听力功能：{x}%。在此期间，请打字告诉我。",
+            "듣는 기능을 내려받는 중이에요: {x}%. 그동안은 글로 써 주세요.",
+        ],
+        OidoSinInternet => [
+            "No puedo descargar mi oído: revisa tu internet. Sigo intentándolo; mientras tanto, escríbeme.",
+            "I can't download my hearing: check your internet. I'll keep trying; meanwhile, type to me.",
+            "Je n'arrive pas à télécharger mon ouïe : vérifiez votre connexion. Je continue d'essayer ; en attendant, écrivez-moi.",
+            "Non riesco a scaricare il mio udito: controlla la connessione. Continuo a provare; intanto, scrivimi.",
+            "Ich kann mein Gehör nicht herunterladen: Prüf deine Internetverbindung. Ich versuche es weiter; schreib mir solange.",
+            "Não consigo baixar minha audição: verifique sua internet. Continuo tentando; enquanto isso, escreva para mim.",
+            "لا أستطيع تنزيل نموذج السمع: تحقق من الإنترنت. سأواصل المحاولة، واكتب لي في هذه الأثناء.",
+            "सुनने की क्षमता डाउनलोड नहीं हो पा रही: अपना इंटरनेट जाँचें। कोशिश जारी है; तब तक मुझे लिखकर बताएँ।",
+            "聞き取り機能をダウンロードできません。インターネット接続を確認してください。引き続き試しますので、それまでは文字で入力してください。",
+            "无法下载听力功能：请检查网络。我会继续尝试；在此期间，请打字告诉我。",
+            "듣는 기능을 내려받을 수 없어요. 인터넷 연결을 확인해 주세요. 계속 시도할게요. 그동안은 글로 써 주세요.",
+        ],
+        YaTeOigo => [
+            "Ya puedo oírte. Llámame «{x}» y dime qué hago.",
+            "I can hear you now. Say \"{x}\" and tell me what to do.",
+            "Je peux vous entendre. Dites « {x} » et demandez-moi ce que vous voulez.",
+            "Ora ti sento. Di' «{x}» e dimmi cosa fare.",
+            "Jetzt kann ich dich hören. Sag „{x}“ und was ich tun soll.",
+            "Já consigo ouvir você. Diga “{x}” e o que devo fazer.",
+            "يمكنني سماعك الآن. قل «{x}» وأخبرني بما أفعله.",
+            "अब आपकी आवाज़ सुनाई देगी। “{x}” कहें और बताएँ कि क्या करना है।",
+            "声が聞こえるようになりました。「{x}」と呼んで、ご用件をどうぞ。",
+            "现在我能听到你了。叫一声“{x}”，然后告诉我要做什么。",
+            "이제 들을 수 있어요. “{x}”라고 부르고 할 일을 말해 주세요.",
+        ],
         VuelveAEntrar => [
             "Casi listo: cierra tu sesión y vuelve a entrar una vez, para que pueda ver tus ventanas y usar el ratón.",
             "Almost ready: log out and back in once, so I can see your windows and use the mouse.",
@@ -836,14 +881,14 @@ pub fn con(idioma: Idioma, clave: Clave, x: &str) -> String {
 mod pruebas {
     use super::*;
 
-    const TODAS: [Clave; 61] = {
+    const TODAS: [Clave; 64] = {
         use Clave::*;
         [
             Pensando, Abriendo, Buscando, Mirando, Leyendo, Ventanas, Enfocando, LaVentana, Clic, ClicEn, Escribiendo,
             Pulsando, Desplazando, Arrastrando, Esperando, Medios, Pausando, Reanudando, PasandoSiguiente, VolviendoAnterior,
             Detenido, Fallo, Cancelado, Confirmo, Escuchando, NoOi, EnPausa, SigueSonando, Siguiente, Anterior,
             MasVolumen, MenosVolumen, Silencio, NadaSonando, SinManos, SinMicrofono, SinOido, EnFila, DejoDeEscuchar, Atento, DiMiNombre, Saludo, SinCerebro, ConfigAplicada,
-            AtajoOcupado, VuelveAEntrar, HayVersion, YaActualizada, MuestraDeVoz, AquiEsta, Cerrado, VentanaCerrada, NoEncontre, PoniendoEnYouTube,
+            AtajoOcupado, VuelveAEntrar, HayVersion, YaActualizada, BajandoOido, OidoSinInternet, YaTeOigo, MuestraDeVoz, AquiEsta, Cerrado, VentanaCerrada, NoEncontre, PoniendoEnYouTube,
             NoEraParaMi, CupoAgotado, SigoCon, VocesDeFondo, Quitado, HaciendoPasos, Hecho,
         ]
     };

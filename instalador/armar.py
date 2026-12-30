@@ -1,4 +1,4 @@
-"""Arma instalador/salida/flexDive-Instalador.exe con lo ya compilado. python armar.py
+"""Arma instalador/salida/flexDive-Instalador.exe (completo) y flexDive-Ligero.exe con lo ya compilado. python armar.py
 Falla si un programa depende de algo que otro PC puede no tener o si trae la ruta o el usuario de quien lo compila."""
 import getpass, re, subprocess, sys, tomllib
 from pathlib import Path
@@ -23,9 +23,10 @@ for a in archivos:
 if fallos: sys.exit("No se arma:\n- " + "\n- ".join(fallos))
 version = tomllib.loads((RAIZ / "Cargo.toml").read_text(encoding="utf-8"))["workspace"]["package"]["version"]
 print(f"{len(archivos)} archivos, {sum(a.stat().st_size for a in archivos) / 1e6:.0f} MB, versión {version}")
-r = subprocess.run([str(RAIZ.parent / "inno/ISCC.exe"), "/Q", f"/DVersion={version}", f"/DHuella={HUELLA}", str(AQUI / "flexDive.iss")])
-if r.returncode: sys.exit(r.returncode)
-s = AQUI / "salida/flexDive-Instalador.exe"; print(f"{s} · {s.stat().st_size / 1e6:.0f} MB")
+for nombre, opciones in (("flexDive-Ligero", ["/DLigero"]), ("flexDive-Instalador", [])):
+    r = subprocess.run([str(RAIZ.parent / "inno/ISCC.exe"), "/Q", f"/DVersion={version}", f"/DHuella={HUELLA}", *opciones, str(AQUI / "flexDive.iss")])
+    if r.returncode: sys.exit(r.returncode)
+    s = AQUI / f"salida/{nombre}.exe"; print(f"{s} · {s.stat().st_size / 1e6:.0f} MB")
 # Los mismos archivos, cada uno en su sitio, para quien ya lo tiene.
 destinos = re.findall(r'^Source: "[^"]+"; DestDir: "\{app\}([^"]*)"(?:; DestName: "([^"]+)")?', guion, re.M)
 assert len(destinos) == len(archivos)

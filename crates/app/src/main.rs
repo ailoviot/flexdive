@@ -9,6 +9,7 @@ mod control;
 mod descargas;
 #[cfg(not(windows))]
 mod dibujo;
+mod oidos;
 mod raton;
 mod rutas;
 mod ventana;

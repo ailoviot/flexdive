@@ -650,6 +650,23 @@ pub fn abrir_nueva(objetivo: &str, argumentos: Option<&str>, nueva: bool) -> Res
     Ok(format!("El sistema no lo encontró por nombre; lo busqué en el menú de programas y pulsé Enter: «{objetivo}»"))
 }
 
+/// La página de un botón («Descargarlo», «Conseguir una clave»), en el navegador de siempre. Vuelve al momento: quien llama es
+/// el hilo de la ventana, que no puede esperar al navegador. No mira las pestañas ni depende del freno: la pidió la persona.
+pub fn abrir_pagina(url: &str) {
+    let url = url.to_string();
+    plataforma::abrir::ceder_el_frente();
+    thread::spawn(move || {
+        // Sin lo que va tras «?»: el enlace para entrar en una cuenta lleva datos que no se guardan.
+        let sitio = url.split(['?', '#']).next().unwrap_or_default().to_string();
+        // Dos toques seguidos al mismo botón son uno.
+        if crate::aperturas::reciente(&sitio, Duration::from_secs(2)) {
+            return;
+        }
+        crate::aperturas::apuntar(&sitio);
+        anotar("PÁGINA", &if inicio::abrir(&url, None) { sitio } else { format!("el sistema no pudo abrir {sitio}") });
+    });
+}
+
 /// Los programas del menú Inicio (se leen una vez cada pocos minutos: instalar algo nuevo se nota enseguida).
 pub fn programas() -> Vec<Programa> {
     static CACHE: Mutex<Option<(Instant, Vec<Programa>)>> = Mutex::new(None);

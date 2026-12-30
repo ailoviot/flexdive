@@ -16,8 +16,8 @@ use windows::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetP
 use windows::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE;
 use windows::Win32::UI::WindowsAndMessaging::{
     BringWindowToTop, CURSORINFO, CallNextHookEx, EnumWindows, GW_OWNER, GWL_EXSTYLE, GetClassNameW, GetCursorInfo,
-    GetCursorPos, GetForegroundWindow, GetMessageW, GetWindow, GetWindowLongPtrW, GetWindowRect, GetWindowTextLengthW,
-    GetWindowTextW, GetWindowThreadProcessId, IDC_APPSTARTING, IDC_WAIT, IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible,
+    GetCursorPos, GetForegroundWindow, GetMessageW, GetWindow, GetWindowLongPtrW, GetWindowRect,
+    GetWindowThreadProcessId, IDC_APPSTARTING, IDC_WAIT, InternalGetWindowText, IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible,
     KBDLLHOOKSTRUCT, LLKHF_INJECTED, LoadCursorW, MSG, PostMessageW, SW_RESTORE, SetForegroundWindow, SetWindowsHookExW,
     ShowWindow, WH_KEYBOARD_LL, WM_CLOSE, WM_KEYDOWN, WM_SYSKEYDOWN, WS_EX_TOOLWINDOW,
 };
@@ -90,15 +90,37 @@ pub fn colgada(id: isize) -> bool {
     unsafe { IsHungAppWindow(hwnd(id)) }.as_bool()
 }
 
+/// El título que guarda Windows, sin preguntárselo a la ventana. `GetWindowText` sí le pregunta a las de este mismo proceso:
+/// si su hilo esperaba a quien lee, los dos quedaban esperando para siempre (29-12, «Descargarlo» en Ajustes).
 fn titulo_de(h: HWND) -> String {
-    unsafe {
-        let n = GetWindowTextLengthW(h);
-        if n <= 0 {
-            return String::new();
-        }
-        let mut buf = vec![0u16; n as usize + 1];
-        let leidos = GetWindowTextW(h, &mut buf);
-        String::from_utf16_lossy(&buf[..leidos.max(0) as usize])
+    let mut buf = [0u16; 512];
+    // SAFETY: Windows escribe como mucho lo que mide `buf`.
+    let leidos = unsafe { InternalGetWindowText(h, &mut buf) };
+    String::from_utf16_lossy(&buf[..leidos.max(0) as usize])
+}
+
+#[cfg(test)]
+mod pruebas_del_titulo {
+    use std::sync::mpsc;
+    use std::time::Duration;
+
+    use windows::Win32::UI::WindowsAndMessaging::{CreateWindowExW, DestroyWindow, WINDOW_EX_STYLE, WINDOW_STYLE};
+    use windows::core::w;
+
+    use super::*;
+
+    /// Una ventana propia que no atiende (su hilo espera justo este resultado) no puede trabar a quien lee su título.
+    #[test]
+    fn el_titulo_de_una_ventana_propia_ocupada_se_lee_igual() {
+        // SAFETY: una ventana invisible de este hilo, que se destruye al final.
+        let h = unsafe { CreateWindowExW(WINDOW_EX_STYLE(0), w!("STATIC"), w!("Ajustes ñ 中"), WINDOW_STYLE(0), 0, 0, 1, 1, None, None, None, None) }
+            .expect("ventana");
+        let id = h.0 as isize;
+        let (tx, rx) = mpsc::channel();
+        std::thread::spawn(move || tx.send(titulo_de(hwnd(id))));
+        let leido = rx.recv_timeout(Duration::from_secs(3));
+        let _ = unsafe { DestroyWindow(h) };
+        assert_eq!(leido.as_deref(), Ok("Ajustes ñ 中"));
     }
 }
 

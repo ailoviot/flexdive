@@ -157,7 +157,11 @@ impl Controlador {
     fn bienvenida_siguiente(&mut self) {
         let p = self.preferencias();
         match p.get_paso() {
-            0 => p.set_paso(1),
+            0 => {
+                p.set_paso(1);
+                // El oído de ese idioma se va bajando mientras eliges lo demás.
+                self.revisar_oidos();
+            }
             1 => {
                 if p.get_nombre().trim().is_empty() {
                     return;
@@ -184,10 +188,13 @@ impl Controlador {
         self.preferencias().set_bienvenida(false);
         let _ = self.ajustes_ui.hide();
         manos::sistema::anotar("BIENVENIDA", &format!("nombre elegido: «{}»", self.config.asistente));
-        let mut saludo = self.saludo();
+        // Decir «llámame» cuando todavía no oye sería mentira.
+        let oye = self.hay_oido();
+        let mut saludo = if oye { self.saludo() } else { self.por_que_no_oye() };
         // Lo que se avisó al arrancar (volver a entrar en la sesión, en GNOME) no se pierde por el saludo.
         if !matches!(self.nota, Some((Quien::Aviso, _))) {
             self.nota = Some((Quien::Asistente, saludo.clone()));
+            self.oidos.en_la_nota = !oye;
         }
         // Sin una IA todavía: lo dice y abre donde se elige.
         let falta_ia = self.cerebro.as_ref().err().cloned();
@@ -482,7 +489,7 @@ impl Controlador {
     }
 
     fn pagina_fish(&mut self) {
-        let _ = manos::sistema::abrir(PAGINA_DE_CLAVES, None);
+        manos::sistema::abrir_pagina(PAGINA_DE_CLAVES);
     }
 
     // ───────────── el asistente ─────────────

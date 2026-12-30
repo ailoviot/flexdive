@@ -269,7 +269,7 @@ impl Controlador {
         }
         match self.prefs().get_estado_agente() {
             estado::SIN_NODE => {
-                let _ = manos::sistema::abrir(NODE, None);
+                manos::sistema::abrir_pagina(NODE);
             }
             estado::FALTA_SESION | estado::CODIGO_MALO => self.entrar_agente(a),
             _ if a.id != CLAUDE && crate::agentes::instalado(&self.rutas.agentes, a.id).is_none() => self.instalar_agente(a),
@@ -438,7 +438,7 @@ impl Controlador {
     fn abrir_enlace_agente(&mut self) {
         let enlace = self.prefs().get_enlace_agente().to_string();
         if !enlace.is_empty() {
-            let _ = manos::sistema::abrir(&enlace, None);
+            manos::sistema::abrir_pagina(&enlace);
         }
     }
 
@@ -516,6 +516,6 @@ impl Controlador {
 
     fn pagina_agente(&mut self) {
         let a = self.agente_elegido();
-        let _ = manos::sistema::abrir(a.pagina, None);
+        manos::sistema::abrir_pagina(a.pagina);
     }
 }
