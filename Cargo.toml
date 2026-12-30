@@ -1,10 +1,10 @@
 [workspace]
 resolver = "3"
-members = ["crates/nucleo", "crates/plataforma", "crates/manos", "crates/cerebro", "crates/voz", "crates/app"]
+members = ["crates/nucleo", "crates/plataforma", "crates/manos", "crates/cerebro", "crates/voz", "crates/ligero", "crates/app"]
 
 [workspace.package]
 edition = "2024"
-version = "0.1.5"
+version = "0.1.6"
 publish = false
 license = "AGPL-3.0-only"
 

@@ -1,6 +1,6 @@
 """Prepara lo que se publica una sola vez en la versión «oidos-1»: los oídos que baja la versión ligera (nucleo::oidos).
 
-Uso: python -I oidos.py <carpeta de voz> <salida>. El grande va comprimido (gzip): un tercio menos que esperar.
+Uso: python -I oidos.py <carpeta de voz> <salida>. Los comprimidos (gzip) son hasta un tercio menos que esperar.
 """
 import os
 import shutil
@@ -14,6 +14,10 @@ PIEZAS = {
     "parakeet-decoder.int8.onnx": "parakeet/decoder.int8.onnx",
     "parakeet-encoder.int8.onnx.gz": "parakeet/encoder.int8.onnx",
     "whisper-small-q5_1.bin": "ggml-small-q5_1.bin",
+    "tinyasr-ar.tzf.gz": "ligero/ar.tzf",
+    "tinyasr-hi-mr-ur.tzf.gz": "ligero/hi-mr-ur.tzf",
+    "tinyasr-ja.tzf.gz": "ligero/ja.tzf",
+    "tinyasr-ko.tzf.gz": "ligero/ko.tzf",
 }
 
 

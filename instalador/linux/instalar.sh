@@ -10,7 +10,7 @@ destino="$base/flexDive"; acceso="$base/applications/flexdive.desktop"; icono="$
 
 if [ "${1:-}" = --quitar ]; then
     rm -f "$acceso" "$icono"
-    for a in flexdive manos oido escucha boca libonnxruntime.so libsherpa-onnx-c-api.so LICENCIAS.txt CONDICIONES.txt instalar.sh; do rm -f "$destino/$a"; done
+    for a in flexdive manos ligero oido escucha boca libonnxruntime.so libsherpa-onnx-c-api.so LICENCIAS.txt CONDICIONES.txt instalar.sh; do rm -f "$destino/$a"; done
     di "flexDive ya no está. Tu configuración y sus modelos siguen en: $destino (bórrala si no los quieres)." \
        "flexDive is gone. Your settings and its models are still in: $destino (delete it if you don't want them)."
     exit 0
@@ -18,7 +18,7 @@ fi
 
 [ "$(uname -m)" = x86_64 ] || { di "Este paquete es para PC de 64 bits (x86_64)." "This package is for 64-bit PCs (x86_64)."; exit 1; }
 grep -qw avx2 /proc/cpuinfo || { di "flexDive necesita un procesador con AVX2 (Intel desde 2013, AMD desde 2015)." "flexDive needs a processor with AVX2 (Intel since 2013, AMD since 2015)."; exit 1; }
-falta=$(for p in flexdive manos oido escucha boca; do LD_LIBRARY_PATH="$aqui" ldd "$aqui/$p" 2>&1 || true; done | grep -E 'not found' | sed 's/^[[:space:]]*//' | sort -u || true)
+falta=$(for p in flexdive manos ligero oido escucha boca; do LD_LIBRARY_PATH="$aqui" ldd "$aqui/$p" 2>&1 || true; done | grep -E 'not found' | sed 's/^[[:space:]]*//' | sort -u || true)
 # Las de la ventana y el sonido se abren al arrancar: ldd no las ve.
 hay=$( (ldconfig -p || /sbin/ldconfig -p) 2>/dev/null || true)
 if [ -n "$hay" ]; then

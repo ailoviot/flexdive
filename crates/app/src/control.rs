@@ -1603,10 +1603,19 @@ impl Controlador {
         self.boca.ajustar(AjustesBoca { natural, fish, salida: v.salida.clone() });
     }
 
+    /// El oído ligero y el modelo de este idioma, si lo oye mejor y ya está.
+    fn oido_ligero(&self) -> Option<(std::path::PathBuf, std::path::PathBuf)> {
+        let suyo = nucleo::oidos::Oido::de(self.sesion.idioma());
+        let nucleo::oidos::Oido::Ligero(_) = suyo else { return None };
+        let modelo = self.rutas.ligero_de(suyo.piezas().first()?.ruta);
+        (self.rutas.ligero.is_file() && modelo.is_file()).then(|| (self.rutas.ligero.clone(), modelo))
+    }
+
     fn ajustes_oido(&self) -> AjustesOido {
         let europeo = self.sesion.idioma().europeo();
+        let ligero = self.oido_ligero();
         let idioma = self.sesion.idioma().codigo().to_string();
-        // Con su modelo puesto, estos idiomas van con un solo oído (Parakeet); los demás, con el doble.
+        // Con su modelo puesto, estos idiomas van con un solo oído (Parakeet, o el ligero); los demás, con el doble.
         let europeo = europeo && self.rutas.modelo_europeo.join("encoder.int8.onnx").is_file();
         AjustesOido {
             motor: self.rutas.oido.clone(),
@@ -1619,14 +1628,14 @@ impl Controlador {
             asistente: self.config.asistente.clone(),
             salida: self.config.voz.salida.clone(),
             // El oído doble, si están el programa y su modelo (si no, solo Whisper, como antes).
-            rapido: match (self.rutas.escucha.is_file(), europeo) {
+            rapido_basta: ligero.is_some() || self.rutas.escucha.is_file() && europeo,
+            rapido: ligero.or_else(|| match (self.rutas.escucha.is_file(), europeo) {
                 (true, true) => Some((self.rutas.escucha.clone(), self.rutas.modelo_europeo.clone())),
                 (true, false) if self.rutas.modelo_rapido.join("model.int8.onnx").is_file() => {
                     Some((self.rutas.escucha.clone(), self.rutas.modelo_rapido.clone()))
                 }
                 _ => None,
-            },
-            rapido_basta: self.rutas.escucha.is_file() && europeo,
+            }),
             huella: (self.mira_quien_habla() && self.rutas.escucha.is_file())
                 .then(|| (self.rutas.escucha.clone(), self.rutas.modelo_huella.clone())),
         }

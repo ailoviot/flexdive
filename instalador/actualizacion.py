@@ -12,8 +12,9 @@ def resumen(archivo):
 
 
 def empaquetar(pares, voz, salida):
-    """`pares`: (archivo, ruta dentro de la instalación). Quien venga de cualquier versión ya tiene los modelos de `modelos-base.txt`."""
-    base = {r: h for h, r in (l.split("  ", 1) for l in (AQUI / "modelos-base.txt").read_text(encoding="utf-8").splitlines() if l)}
+    """`pares`: (archivo, ruta dentro de la instalación). Quien venga de cualquier versión ya tiene los modelos de `modelos-base.txt`,
+    y flexDive baja solo el de `modelos-ligeros.txt` que use."""
+    base = {r: h for h, r in (l.split("  ", 1) for f in ("modelos-base.txt", "modelos-ligeros.txt") for l in (AQUI / f).read_text(encoding="utf-8").splitlines() if l)}
     # Con otra llave (la de una prueba) quien instale esto ya no recibiría versiones nuevas.
     llave = re.search(r'None => "([0-9a-f]{64})"', (AQUI.parent / "crates/nucleo/src/actualizacion.rs").read_text(encoding="utf-8"))[1]
     programa = next(a for a, r in pares if Path(r).stem == "flexdive" and Path(r).suffix in ("", ".exe"))

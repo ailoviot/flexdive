@@ -8,6 +8,8 @@ flexDive incluye estos componentes de otros autores / flexDive includes these th
   quien lo recibe. Código: MIT (datos\voz\natural\LICENSE).
   https://huggingface.co/Supertone/supertonic-3
 - Whisper small, OpenAI (MIT) y whisper.cpp / ggml (MIT). https://github.com/ggml-org/whisper.cpp
+- TinyASR, Telegram (oído ligero / lightweight speech recognition). Apache 2.0.
+  https://huggingface.co/TelegramMessenger/TinyASR · https://github.com/dkaraush/tinyasr
 - Silero VAD v5 (MIT). https://github.com/snakers4/silero-vad
 - sherpa-onnx (Apache 2.0). https://github.com/k2-fsa/sherpa-onnx
 - ONNX Runtime, Microsoft (MIT). https://github.com/microsoft/onnxruntime

@@ -32,6 +32,7 @@ impl Controlador {
     fn tiene(&self, oido: Oido) -> bool {
         match oido {
             Oido::Europeo => self.rutas.modelo_europeo.join("encoder.int8.onnx").is_file(),
+            Oido::Ligero(_) => oido.piezas().iter().all(|p| self.rutas.ligero_de(p.ruta).is_file()),
             Oido::Universal => self.rutas.modelo_voz.is_file(),
         }
     }

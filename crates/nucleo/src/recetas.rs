@@ -1143,7 +1143,7 @@ const SENALAN: &[&str] = &[
 const SENALAN_FRASES: &[&str] = &[
     "otra vez", "de nuevo", "de antes", "la otra", "el otro", "lo otro", "the other", "one before", "last one",
     "de nouveau", "a nouveau", "di nuovo", "noch einmal", "das da", "den da", "die da", "de novo", "outra vez", "o mesmo",
-    "a mesma", "फिर से", "مرة أخرى", "مرة اخرى",
+    "a mesma", "फिर से", "مره اخري",
 ];
 
 /// En japonés, chino y coreano: dentro del texto.
@@ -1268,8 +1268,8 @@ const DICHO_COMUN: &[&str] = &[
     "feito", "feita", "procurei", "escrevi", "salvei", "o", "os", "as", "do", "da", "no", "na", "em", "um", "uma", "tudo",
     "certo", "pesquisei", "busquei", "pesquisa", "aba", "nova", "estao",
     // árabe
-    "تم", "حسنا", "جاهز", "جاهزة", "ها", "هو", "هي", "في", "على", "و", "فتحت", "بحثت", "كتبت", "حفظت", "تمام", "نتائج",
-    "النتائج", "صفحة", "بحث", "عن", "لك",
+    "تم", "حسنا", "جاهز", "جاهزه", "ها", "هو", "هي", "في", "على", "و", "فتحت", "بحثت", "كتبت", "حفظت", "تمام", "نتائج",
+    "النتائج", "صفحه", "بحث", "عن", "لك",
     // hindi
     "हो", "गया", "गई", "गए", "ठीक", "है", "हैं", "तैयार", "कर", "दिया", "दी", "लिया", "खोल", "खोला", "खोजा", "लिखा", "सेव",
     "में", "पर", "और", "का", "की", "के", "ने", "मैंने", "हां", "नतीजे", "परिणाम", "पेज", "खोज",

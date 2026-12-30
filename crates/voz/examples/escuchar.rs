@@ -25,14 +25,17 @@ fn main() {
     let decir = args.get(5).cloned();
     // NOMBRE=«Aura»: a quién se llama.
     let nombre = std::env::var("NOMBRE").unwrap_or_else(|_| "Nova".into());
+    let idioma = std::env::var("IDIOMA").unwrap_or_else(|_| "es".into());
+    nucleo::paquetes::activar(Idioma::desde_codigo(&idioma).unwrap_or(Idioma::Es));
     let ajustes = AjustesOido {
         // HUELLA="<escucha.exe>;<modelo.onnx>": dice de quién es cada voz y aprende la de quien la llama.
         huella: std::env::var("HUELLA").ok().and_then(|r| r.split_once(';').map(|(e, m)| (PathBuf::from(e), PathBuf::from(m)))),
         motor: PathBuf::from(motor),
         modelo: PathBuf::from(modelo),
         detector: PathBuf::from(detector),
-        idioma: "es".into(),
-        pista: pista("es", &nombre),
+        // IDIOMA=ja: en qué idioma se oye.
+        idioma: idioma.clone(),
+        pista: pista(&idioma, &nombre),
         hilos: hilos_recomendados(),
         asistente: nombre.clone(),
         // SALIDA=«Altavoces (Realtek(R) Audio)»: habla por ahí y resta el eco de ahí. ECO_SALIDA cambia solo la del

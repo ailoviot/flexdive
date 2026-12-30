@@ -36,7 +36,7 @@ fn antes_de<'a>(n: &'a str, lista: &[String]) -> Option<&'a str> {
 /// más corta. Se prueban todas: «puedes irte a dormir» se reconoce entera y ya no sin su «puedes».
 pub(crate) fn formas(texto: &str, asistente: &str, o: &Ordenes) -> Vec<String> {
     let nombre = [normalizar(asistente)];
-    let mut n = con_su_nombre(normalizar(texto), &nombre[0]);
+    let mut n = con_su_nombre(despegadas(normalizar(texto), o), &nombre[0]);
     let mut v = vec![n.clone()];
     loop {
         let corta = if nombre[0].is_empty() { None } else { tras(&n, &nombre).or_else(|| antes_de(&n, &nombre)) }
@@ -48,6 +48,23 @@ pub(crate) fn formas(texto: &str, asistente: &str, o: &Ordenes) -> Vec<String> {
         v.push(c.clone());
         n = c;
     }
+}
+
+/// «افتح الرسام وارسم شمسا» (abre Paint y dibuja un sol): la unión va pegada al verbo. Se separa solo si lo que queda es
+/// un verbo o un programa conocido y la palabra entera no lo es («وورد» es Word).
+fn despegadas(n: String, o: &Ordenes) -> String {
+    if o.pegadas.is_empty() {
+        return n;
+    }
+    let verbos = [&o.verbos, &o.abrir, &o.cerrar, &o.mostrar, &o.buscar, &o.poner, &o.quitar, &o.pausar, &o.seguir];
+    let conocida = |p: &str| {
+        verbos.iter().copied().flatten().chain(o.programas.keys()).any(|k| k.strip_prefix(p).is_some_and(|r| r.is_empty() || r.starts_with(' ')))
+    };
+    let una = |(i, p): (usize, &str)| {
+        let union = o.pegadas.iter().filter(|_| i > 0 && !conocida(p)).find(|u| p.strip_prefix(u.as_str()).is_some_and(&conocida));
+        union.map_or(p.to_string(), |u| format!("{u} {}", &p[u.len()..]))
+    };
+    n.split(' ').enumerate().map(una).collect::<Vec<_>>().join(" ")
 }
 
 fn sin_articulo<'a>(nombre: &'a str, o: &Ordenes) -> &'a str {
@@ -531,6 +548,34 @@ mod pruebas {
     }
 
     #[test]
+    fn el_arabe_se_entiende_escrito_de_cualquier_forma() {
+        let ar = Idioma::Ar;
+        for t in ["افتح الآلة الحاسبة", "افتح الاله الحاسبه", "أورا، اِفْتَحِ الآلَةَ الحاسِبَةَ من فضلك", "هل يمكنك فتح الآلة الحاسبة؟"] {
+            abre(ar, t, "Calculadora");
+        }
+        abre(ar, "افتح يوتيوب", "YouTube");
+        for (t, a) in [("ارفع الصوت", AccionLocal::SubirVolumen), ("اخفض الصوت.", AccionLocal::BajarVolumen), ("أوقف الموسيقى", AccionLocal::Pausar)] {
+            assert_eq!(con(ar, t), Some(Intencion::Local(a)), "{t}");
+        }
+        assert!(matches!(con(ar, "أغلق الرسام بدون حفظ"), Some(Intencion::Local(AccionLocal::CerrarSinGuardar { nombre })) if nombre == "Paint"));
+        assert!(matches!(con(ar, "شغل شاكيرا على يوتيوب"), Some(Intencion::Local(AccionLocal::ReproducirYouTube { .. }))));
+        assert_eq!(con(ar, "افتح مجلد التنزيلات"), None);
+        assert_eq!(con(ar, "انتقل إلى علامة التبويب التالية"), Some(Intencion::Local(AccionLocal::Pantalla(crate::gestos::Gesto::PestanaSiguiente))));
+        // Tal cual lo escribió el oído, sin la alef.
+        assert!(matches!(con(ar, "افتح المتصفح وبحث عن رحلات إلى القاهرة"), Some(Intencion::Adelanto { .. })));
+        // «و» va pegada: a la orden que sigue, y también es la primera letra de Word.
+        assert!(matches!(con(ar, "افتح الرسام وارسم شمسا"), Some(Intencion::Adelanto { .. })));
+        assert!(matches!(con(ar, "افتح وورد وإكسل"), Some(Intencion::Local(AccionLocal::Serie(a))) if a.len() == 2));
+        assert_eq!(clasificar("توقف", "Aura", false), Dicho::Frenar);
+        assert_eq!(clasificar("أغلق نفسك", "Aura", false), Dicho::Cerrarse);
+        assert!(matches!(clasificar("ما هي عاصمة فرنسا؟", "Aura", false), Dicho::Orden(_)));
+        assert_eq!(con(ar, "ما هي عاصمة فرنسا؟"), None);
+        for (t, nombre) in [("أورا توقف", "Aura"), ("نوفا افتح يوتيوب", "Nova"), ("لونا افتح يوتيوب", "Luna")] {
+            assert!(crate::conversacion::empieza_con_nombre(t, nombre), "{t}");
+        }
+    }
+
+    #[test]
     fn casi_bien_oidas() {
         // Tal cual las escribió Parakeet el 22-12.
         abre(Idioma::Bg, "Otwori kalkulator.", "Calculadora");
@@ -559,9 +604,8 @@ mod pruebas {
     fn ninguna_frase_se_contradice() {
         let mut mal = Vec::new();
         for i in Idioma::TODOS {
-            let Some(p) = paquetes::paquete(i) else { continue };
             paquetes::activar(i);
-            let o = &p.ordenes;
+            let Some((_, o)) = paquetes::activo() else { continue };
             for (lista, dicho) in [(&o.cerrarse, Dicho::Cerrarse), (&o.dormirse, Dicho::Terminar), (&o.terminar, Dicho::Terminar), (&o.frenar, Dicho::Frenar)] {
                 for f in lista {
                     let d = clasificar(f, "Aura", false);

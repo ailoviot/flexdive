@@ -4,6 +4,7 @@
 ; viven la configuración, el registro, las recetas y las voces aprendidas de quien lo usa.
 #define Programa "..\target\release"
 #define Voz "..\..\programa\datos\voz"
+#define Ligeros "..\..\descargas\tinyasr\modelos"
 
 [Setup]
 AppId={{6B0B0E0C-6C1B-4E57-9B0E-5B8C1D0A7C11}
@@ -79,6 +80,7 @@ Type: files; Name: "{autodesktop}\ControDesk.lnk"
 [Files]
 Source: "{#Programa}\flexdive.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Programa}\manos.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Programa}\ligero.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\oido\portatil\Release\oido.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\boca\compilado\Release\boca.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\escucha\compilado\Release\escucha.exe"; DestDir: "{app}"; Flags: ignoreversion
@@ -104,6 +106,10 @@ Source: "{#Voz}\parakeet\decoder.int8.onnx"; DestDir: "{app}\datos\voz\parakeet"
 Source: "{#Voz}\parakeet\joiner.int8.onnx"; DestDir: "{app}\datos\voz\parakeet"; Flags: ignoreversion
 Source: "{#Voz}\parakeet\tokens.txt"; DestDir: "{app}\datos\voz\parakeet"; Flags: ignoreversion
 Source: "{#Voz}\parakeet\README.md"; DestDir: "{app}\datos\voz\parakeet"; Flags: ignoreversion
+Source: "{#Ligeros}\ar.tzf"; DestDir: "{app}\datos\voz\ligero"; Flags: ignoreversion
+Source: "{#Ligeros}\hi-mr-ur.tzf"; DestDir: "{app}\datos\voz\ligero"; Flags: ignoreversion
+Source: "{#Ligeros}\ja.tzf"; DestDir: "{app}\datos\voz\ligero"; Flags: ignoreversion
+Source: "{#Ligeros}\ko.tzf"; DestDir: "{app}\datos\voz\ligero"; Flags: ignoreversion
 #endif
 Source: "{#Voz}\natural\duration_predictor.int8.onnx"; DestDir: "{app}\datos\voz\natural"; Flags: ignoreversion
 Source: "{#Voz}\natural\text_encoder.int8.onnx"; DestDir: "{app}\datos\voz\natural"; Flags: ignoreversion

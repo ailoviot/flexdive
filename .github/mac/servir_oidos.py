@@ -2,6 +2,8 @@
 import http.server, os, struct, tempfile, zlib, socketserver, threading, time
 V=r'D:\ControDesk\programa\datos\voz'
 N={'parakeet-README.md':r'parakeet\README.md','parakeet-tokens.txt':r'parakeet\tokens.txt','parakeet-joiner.int8.onnx':r'parakeet\joiner.int8.onnx','parakeet-decoder.int8.onnx':r'parakeet\decoder.int8.onnx','parakeet-encoder.int8.onnx.gz':r'parakeet\encoder.int8.onnx','whisper-small-q5_1.bin':'ggml-small-q5_1.bin'}
+# Los ligeros se sirven tal como se van a publicar.
+LIGEROS=os.environ.get('LIGEROS', r'D:\ControDesk\descargas\oidos-ligeros'); L={f'tinyasr-{m}.tzf.gz' for m in ('ar','hi-mr-ur','ja','ko')}
 MIDE=449608573  # lo que dice nucleo::oidos
 def comprimido(modelo, mide):
     """El modelo en gzip con el tamaño exacto del publicado: cada zlib comprime distinto, y lo que falta se rellena con bloques vacíos."""
@@ -25,8 +27,8 @@ def servir(puerto, mbs, voz=V, sep='\\'):
             if s.server.server_port==puerto:
                 s.send_response(302); s.send_header('Location',f'http://localhost:{puerto+1}{s.path}?firma=x'); s.send_header('Content-Length','0'); s.end_headers(); return
             vistos.append((n,r))
-            if n not in N: s.send_response(404); s.send_header('Content-Length','0'); s.end_headers(); return
-            f=open(grande if n.endswith('.gz') else os.path.join(voz,N[n].replace('\\',sep)),'rb'); t=os.fstat(f.fileno()).st_size; d=int(r[6:].rstrip('-')) if r else 0; f.seek(d)
+            if n not in N and n not in L: s.send_response(404); s.send_header('Content-Length','0'); s.end_headers(); return
+            f=open(os.path.join(LIGEROS,n) if n in L else grande if n.endswith('.gz') else os.path.join(voz,N[n].replace('\\',sep)),'rb'); t=os.fstat(f.fileno()).st_size; d=int(r[6:].rstrip('-')) if r else 0; f.seek(d)
             s.send_response(206 if r else 200); s.send_header('Content-Length',str(t-d)); s.end_headers()
             try:
                 while (b:=f.read(1<<20)): s.wfile.write(b); time.sleep(1/mbs)

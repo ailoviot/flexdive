@@ -55,6 +55,9 @@ pub struct Ordenes {
     pub peticiones: Vec<String>,
     /// Palabras con las que una frase no termina.
     pub sigue: Vec<String>,
+    /// Uniones que se escriben pegadas a la palabra siguiente («وارسم», en árabe).
+    #[serde(default)]
+    pub pegadas: Vec<String>,
     /// Nombre dicho → uno de los nombres que ya conoce `locales` («rekenmachine» → «calculadora»).
     pub programas: HashMap<String, String>,
 }
@@ -68,6 +71,7 @@ impl Ordenes {
             &mut self.esto, &mut self.en, &mut self.uniones, &mut self.sin_guardar, &mut self.articulos, &mut self.frase_pausar,
             &mut self.frase_seguir, &mut self.siguiente, &mut self.anterior, &mut self.subir_volumen, &mut self.bajar_volumen,
             &mut self.silenciar, &mut self.ajustes, &mut self.verbos, &mut self.peticiones, &mut self.sigue,
+            &mut self.pegadas,
         ];
         for lista in todas {
             for f in lista.iter_mut() {
@@ -89,6 +93,13 @@ impl Ordenes {
 struct Archivo {
     personalidades: [String; 4],
     textos: HashMap<String, String>,
+    ordenes: Ordenes,
+}
+
+/// Un idioma de los once primeros que trae aquí solo sus órdenes: sus avisos siguen en el código.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SoloOrdenes {
     ordenes: Ordenes,
 }
 
@@ -132,6 +143,18 @@ pub fn paquete(idioma: Idioma) -> Option<&'static Paquete> {
     }))
 }
 
+/// Las órdenes escritas en un archivo: las de su paquete, o las del árabe, que solo tiene ahí eso.
+fn ordenes(idioma: Idioma) -> Option<&'static Ordenes> {
+    static ARABE: OnceLock<Ordenes> = OnceLock::new();
+    if idioma == Idioma::Ar {
+        return Some(ARABE.get_or_init(|| {
+            let a: SoloOrdenes = toml::from_str(include_str!("../idiomas/ar.toml")).unwrap_or_else(|e| panic!("idiomas/ar.toml: {e}"));
+            a.ordenes.normalizadas()
+        }));
+    }
+    paquete(idioma).map(|p| &p.ordenes)
+}
+
 // ───────────── el idioma puesto ─────────────
 
 #[cfg(not(test))]
@@ -170,10 +193,10 @@ pub fn activar(idioma: Idioma) {
     puesto::poner(idioma.indice());
 }
 
-/// El idioma puesto y sus órdenes, si es uno de los que viven en su archivo.
+/// El idioma puesto y sus órdenes, si las tiene en su archivo.
 pub(crate) fn activo() -> Option<(Idioma, &'static Ordenes)> {
     let idioma = *Idioma::TODOS.get(puesto::cual())?;
-    paquete(idioma).map(|p| (idioma, &p.ordenes))
+    ordenes(idioma).map(|o| (idioma, o))
 }
 
 /// ¿Está la frase en esa lista del idioma puesto?
@@ -189,9 +212,8 @@ mod pruebas {
     fn todos_los_archivos_se_leen_y_ninguna_lista_queda_en_blanco() {
         let con_archivo: Vec<Idioma> = Idioma::TODOS.into_iter().filter(|i| archivo(*i).is_some()).collect();
         assert_eq!(con_archivo.len(), 19);
-        for i in con_archivo {
-            let p = paquete(i).unwrap();
-            let o = &p.ordenes;
+        for i in con_archivo.into_iter().chain([Idioma::Ar]) {
+            let o = ordenes(i).unwrap();
             for (nombre, lista) in [
                 ("frenar", &o.frenar), ("terminar", &o.terminar), ("dormirse", &o.dormirse), ("cerrarse", &o.cerrarse),
                 ("abrir", &o.abrir), ("cerrar", &o.cerrar), ("verbos", &o.verbos), ("uniones", &o.uniones),
