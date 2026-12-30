@@ -20,5 +20,5 @@ chmod 755 "$d"/{flexdive,manos,ligero,oido,escucha,boca,instalar.sh}; find "$d" 
 if LC_ALL=C grep -rlaE '/home/[a-z]+/|Users[\\/]+User' "$d"/{flexdive,manos,ligero,oido,escucha,boca}; then echo "aviso: esos programas llevan una ruta de quien los compiló"; fi
 tar -C "$t" --owner=0 --group=0 -cf - flexDive | xz -T5 -1 > "$6"; python3 "$raiz/instalador/actualizacion.py" "$d" datos/voz "$(dirname "$6")/flexDive-Linux-actualizacion.tar.gz"
 # El ligero: lo mismo sin los oídos, que flexDive baja solo.
-rm -r "$d/datos/voz/parakeet" "$d/datos/voz/ligero"; tar -C "$t" --owner=0 --group=0 -cf - flexDive | xz -T5 -6 > "${6%.tar.xz}-ligero.tar.xz"; rm -r "$t"; ls -la "${6%.tar.xz}-ligero.tar.xz"
+rm -r "$d/datos/voz/parakeet" "$d/datos/voz/ligero"; tar -C "$t" --owner=0 --group=0 -cf - flexDive | xz -T2 --x86 --lzma2=preset=9e > "${6%.tar.xz}-ligero.tar.xz"; rm -r "$t"; ls -la "${6%.tar.xz}-ligero.tar.xz"
 echo "paquetes: $paquetes"; ls -la "$6"

@@ -28,10 +28,10 @@ OutputBaseFilename=flexDive-Instalador
 #endif
 SetupIconFile=..\crates\app\assets\flexdive.ico
 UninstallDisplayIcon={app}\flexdive.exe
-Compression=lzma2/normal
+Compression=lzma2/ultra64
 LZMAUseSeparateProcess=yes
 LZMANumBlockThreads=4
-SolidCompression=no
+SolidCompression=yes
 WizardStyle=modern dynamic
 ; Al actualizar, cierra solo la copia que está en esa carpeta.
 CloseApplications=force

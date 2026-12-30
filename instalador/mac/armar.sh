@@ -22,7 +22,7 @@ iconutil -c icns "$i" -o "$c/Resources/flexDive.icns"
 
 # hdiutil a veces falla con «Resource busy» mientras el sistema revisa los archivos recién copiados: se reintenta.
 imagen() {
-  for n in 1 2 3 4 5; do hdiutil create -volname flexDive -srcfolder "$t" -format ULFO -ov "$1" && return; df -h "$t" | tail -1; sleep $((n * 5)); done
+  for n in 1 2 3 4 5; do hdiutil create -volname flexDive -srcfolder "$t" -format ULMO -ov "$1" && return; df -h "$t" | tail -1; sleep $((n * 5)); done
   return 1
 }
 
