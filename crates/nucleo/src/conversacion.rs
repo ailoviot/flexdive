@@ -117,7 +117,7 @@ const CERRARSE: &[&str] = &[
     "chiuditi", "spegniti", "puoi chiuderti", "puoi spegnerti", "chiudi l assistente",
     "schliess dich", "schalte dich aus", "schalt dich aus", "beende dich", "du kannst dich ausschalten", "du kannst dich beenden",
     "fecha te", "feche se", "se feche", "desliga te", "desligue se", "se desligue", "pode se fechar", "pode se desligar",
-    "اغلق نفسك", "أغلق نفسك", "اطفئ نفسك", "أطفئ نفسك",
+    "اغلق نفسك", "اطفئ نفسك",
     "खुद को बंद करो", "खुद को बंद कर दो", "अपने आप को बंद करो", "तुम बंद हो जाओ", "बंद हो जाओ",
     "自分を閉じて", "自分を終了して", "アシスタントを終了して", "アシスタントを閉じて",
     "关闭你自己", "把你自己关了", "关掉你自己", "退出助手", "关闭助手",
@@ -127,7 +127,7 @@ const CERRARSE: &[&str] = &[
 /// «Cierra Aura», «cierra flexDive»: el verbo delante o detrás de su nombre.
 const CERRARLA: &[&str] = &[
     "cierra", "sierra", "cierra a", "cerrar", "apaga", "apaga a", "close", "quit", "exit", "turn off", "ferme", "quitte", "eteins",
-    "chiudi", "spegni", "schliess", "schliesse", "beende", "fecha", "feche", "desliga", "أغلق", "关闭", "关掉", "退出",
+    "chiudi", "spegni", "schliess", "schliesse", "beende", "fecha", "feche", "desliga", "اغلق", "关闭", "关掉", "退出",
 ];
 const CERRARLA_DETRAS: &[&str] = &[
     "बंद करो", "बंद कर दो", "を閉じて", "を終了して", "종료해", "닫아", "schliessen", "beenden",

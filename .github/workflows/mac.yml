@@ -32,7 +32,7 @@ jobs:
           path: |
             modelos
             licencias-base
-          key: modelos-v0.1.0-2
+          key: modelos-v0.1.0-4
       - uses: actions/cache@v4
         with:
           path: |
@@ -52,12 +52,20 @@ jobs:
           echo "dab86b0b6eeff93301fba717e8d3c48e779d823f300dacd9c5fc64d2016a4cc8  flexDive-Linux.tar.xz" | shasum -a 256 -c -
           mkdir modelos licencias-base && tar xf flexDive-Linux.tar.xz -C modelos --strip-components 3 flexDive/datos/voz
           tar xf flexDive-Linux.tar.xz -C licencias-base --strip-components 2 flexDive/licencias && rm flexDive-Linux.tar.xz
+      - name: Traer los oídos ligeros
+        run: |
+          mkdir -p modelos/ligero && cd modelos
+          for m in ar hi-mr-ur ja ko zh; do [ -f ligero/$m.tzf.gz ] || curl -fsSL "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/$m.tzf.gz" -o ligero/$m.tzf.gz; done
+          shasum -a 256 -c ../instalador/modelos-ligeros.txt
       - name: Hablar y entender
         run: ls modelos && python3 .github/mac/probar_motores.py motores modelos
       - name: Compilar flexDive
         env:
           MACOSX_DEPLOYMENT_TARGET: "12.0"
-        run: rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1 && cargo build --locked --release -p flexdive -p manos --bins
+        run: rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1 && cargo build --locked --release -p flexdive -p manos -p ligero --bins
+      - name: El oído ligero
+        timeout-minutes: 3
+        run: python3 .github/mac/probar_ligero.py motores/boca target/release/ligero modelos
       - name: Armar la aplicación
         run: |
           cargo metadata --locked --format-version 1 --filter-platform aarch64-apple-darwin > metadatos.json
@@ -105,11 +113,11 @@ jobs:
             mac-
       - run: rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1
       - name: Compilar
-        run: cargo test --locked -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive --lib --bins --tests --no-run && cargo build --locked -p flexdive -p manos --bins
+        run: cargo test --locked -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive -p ligero --lib --bins --tests --no-run && cargo build --locked -p flexdive -p manos --bins
       - name: Pruebas
         env:
           FLEXDIVE_ESCRITORIO_DE_PRUEBA: "1"
-        run: cargo test --locked -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive --no-fail-fast --lib --bins --tests -- --show-output
+        run: cargo test --locked -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive -p ligero --no-fail-fast --lib --bins --tests -- --show-output
       - name: Manos con programas reales
         timeout-minutes: 10
         if: success() || failure()

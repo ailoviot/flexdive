@@ -28,6 +28,10 @@ pub struct Rutas {
     pub modelo_rapido: PathBuf,
     /// Parakeet v3 (español, inglés, francés, italiano, alemán y portugués): un solo oído, rápido y preciso.
     pub modelo_europeo: PathBuf,
+    /// El oído ligero (TinyASR): el programa. Su modelo, uno por idioma, lo da `ligero_de`.
+    pub ligero: PathBuf,
+    /// Los modelos de voz que vienen con el programa.
+    voz: PathBuf,
     /// Donde se ponen los oídos que se bajan (en Mac no puede ser dentro de la aplicación).
     pub oidos: PathBuf,
     /// El modelo que distingue quién habla (WeSpeaker CAM++), para `escucha.exe`.
@@ -91,12 +95,20 @@ impl Rutas {
             escucha: programas.join(ejecutable("escucha")),
             modelo_rapido: voz.join("omnilingual"),
             modelo_europeo: lugar("parakeet/encoder.int8.onnx").join("parakeet"),
+            ligero: programas.join(ejecutable("ligero")),
+            voz: voz.clone(),
             oidos: oidos.clone(),
             modelo_huella: voz.join("huella.onnx"),
             boca: programas.join(ejecutable("boca")),
             voz_natural: voz.join("natural"),
             agentes: datos.join("agentes"),
         })
+    }
+
+    /// Un modelo del oído ligero: el que trae el instalador completo o, si no, el bajado.
+    pub fn ligero_de(&self, archivo: &str) -> PathBuf {
+        let incluido = self.voz.join(archivo);
+        if incluido.is_file() { incluido } else { self.oidos.join(archivo) }
     }
 
     /// Lee la configuración; si no existe la crea (primera vez), y si está mal escrita usa la de fábrica y lo dice.

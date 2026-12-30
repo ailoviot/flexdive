@@ -4,6 +4,7 @@
 ; viven la configuración, el registro, las recetas y las voces aprendidas de quien lo usa.
 #define Programa "..\target\release"
 #define Voz "..\..\programa\datos\voz"
+#define Ligeros "..\..\descargas\oidos-ligeros"
 
 [Setup]
 AppId={{6B0B0E0C-6C1B-4E57-9B0E-5B8C1D0A7C11}
@@ -27,10 +28,10 @@ OutputBaseFilename=flexDive-Instalador
 #endif
 SetupIconFile=..\crates\app\assets\flexdive.ico
 UninstallDisplayIcon={app}\flexdive.exe
-Compression=lzma2/normal
+Compression=lzma2/ultra64
 LZMAUseSeparateProcess=yes
 LZMANumBlockThreads=4
-SolidCompression=no
+SolidCompression=yes
 WizardStyle=modern dynamic
 ; Al actualizar, cierra solo la copia que está en esa carpeta.
 CloseApplications=force
@@ -79,6 +80,7 @@ Type: files; Name: "{autodesktop}\ControDesk.lnk"
 [Files]
 Source: "{#Programa}\flexdive.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Programa}\manos.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Programa}\ligero.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\oido\portatil\Release\oido.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\boca\compilado\Release\boca.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\escucha\compilado\Release\escucha.exe"; DestDir: "{app}"; Flags: ignoreversion
@@ -98,12 +100,16 @@ Source: "licencias\WHISPER-Y-SILERO.txt"; DestDir: "{app}\licencias"; Flags: ign
 Source: "{#Voz}\ggml-silero-v5.1.2.bin"; DestDir: "{app}\datos\voz"; Flags: ignoreversion
 Source: "{#Huella}"; DestDir: "{app}\datos\voz"; DestName: "huella.onnx"; Flags: ignoreversion
 #ifndef Ligero
-Source: "{#Voz}\ggml-small-q5_1.bin"; DestDir: "{app}\datos\voz"; Flags: ignoreversion
 Source: "{#Voz}\parakeet\encoder.int8.onnx"; DestDir: "{app}\datos\voz\parakeet"; Flags: ignoreversion
 Source: "{#Voz}\parakeet\decoder.int8.onnx"; DestDir: "{app}\datos\voz\parakeet"; Flags: ignoreversion
 Source: "{#Voz}\parakeet\joiner.int8.onnx"; DestDir: "{app}\datos\voz\parakeet"; Flags: ignoreversion
 Source: "{#Voz}\parakeet\tokens.txt"; DestDir: "{app}\datos\voz\parakeet"; Flags: ignoreversion
 Source: "{#Voz}\parakeet\README.md"; DestDir: "{app}\datos\voz\parakeet"; Flags: ignoreversion
+Source: "{#Ligeros}\ar.tzf.gz"; DestDir: "{app}\datos\voz\ligero"; Flags: ignoreversion
+Source: "{#Ligeros}\hi-mr-ur.tzf.gz"; DestDir: "{app}\datos\voz\ligero"; Flags: ignoreversion
+Source: "{#Ligeros}\ja.tzf.gz"; DestDir: "{app}\datos\voz\ligero"; Flags: ignoreversion
+Source: "{#Ligeros}\ko.tzf.gz"; DestDir: "{app}\datos\voz\ligero"; Flags: ignoreversion
+Source: "{#Ligeros}\zh.tzf.gz"; DestDir: "{app}\datos\voz\ligero"; Flags: ignoreversion
 #endif
 Source: "{#Voz}\natural\duration_predictor.int8.onnx"; DestDir: "{app}\datos\voz\natural"; Flags: ignoreversion
 Source: "{#Voz}\natural\text_encoder.int8.onnx"; DestDir: "{app}\datos\voz\natural"; Flags: ignoreversion

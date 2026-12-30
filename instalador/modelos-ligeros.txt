@@ -1,0 +1,5 @@
+ab77dcb6a17fd2b4b0d0ecf1534f6b1147ab28dbabcd6e5a4c4340bdd5eeb4e3  ligero/ar.tzf.gz
+e3e961db0dfb0fc7508b70015280a1e7aae97d5a458840ca08b7d475e59a94ed  ligero/hi-mr-ur.tzf.gz
+a45ae9ceefd835f445129186d305162ee40a2c7603b2c8bd762e4a51cbb303d7  ligero/ja.tzf.gz
+90628502ceb88b0d06f7d47a0d01f2a2c5be7ff5df940050c8a58837396a24f0  ligero/ko.tzf.gz
+533cd1ccf30fc6f4e0308dfa81f80f0323bacc51a927c1850a24e7a8e176bb59  ligero/zh.tzf.gz

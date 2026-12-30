@@ -64,7 +64,7 @@ flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con 
 | **Linux** | **[flexDive-Linux.tar.xz](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux.tar.xz)** (0,17 GB) | Primera versión. Ubuntu 24.04, Debian 13, Fedora 40 o más nuevos |
 | **Mac** con chip de Apple (M1 o más nuevo) | **[flexDive-Mac.dmg](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac.dmg)** (0,18 GB) | Versión preliminar. Funciona en un Mac de prueba (macOS 15), pero nadie la ha usado aún en uno físico: faltan por probar el micrófono, el altavoz y los permisos. [Cuéntanos cómo te va](https://github.com/ailoviot/flexdive/issues) |
 
-La voz viene dentro. El oído de tu idioma se descarga solo mientras configuras lo demás: 0,47 GB en los idiomas europeos y 0,19 GB en los otros cinco. Mientras llega, puedes escribirle, y te avisa cuando ya te oye.
+La voz viene dentro. El oído de tu idioma se descarga solo mientras configuras lo demás: 0,47 GB en los idiomas europeos y 0,04 GB en árabe, chino, hindi, japonés y coreano. Mientras llega, puedes escribirle, y te avisa cuando ya te oye.
 
 ¿Un equipo sin internet? Usa la versión completa, con todo dentro (0,8 a 0,9 GB): [Windows](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows-offline.exe) · [Linux](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux-offline.tar.xz) · [Mac](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac-offline.dmg).
 
@@ -145,8 +145,8 @@ El núcleo no sabe nada de Windows, de Linux ni de ninguna IA, así que se prueb
 Necesitas [Rust](https://rustup.rs). Esto compila la app y las manos, y pasa las pruebas:
 
 ```
-cargo build --release -p flexdive -p manos --bins
-cargo test -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive --lib --bins --tests
+cargo build --release -p flexdive -p manos -p ligero --bins
+cargo test -p plataforma -p cerebro -p nucleo -p voz -p manos -p flexdive -p ligero --lib --bins --tests
 ```
 
 <details>
@@ -156,9 +156,11 @@ Los tres motores de voz están en C++ y se compilan con CMake. Cada `CMakeLists.
 
 | Carpeta | Programa | Antes, poner en su sitio |
 |---|---|---|
-| `oido` | `oido`: Whisper y detector de voz | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 1.8.3 en `oido/whisper.cpp`, con `oido/whisper.patch` aplicado |
+| `oido` | `oido`: detector de voz | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 1.8.3 en `oido/whisper.cpp`, con `oido/whisper.patch` aplicado |
 | `escucha` | `escucha`: oído rápido y quién habla | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) 2.0.4 en `boca/sherpa` |
 | `boca` | `boca`: voz natural | el mismo sherpa-onnx |
+
+El árabe, el chino, el hindi, el japonés y el coreano usan un cuarto, `ligero`. Está en Rust, en `crates/ligero`, con [TinyASR](https://github.com/dkaraush/tinyasr) en `vendor/tinyasr`.
 
 Los programas van al lado de `flexdive`, y los modelos en `datos/voz`. Los nombres que espera están en [`rutas.rs`](crates/app/src/rutas.rs), y de dónde sale cada modelo, en [TERCEROS.txt](TERCEROS.txt).
 

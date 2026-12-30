@@ -144,6 +144,11 @@ pub fn normalizar(texto: &str) -> String {
             'ς' => "σ",
             'ё' => "е",
             '\u{0300}'..='\u{036F}' => "",
+            // Árabe: sin vocales escritas ni alargamientos, y una sola forma de cada letra que se escribe de varias.
+            '\u{0640}' | '\u{064B}'..='\u{065F}' | '\u{0670}' => "",
+            'أ' | 'إ' | 'آ' | 'ٱ' => "ا",
+            'ى' => "ي",
+            'ة' => "ه",
             // Devanagari: nukta, ZWNJ y ZWJ fuera; chandrabindu = anusvara; las letras con nukta, sin ella.
             '\u{093C}' | '\u{200C}' | '\u{200D}' => "",
             '\u{0901}' => "\u{0902}",
@@ -211,6 +216,9 @@ pub(crate) fn como_suena(p: &str) -> String {
             'м' | 'μ' => "m", 'н' | 'ν' => "n", 'о' | 'ο' | 'ω' => "o", 'п' | 'π' => "p", 'р' | 'ρ' => "r", 'с' | 'σ' => "s",
             'т' | 'τ' => "t", 'у' | 'υ' => "u", 'ф' | 'φ' => "f", 'х' | 'χ' => "h", 'ц' => "ts", 'ч' => "ch", 'ш' | 'щ' => "sh",
             'ю' => "iu", 'я' => "ia", 'ъ' | 'ь' => "", 'x' | 'ξ' => "ks", 'θ' => "t", 'ψ' => "ps",
+            'ا' => "a", 'ب' | 'پ' => "b", 'ت' | 'ث' | 'ط' => "t", 'ج' => "j", 'ح' | 'خ' | 'ه' => "h", 'د' | 'ذ' | 'ض' => "d",
+            'ر' => "r", 'ز' | 'ظ' => "z", 'س' | 'ص' => "s", 'ش' => "sh", 'غ' => "g", 'ف' | 'ڤ' => "f", 'ق' | 'ك' => "k", 'ل' => "l",
+            'م' => "m", 'ن' => "n", 'و' => "u", 'ي' => "i", 'ع' | 'ء' => "",
             otra => {
                 s.push(otra);
                 continue;
@@ -227,10 +235,13 @@ pub(crate) fn como_suena(p: &str) -> String {
 /// La frase (ya normalizada) con el nombre del asistente escrito como en la configuración: el oído lo escribe en el
 /// alfabeto que oye («Аура, открой…»).
 pub(crate) fn con_su_nombre(n: String, nombre: &str) -> String {
-    let del_otro_alfabeto = |t: &str| t.chars().any(|c| matches!(c as u32, 0x0370..=0x052F));
+    let del_otro_alfabeto = |t: &str| t.chars().any(|c| matches!(c as u32, 0x0370..=0x052F | 0x0600..=0x06FF));
     if nombre.is_empty() || del_otro_alfabeto(&n) == del_otro_alfabeto(nombre) {
         return n;
     }
+    let arabe = n.chars().chain(nombre.chars()).any(|c| ('\u{0600}'..='\u{06FF}').contains(&c));
+    // El árabe no tiene «o», «e», «p» ni «v»: «Nova» se escribe «نوفا».
+    let como_suena = |p: &str| if arabe { como_suena(p).replace('o', "u").replace('e', "i").replace('p', "b").replace('v', "f") } else { como_suena(p) };
     let suena = como_suena(nombre);
     n.split(' ').map(|p| if del_otro_alfabeto(p) != del_otro_alfabeto(nombre) && como_suena(p) == suena { nombre } else { p }).collect::<Vec<_>>().join(" ")
 }
@@ -687,7 +698,7 @@ fn reconocer_mostrar(n: &str) -> Option<AccionLocal> {
 const ESTA_VENTANA: &[&str] = &[
     "esto", "eso", "esta ventana", "esa ventana", "la ventana", "this", "this window", "the window", "ca", "cette fenetre", "isso",
     "essa janela", "questo", "questa", "questa finestra", "la finestra", "das", "dies", "es", "dieses fenster", "das fenster",
-    "इसे", "यह", "ये", "यह विंडो", "इस विंडो को", "विंडो", "これ", "それ", "この画面", "このウィンドウ", "ウィンドウ", "画面", "这个",
+    "इसे", "यह", "ये", "यह विंडो", "इस विंडो को", "विंडो", "खिडकी", "यह खिडकी", "इस खिडकी को", "これ", "それ", "この画面", "このウィンドウ", "ウィンドウ", "ウインドウ", "ウインド", "画面", "这个",
     "这个窗口", "窗口", "它", "这", "이거", "이것", "이 창", "창", "지금 창",
 ];
 
@@ -1514,6 +1525,8 @@ mod pruebas {
         assert_eq!(intencion("Nova、メモ帳を起動して", "Nova"), abrir("notepad", "Bloc de notas"));
         assert_eq!(intencion("LINEを閉じて", "Nova"), cerrar("line"));
         assert_eq!(intencion("このウィンドウを閉じて", "Nova"), cerrar(""));
+        assert_eq!(intencion("ウインドを閉じて。", "Nova"), cerrar(""));
+        assert_eq!(intencion("खिड़की बंद करो", "Nova"), cerrar(""));
         assert_eq!(intencion("閉じて", "Nova"), cerrar(""));
         assert_eq!(reconocer("一時停止", "Nova"), Some(AccionLocal::Pausar));
         assert_eq!(reconocer("音楽を止めてください", "Nova"), Some(AccionLocal::Pausar));

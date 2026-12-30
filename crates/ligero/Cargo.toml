@@ -1,0 +1,11 @@
+[package]
+name = "ligero"
+description = "El oído ligero de flexDive: TinyASR en un proceso aparte, con el mismo protocolo que oido y escucha."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+flate2 = "1"
+tinyasr = { path = "../../vendor/tinyasr" }
