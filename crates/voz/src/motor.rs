@@ -67,12 +67,18 @@ impl Proceso {
         paquete.extend_from_slice(pista.as_bytes());
         self.entrada.write_all(&paquete).map_err(fallo)?;
         self.entrada.flush().map_err(fallo)?;
-        let mut linea = String::new();
-        if self.salida.read_line(&mut linea).map_err(fallo)? == 0 {
-            return Err(FalloOido::Otro("el oído se cerró".into()));
-        }
-        Ok(linea)
+        leer_linea(&mut self.salida).map_err(fallo)?.ok_or_else(|| FalloOido::Otro("el oído se cerró".into()))
     }
+}
+
+/// Una línea del oído; `None` si se cerró. Whisper a veces corta una letra japonesa o china por la mitad: se quita esa
+/// letra y se conserva la frase, en vez de darlo por cerrado.
+fn leer_linea(salida: &mut impl BufRead) -> std::io::Result<Option<String>> {
+    let mut linea = Vec::new();
+    if salida.read_until(b'\n', &mut linea)? == 0 {
+        return Ok(None);
+    }
+    Ok(Some(String::from_utf8_lossy(&linea).replace('\u{FFFD}', "")))
 }
 
 impl Drop for Proceso {
@@ -214,6 +220,17 @@ pub fn sin_repeticiones(texto: &str) -> String {
 #[cfg(test)]
 mod pruebas {
     use super::*;
+
+    #[test]
+    fn una_letra_partida_no_cierra_el_oido() {
+        let bytes = [&"TEXTO\t0.010\t900\t0.800\t音量を下".as_bytes()[..], &[0xE3, 0x81], b"\nTEXTO\t0.010\t5\t0.900\tsigue\r\n"].concat();
+        let mut salida = std::io::BufReader::new(&bytes[..]);
+        let primera = leer_respuesta(&leer_linea(&mut salida).unwrap().unwrap()).unwrap();
+        assert_eq!(primera.texto, "音量を下");
+        let segunda = leer_respuesta(&leer_linea(&mut salida).unwrap().unwrap()).unwrap();
+        assert_eq!(segunda.texto, "sigue");
+        assert_eq!(leer_linea(&mut salida).unwrap(), None);
+    }
 
     fn t(texto: &str, sin_voz: f32) -> Transcripcion {
         Transcripcion { texto: texto.into(), sin_voz, ms: 500, confianza: 0.9 }
