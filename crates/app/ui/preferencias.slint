@@ -61,6 +61,9 @@ export global Preferencias {
     in property <int> voz-aprendida;
     in property <int> para-conocerla: 3;
 
+    // Con el instalador ligero: cómo va la descarga del oído (vacío si ya oye).
+    in property <string> aviso-oido;
+
     // ───── Versiones nuevas ─────
     in property <string> version;
     // 0 nada · 1 buscando · 2 al día · 3 hay una nueva · 4 descargando (`avance-version` = %) · 5 instalando · 6 no se pudo

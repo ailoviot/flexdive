@@ -67,7 +67,8 @@ impl Conexion {
                 if pedido.metodo == "POST" {
                     break;
                 }
-                cabeceras = "";
+                // Desde qué byte seguir una descarga no es secreto, y sin eso empezaría de cero.
+                cabeceras = cabeceras.split_inclusive("\r\n").find(|c| c.to_ascii_lowercase().starts_with("range:")).unwrap_or("");
             }
             // Lo que venga de cuerpo se lee para poder usar otra vez la conexión.
             respuesta.esperar_menos(2_000);

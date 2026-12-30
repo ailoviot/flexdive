@@ -35,6 +35,7 @@ mod actualizacion;
 mod dibujo;
 mod gestos;
 mod ia;
+mod oidos;
 mod preferencias;
 mod suscripcion;
 mod recetas;
@@ -271,6 +272,8 @@ pub struct Controlador {
     relevador: relevo::Relevador,
     /// La versión nueva, si salió una.
     actualizacion: actualizacion::Actualizacion,
+    /// Los oídos que se están bajando.
+    oidos: oidos::Oidos,
 }
 
 /// Con tanta voz seguida ya no es alguien pidiéndole algo: es la tele o una charla (una frase se corta a los 20 s).
@@ -707,6 +710,7 @@ impl Controlador {
             salidas: Vec::new(),
             relevador: relevo::Relevador::default(),
             actualizacion: actualizacion::Actualizacion::default(),
+            oidos: oidos::Oidos::default(),
         };
         c.poner_cerebro();
         c.boca.al_avisar(|m| manos::sistema::anotar("VOZ", &m));
@@ -800,6 +804,11 @@ impl Controlador {
             self.poner_modo(if self.nota.is_some() { Modo::Estado } else { Modo::Punto });
             self.pintar();
         }
+        if self.config.nombre_elegido && !self.hay_oido() {
+            self.explicar_que_no_oye();
+            self.poner_modo(Modo::Estado);
+            self.pintar();
+        }
         // Ya configurado, lista al momento: escucha por si dices su nombre (sin tocar nada) y el cerebro se va
         // despertando, para que la primera orden no espere su arranque.
         if self.config.nombre_elegido {
@@ -826,6 +835,7 @@ impl Controlador {
                 c.cerebro_al_dia();
                 c.vigilar_cerebro();
                 c.revisar_version_a_su_hora();
+                c.revisar_oidos();
             })
         });
     }
@@ -1636,6 +1646,10 @@ impl Controlador {
         if self.conversando {
             return;
         }
+        if !self.hay_oido() {
+            self.explicar_que_no_oye();
+            return;
+        }
         self.conversando = true;
         self.oyendo = false;
         // Si ya estaba atenta a su nombre, el micrófono sigue abierto (y ya dijo si cancela el eco).
@@ -2100,6 +2114,7 @@ impl Controlador {
             && !self.sin_atento
             && !self.config.asistente.trim().is_empty()
             && !self.bienvenida_abierta()
+            && self.hay_oido()
     }
 
     /// Abre o cierra la escucha de su nombre según toque (en una conversación el micrófono ya está abierto).

@@ -115,6 +115,35 @@ pub fn descargar(url: &str, destino: &Path, avance: &dyn Fn(f64, Option<f64>)) -
     }
 }
 
+/// Baja `url` a `parcial` desde donde se quedó la vez anterior, hasta tener `bytes`. `al_llegar`: los bytes que hay ya.
+/// Un corte (de internet, de la persona o del equipo) no pierde lo bajado.
+pub fn reanudar(url: &str, parcial: &Path, bytes: u64, corte: &plataforma::red::Corte, al_llegar: &dyn Fn(u64)) -> Result<(), String> {
+    use plataforma::red::Cliente;
+    /// Sin que llegue nada en este tiempo, la conexión está muerta.
+    const SIN_LLEGAR_MS: i32 = 30_000;
+    let mal = |e: anyhow::Error| format!("no pude traer {url}: {e}");
+    let mut hay = std::fs::metadata(parcial).map_or(0, |m| m.len());
+    if hay > bytes {
+        std::fs::remove_file(parcial).map_err(|e| e.to_string())?;
+        hay = 0;
+    }
+    if hay < bytes {
+        let mut f = std::fs::OpenOptions::new().create(true).append(true).open(parcial).map_err(|e| e.to_string())?;
+        let c = Cliente::nuevo(url).map_err(mal)?;
+        let desde = if hay > 0 { format!("Range: bytes={hay}-\r\n") } else { String::new() };
+        let (mut bien, ruta) = (Ok(()), c.direccion().ruta.clone());
+        c.get_trozos(&ruta, &desde, corte, Some(SIN_LLEGAR_MS), |t| {
+            bien = std::io::Write::write_all(&mut f, t);
+            hay += t.len() as u64;
+            al_llegar(hay);
+            bien.is_ok() && hay <= bytes
+        })
+        .map_err(mal)?;
+        bien.map_err(|e| format!("no pude guardar {}: {e}", parcial.display()))?;
+    }
+    if hay == bytes { Ok(()) } else { Err(format!("llegaron {hay} bytes de {bytes}")) }
+}
+
 /// Descomprime `archivo` en `carpeta` con el `tar` del sistema.
 pub fn descomprimir(archivo: &Path, carpeta: &Path) -> Result<(), String> {
     let mut c = Command::new(del_sistema("tar"));

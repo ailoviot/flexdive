@@ -28,6 +28,8 @@ pub struct Rutas {
     pub modelo_rapido: PathBuf,
     /// Parakeet v3 (español, inglés, francés, italiano, alemán y portugués): un solo oído, rápido y preciso.
     pub modelo_europeo: PathBuf,
+    /// Donde se ponen los oídos que se bajan (en Mac no puede ser dentro de la aplicación).
+    pub oidos: PathBuf,
     /// El modelo que distingue quién habla (WeSpeaker CAM++), para `escucha.exe`.
     pub modelo_huella: PathBuf,
     /// La voz natural (Supertonic 3): el programa y la carpeta de su modelo.
@@ -75,17 +77,21 @@ impl Rutas {
         if !config.exists() && antigua.exists() {
             std::fs::rename(&antigua, &config).context("no pude traer tu configuración")?;
         }
+        let oidos = datos.join("voz");
+        // El que trae el instalador completo o, si no, el bajado.
+        let lugar = |archivo: &str| if voz.join(archivo).is_file() { voz } else { &oidos };
         Ok(Rutas {
             config,
             cerebro: datos.join("cerebro"),
             registro: datos.join("registro-de-acciones.txt"),
             manos: programas.join(ejecutable("manos")),
             oido: programas.join(ejecutable("oido")),
-            modelo_voz: voz.join("ggml-small-q5_1.bin"),
+            modelo_voz: lugar("ggml-small-q5_1.bin").join("ggml-small-q5_1.bin"),
             detector_voz: voz.join("ggml-silero-v5.1.2.bin"),
             escucha: programas.join(ejecutable("escucha")),
             modelo_rapido: voz.join("omnilingual"),
-            modelo_europeo: voz.join("parakeet"),
+            modelo_europeo: lugar("parakeet/encoder.int8.onnx").join("parakeet"),
+            oidos: oidos.clone(),
             modelo_huella: voz.join("huella.onnx"),
             boca: programas.join(ejecutable("boca")),
             voz_natural: voz.join("natural"),

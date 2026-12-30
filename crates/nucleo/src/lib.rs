@@ -33,6 +33,7 @@ pub mod llamada;
 pub mod locales;
 pub mod modelos;
 pub mod oido_corregido;
+pub mod oidos;
 pub mod paquetes;
 pub mod particulas;
 pub mod pasos;

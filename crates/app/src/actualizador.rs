@@ -51,7 +51,7 @@ impl Lugar {
 }
 
 /// De dónde se baja. FLEXDIVE_VERSIONES es para probar con un servidor propio: igual tiene que venir firmado.
-fn origen() -> String {
+pub fn origen() -> String {
     std::env::var("FLEXDIVE_VERSIONES").ok().filter(|s| !s.is_empty()).unwrap_or_else(|| ORIGEN.into())
 }
 

@@ -445,5 +445,15 @@ fn main() {
         }
         v.retratar_ajustes(n);
     }
+    // La versión ligera, sin internet: el aviso más largo, en la bienvenida y en los ajustes.
+    let sin_internet = nucleo::textos::t(nucleo::Idioma::desde_codigo(&idioma).unwrap_or_default(), nucleo::textos::Clave::OidoSinInternet);
+    p.set_aviso_oido(sin_internet.into());
+    v.retratar_ajustes("18-bienvenida-sin-oido");
+    p.set_paso(1);
+    v.retratar_ajustes("18b-bienvenida-sin-oido-nombre");
+    p.set_bienvenida(false);
+    p.set_abierto(true);
+    p.set_pestana(0);
+    v.retratar_ajustes("19-ajustes-sin-oido");
     let _ = Path::new(".");
 }

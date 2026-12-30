@@ -1105,7 +1105,7 @@ export component PanelAjustes inherits Rectangle {
                     HorizontalLayout {
                         spacing: 4px;
                         padding-bottom: 8px;
-                        Icono {
+                        if Preferencias.aviso-oido == "": Icono {
                             y: (parent.height - self.height) / 2;
                             width: 11px;
                             height: 11px;
@@ -1114,7 +1114,7 @@ export component PanelAjustes inherits Rectangle {
                         }
                         Pista {
                             horizontal-stretch: 1;
-                            text: @tr("Los cambios se guardan solos.");
+                            text: Preferencias.aviso-oido != "" ? Preferencias.aviso-oido : @tr("Los cambios se guardan solos.");
                             font-size: 11px;
                         }
                     }

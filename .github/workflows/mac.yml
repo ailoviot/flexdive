@@ -66,6 +66,9 @@ jobs:
       - name: Abrirla
         timeout-minutes: 5
         run: bash .github/mac/probar_app.sh listo/flexDive-Mac.dmg
+      - name: La ligera, que baja su oído
+        timeout-minutes: 5
+        run: bash .github/mac/probar_ligera.sh listo/flexDive-Mac-ligero.dmg modelos
       - name: Actualizarla
         timeout-minutes: 12
         run: bash .github/mac/probar_actualizar.sh listo
@@ -75,6 +78,7 @@ jobs:
           name: flexDive-Mac-${{ inputs.donde || 'macos-15' }}
           path: |
             listo/flexDive-Mac.dmg
+            listo/flexDive-Mac-ligero.dmg
             listo/flexDive-Mac-actualizacion.tar.gz
           compression-level: 0
           retention-days: 7
