@@ -6,11 +6,27 @@
 
 flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con tus palabras y lo hace con tu ratón, tu teclado y tus propios programas, delante de ti.
 
-> «Abre YouTube y pon algo de jazz» · «Cierra esa pestaña» · «Diseña una brida de 120 milímetros» · «Busca vuelos a Cartagena»
+> «Crea un agujero negro en 3D» · «Abre YouTube y pon algo de jazz» · «Cierra esa pestaña» · «Diseña una brida de 120 milímetros» · «Busca vuelos a Cartagena»
 
 ## Míralo trabajar
 
-**Se lo dices y lo hace en tus programas.** Una sola orden por voz en Windows 11 y flexDive modela la pieza en FreeCAD con el ratón y el teclado: nueve cilindros con sus medidas, uniones y cortes. Una toma de 85 segundos desde la orden, con FreeCAD ya abierto; el trabajo se ve a 6×.
+**Pídele algo que todavía no existe.** «Create a black hole in 3D» («crea un agujero negro en 3D»). Diez segundos después está en pantalla y en tiempo real: arrastra para girarlo y usa la rueda para acercarte.
+
+![flexDive crea un agujero negro en 3D y en tiempo real a partir de una orden por voz](docs/blackhole.webp)
+
+**O un mar de tormenta al atardecer.** 15 segundos.
+
+![flexDive crea un mar en 3D al atardecer a partir de una orden por voz](docs/ocean.webp)
+
+**O un juego entero.** Una frase, un minuto, y ya estás volando.
+
+![flexDive crea un juego de asteroides en 3D a partir de una orden por voz](docs/game.webp)
+
+**Trabajo de verdad: una placa electrónica lista para fábrica.** «Exporta los archivos Gerber para fabricación y muestra la placa en 3D». flexDive maneja KiCad, responde a sus avisos y deja los 24 archivos de fabricación en 32 segundos.
+
+![flexDive exporta en KiCad los archivos de fabricación de una placa y la abre en 3D](docs/kicad.webp)
+
+**Una pieza mecánica, a partir de sus medidas.** Una sola orden por voz en Windows 11 y flexDive modela la brida en FreeCAD con el ratón y el teclado: nueve cilindros con sus medidas, uniones y cortes. Una toma de 85 segundos desde la orden, con FreeCAD ya abierto; el trabajo se ve a 6×.
 
 ![flexDive diseña en FreeCAD una brida con cuello perforado y seis agujeros a partir de una orden por voz](docs/windows.es.gif)
 
@@ -26,7 +42,7 @@ flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con 
 
 ![flexDive escribe en Word un informe sobre el café de Colombia](docs/word.es.gif)
 
-<sub>La voz de la prueba es sintética. El texto de abajo lo añadimos nosotros, porque los GIF no tienen sonido, y tapamos los datos de la cuenta. Las de Office empiezan con un documento en blanco ya abierto y parte del trabajo se ve acelerado, como dice cada una. El resultado depende de la IA que elijas y puede cambiar de un intento a otro.</sub>
+<sub>La voz de la prueba es sintética. El texto de abajo lo añadimos nosotros, porque los GIF no tienen sonido, y tapamos los datos de la cuenta. Las de Office empiezan con un documento en blanco ya abierto y parte del trabajo se ve acelerado, como dice cada una. Las cuatro primeras están grabadas en inglés; en español funciona igual. En las del mar y el juego también cortamos unos segundos entre el trabajo y el resultado, y en el juego nuestra grabadora pulsa teclas de verdad. La placa es [RoyalBlue54L Feather](https://www.crowdsupply.com/lords-boards/royalblue54l-feather), un diseño abierto (CERN-OHL-P) que viene con KiCad, ya abierta al empezar. El resultado depende de la IA que elijas y puede cambiar de un intento a otro.</sub>
 
 **Le hablas en el idioma que quieras.** Entiende 30 idiomas y responde en voz alta en 28. Funciona en Windows, Mac y Linux.
 
