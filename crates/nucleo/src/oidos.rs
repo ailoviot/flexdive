@@ -49,16 +49,17 @@ const EUROPEO: &[Pieza] = &[
     Pieza { ruta: "parakeet/encoder.int8.onnx", nombre: "parakeet-encoder.int8.onnx.gz", bytes: 653_312_901, comprimida: Some(449_608_573), sha256: "269c3819b33395c9a85b68afa6378d76cb52ccb2f38cb9e657285c23e0a1ebe8" },
 ];
 
-const fn ligera(ruta: &'static str, nombre: &'static str, bytes: u64, comprimida: u64, sha256: &'static str) -> [Pieza; 1] {
-    [Pieza { ruta, nombre, bytes, comprimida: Some(comprimida), sha256 }]
+/// Se guardan comprimidos: `ligero` los lee así, y ocupan un cuarto menos.
+const fn ligera(ruta: &'static str, nombre: &'static str, bytes: u64, sha256: &'static str) -> [Pieza; 1] {
+    [Pieza { ruta, nombre, bytes, comprimida: None, sha256 }]
 }
 /// Los que no cubre Parakeet.
 const LIGEROS: &[(Idioma, [Pieza; 1])] = &[
-    (Idioma::Ar, ligera("ligero/ar.tzf", "tinyasr-ar.tzf.gz", 47_732_701, 31_546_208, "9d7104277ee5cb5e6e2b66ad135ea1eea841ea43b1eb4108227e1ad47bcfaf41")),
-    (Idioma::Hi, ligera("ligero/hi-mr-ur.tzf", "tinyasr-hi-mr-ur.tzf.gz", 42_916_681, 32_091_926, "8b936c34c4aa1857425c016e5e304db87419129d3509835fd539ade5ddd4a133")),
-    (Idioma::Ja, ligera("ligero/ja.tzf", "tinyasr-ja.tzf.gz", 43_302_166, 38_774_461, "a26b9d0a81371d26fd8bb53feff6488051496d9843da86a74f5838dc560b6da8")),
-    (Idioma::Ko, ligera("ligero/ko.tzf", "tinyasr-ko.tzf.gz", 42_241_406, 37_744_260, "e35c44fd5da9f41daed7a7a2f18ef5cf3c00946a828de698258a28dce367dc4b")),
-    (Idioma::Zh, ligera("ligero/zh.tzf", "tinyasr-zh.tzf.gz", 49_852_403, 37_505_904, "77e634e6b16298862169df056b9f279dc9d4fd13f982eccc4f690c86a35e1bdd")),
+    (Idioma::Ar, ligera("ligero/ar.tzf.gz", "tinyasr-ar.tzf.gz", 31_288_180, "ab77dcb6a17fd2b4b0d0ecf1534f6b1147ab28dbabcd6e5a4c4340bdd5eeb4e3")),
+    (Idioma::Hi, ligera("ligero/hi-mr-ur.tzf.gz", "tinyasr-hi-mr-ur.tzf.gz", 31_845_582, "e3e961db0dfb0fc7508b70015280a1e7aae97d5a458840ca08b7d475e59a94ed")),
+    (Idioma::Ja, ligera("ligero/ja.tzf.gz", "tinyasr-ja.tzf.gz", 38_764_152, "a45ae9ceefd835f445129186d305162ee40a2c7603b2c8bd762e4a51cbb303d7")),
+    (Idioma::Ko, ligera("ligero/ko.tzf.gz", "tinyasr-ko.tzf.gz", 37_771_646, "90628502ceb88b0d06f7d47a0d01f2a2c5be7ff5df940050c8a58837396a24f0")),
+    (Idioma::Zh, ligera("ligero/zh.tzf.gz", "tinyasr-zh.tzf.gz", 37_248_428, "533cd1ccf30fc6f4e0308dfa81f80f0323bacc51a927c1850a24e7a8e176bb59")),
 ];
 
 fn ligero(idioma: Idioma) -> &'static [Pieza] {

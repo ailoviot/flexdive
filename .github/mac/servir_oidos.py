@@ -28,7 +28,7 @@ def servir(puerto, mbs, voz=V, sep='\\'):
                 s.send_response(302); s.send_header('Location',f'http://localhost:{puerto+1}{s.path}?firma=x'); s.send_header('Content-Length','0'); s.end_headers(); return
             vistos.append((n,r))
             if n not in N and n not in L: s.send_response(404); s.send_header('Content-Length','0'); s.end_headers(); return
-            f=open(os.path.join(LIGEROS,n) if n in L else grande if n.endswith('.gz') else os.path.join(voz,N[n].replace('\\',sep)),'rb'); t=os.fstat(f.fileno()).st_size; d=int(r[6:].rstrip('-')) if r else 0; f.seek(d)
+            f=open(os.path.join(LIGEROS,n[len('tinyasr-'):]) if n in L else grande if n.endswith('.gz') else os.path.join(voz,N[n].replace('\\',sep)),'rb'); t=os.fstat(f.fileno()).st_size; d=int(r[6:].rstrip('-')) if r else 0; f.seek(d)
             s.send_response(206 if r else 200); s.send_header('Content-Length',str(t-d)); s.end_headers()
             try:
                 while (b:=f.read(1<<20)): s.wfile.write(b); time.sleep(1/mbs)

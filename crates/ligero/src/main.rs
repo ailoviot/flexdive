@@ -1,21 +1,26 @@
 //! El oído ligero: TinyASR en CPU, en tu PC y sin internet. Carga un grupo de idiomas (30-40 MB) una vez y transcribe cada
 //! frase que le pase flexDive. Va aparte, como los otros oídos: si algo sale mal, flexDive sigue.
 //!
-//! Uso: `ligero <modelo.tzf> <idioma> <hilos>`. Protocolo (binario, little-endian), repetido por cada frase:
+//! Uso: `ligero <modelo.tzf.gz> <idioma> <hilos>`. Protocolo (binario, little-endian), repetido por cada frase:
 //! - entrada: u32 n, n muestras f32 (16 kHz, mono), u32 m, m bytes de pista (aquí no se usan);
 //! - salida: `TEXTO\t<prob. de que no sea voz>\t<ms>\t<confianza 0-1>\t<texto>`.
 //!
 //! Al arrancar escribe `LISTO` o `ERROR\t<motivo>`. Termina cuando se cierra la entrada.
 
-use std::io::{self, Read, Write};
+use std::fs::File;
+use std::io::{self, BufReader, Read, Write};
+use std::path::Path;
 use std::process::ExitCode;
 use std::time::Instant;
 
+use flate2::read::GzDecoder;
 use tinyasr::Recognizer;
 
 /// Lo más largo que se acepta (2 minutos y 64 KB de pista): más que eso es una entrada dañada.
 const MAX_MUESTRAS: u32 = 120 * tinyasr::SAMPLE_RATE;
 const MAX_PISTA: u32 = 64 * 1024;
+/// Los modelos rondan los 50 MB: uno que se expanda a más está dañado.
+const MAX_MODELO: u64 = 200 << 20;
 /// Menos de una décima de segundo no es una palabra.
 const MIN_MUESTRAS: usize = 1_600;
 /// Por debajo no es voz: lo dicho no bajó de 0,55 y con ruido se inventó alguna palabra suelta, nunca por encima de 0,35.
@@ -45,10 +50,21 @@ fn main() -> ExitCode {
 fn preparar() -> Result<Recognizer, String> {
     let argumentos: Vec<_> = std::env::args_os().skip(1).collect();
     let [modelo, idioma, hilos] = argumentos.as_slice() else {
-        return Err("uso: ligero <modelo.tzf> <idioma> <hilos>".into());
+        return Err("uso: ligero <modelo.tzf.gz> <idioma> <hilos>".into());
     };
     let hilos = hilos.to_str().and_then(|h| h.parse().ok()).unwrap_or(1);
-    Recognizer::load_file(modelo, &idioma.to_string_lossy(), hilos)
+    cargar(Path::new(modelo), &idioma.to_string_lossy(), hilos)
+}
+
+/// El modelo se guarda comprimido (ocupa un cuarto menos) y se expande en memoria.
+fn cargar(modelo: &Path, idioma: &str, hilos: usize) -> Result<Recognizer, String> {
+    let archivo = File::open(modelo).map_err(|e| format!("no pude abrir el modelo: {e}"))?;
+    let mut tzf = Vec::new();
+    GzDecoder::new(BufReader::with_capacity(1 << 20, archivo))
+        .take(MAX_MODELO)
+        .read_to_end(&mut tzf)
+        .map_err(|e| format!("el modelo está dañado: {e}"))?;
+    Recognizer::load(&tzf, idioma, hilos)
 }
 
 /// El audio de la siguiente frase; `None` cuando flexDive cierra la entrada.
@@ -127,7 +143,7 @@ mod pruebas {
 
     #[test]
     fn un_modelo_que_no_esta_o_no_lo_es_da_un_motivo() {
-        assert!(Recognizer::load_file("no-existe.tzf", "es", 1).is_err());
-        assert!(Recognizer::load_file(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml"), "es", 1).is_err());
+        assert!(cargar(Path::new("no-existe.tzf.gz"), "es", 1).is_err());
+        assert!(cargar(Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml")), "es", 1).is_err());
     }
 }

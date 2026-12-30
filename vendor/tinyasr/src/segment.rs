@@ -21,10 +21,10 @@ pub struct Recognizer {
 }
 
 impl Recognizer {
-    /// `path`: a .tzf (uncompressed). `lang`: one of its languages, as for [`crate::Session::new`].
+    /// `tzf`: the uncompressed model. `lang`: one of its languages, as for [`crate::Session::new`].
     #[cfg(feature = "std")]
-    pub fn load_file(path: impl AsRef<std::path::Path>, lang: &str, threads: usize) -> Result<Recognizer, String> {
-        let asr = Model::from_file(path.as_ref())?;
+    pub fn load(tzf: &[u8], lang: &str, threads: usize) -> Result<Recognizer, String> {
+        let asr = Model::from_bytes(tzf)?;
         let codes: Vec<&str> = asr.langs.iter().map(|l| l.code.as_str()).collect();
         let lang = crate::one_lang(&codes, lang)?;
         let exec = (threads > 1).then(|| alloc::sync::Arc::new(crate::par::Exec::Pool(crate::par::Pool::new(threads))));

@@ -14,7 +14,7 @@ for i, m, frase in FRASES:
     r = f"{tmp}/{i}.wav"; b.stdin.write(f"ARCHIVO\t{r}\t{i}\t0\t1.0\t5\t{frase}\n".encode()); b.stdin.flush(); b.stdout.readline()
     with wave.open(r) as w: n, hz = w.getnchannels(), w.getframerate(); a = array.array("h", w.readframes(w.getnframes()))[::n]
     p = hz / 16000; x = [sum(a[int(k*p):max(int((k+1)*p), int(k*p)+1)]) / max(int((k+1)*p) - int(k*p), 1) / 32768 for k in range(int(len(a) / p))]
-    t = time.time(); o = abrir(ligero, f"{tzf}/{m}.tzf", i, hilos); carga = time.time() - t
+    t = time.time(); o = abrir(ligero, f"{tzf}/{m}.tzf.gz", i, hilos); carga = time.time() - t
     for _ in range(2):
         o.stdin.write(struct.pack("<I", len(x)) + array.array("f", x).tobytes() + struct.pack("<I", 0)); o.stdin.flush(); s = o.stdout.readline().decode().rstrip("\n").split("\t")
     o.stdin.close(); o.wait(10); bien = difflib.SequenceMatcher(None, norma(s[4]), norma(frase)).ratio() >= 0.75; fallos += not bien

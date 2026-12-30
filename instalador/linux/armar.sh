@@ -9,7 +9,7 @@ for a in oido escucha boca; do strip -o "$d/$a" "$2/$a"; done
 cp "$2"/lib{onnxruntime,sherpa-onnx-c-api}.so "$d/"
 cp "$3"/ggml-silero-v5.1.2.bin "$d/datos/voz/"; cp "$4" "$d/datos/voz/huella.onnx"
 cp "$3"/parakeet/{encoder.int8.onnx,decoder.int8.onnx,joiner.int8.onnx,tokens.txt,README.md} "$d/datos/voz/parakeet/"
-cp "$7"/{ar,hi-mr-ur,ja,ko,zh}.tzf "$d/datos/voz/ligero/"
+cp "$7"/{ar,hi-mr-ur,ja,ko,zh}.tzf.gz "$d/datos/voz/ligero/"
 cp "$3"/natural/{duration_predictor,text_encoder,vector_estimator,vocoder}.int8.onnx "$3"/natural/{tts.json,unicode_indexer.bin,voice.bin,LICENSE} "$d/datos/voz/natural/"
 cp -r "$5" "$d/licencias"; cp "$raiz/crates/app/assets/flexdive.png" "$d/"
 for a in LICENCIAS CONDICIONES; do tr -d '\r' < "$raiz/instalador/$a.txt" > "$d/$a.txt"; done

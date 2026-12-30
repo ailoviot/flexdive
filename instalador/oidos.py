@@ -13,11 +13,11 @@ PIEZAS = {
     "parakeet-joiner.int8.onnx": "parakeet/joiner.int8.onnx",
     "parakeet-decoder.int8.onnx": "parakeet/decoder.int8.onnx",
     "parakeet-encoder.int8.onnx.gz": "parakeet/encoder.int8.onnx",
-    "tinyasr-ar.tzf.gz": "ligero/ar.tzf",
-    "tinyasr-hi-mr-ur.tzf.gz": "ligero/hi-mr-ur.tzf",
-    "tinyasr-ja.tzf.gz": "ligero/ja.tzf",
-    "tinyasr-ko.tzf.gz": "ligero/ko.tzf",
-    "tinyasr-zh.tzf.gz": "ligero/zh.tzf",
+    "tinyasr-ar.tzf.gz": "ligero/ar.tzf.gz",
+    "tinyasr-hi-mr-ur.tzf.gz": "ligero/hi-mr-ur.tzf.gz",
+    "tinyasr-ja.tzf.gz": "ligero/ja.tzf.gz",
+    "tinyasr-ko.tzf.gz": "ligero/ko.tzf.gz",
+    "tinyasr-zh.tzf.gz": "ligero/zh.tzf.gz",
 }
 
 
@@ -27,7 +27,7 @@ def main():
     for nombre, ruta in PIEZAS.items():
         destino = os.path.join(salida, nombre)
         with open(os.path.join(voz, ruta), "rb") as de, open(destino, "wb") as a:
-            if nombre.endswith(".gz"):
+            if nombre.endswith(".gz") and not ruta.endswith(".gz"):
                 # Pesos casi al azar: buscar repeticiones solo estorba.
                 z = zlib.compressobj(9, zlib.DEFLATED, 31, 9, zlib.Z_HUFFMAN_ONLY)
                 while b := de.read(1 << 20):
