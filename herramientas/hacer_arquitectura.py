@@ -1,4 +1,5 @@
-"""Dibuja docs/arquitectura.es.svg y docs/arquitectura.en.svg: las piezas de flexDive y por dónde pasa una orden."""
+"""Dibuja docs/arquitectura.es.svg y docs/arquitectura.en.svg: las piezas de flexDive y por dónde pasa una orden.
+Cada dibujo va entero en su idioma: las carpetas del código tienen nombre en español y se explican en el README, no aquí."""
 from html import escape
 from pathlib import Path
 
@@ -29,20 +30,20 @@ TEXTOS = {
         "tu": ("Tú", "Le hablas o le escribes"),
         "so": ("Windows · Linux · macOS", "A diario en Windows; los otros, en pruebas"),
         "pc": "TU COMPUTADOR",
-        "programa": ("PROGRAMA", "flexdive", "un solo proceso"),
-        "capsula": ("Cápsula y ajustes", "Rust · Slint", "crates/app", ["Lo que ves: te escucha, muestra", "cada paso y tiene el botón Detener."]),
-        "nucleo": ("Núcleo", "Rust · no depende del sistema", "crates/nucleo", ["Separa una orden de una charla, en", "30 idiomas. Lo simple va sin IA."]),
-        "cerebro": ("Cerebro", "Rust · HTTP y ACP", "crates/cerebro", ["Habla con la IA que elijas y sigue", "con otra si se acaba el cupo."]),
-        "oido": ("Oído", "C++ y Rust · en tu equipo", "oido·escucha·ligero", ["Detecta tu voz, la pasa a", "texto y sabe quién habla."]),
-        "voz": ("Voz", "C++ · en tu equipo", "boca", ["Te responde con una", "voz natural."]),
-        "manos": ("Manos", "Rust · servidor MCP", "crates/manos", ["Ventanas, botones, ratón", "y teclado. Esc Esc frena."]),
+        "programa": ("PROGRAMA", "flexDive", "un solo proceso"),
+        "capsula": ("Cápsula y ajustes", "Rust · Slint", "voz · teclado · atajo", ["Lo que ves: te escucha, muestra", "cada paso y tiene el botón Detener."]),
+        "nucleo": ("Núcleo", "Rust · no depende del sistema", "órdenes · recetas", ["Separa una orden de una charla, en", "30 idiomas. Lo simple va sin IA."]),
+        "cerebro": ("Cerebro", "Rust · HTTP y ACP", "suscripción o clave", ["Habla con la IA que elijas y sigue", "con otra si se acaba el cupo."]),
+        "oido": ("Oído", "C++ y Rust · en tu equipo", "Parakeet · TinyASR", ["Detecta tu voz, la pasa a", "texto y sabe quién habla."]),
+        "voz": ("Voz", "C++ · en tu equipo", "Supertonic", ["Te responde con una", "voz natural."]),
+        "manos": ("Manos", "Rust · servidor MCP", "ver · pulsar · escribir", ["Ventanas, botones, ratón", "y teclado. Esc Esc frena."]),
         "programas": ("Tus programas", "los que ya usas", "", ["Navegador, música,", "documentos, dibujo…"]),
         "f_orden": "orden", "f_ia": "con IA", "f_texto": "texto", "f_respuesta": "respuesta", "f_directo": "al instante, sin IA", "f_pasos": "pasos de la IA",
         "f_modelos": "modelos", "f_anota": "anota cada acción", "f_sale": "orden, captura",
-        "datos": ("CARPETA", "datos"),
-        "config": ("Configuración", "lo que eliges", "flexdive.toml", ["Se guarda sola", "desde los ajustes."]),
-        "modelos": ("Modelos de voz", "sin internet", "voz/", ["Parakeet, TinyASR,", "Silero, Supertonic."]),
-        "registro": ("Registro", "lo que hizo", "registro · recetas", ["Acciones y tareas", "que ya aprendió."]),
+        "datos": "TUS DATOS · EN TU EQUIPO",
+        "config": ("Configuración", "lo que eliges", "idioma · IA", ["Se guarda sola", "desde los ajustes."]),
+        "modelos": ("Modelos de voz", "sin internet", "30 idiomas", ["Parakeet, TinyASR,", "Silero, Supertonic."]),
+        "registro": ("Registro", "lo que hizo", "paso a paso", ["Acciones y tareas", "que ya aprendió."]),
         "pie_datos": "las claves van aparte, en tu usuario o en el llavero del sistema · el audio no se guarda",
         "red": "INTERNET · CUANDO HACE FALTA",
         "ia": ("La IA que elijas", "suscripción o clave propia", "Claude · Codex · Gemini · DeepSeek · otras", "Recibe la orden y lo que se ve en pantalla"),
@@ -57,20 +58,20 @@ TEXTOS = {
         "tu": ("You", "Talk or type to it"),
         "so": ("Windows · Linux · macOS", "Windows daily; the others in testing"),
         "pc": "YOUR COMPUTER",
-        "programa": ("PROGRAM", "flexdive", "a single process"),
-        "capsula": ("Capsule and settings", "Rust · Slint", "crates/app", ["What you see: it listens, shows", "each step and has a Stop button."]),
-        "nucleo": ("Core", "Rust · OS-independent", "crates/nucleo", ["Tells a command from small talk in", "30 languages. Simple ones skip AI."]),
-        "cerebro": ("Brain", "Rust · HTTP and ACP", "crates/cerebro", ["Talks to the AI you choose, and to", "another one if its quota runs out."]),
-        "oido": ("Ears", "C++ and Rust · local", "oido·escucha·ligero", ["Detect your voice, turn it", "to text, know who talks."]),
-        "voz": ("Voice", "C++ · on your device", "boca", ["Answers you with a", "natural voice."]),
-        "manos": ("Hands", "Rust · MCP server", "crates/manos", ["Windows, buttons, mouse and", "keyboard. Esc Esc stops it."]),
+        "programa": ("PROGRAM", "flexDive", "a single process"),
+        "capsula": ("Capsule and settings", "Rust · Slint", "voice · keyboard · hotkey", ["What you see: it listens, shows", "each step and has a Stop button."]),
+        "nucleo": ("Core", "Rust · OS-independent", "commands · recipes", ["Tells a command from small talk in", "30 languages. Simple ones skip AI."]),
+        "cerebro": ("Brain", "Rust · HTTP and ACP", "subscription or key", ["Talks to the AI you choose, and to", "another one if its quota runs out."]),
+        "oido": ("Ears", "C++ and Rust · local", "Parakeet · TinyASR", ["Detect your voice, turn it", "to text, know who talks."]),
+        "voz": ("Voice", "C++ · on your device", "Supertonic", ["Answers you with a", "natural voice."]),
+        "manos": ("Hands", "Rust · MCP server", "see · click · type", ["Windows, buttons, mouse and", "keyboard. Esc Esc stops it."]),
         "programas": ("Your apps", "the ones you use", "", ["Browser, music,", "documents, drawing…"]),
         "f_orden": "command", "f_ia": "with AI", "f_texto": "text", "f_respuesta": "answer", "f_directo": "instant, no AI", "f_pasos": "steps from the AI",
         "f_modelos": "models", "f_anota": "logs every action", "f_sale": "text + screen",
-        "datos": ("FOLDER", "datos"),
-        "config": ("Settings", "what you choose", "flexdive.toml", ["Saved for you from", "the settings panel."]),
-        "modelos": ("Speech models", "work offline", "voz/", ["Parakeet, TinyASR,", "Silero, Supertonic."]),
-        "registro": ("Log", "what it did", "registro · recetas", ["Actions, and tasks", "it already learned."]),
+        "datos": "YOUR DATA · ON YOUR COMPUTER",
+        "config": ("Settings", "what you choose", "language · AI", ["Saved for you from", "the settings panel."]),
+        "modelos": ("Speech models", "work offline", "30 languages", ["Parakeet, TinyASR,", "Silero, Supertonic."]),
+        "registro": ("Log", "what it did", "step by step", ["Actions, and tasks", "it already learned."]),
         "pie_datos": "keys are kept apart, in your user account or the system keyring · audio is never stored",
         "red": "INTERNET · ONLY WHEN NEEDED",
         "ia": ("The AI you choose", "subscription or your own key", "Claude · Codex · Gemini · DeepSeek · others", "Gets the command and what is on screen"),
@@ -156,7 +157,7 @@ def dibujo(idioma):
     a(flecha("M548 468V565", MORADO)); a(rotulo(520, 514, t["f_anota"], MORADO))
     a(flecha("M992 226H1011Q1019 226 1019 234V506Q1019 514 1011 514H923Q915 514 915 522V563", VERDE)); a(rotulo(968, 514, t["f_sale"], VERDE))
     # Rótulos de los contenedores
-    a(pildora(50, 116, t["pc"], AZUL)); a(pildora(50, 540, " ".join(t["datos"]), MAR)); a(pildora(640, 540, t["red"], VERDE)); a(pildora(50, 780, t["viaje"], GRIS))
+    a(pildora(50, 116, t["pc"], AZUL)); a(pildora(50, 540, t["datos"], MAR)); a(pildora(640, 540, t["red"], VERDE)); a(pildora(50, 780, t["viaje"], GRIS))
     p, q, r = t["programa"]
     a(f'<rect x="732" y="141" width="260" height="22" rx="11" fill="#fff" stroke="{AZUL}"/><text x="862" y="156" font-size="10.500" fill="{AZUL}" font-weight="700" text-anchor="middle">{p} <tspan font-family="{FIJA}">{q}</tspan> · {r}</text>')
     # Arriba

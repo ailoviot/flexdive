@@ -6,43 +6,39 @@
 
 flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con tus palabras y lo hace con tu ratón, tu teclado y tus propios programas, delante de ti.
 
-> «Crea un agujero negro en 3D» · «Abre YouTube y pon algo de jazz» · «Cierra esa pestaña» · «Diseña una brida de 120 milímetros» · «Busca vuelos a Cartagena»
+> «Exporta los Gerber de esta placa» · «Agrega un gráfico que compare los tres productos» · «Diseña una brida de 120 milímetros» · «Abre YouTube y pon algo de jazz» · «Cierra esa pestaña»
 
 ## Míralo trabajar
 
-**Construye algo de la nada, solo hablando.** Empieza con un océano. Pide un barco. Haz que sea de noche. Y desata una tormenta. Cada orden cambia lo que ya está en pantalla, y puedes decir «deshazlo» en cualquier momento.
+Cada demo sale de una sola toma: dices algo, flexDive lo hace en el programa real con el ratón y el teclado, y pides lo siguiente. Las grabamos en inglés; en español funciona igual.
 
-![flexDive crea un océano en 3D y le agrega un velero, la luna llena y una tormenta, orden a orden](docs/build-ocean.webp)
+**Una placa electrónica, camino de la fábrica.** «Revisa las reglas de diseño y dime qué encuentras». «Muéstrame la placa en 3D». «Exporta los archivos Gerber y de taladrado». flexDive maneja KiCad, te lee el resultado y, al entregar los archivos, te recuerda qué errores revisar antes de fabricar.
 
-**O un mundo.** Un planeta, sus anillos, una luna y un agujero negro que curva la luz a su alrededor. Es una escena viva, no un vídeo: arrastra para girarla y usa la rueda para acercarte.
+![flexDive revisa una placa en KiCad, la abre en 3D y exporta los archivos de fabricación, orden a orden](docs/work-kicad.webp)
 
-![flexDive crea la Tierra y le agrega anillos, una luna y un agujero negro, orden a orden](docs/build-space.webp)
+**Un año de ventas en Excel.** Una tabla de doce meses y tres líneas de producto, los mejores meses en verde y los peores en rojo, un gráfico y el pronóstico del año siguiente. Todo con fórmulas de verdad, y te dice el total en voz alta.
 
-**O un juego.** Un coche en una carretera vacía acaba en una ciudad, empieza a llover y, cuatro órdenes después, conduces tú.
+![flexDive arma en Excel una tabla de ventas, la colorea y agrega un gráfico y un pronóstico, orden a orden](docs/work-excel.webp)
 
-![flexDive crea un deportivo en 3D y lo convierte en un juego de conducir en una ciudad lluviosa, orden a orden](docs/build-car.webp)
+**De una página web a un gráfico.** «Busca en Wikipedia las diez ciudades más grandes del mundo». «Ponlas en Excel con su país y su población». «Ordénalas y agrega un gráfico de barras». Dos programas, sin copiar y pegar.
 
-**Trabajo de verdad: una placa electrónica lista para fábrica.** «Exporta los archivos Gerber para fabricación y muestra la placa en 3D». flexDive maneja KiCad, responde a sus avisos y deja los 24 archivos de fabricación en 32 segundos.
+![flexDive busca las ciudades más grandes en Wikipedia, las pone en Excel y agrega un gráfico de barras](docs/work-web.webp)
 
-![flexDive exporta en KiCad los archivos de fabricación de una placa y la abre en 3D](docs/kicad.webp)
+**Una presentación para inversionistas en PowerPoint.** Escribe las diapositivas, les da un diseño, agrega un gráfico de ventas y empieza la presentación.
 
-**Una pieza mecánica, a partir de sus medidas.** Una sola orden por voz en Windows 11 y flexDive modela la brida en FreeCAD con el ratón y el teclado: nueve cilindros con sus medidas, uniones y cortes. Una toma de 85 segundos desde la orden, con FreeCAD ya abierto; el trabajo se ve a 6×.
+![flexDive prepara en PowerPoint una presentación para inversionistas con diseño y gráfico, y la pone en marcha](docs/work-powerpoint.webp)
 
-![flexDive diseña en FreeCAD una brida con cuello perforado y seis agujeros a partir de una orden por voz](docs/windows.es.gif)
+**Una pieza mecánica que cambia con el cliente.** Un disco en FreeCAD, un cuello perforado, seis agujeros para tornillos. Luego el cliente quiere ocho, y flexDive cambia la pieza.
 
-**Una presentación en PowerPoint.** Escribe tres diapositivas y elige con el Diseñador un diseño para cada una: 36 segundos.
+![flexDive modela una brida en FreeCAD y la cambia de seis agujeros a ocho](docs/work-freecad.webp)
 
-![flexDive prepara en PowerPoint tres diapositivas sobre energía solar a partir de una orden por voz](docs/powerpoint.es.gif)
+**Una propuesta en Word.** Alcance, cronograma y precios; después, portada y tabla de contenido. El cliente pide un 10 % de descuento y la tabla de precios queda al día.
 
-**Un presupuesto en Excel.** Datos, 28 fórmulas, formato y gráfico en 39 segundos. Por el camino Excel le muestra dos avisos; los cierra y sigue.
+![flexDive escribe en Word una propuesta de paneles solares, le pone portada y aplica un descuento](docs/work-word.webp)
 
-![flexDive arma en Excel el presupuesto de un restaurante con fórmulas y gráfico](docs/excel.es.gif)
+<sub>Grabadas en Windows 11 con Claude Opus 5.6. Las órdenes y los resultados van a velocidad normal; el trabajo de en medio va acelerado, y cada demo dice cuánto tardó de verdad. Recortamos las pausas y, en la de KiCad, las pantallas de primer uso que flexDive pasó antes de que apareciera la placa. El programa o un documento en blanco ya estaba abierto al empezar. La voz que da las órdenes es sintética, y el texto de abajo lo añadimos nosotros porque estas imágenes no tienen sonido. Tapamos el nombre y las iniciales de la cuenta. Las ventas, los precios y las fechas de los ejemplos los inventó la IA. Los datos de las ciudades son de [Wikipedia](https://en.wikipedia.org/wiki/List_of_largest_cities) (CC BY-SA). La placa es la copia de [RoyalBlue54L Feather](https://www.crowdsupply.com/lords-boards/royalblue54l-feather) (CERN-OHL-P) que KiCad trae de ejemplo; los errores son de revisar esa copia, no de la placa que se vende. El resultado depende de la IA que elijas y puede cambiar de un intento a otro.</sub>
 
-**Un informe en Word.** Con títulos y una tabla, en 28 segundos.
-
-![flexDive escribe en Word un informe sobre el café de Colombia](docs/word.es.gif)
-
-<sub>La voz de la prueba es sintética. El texto de abajo lo añadimos nosotros, porque los GIF no tienen sonido, y tapamos los datos de la cuenta. Las de Office empiezan con un documento en blanco ya abierto y parte del trabajo se ve acelerado, como dice cada una. Las cuatro primeras están grabadas en inglés; en español funciona igual. Las tres primeras son de una sola toma, hechas con Claude Opus 5.6: las órdenes y los cambios van a velocidad normal, la espera (de 27 segundos a 4 minutos por orden) va acelerada y cortamos los segundos que tarda en cargar cada escena. Los modelos más ligeros responden antes, con escenas más sencillas. En el juego, nuestra grabadora pulsa teclas de verdad. La placa es [RoyalBlue54L Feather](https://www.crowdsupply.com/lords-boards/royalblue54l-feather), un diseño abierto (CERN-OHL-P) que viene con KiCad, ya abierta al empezar. El resultado depende de la IA que elijas y puede cambiar de un intento a otro.</sub>
+**También crea desde cero.** Pídele una escena en 3D o un juego sencillo y se abre en tu pantalla; sigue hablando para cambiarlo, o di «deshazlo».
 
 **Le hablas en el idioma que quieras.** Entiende 30 idiomas y responde en voz alta en 28. Funciona en Windows, Mac y Linux.
 
@@ -141,13 +137,13 @@ Las versiones 0.1.0 y 0.1.1 todavía no sabían hacerlo: instala la actual encim
 
 | Carpeta | Qué hace |
 |---|---|
-| `crates/app` | La cápsula, los ajustes, las actualizaciones y el hilo que une todo |
-| `crates/nucleo` | El núcleo: entiende las órdenes, lleva la conversación y decide. No tiene ventanas, red ni archivos |
-| `crates/cerebro` | Habla con cada IA, por suscripción o con clave, y convierte su respuesta en pasos |
-| `crates/manos` | Un programa aparte que mueve el ratón, escribe y lee las ventanas. Habla [MCP](https://modelcontextprotocol.io) |
-| `crates/voz` | Abre el micrófono, quita el eco y coordina el oído y la voz |
+| `crates/app` | **Cápsula y ajustes.** La cápsula, los ajustes, las actualizaciones y el hilo que une todo |
+| `crates/nucleo` | **Núcleo.** Entiende las órdenes, lleva la conversación y decide. No tiene ventanas, red ni archivos |
+| `crates/cerebro` | **Cerebro.** Habla con cada IA, por suscripción o con clave, y convierte su respuesta en pasos |
+| `crates/manos` | **Manos.** Un programa aparte que mueve el ratón, escribe y lee las ventanas. Habla [MCP](https://modelcontextprotocol.io) |
+| `crates/voz` | **Oído y voz.** Abre el micrófono, quita el eco y coordina el oído y la voz |
 | `oido`, `escucha`, `boca`, `crates/ligero` | Los motores de voz. Cada uno es un programa propio: si uno falla, flexDive sigue abierto y lo vuelve a arrancar |
-| `crates/plataforma` | Lo que cambia de un sistema a otro: red, llavero, portapapeles y procesos |
+| `crates/plataforma` | **Plataforma.** Lo que cambia de un sistema a otro: red, llavero, portapapeles y procesos |
 
 El núcleo no sabe nada de Windows, de Linux ni de ninguna IA, así que se prueba solo. Lo que depende del sistema vive en carpetas `windows/`, `linux/`, `mac/` u `otros/`, y una prueba falla si se sale de ahí.
 
