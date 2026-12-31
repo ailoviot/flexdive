@@ -104,13 +104,13 @@ def programa():
     for nombre, antes in ("con AVX", []), ("sin AVX", [sde, "-nhm", "-chip-check-exe-only", "1", "--"]):
         if os.path.exists(r): os.remove(r)
         salida = open(f"{tmp}/{nombre}.txt", "w+b"); p = subprocess.Popen(antes + [app + "/flexdive.exe"], stdout=salida, stderr=salida, cwd=app); t = time.time()
-        while time.time() - t < 150 and p.poll() is None and not (os.path.exists(r) and time.time() - t > 40): time.sleep(1)
+        while time.time() - t < 240 and p.poll() is None and "voz natural lista" not in (open(r, encoding="utf8", errors="replace").read() if os.path.exists(r) else ""): time.sleep(1)
         from PIL import ImageGrab; os.makedirs("fotos-viejo", exist_ok=True); ImageGrab.grab().save(f"fotos-viejo/{nombre}.png")
         muerto = p.poll(); subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True)
         lineas = open(r, encoding="utf8", errors="replace").read().splitlines() if os.path.exists(r) else []
         salida.seek(0); print(nombre, "código", muerto, "\n".join(["", *("   " + l[:160] for l in lineas[:12])]), "\n   dijo:", salida.read()[-1500:].decode(errors="replace"), flush=True); time.sleep(3)
     if muerto is not None: raise RuntimeError(f"se cerró con {muerto:#x}")
-    if not lineas: raise RuntimeError("no escribió nada en su registro")
+    if "voz natural lista" not in " ".join(lineas): raise RuntimeError("la voz no llegó a cargar")
     return "abierto y funcionando"
 
 
