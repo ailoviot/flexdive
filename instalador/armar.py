@@ -4,12 +4,13 @@ import getpass, re, subprocess, sys, tomllib
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from actualizacion import SISTEMAS, empaquetar
+from paquete import armar_zip
 sys.stdout.reconfigure(encoding="utf-8")
 AQUI = Path(__file__).resolve().parent; RAIZ = AQUI.parent
 HUELLA = RAIZ.parent / "modelos-voz/huella.onnx"
 if not HUELLA.is_file(): HUELLA = RAIZ.parent / "descargas/voz-propia/wespeaker_en_voxceleb_CAM++_LM.onnx"
 guion = (AQUI / "flexDive.iss").read_text(encoding="utf-8-sig")
-lugares = {"Programa": "../target/release", "Voz": "../../programa/datos/voz", "Huella": str(HUELLA), "Ligeros": "../../descargas/oidos-ligeros"}
+lugares = {"Programa": "../target/release", "Voz": "../../modelos-voz", "Huella": str(HUELLA), "Ligeros": "../../descargas/oidos-ligeros"}
 archivos = [(AQUI / re.sub(r"\{#(\w+)\}", lambda m: lugares[m[1]], r).replace("\\", "/")).resolve() for r in re.findall(r'^Source: "([^"]+)"', guion, re.M)]
 fallos = [f"falta {a}" for a in archivos if not a.is_file()]
 fallos += [f"comodín en {r}" for r in re.findall(r'^Source: "([^"]*\*[^"]*)"', guion, re.M)]
@@ -32,3 +33,4 @@ destinos = re.findall(r'^Source: "[^"]+"; DestDir: "\{app\}([^"]*)"(?:; DestName
 assert len(destinos) == len(archivos)
 pares = [(a, "/".join(p for p in (d.strip("\\").replace("\\", "/"), n or a.name) if p)) for a, (d, n) in zip(archivos, destinos)]
 empaquetar(pares, "datos/voz", str(AQUI / "salida" / SISTEMAS["windows-x86_64"]))
+armar_zip(pares, version, str(AQUI / "salida/flexDive-Windows.zip"))

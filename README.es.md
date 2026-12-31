@@ -115,6 +115,47 @@ Todo se cambia desde los ajustes, con un toque, y se guarda solo.
 
 ## Instalar
 
+**Con un comando**
+
+Descarga flexDive, comprueba el archivo y lo instala en tu usuario, sin permisos de administrador.
+
+Windows, en PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/ailoviot/flexdive/main/install.ps1 | iex
+```
+
+Linux, en la terminal (el comando para Mac está en pruebas; por ahora usa la descarga de abajo):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ailoviot/flexdive/main/install.sh | bash
+```
+
+**Con tu agente de IA.** ¿Usas Claude Code, Codex, Gemini CLI u otro agente que pueda ejecutar comandos? Pégale esto:
+
+```
+Instala flexDive en este equipo. Lee antes la
+sección «Instalar» de https://github.com/ailoviot/flexdive/blob/main/README.es.md
+y usa el comando de mi sistema. Si mi antivirus bloquea algo, no lo desactives ni agregues
+excepciones: detente y muéstrame el mensaje.
+```
+
+<details>
+<summary>Opciones y cómo quitarlo</summary>
+
+| | Windows | Linux |
+|---|---|---|
+| Otra carpeta | `$env:FLEXDIVE_DIR = 'D:\flexDive'` antes del comando | No disponible |
+| No abrirlo al terminar | `$env:FLEXDIVE_NO_OPEN = '1'` antes del comando | Nunca se abre solo |
+| Quitarlo | **Configuración › Aplicaciones** | Agrega `-s -- --remove` después de `bash` |
+| Leerlo antes | [install.ps1](install.ps1) | [install.sh](install.sh) |
+
+No hacen preguntas, así que un agente puede ejecutarlos. Al instalar aceptas las [condiciones de uso](instalador/CONDICIONES.txt).
+
+</details>
+
+**Con el instalador**
+
 | Tu sistema | Descarga | Ten en cuenta |
 |---|---|---|
 | **Windows** 10 u 11 | **[flexDive-Windows.exe](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows.exe)** (0,17 GB) | Se usa a diario en Windows 11; en Windows 10 no se ha probado |
@@ -132,6 +173,8 @@ Necesitas un Mac con chip de Apple o un PC de 64 bits con AVX2 (Intel desde 2013
 1. Descarga el archivo y ábrelo.
 2. Si sale «Windows protegió su PC», pulsa **Más información › Ejecutar de todas formas**. Aparece porque el instalador todavía no tiene firma digital.
 3. Sigue los pasos. No pide permisos de administrador.
+
+¿Tu antivirus lo bloqueó? El instalador es nuevo y todavía no tiene firma, así que algunos antivirus desconfían. No desactives el tuyo: [cuéntanos cuál es y qué dijo](https://github.com/ailoviot/flexdive/issues), o prueba el comando de arriba, que no usa el instalador.
 
 Para quitarlo, ve a **Configuración › Aplicaciones**.
 
