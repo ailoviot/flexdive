@@ -71,4 +71,4 @@ try:
     persona('no contesta nada', None, False, A, True); quitar()
 finally:
     s.kill(); print('\n'.join(salida))
-sys.exit(len(salida) < 17 or any(l.startswith('MAL') for l in salida))
+sys.exit(len(salida) != 16 or any(l.startswith('MAL') for l in salida))
