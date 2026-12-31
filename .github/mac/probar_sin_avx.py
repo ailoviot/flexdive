@@ -96,16 +96,18 @@ def programa():
     open(app + "/datos/flexdive.toml", "w", encoding="utf8").write('idioma = "es"\nasistente = "Luna"\nnombre_elegido = true\n[voz]\nhablar = false\n')
     m = subprocess.run(SIN_AVX + [app + "/manos.exe"], input=b'{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"p","version":"1"}}}\n', capture_output=True, timeout=200)
     if b"serverInfo" not in m.stdout: raise RuntimeError(f"manos: {m.returncode} {m.stdout[:80]}")
-    p = subprocess.Popen(SIN_AVX + [app + "/flexdive.exe"]); r = app + "/datos/registro-de-acciones.txt"
-    for _ in range(150):
-        time.sleep(1)
-        if p.poll() is not None: raise RuntimeError(f"se cerró con {p.returncode:#x}")
-        if os.path.exists(r) and _ > 60: break
-    lineas = open(r, encoding="utf8", errors="replace").read().splitlines() if os.path.exists(r) else []
-    from PIL import ImageGrab; os.makedirs("fotos-viejo", exist_ok=True); ImageGrab.grab().save("fotos-viejo/abierto.png")
-    subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True)
+    r = app + "/datos/registro-de-acciones.txt"
+    for nombre, antes in ("con AVX", []), ("sin AVX", SIN_AVX):
+        if os.path.exists(r): os.remove(r)
+        salida = open(f"{tmp}/{nombre}.txt", "w+b"); p = subprocess.Popen(antes + [app + "/flexdive.exe"], stdout=salida, stderr=salida, cwd=app); t = time.time()
+        while time.time() - t < 150 and p.poll() is None and not (os.path.exists(r) and time.time() - t > 40): time.sleep(1)
+        from PIL import ImageGrab; os.makedirs("fotos-viejo", exist_ok=True); ImageGrab.grab().save(f"fotos-viejo/{nombre}.png")
+        muerto = p.poll(); subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True)
+        lineas = open(r, encoding="utf8", errors="replace").read().splitlines() if os.path.exists(r) else []
+        salida.seek(0); print(nombre, "código", muerto, "\n".join(["", *("   " + l[:160] for l in lineas[:12])]), "\n   dijo:", salida.read()[-1500:].decode(errors="replace"), flush=True); time.sleep(3)
+    if muerto is not None: raise RuntimeError(f"se cerró con {muerto:#x}")
     if not lineas: raise RuntimeError("no escribió nada en su registro")
-    print("\n".join("   " + l[:140] for l in lineas[:12])); return "abierto y funcionando"
+    return "abierto y funcionando"
 
 
 partes = [control, vad, europeo, asiatico, huella, habla, programa]
