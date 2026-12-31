@@ -10,8 +10,21 @@ set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 set(WHISPER_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(WHISPER_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(WHISPER_BUILD_SERVER OFF CACHE BOOL "" FORCE)
-# Para cualquier PC con AVX2 (Intel desde 2013, AMD desde 2015), no solo para el que compila.
 set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
+if(NOT APPLE)
+    # Para PC con AVX y F16C (casi todos desde 2012), no solo para el que compila. El detector de voz va igual de rápido
+    # que con AVX2 (0,14 ms por tramo, medido el 31-12); sin F16C tarda 5 veces más.
+    foreach(i AVX2 FMA BMI2)
+        set(GGML_${i} OFF CACHE BOOL "" FORCE)
+    endforeach()
+    set(GGML_AVX ON CACHE BOOL "" FORCE)
+    if(MSVC)
+        # Visual Studio no tiene una opción para F16C: solo avisa de ella con AVX2.
+        add_compile_definitions(__F16C__)
+    else()
+        set(GGML_F16C ON CACHE BOOL "" FORCE)
+    endif()
+endif()
 set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
 if(APPLE)
     # Todos los Mac con chip de Apple (M1 en adelante). En el procesador, como en los demás sistemas.

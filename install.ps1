@@ -44,8 +44,10 @@
         throw (T 'flexDive necesita Windows 10 (1809) o m\u00e1s nuevo, de 64 bits.' 'flexDive needs 64-bit Windows 10 (1809) or newer.')
     }
     $cpu = Add-Type -PassThru -Namespace FlexDive -Name Cpu -MemberDefinition '[DllImport("kernel32.dll")] public static extern bool IsProcessorFeaturePresent(uint f);'
-    if (-not $cpu::IsProcessorFeaturePresent(40)) {
-        throw (T 'flexDive necesita un procesador con AVX2 (Intel desde 2013, AMD desde 2015).' 'flexDive needs a processor with AVX2 (Intel since 2013, AMD since 2015).')
+    # AVX but no F16C: Intel from 2011 (models 42 and 45) and the first AMD FX.
+    $id = (Get-ItemProperty 'HKLM:\HARDWARE\DESCRIPTION\System\CentralProcessor\0' -ErrorAction SilentlyContinue).Identifier
+    if (-not $cpu::IsProcessorFeaturePresent(39) -or $id -match '^(Intel64 Family 6 Model 4[25]|AMD64 Family 21 Model [01]) ') {
+        throw (T 'flexDive necesita un procesador con AVX y F16C (casi todos desde 2012).' 'flexDive needs a processor with AVX and F16C (most since 2012).')
     }
 
     $old = Get-ItemProperty -LiteralPath $key -ErrorAction SilentlyContinue

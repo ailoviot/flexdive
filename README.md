@@ -167,7 +167,7 @@ The voice is included. The speech recognition for your language downloads by its
 
 No internet on that computer? Use the full version, with everything included (about 0.8 GB): [Windows](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows-offline.exe) · [Linux](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux-offline.tar.xz) · [Mac](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac-offline.dmg).
 
-You need a Mac with Apple chip or a 64-bit PC with AVX2 (Intel since 2013, AMD since 2015), 2.5 GB of free disk space and, ideally, 8 GB of memory.
+You need a Mac with Apple chip or a 64-bit PC with AVX and F16C (most since 2012), 2.5 GB of free disk space and, ideally, 8 GB of memory.
 
 **Windows**
 

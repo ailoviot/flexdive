@@ -168,7 +168,7 @@ La voz viene dentro. El oído de tu idioma se descarga solo mientras configuras 
 
 ¿Un equipo sin internet? Usa la versión completa, con todo dentro (unos 0,8 GB): [Windows](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows-offline.exe) · [Linux](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux-offline.tar.xz) · [Mac](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac-offline.dmg).
 
-Necesitas un Mac con chip de Apple o un PC de 64 bits con AVX2 (Intel desde 2013, AMD desde 2015), 2,5 GB libres en el disco y, mejor, 8 GB de memoria.
+Necesitas un Mac con chip de Apple o un PC de 64 bits con AVX y F16C (casi todos desde 2012), 2,5 GB libres en el disco y, mejor, 8 GB de memoria.
 
 **Windows**
 
