@@ -124,6 +124,10 @@ Source: "{#Voz}\natural\LICENSE"; DestDir: "{app}\datos\voz\natural"; Flags: ign
 Name: "{autoprograms}\flexDive"; Filename: "{app}\flexdive.exe"
 Name: "{autodesktop}\flexDive"; Filename: "{app}\flexdive.exe"; Tasks: escritorio
 
+; El que creó install.ps1 encima de esta instalación.
+[UninstallDelete]
+Type: files; Name: "{autodesktop}\flexDive.lnk"
+
 [Run]
 Filename: "{app}\flexdive.exe"; Description: "{cm:LaunchProgram,flexDive}"; Flags: nowait postinstall skipifsilent
 

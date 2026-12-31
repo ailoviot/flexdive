@@ -1,7 +1,9 @@
-# Installs flexDive for the current user, without administrator rights and without asking anything.
+# Installs flexDive for the current user, without administrator rights. It only asks whether you
+# want a desktop shortcut, and does not wait for an answer when no person is at the terminal.
 #   irm https://raw.githubusercontent.com/ailoviot/flexdive/main/install.ps1 | iex
 # Optional, before running it:
 #   $env:FLEXDIVE_DIR = 'D:\flexDive'    another folder
+#   $env:FLEXDIVE_DESKTOP = '1'          desktop shortcut without asking ('0': no shortcut)
 #   $env:FLEXDIVE_NO_OPEN = '1'          do not open it when done
 # It never touches your antivirus: if the antivirus blocks a file, the installation stops and says so.
 # ASCII only: Windows PowerShell 5.1 misreads accents in files without a BOM.
@@ -37,6 +39,27 @@
     }
     if (Get-Process flexdive -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe }) {
         throw (T 'flexDive est\u00e1 abierto. Ci\u00e9rralo con su bot\u00f3n de apagar y repite el comando.' 'flexDive is open. Close it with its power button and run the command again.')
+    }
+
+    # Asked before the download, so you can walk away. No key in 30 seconds means no.
+    $desktop = Join-Path ([Environment]::GetFolderPath('Desktop')) 'flexDive.lnk'
+    $onDesktop = Test-Path -LiteralPath $desktop
+    if ($env:FLEXDIVE_DESKTOP) { $onDesktop = $env:FLEXDIVE_DESKTOP -eq '1' }
+    elseif (-not $onDesktop) {
+        try {
+            if (-not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected) {
+                while ([Console]::KeyAvailable) { [Console]::ReadKey($true) | Out-Null }
+                Write-Host (T '\u00bfCrear un acceso directo en el escritorio? [S/n] ' 'Create a desktop shortcut? [Y/n] ') -NoNewline
+                $until = (Get-Date).AddSeconds(30); $answer = $null
+                while ($null -eq $answer -and (Get-Date) -lt $until) {
+                    if (-not [Console]::KeyAvailable) { Start-Sleep -Milliseconds 100; continue }
+                    $k = [Console]::ReadKey($true)
+                    if ($k.Key -eq 'Enter' -or $k.KeyChar -in 's', 'y') { $answer = $true } elseif ($k.Key -eq 'Escape' -or $k.KeyChar -eq 'n') { $answer = $false }
+                }
+                $onDesktop = $answer -eq $true
+                if ($onDesktop) { Say 'S\u00ed' 'Yes' } else { Write-Host 'No' }
+            }
+        } catch { $onDesktop = $false } # A terminal without a keyboard, such as ISE.
     }
 
     # Next to the destination: moving inside one disk is quick and does not fill C.
@@ -90,8 +113,12 @@
     }
     foreach ($n in $values.Keys) { New-ItemProperty -LiteralPath $key -Name $n -Value $values[$n] -PropertyType String -Force | Out-Null }
 
-    $link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Programs')) 'flexDive.lnk'))
-    $link.TargetPath = $exe; $link.WorkingDirectory = $dir; $link.Save()
+    $links = @(Join-Path ([Environment]::GetFolderPath('Programs')) 'flexDive.lnk')
+    if ($onDesktop) { $links += $desktop }
+    foreach ($l in $links) {
+        $link = (New-Object -ComObject WScript.Shell).CreateShortcut($l)
+        $link.TargetPath = $exe; $link.WorkingDirectory = $dir; $link.Save()
+    }
 
     Say "Listo: flexDive $version est\u00e1 instalado." "Done: flexDive $version is installed."
     Write-Host $dir

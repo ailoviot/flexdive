@@ -7,9 +7,10 @@ aqui=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 [ "$(id -u)" != 0 ] || { di "Ejecútalo sin sudo: se instala solo en tu usuario." "Run it without sudo: it installs for your user only."; exit 1; }
 base=${XDG_DATA_HOME:-$HOME/.local/share}
 destino="$base/flexDive"; acceso="$base/applications/flexdive.desktop"; icono="$base/icons/hicolor/256x256/apps/flexdive.png"
+escritorio=$(xdg-user-dir DESKTOP 2>/dev/null || true); escritorio=${escritorio:-$HOME/Desktop}; directo="$escritorio/flexdive.desktop"
 
 if [ "${1:-}" = --quitar ]; then
-    rm -f "$acceso" "$icono"
+    rm -f "$acceso" "$icono" "$directo"
     for a in flexdive manos ligero oido escucha boca libonnxruntime.so libsherpa-onnx-c-api.so LICENCIAS.txt CONDICIONES.txt instalar.sh; do rm -f "$destino/$a"; done
     di "flexDive ya no está. Tu configuración y sus modelos siguen en: $destino (bórrala si no los quieres)." \
        "flexDive is gone. Your settings and its models are still in: $destino (delete it if you don't want them)."
@@ -36,6 +37,13 @@ if [ -n "$falta" ]; then
 fi
 
 pgrep -u "$(id -u)" -f "^$destino/flexdive" >/dev/null && { di "Cierra flexDive (botón de apagar) y vuelve a ejecutar esto." "Close flexDive (power button) and run this again."; exit 1; }
+# En el escritorio, solo si lo pides: con la variable FLEXDIVE_DESKTOP (1 o 0) o contestando aquí. Sin respuesta en 30 segundos, no.
+en_escritorio=${FLEXDIVE_DESKTOP:-}
+if [ "$escritorio" = "$HOME" ] || [ ! -d "$escritorio" ]; then en_escritorio=0; fi
+if [ -z "$en_escritorio" ] && [ -t 0 ] && [ -t 1 ] && [ ! -e "$directo" ]; then
+    printf '%s' "$(di "¿Crear un acceso directo en el escritorio? [S/n] " "Create a desktop shortcut? [Y/n] ")"
+    if read -r -n 1 -t 30 tecla; then case "$tecla" in ''|[sSyY]) en_escritorio=1 ;; esac; fi; echo
+fi
 di "Instalando en $destino…" "Installing to $destino…"
 # Encima de lo que haya: tu configuración, lo aprendido y las voces no están en el paquete, así que se conservan.
 mkdir -p "$destino" "$(dirname "$acceso")" "$(dirname "$icono")"
@@ -53,6 +61,10 @@ Terminal=false
 Categories=Utility;Accessibility;
 StartupNotify=false
 FIN
+if [ "$en_escritorio" = 1 ] || [ -e "$directo" ]; then
+    # GNOME solo abre los que se marcan como de confianza.
+    cp "$acceso" "$directo"; chmod 755 "$directo"; gio set "$directo" metadata::trusted true 2>/dev/null || true
+fi
 command -v update-desktop-database >/dev/null && update-desktop-database "$(dirname "$acceso")" 2>/dev/null || true
 di "Listo. Busca «flexDive» en tus aplicaciones. Ya puedes borrar la carpeta que descomprimiste." "Done. Look for \"flexDive\" in your applications. You can delete the extracted folder now."
 [ "${XDG_SESSION_TYPE:-}" != wayland ] || di "Con GNOME en Wayland: ábrelo una vez, cierra tu sesión y vuelve a entrar para que pueda manejar las ventanas." "With GNOME on Wayland: open it once, then log out and back in so it can control windows."

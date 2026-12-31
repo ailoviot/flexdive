@@ -135,7 +135,7 @@ curl -fsSL https://raw.githubusercontent.com/ailoviot/flexdive/main/install.sh |
 
 ```
 Install flexDive on this computer. Read the "Install" section of https://github.com/ailoviot/flexdive first
-and use the command for my system. If my antivirus blocks something, do not turn it off or add
+and use the command for my system. Ask me first if I want a desktop shortcut. If my antivirus blocks something, do not turn it off or add
 exceptions: stop and show me the message.
 ```
 
@@ -145,11 +145,12 @@ exceptions: stop and show me the message.
 | | Windows | Linux or Mac |
 |---|---|---|
 | Another folder | `$env:FLEXDIVE_DIR = 'D:\flexDive'` before the command | Not available |
+| Desktop shortcut without being asked | `$env:FLEXDIVE_DESKTOP = '1'` before the command (`'0'`: no shortcut) | Add `FLEXDIVE_DESKTOP=1` before `bash` (`0`: no shortcut) |
 | Do not open it when done | `$env:FLEXDIVE_NO_OPEN = '1'` before the command | Mac: add `FLEXDIVE_NO_OPEN=1` before `bash`. On Linux it never opens by itself |
 | Remove it | **Settings › Apps** | Add `-s -- --remove` after `bash` |
 | Read it first | [install.ps1](install.ps1) | [install.sh](install.sh) |
 
-They ask no questions, so an agent can run them. By installing you accept the [terms of use](instalador/CONDICIONES.txt).
+They only ask whether you want a desktop shortcut. When an agent runs them they do not ask, or they go on by themselves after 30 seconds without one. By installing you accept the [terms of use](instalador/CONDICIONES.txt).
 
 </details>
 
@@ -171,7 +172,7 @@ You need a Mac with Apple chip or a 64-bit PC with AVX2 (Intel since 2013, AMD s
 
 1. Download the file and open it.
 2. If you see "Windows protected your PC", click **More info › Run anyway**. It appears because the installer is not digitally signed yet.
-3. Follow the steps. It does not ask for administrator rights.
+3. Follow the steps. You can choose the folder and a desktop shortcut, and it does not ask for administrator rights.
 
 Did your antivirus block it? The installer is new and not signed yet, so some antivirus programs distrust it. Do not turn yours off: [tell us which one and what it said](https://github.com/ailoviot/flexdive/issues), or try the command above, which does not use the installer.
 

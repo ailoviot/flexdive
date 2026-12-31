@@ -136,7 +136,7 @@ curl -fsSL https://raw.githubusercontent.com/ailoviot/flexdive/main/install.sh |
 ```
 Instala flexDive en este equipo. Lee antes la
 sección «Instalar» de https://github.com/ailoviot/flexdive/blob/main/README.es.md
-y usa el comando de mi sistema. Si mi antivirus bloquea algo, no lo desactives ni agregues
+y usa el comando de mi sistema. Pregúntame antes si quiero un acceso directo en el escritorio. Si mi antivirus bloquea algo, no lo desactives ni agregues
 excepciones: detente y muéstrame el mensaje.
 ```
 
@@ -146,11 +146,12 @@ excepciones: detente y muéstrame el mensaje.
 | | Windows | Linux o Mac |
 |---|---|---|
 | Otra carpeta | `$env:FLEXDIVE_DIR = 'D:\flexDive'` antes del comando | No disponible |
+| Acceso directo en el escritorio sin que pregunte | `$env:FLEXDIVE_DESKTOP = '1'` antes del comando (`'0'`: sin acceso directo) | Pon `FLEXDIVE_DESKTOP=1` antes de `bash` (`0`: sin acceso directo) |
 | No abrirlo al terminar | `$env:FLEXDIVE_NO_OPEN = '1'` antes del comando | Mac: pon `FLEXDIVE_NO_OPEN=1` antes de `bash`. En Linux nunca se abre solo |
 | Quitarlo | **Configuración › Aplicaciones** | Agrega `-s -- --remove` después de `bash` |
 | Leerlo antes | [install.ps1](install.ps1) | [install.sh](install.sh) |
 
-No hacen preguntas, así que un agente puede ejecutarlos. Al instalar aceptas las [condiciones de uso](instalador/CONDICIONES.txt).
+Solo preguntan si quieres un acceso directo en el escritorio. Cuando los ejecuta un agente no preguntan, o siguen solos a los 30 segundos sin crearlo. Al instalar aceptas las [condiciones de uso](instalador/CONDICIONES.txt).
 
 </details>
 
@@ -172,7 +173,7 @@ Necesitas un Mac con chip de Apple o un PC de 64 bits con AVX2 (Intel desde 2013
 
 1. Descarga el archivo y ábrelo.
 2. Si sale «Windows protegió su PC», pulsa **Más información › Ejecutar de todas formas**. Aparece porque el instalador todavía no tiene firma digital.
-3. Sigue los pasos. No pide permisos de administrador.
+3. Sigue los pasos. Puedes elegir la carpeta y un acceso directo en el escritorio, y no pide permisos de administrador.
 
 ¿Tu antivirus lo bloqueó? El instalador es nuevo y todavía no tiene firma, así que algunos antivirus desconfían. No desactives el tuyo: [cuéntanos cuál es y qué dijo](https://github.com/ailoviot/flexdive/issues), o prueba el comando de arriba, que no usa el instalador.
 
