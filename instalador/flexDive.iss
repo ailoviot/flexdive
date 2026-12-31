@@ -3,7 +3,7 @@
 ; Se arma con instalador/armar.py. Aquí va, uno por uno, TODO lo que entra: nada de comodines sobre datos\, donde
 ; viven la configuración, el registro, las recetas y las voces aprendidas de quien lo usa.
 #define Programa "..\target\release"
-#define Voz "..\..\programa\datos\voz"
+#define Voz "..\..\modelos-voz"
 #define Ligeros "..\..\descargas\oidos-ligeros"
 
 [Setup]

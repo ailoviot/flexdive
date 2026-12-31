@@ -13,7 +13,7 @@ Tú hablas, ella toma el ratón y el teclado, y piensa con la IA que elijas.
 </p>
 
 <p align="center">
-<a href="#instalar"><b>Descargar</b></a> · <a href="#míralo-trabajar">Míralo trabajar</a> · <a href="#arquitectura">Cómo funciona</a> · <a href="CONTRIBUTING.md">Colaborar</a> · <a href="README.md">English</a>
+<a href="#instalar"><b>Descargar</b></a> · <a href="#míralo-trabajar">Míralo trabajar</a> · <a href="#elige-quién-piensa">Elige tu IA</a> · <a href="#arquitectura">Cómo funciona</a> · <a href="CONTRIBUTING.md">Colaborar</a> · <a href="README.md">English</a>
 </p>
 
 <p align="center">
@@ -56,13 +56,60 @@ Cada demo sale de una sola toma: dices algo, flexDive lo hace en el programa rea
 
 **Le hablas en el idioma que quieras.** Entiende 30 idiomas y responde en voz alta en 28. Funciona en Windows, Mac y Linux.
 
-**La interfaz también cambia de idioma.** Hay 30, y se cambia con un toque:
+## Elige quién piensa
 
-![Los ajustes de flexDive en once idiomas](docs/idiomas.gif)
+**flexDive no depende de un solo modelo: funciona con cualquiera que tengas disponible.** Hoy puede ser Claude, mañana Gemini, un modelo gratis o uno que corra en tu propio equipo. flexDive pone el oído, la voz y las manos; piensa la IA que prefieras, y la cambias en **Ajustes › IA** cuando quieras, sin perder tu configuración.
 
-**Piensa con la IA que tú elijas.** Con una suscripción que ya pagas (izquierda) o con la clave de un proveedor (derecha). La clave se pega una vez y no se vuelve a mostrar.
+Hay cuatro formas de conectarla:
+
+| | Te conviene si… | Lo que cuesta | Lo que necesitas |
+|---|---|---|---|
+| **Tu suscripción** | Ya pagas una IA | Nada más: usa el cupo de tu plan | Entrar con tu cuenta |
+| **OpenCode** | Quieres empezar sin pagar | Tiene modelos gratis, con límites | [OpenCode](https://opencode.ai) instalado |
+| **Tu clave de API** | Quieres elegir el modelo exacto y pagar solo lo que uses | Lo que cobre el proveedor | Pegar tu clave una vez |
+| **Una IA en tu equipo** | No quieres depender de internet | Nada | [Ollama](https://ollama.com) o [LM Studio](https://lmstudio.ai), y un equipo con potencia para el modelo |
 
 ![Ajustes de IA: con tu suscripción o con tu clave](docs/ia.png)
+
+**Tu suscripción.** Escoge la tuya, pulsa **Instalar** si falta su herramienta y entra en la página de la propia empresa. flexDive nunca ve tu contraseña.
+
+| Suscripción | Planes |
+|---|---|
+| Claude | Pro, Max |
+| ChatGPT · Codex | Plus, Pro, Business |
+| Gemini · Antigravity | Google AI Pro, Ultra |
+| Copilot | Free, Pro, Pro+ |
+| Grok | SuperGrok, X Premium+ |
+| Mistral | Le Chat Pro, Team |
+| Cursor | Pro, Ultra |
+| Kimi, Qwen | Los de cada una |
+
+**Tu clave de API.** OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Mistral, xAI y Anthropic están a un toque, con el enlace para conseguir la clave. Para cualquier otro servicio compatible con OpenAI, elige **URL** y escribe su dirección. La clave se guarda en tu cuenta de usuario o en el llavero del sistema y no se vuelve a mostrar.
+
+**Una IA en tu equipo.** Tus peticiones y las capturas van a ese modelo, no a un proveedor. Es la opción más nueva y la menos probada: necesita un modelo que sepa usar herramientas y, mejor aún, que vea imágenes.
+
+**Elijas la que elijas:**
+
+- **Automático** escoge el modelo con el mejor equilibrio entre rapidez, razonamiento y costo. También puedes elegir tú cualquier modelo: en casi todos los servicios la lista viene del proveedor, así que los nuevos aparecen a medida que salen. Dice cuáles son gratis o baratos, cuáles ven la pantalla y cuáles no sirven para manejar un computador. Si el tuyo no está, escribe su nombre.
+- **Medir** te dice cuántos segundos tarda en responder tu modelo.
+- **Si una se queda sin cupo, la tarea sigue.** Otra suscripción que tengas conectada, u OpenCode, la retoma donde iba. También pasa si la IA de tu equipo deja de responder. flexDive nunca se cambia solo a una clave de API: no gasta tu dinero sin preguntarte.
+- **La rapidez** va de *Más rápido*, para el día a día, a *Más cuidadoso*, para tareas difíciles.
+
+## Hazlo tuyo
+
+Todo se cambia desde los ajustes, con un toque, y se guarda solo.
+
+| | Tus opciones |
+|---|---|
+| **Su voz** | Diez voces naturales, gratis y sin internet: toca una para oírla. También puedes conectar [Fish Audio](https://fish.audio), un servicio de pago por internet, con tu propia clave |
+| **Su nombre y su forma de ser** | Llámalo como quieras. Cercano, formal, divertido o directo, o descríbelo con tus palabras |
+| **Cómo lo llamas** | Por su nombre, con un atajo de teclado (`Ctrl+Alt+Espacio`) o pulsando el micrófono. También puedes dejar que cumpla órdenes sin decir su nombre |
+| **A quién escucha** | A todos, o solo a las voces que conoce. Aprende la tuya mientras hablas, sin guardar audio, para que la tele no le dé órdenes |
+| **Cómo responde** | En voz alta o solo por escrito. Si no puedes hablar, escríbele |
+| **Tu idioma** | 30 idiomas para la interfaz y para escucharte |
+| **Lo que recuerda** | Repite sin usar IA las tareas que salieron bien. Puedes ver todo lo que hizo, y hacer que olvide las tareas y las voces |
+
+![Los ajustes de flexDive en once idiomas](docs/idiomas.gif)
 
 <sub>Las pantallas de ajustes son las del programa, con datos de ejemplo.</sub>
 
@@ -115,7 +162,7 @@ Las versiones 0.1.0 y 0.1.1 todavía no sabían hacerlo: instala la actual encim
 **La primera vez**
 
 1. Elige tu idioma, ponle nombre a tu asistente y escoge su voz.
-2. En **Ajustes › IA**, elige quién piensa: una suscripción que ya tengas o la clave de un proveedor. Algunas suscripciones necesitan además [Node.js](https://nodejs.org); flexDive te avisa. Las órdenes simples funcionan sin ninguna IA.
+2. En **Ajustes › IA**, elige quién piensa: una suscripción, OpenCode, tu propia clave o una IA en tu equipo ([compáralas](#elige-quién-piensa)). Algunas suscripciones necesitan además [Node.js](https://nodejs.org); flexDive te avisa. Las órdenes simples funcionan sin ninguna IA.
 3. Di su nombre y pídele algo: *«Luna, abre la calculadora»*. No hace falta que seas breve: una orden puede durar hasta un minuto, y espera a que termines.
 
 ## Qué lo hace distinto
@@ -123,7 +170,7 @@ Las versiones 0.1.0 y 0.1.1 todavía no sabían hacerlo: instala la actual encim
 | | |
 |---|---|
 | **Tu voz se queda en casa** | Lo que dices se pasa a texto en tu computador. El audio no se sube ni se guarda. |
-| **Tú eliges la IA** | Con tu suscripción o tu propia clave: Claude, Codex, Gemini, DeepSeek y otras. Si a una se le acaba el cupo, sigue otra. |
+| **Cualquier modelo que tengas** | Con tu suscripción, tu propia clave o una IA en tu equipo: Claude, Codex, Gemini, DeepSeek y otras. Si a una se le acaba el cupo, sigue otra. |
 | **Lo simple es al instante** | «Pausa», «sube el volumen» o «abre Paint» se resuelven en tu computador, sin IA. |
 | **Tú mandas** | Tiene la instrucción de preguntar antes de enviar, comprar, pagar, publicar o borrar. Pulsa Esc dos veces, o di «para», y suelta todo. |
 | **Habla tu idioma** | La interfaz y el oído funcionan en 30 idiomas. Responde en voz alta en 28; en chino y maltés contesta por escrito. |
