@@ -11,7 +11,7 @@ addEventListener('error',v=>{if(v.message)document.title='⚠ flexDive: '+v.mess
 let antes_=null;
 try{if(performance.getEntriesByType('navigation')[0]?.type==='reload')antes_=JSON.parse(sessionStorage.getItem('flexDive'));sessionStorage.removeItem('flexDive')}catch{}
 if(antes_?.foto){const f=document.createElement('img');f.src=antes_.foto;f.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;transition:opacity 1.2s ease,transform 20s linear';setTimeout(()=>f.style.transform='scale(1.06)',50);
-document.documentElement.append(f);antes_.fundir=()=>{f.style.opacity=0;setTimeout(()=>f.remove(),1300)};setTimeout(antes_.fundir,2e4)}
+document.documentElement.append(f);antes_.f=f;antes_.fundir=()=>{f.style.opacity=0;setTimeout(()=>f.remove(),1300)};setTimeout(antes_.fundir,6e4)}
 const VERTICE='#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0,1);}';
 const BASE=`#version 300 es
 precision highp float;precision highp int;
@@ -39,7 +39,7 @@ window.shader=(codigo,cada)=>{
 const c=document.createElement('canvas');
 c.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;touch-action:none';
 const y=document.createElement('style');y.textContent='html{background:#000!important}body{background:none!important}';document.documentElement.append(y);
-(document.body||document.documentElement).prepend(c);
+(document.body||document.documentElement).prepend(c);if(antes_?.f)c.after(antes_.f);
 const g=c.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'});
 if(!g)throw Error('sin WebGL2: hazlo con canvas 2D');
 const alta=g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float');
@@ -51,8 +51,8 @@ const rev=arma(REVELADO),aparte=g.getExtension('KHR_parallel_shader_compile');
 /* La tarjeta compila aparte: mientras tanto la página responde, se sigue viendo lo de antes y el título acaba en «⋯», que es como lo sabe la app. */
 setTimeout(()=>{if(!an&&!document.title.startsWith('⚠'))document.title+=' ⋯'},0);
 let an=0;/* Si esta versión falla y se vuelve a la anterior, se pasa la foto que había. */
-addEventListener('pagehide',()=>{try{if(!an&&antes_)sessionStorage.setItem('flexDive',JSON.stringify(antes_))}catch{}});
-const espera=()=>{if(aparte&&!(g.getProgramParameter(o,aparte.COMPLETION_STATUS_KHR)&&g.getProgramParameter(rev,aparte.COMPLETION_STATUS_KHR)))return setTimeout(espera,16);bien(o);bien(rev);document.title=document.title.replace(/ ⋯$/,'');empieza()};
+addEventListener('pagehide',()=>{try{if(!an&&antes_)sessionStorage.setItem('flexDive',JSON.stringify({...antes_,f:0}))}catch{}});
+const espera=()=>{if(aparte&&!(g.getProgramParameter(o,aparte.COMPLETION_STATUS_KHR)&&g.getProgramParameter(rev,aparte.COMPLETION_STATUS_KHR)))return setTimeout(espera,16);bien(o);bien(rev);empieza()};
 const empieza=()=>{
 const tam=g.getUniformLocation(rev,'t'),tex=g.createTexture(),marco=g.createFramebuffer();
 g.bindTexture(g.TEXTURE_2D,tex);
@@ -74,7 +74,7 @@ addEventListener('pointermove',d=>{const r=an/innerWidth;m[0]=d.clientX*r;m[1]=(
 addEventListener('wheel',d=>{zoom=Math.min(4,Math.max(.25,zoom*Math.exp(-d.deltaY*.001)))},{passive:true});
 const cuadro=ms=>{
 requestAnimationFrame(cuadro);
-t0=t0||ms-(cada?0:(antes_?.t||0)*1e3);if(cuadros===3)antes_?.fundir?.();const dt=Math.min(.1,(ms-antes)/1e3||.016);antes=ms;
+t0=t0||ms-(cada?0:(antes_?.t||0)*1e3);if(cuadros===3){/* Se espera al primer cuadro de verdad: algunas tarjetas terminan de compilar al dibujarlo. */g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(4));document.title=document.title.replace(/ ⋯$/,'');antes_?.fundir?.()}const dt=Math.min(.1,(ms-antes)/1e3||.016);antes=ms;
 if(++cuadros>5&&dt<.1){suma+=dt;if(++medidos===20){const d=suma/20;if(d>.024)escala=Math.max(.25,escala*Math.max(.6,Math.sqrt(.018/d)));else if(d<.0175&&cuadros<400)escala=Math.min(1,escala*1.12);suma=medidos=0}}
 const z=Math.min(1,1920/innerWidth)*escala,w=Math.max(2,Math.round(innerWidth*z)),h=Math.max(2,Math.round(innerHeight*z)),d=Math.min(devicePixelRatio||1,2),W=Math.round(innerWidth*d),H=Math.round(innerHeight*d);
 if(c.width!==W||c.height!==H){c.width=W;c.height=H}

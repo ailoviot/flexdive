@@ -165,7 +165,7 @@ fn fallo_al_empezar() -> anyhow::Result<Option<String>> {
     let empezo = std::time::Instant::now();
     let mut preparando = false;
     // Una escena grande tarda en compilar: se espera a que se vea, para no decir «listo» antes de tiempo.
-    while empezo.elapsed().as_millis() < if preparando { 25_000 } else { 1_800 } {
+    while empezo.elapsed().as_millis() < if preparando { 45_000 } else { 1_800 } {
         sistema::esperar(150)?;
         let titulo = sistema::ventana_activa().map(|v| v.titulo).unwrap_or_default();
         preparando = crate::creaciones::preparando(&titulo);
