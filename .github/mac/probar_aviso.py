@@ -34,20 +34,26 @@ def abrir():
     subprocess.Popen([A + r'\flexdive.exe'], cwd=A, env=dict(os.environ, FLEXDIVE_VERSIONES='http://127.0.0.1:8779', FLEXDIVE_RATON_PRUEBA='1', FLEXDIVE_SIN_PANTALLA='1'), creationflags=8)
 def boton(blanco):
     """El centro del botón claro («Actualizar»), buscado en la pantalla; el otro va justo a su derecha."""
-    i = ImageGrab.grab().convert('RGB'); m = i.width // 2
-    p = [(x, y) for y in range(40, 90) for x in range(m - 200, m + 200) if min(i.getpixel((x, y))) > 215]
-    xs, ys = [q[0] for q in p], [q[1] for q in p]; x0, x1 = min(xs), max(xs); y = (min(ys) + max(ys)) // 2
-    return ((x0 + x1) // 2, y) if blanco else (x1 + 50, y)
+    i = ImageGrab.grab().convert('RGB'); m = i.width // 2; y = 47 + 15
+    # La fila clara y seguida más larga a la altura de los botones.
+    claro = [min(i.getpixel((x, y - 11))) > 215 for x in range(i.width)]; mejor = (0, 0); ini = None
+    for x, c in enumerate(claro + [False]):
+        if c and ini is None: ini = x
+        if not c and ini is not None:
+            if m - 200 < ini < m + 200 and 60 < x - ini < 160 and x - ini > mejor[1] - mejor[0]: mejor = (ini, x)
+            ini = None
+    return (sum(mejor) // 2, y) if blanco else (mejor[1] + 8 + 40, y)
+def a_la_vista(): i = ImageGrab.grab().convert('RGB'); m = i.width // 2; return i.getpixel((m, 14)) == i.getpixel((m + 120, 14)) and max(i.getpixel((m, 14))) < 60
 
 
 mal = 0
 for v in range(3):
     U.SetCursorPos(100, 500); abrir(); ok = espera('te aviso', 50); time.sleep(1.5); foto(f'{v}-aviso'); print('avisa', ok, flush=True)
     if not ok: print(reg()); mal = 1; break
-    actualizar = v == 2; x, y = boton(actualizar); print('clic en', x, y); clic(x, y); time.sleep(.7); foto(f'{v}-tras-el-clic')
+    actualizar = v == 2; antes = a_la_vista(); x, y = boton(actualizar); print('clic en', x, y); clic(x, y); time.sleep(.7); foto(f'{v}-tras-el-clic')
     if actualizar:
         ok = espera('actualizada a la ' + PUB, 60); time.sleep(3); foto('3-lista'); print('actualizada', ok, version(), 'Luna' in open(A + r'\datos\flexdive.toml', encoding='utf8').read()); mal |= not ok or version() != PUB
     else:
-        time.sleep(1); i = ImageGrab.grab().convert('RGB'); quitado = min(i.getpixel((x - 60, y))) < 215 or i.getpixel((x, y)) == i.getpixel((x, y + 200)); print('«Después» lo quitó:', quitado); mal |= not quitado
+        time.sleep(1); foto(f'{v}-despues'); quitado = antes and not a_la_vista(); print('«Después» lo quitó:', quitado); mal |= not quitado
     print('\n'.join(l[:120] for l in reg().splitlines() if re.search('VERSI|SALIR|ERROR', l)), flush=True); cerrar()
 sys.exit(mal)
