@@ -294,6 +294,7 @@ pub fn cierra_la_orden(herramienta: &str, error: bool, resultado: &str) -> bool 
         "abrir" => r.starts_with("Abierto") || r.contains("ya estaba abierto") || r.starts_with("Ya se acaba de abrir"),
         "dibujar" => r.starts_with("Dibujadas"),
         "crear" => r.starts_with("Creado"),
+        "cambiar_creacion" => r.starts_with("Cambiado"),
         "poner_video" | "teclas" | "pulsar_control" | "escribir" | "cerrar_pestana" => !r.to_lowercase().contains("no pude"),
         _ => false,
     }

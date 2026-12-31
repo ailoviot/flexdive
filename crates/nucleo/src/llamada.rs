@@ -129,6 +129,28 @@ pub fn recortar(texto: String, asistente: &str) -> String {
     desde_su_nombre(&texto, asistente, true).unwrap_or(texto)
 }
 
+/// Dos partes seguidas de lo mismo, transcritas por separado: el oído cierra cada una con punto, y «…al viernes. Y que
+/// lleven…» era una sola oración.
+pub fn unir(antes: &str, despues: &str) -> String {
+    let (antes, despues) = (antes.trim(), despues.trim());
+    if antes.is_empty() || despues.is_empty() {
+        return format!("{antes}{despues}");
+    }
+    let primera = despues.split_whitespace().next().unwrap_or("");
+    let sigue = normalizar(primera);
+    if let Some(sin_punto) = antes.strip_suffix('.').filter(|a| !a.ends_with('.') && (sigue == "que" || sigue == "that" || SIGUE.contains(&sigue.as_str()))) {
+        let resto = &despues[primera.len()..];
+        return format!("{sin_punto}, {}{resto}", primera.to_lowercase());
+    }
+    let junto = antes.chars().next_back().is_some_and(sin_espacios) || despues.chars().next().is_some_and(sin_espacios);
+    format!("{antes}{}{despues}", if junto { "" } else { " " })
+}
+
+/// Letras y signos de los idiomas que no separan las palabras (chino y japonés).
+fn sin_espacios(c: char) -> bool {
+    matches!(c, '\u{3000}'..='\u{30FF}' | '\u{3400}'..='\u{9FFF}' | '\u{FF00}'..='\u{FFEF}')
+}
+
 /// ¿Lo que empieza así ya es para ella? Entonces no hay que buscar su nombre dentro ni cortarle nada.
 pub fn es_tuya(principio: &str, asistente: &str) -> bool {
     empieza_con_nombre(principio, asistente) || para_mi_con_algo_sonando(principio, asistente, false)
@@ -240,6 +262,16 @@ fn cola(orden: &str, texto: &str) -> Option<Option<String>> {
 #[cfg(test)]
 mod pruebas {
     use super::*;
+
+    #[test]
+    fn las_partes_de_una_orden_larga_se_unen() {
+        assert_eq!(unir("", "Abre Paint."), "Abre Paint.");
+        assert_eq!(unir("Pásala al viernes.", "Y diles que vengan."), "Pásala al viernes, y diles que vengan.");
+        assert_eq!(unir("Abre Paint.", "Dibuja un sol."), "Abre Paint. Dibuja un sol.");
+        assert_eq!(unir("¿Qué hora es?", "Y pon música."), "¿Qué hora es? Y pon música.");
+        assert_eq!(unir("打开记事本。", "写一封信。"), "打开记事本。写一封信。");
+        assert_eq!(unir("메모장 열어 줘.", "그리고 써 줘."), "메모장 열어 줘. 그리고 써 줘.");
+    }
 
     #[test]
     fn oye_su_nombre_en_mitad_de_la_tele() {

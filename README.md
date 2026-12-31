@@ -10,17 +10,17 @@ flexDive is a voice assistant for your desktop. You say what you want in your ow
 
 ## See it work
 
-**Ask for something that doesn't exist yet.** "Create a black hole in 3D." Ten seconds later it is on screen, in real time: drag to orbit, scroll to zoom.
+**Build something out of nothing, just by talking.** Start with an ocean. Ask for a ship. Turn it into night. Then unleash a storm. Every command changes what is already on the screen, and you can say "undo that" at any time.
 
-![flexDive creates a real-time 3D black hole from one spoken command](docs/blackhole.webp)
+![flexDive creates a 3D ocean and adds a sailing ship, a full moon and a storm, one spoken command at a time](docs/build-ocean.webp)
 
-**Or a stormy ocean at sunset.** 15 seconds.
+**Or a world.** A planet, its rings, a moon and a black hole that bends the light around it. It is a live scene, not a video: drag to orbit, scroll to zoom.
 
-![flexDive creates a moving 3D ocean at sunset from one spoken command](docs/ocean.webp)
+![flexDive creates planet Earth and adds rings, a moon and a black hole, one spoken command at a time](docs/build-space.webp)
 
-**Or a whole game.** One sentence, one minute, and you are flying.
+**Or a game.** A car on an empty road becomes a city, it starts to rain, and four commands later you are the one driving.
 
-![flexDive creates a playable 3D asteroid game from one spoken command](docs/game.webp)
+![flexDive creates a 3D sports car and turns it into a driving game in a rainy city, one spoken command at a time](docs/build-car.webp)
 
 **Real work: a circuit board ready for the factory.** "Export the Gerber files for manufacturing and show the board in 3D." flexDive drives KiCad, answers its warnings, and leaves the 24 manufacturing files in 32 seconds.
 
@@ -42,7 +42,7 @@ flexDive is a voice assistant for your desktop. You say what you want in your ow
 
 ![flexDive writes a Word report about Colombian coffee](docs/word.gif)
 
-<sub>The voice in the test is synthetic. We added the text at the bottom, because GIFs have no sound, and hid the account details. The Office ones are spoken in Spanish and start with a blank document already open; part of the work is sped up, as each one says. In the ocean and game clips we also cut a few seconds between the work and the result, and in the game our recorder presses real keys. The board is [RoyalBlue54L Feather](https://www.crowdsupply.com/lords-boards/royalblue54l-feather), an open design (CERN-OHL-P) that comes with KiCad, already open at the start. Results depend on the AI you choose and can vary between attempts.</sub>
+<sub>The voice in the test is synthetic. We added the text at the bottom, because GIFs have no sound, and hid the account details. The Office ones are spoken in Spanish and start with a blank document already open; part of the work is sped up, as each one says. The first three are single takes made with Claude Opus 5.6: the commands and the changes run at normal speed, the wait (27 seconds to 4 minutes per command) is sped up, and we cut the seconds each scene takes to load. Lighter models answer sooner with simpler scenes. In the game, our recorder presses real keys. The board is [RoyalBlue54L Feather](https://www.crowdsupply.com/lords-boards/royalblue54l-feather), an open design (CERN-OHL-P) that comes with KiCad, already open at the start. Results depend on the AI you choose and can vary between attempts.</sub>
 
 **Speak to it in any language you like.** It understands 30 languages and speaks 28 of them. It works on Windows, Mac and Linux.
 
@@ -62,11 +62,11 @@ flexDive is a voice assistant for your desktop. You say what you want in your ow
 |---|---|---|
 | **Windows** 10 or 11 | **[flexDive-Windows.exe](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows.exe)** (0.17 GB) | Used every day on Windows 11; not tested on Windows 10 |
 | **Linux** | **[flexDive-Linux.tar.xz](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux.tar.xz)** (0.17 GB) | Early version. Ubuntu 24.04, Debian 13, Fedora 40 or newer |
-| **Mac** with Apple chip (M1 or newer) | **[flexDive-Mac.dmg](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac.dmg)** (0.18 GB) | Preview. It works on a test Mac (macOS 15), but nobody has tried it on a physical one yet: microphone, speaker and permissions are untested. [Tell us how it goes](https://github.com/ailoviot/flexdive/issues) |
+| **Mac** with Apple chip (M1 or newer) | **[flexDive-Mac.dmg](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac.dmg)** (0.17 GB) | Preview. It works on a test Mac (macOS 15), but nobody has tried it on a physical one yet: microphone, speaker and permissions are untested. [Tell us how it goes](https://github.com/ailoviot/flexdive/issues) |
 
 The voice is included. The speech recognition for your language downloads by itself while you set up the rest: 0.47 GB for European languages and 0.04 GB for Arabic, Chinese, Hindi, Japanese and Korean. Until it arrives you can type, and it tells you when it can hear you.
 
-No internet on that computer? Use the full version, with everything included (0.8 to 0.9 GB): [Windows](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows-offline.exe) · [Linux](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux-offline.tar.xz) · [Mac](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac-offline.dmg).
+No internet on that computer? Use the full version, with everything included (about 0.8 GB): [Windows](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows-offline.exe) · [Linux](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux-offline.tar.xz) · [Mac](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac-offline.dmg).
 
 You need a Mac with Apple chip or a 64-bit PC with AVX2 (Intel since 2013, AMD since 2015), 2.5 GB of free disk space and, ideally, 8 GB of memory.
 
@@ -106,7 +106,7 @@ Versions 0.1.0 and 0.1.1 could not do this yet: install the current one on top, 
 
 1. Pick your language, give your assistant a name and choose its voice.
 2. In **Settings › AI**, choose which AI will think: a subscription you already have, or a provider key. Some subscriptions also need [Node.js](https://nodejs.org); flexDive tells you when. Simple commands work without any AI.
-3. Say its name and ask for something: *"Luna, open the calculator"*.
+3. Say its name and ask for something: *"Luna, open the calculator"*. You don't have to be brief: one command can last up to a minute, and it waits for you to finish.
 
 ## What makes it different
 
@@ -124,11 +124,30 @@ Versions 0.1.0 and 0.1.1 could not do this yet: install the current one on top, 
 
 ![flexDive architecture](docs/arquitectura.en.svg)
 
-1. **Ears** turn your voice into text and work out who is talking.
+1. **Ears** detect that you are talking, turn it into text and work out who is speaking. While you are still talking, long commands are already being turned into text, so the answer does not take longer.
 2. **Core** decides whether it was a command. If it is simple, it goes straight to the hands.
 3. **Brain** asks your AI when some thinking is needed, and gets back the steps.
 4. **Hands** carry out the steps in your apps and log each one.
 5. **Voice** tells you how it went.
+
+**Each language uses the ear that hears it best.** All of them run on your computer:
+
+| Languages | Speech recognition | Download |
+|---|---|---|
+| 25 European languages | [Parakeet v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | 467 MB |
+| Arabic, Chinese, Hindi, Japanese and Korean | [TinyASR](https://github.com/dkaraush/tinyasr) | 31 to 39 MB each |
+
+**Where each piece lives:**
+
+| Folder | What it does |
+|---|---|
+| `crates/app` | The capsule, the settings, the updates and the thread that ties everything together |
+| `crates/nucleo` | The core: understands commands, keeps the conversation and decides. It has no windows, network or files |
+| `crates/cerebro` | Talks to each AI, by subscription or by key, and turns its answer into steps |
+| `crates/manos` | A separate program that moves the mouse, types and reads windows. It speaks [MCP](https://modelcontextprotocol.io) |
+| `crates/voz` | Opens the microphone, cancels the echo and coordinates the ears and the voice |
+| `oido`, `escucha`, `boca`, `crates/ligero` | The speech engines. Each one runs as its own program: if one fails, flexDive stays open and starts it again |
+| `crates/plataforma` | What changes from one system to another: network, keyring, clipboard and processes |
 
 The core knows nothing about Windows, Linux or any AI provider, so it can be tested on its own. Whatever depends on the system lives in `windows/`, `linux/`, `mac/` or `otros/` ("others") folders, and a test fails if it leaks out.
 

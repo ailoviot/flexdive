@@ -7,6 +7,11 @@ C.ellipse=function(x,y,r,t,...z){return e.call(this,x,y,p(r),p(t),...z)};
 C.createRadialGradient=function(x,y,r,u,v,t){return q.call(this,n(x),n(y),p(r),n(u),n(v),p(t))};
 C.createLinearGradient=function(...z){return l.apply(this,z.map(n))};
 addEventListener('error',v=>{if(v.message)document.title='⚠ flexDive: '+v.message.slice(0,300)+(v.lineno>1?' ('+(v.lineno-1)+')':'')});
+/* Al recargarse porque pediste un cambio: lo de antes se queda a la vista y se funde con lo nuevo, y la cámara no se mueve. */
+let antes_=null;
+try{if(performance.getEntriesByType('navigation')[0]?.type==='reload')antes_=JSON.parse(sessionStorage.getItem('flexDive'));sessionStorage.removeItem('flexDive')}catch{}
+if(antes_?.foto){const f=document.createElement('img');f.src=antes_.foto;f.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;transition:opacity 1.2s ease,transform 20s linear';setTimeout(()=>f.style.transform='scale(1.06)',50);
+document.documentElement.append(f);antes_.f=f;antes_.fundir=()=>{f.style.opacity=0;setTimeout(()=>f.remove(),1300)};setTimeout(antes_.fundir,6e4)}
 const VERTICE='#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0,1);}';
 const BASE=`#version 300 es
 precision highp float;precision highp int;
@@ -34,23 +39,30 @@ window.shader=(codigo,cada)=>{
 const c=document.createElement('canvas');
 c.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;touch-action:none';
 const y=document.createElement('style');y.textContent='html{background:#000!important}body{background:none!important}';document.documentElement.append(y);
-(document.body||document.documentElement).prepend(c);
+(document.body||document.documentElement).prepend(c);if(antes_?.f)c.after(antes_.f);
 const g=c.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'});
 if(!g)throw Error('sin WebGL2: hazlo con canvas 2D');
 const alta=g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float');
 const arma=x=>{const o=g.createProgram(),pon=(t,f)=>{const h=g.createShader(t);g.shaderSource(h,f);g.compileShader(h);g.attachShader(o,h);return h};
-pon(g.VERTEX_SHADER,VERTICE);const f=pon(g.FRAGMENT_SHADER,x);g.bindAttribLocation(o,0,'p');g.linkProgram(o);
-if(!g.getProgramParameter(o,g.LINK_STATUS))throw Error('GLSL '+(g.getShaderInfoLog(f)||g.getProgramInfoLog(o)||'').replace(/\s+/g,' '));
-return o};
+pon(g.VERTEX_SHADER,VERTICE);const f=pon(g.FRAGMENT_SHADER,x);g.bindAttribLocation(o,0,'p');g.linkProgram(o);o.f=f;return o};
+const bien=o=>{if(!g.getProgramParameter(o,g.LINK_STATUS))throw Error('GLSL '+(g.getShaderInfoLog(o.f)||g.getProgramInfoLog(o)||'').replace(/\s+/g,' '))};
 const o=arma(BASE+codigo.replace(/^\s*#version.*$/m,'').replace(/^\s*precision .*$/gm,'').replace(/^\s*uniform\s+\w+\s+(iResolution|iTime|iTimeDelta|iFrame|iMouse|giro|zoom)\s*;/gm,'')+CIERRE);
-const rev=arma(REVELADO),tam=g.getUniformLocation(rev,'t'),tex=g.createTexture(),marco=g.createFramebuffer();
+const rev=arma(REVELADO),aparte=g.getExtension('KHR_parallel_shader_compile');
+/* La tarjeta compila aparte: mientras tanto la página responde, se sigue viendo lo de antes y el título acaba en «⋯», que es como lo sabe la app. */
+setTimeout(()=>{if(!an&&!document.title.startsWith('⚠'))document.title+=' ⋯'},0);
+let an=0;/* Si esta versión falla y se vuelve a la anterior, se pasa la foto que había. */
+addEventListener('pagehide',()=>{try{if(!an&&antes_)sessionStorage.setItem('flexDive',JSON.stringify({...antes_,f:0}))}catch{}});
+const espera=()=>{if(aparte&&!(g.getProgramParameter(o,aparte.COMPLETION_STATUS_KHR)&&g.getProgramParameter(rev,aparte.COMPLETION_STATUS_KHR)))return setTimeout(espera,16);bien(o);bien(rev);empieza()};
+const empieza=()=>{
+const tam=g.getUniformLocation(rev,'t'),tex=g.createTexture(),marco=g.createFramebuffer();
 g.bindTexture(g.TEXTURE_2D,tex);
 for(const[k,x]of[[g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,x);
 g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());
 g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
 g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
 const sitio={},u=k=>k in sitio?sitio[k]:(sitio[k]=g.getUniformLocation(o,k)),m=[0,0,0,0],giro=[0,0],v=[0,0];
-let zoom=1,escala=.6,t0=0,an=0,al=0,antes=0,cuadros=0,suma=0,medidos=0;
+let zoom=1,escala=.6,t0=0,t=0,al=0,antes=0,cuadros=0,suma=0,medidos=0;
+if(antes_?.giro){giro[0]=antes_.giro[0];giro[1]=antes_.giro[1];zoom=antes_.zoom}
 const enteros=new Set();
 for(let i=0,k=g.getProgramParameter(o,g.ACTIVE_UNIFORMS);i<k;i++){const d=g.getActiveUniform(o,i);if([g.INT,g.BOOL,g.SAMPLER_2D].includes(d.type))enteros.add(d.name)}
 const da=(k,x)=>{const w=u(k);if(!w)return;if(Array.isArray(x)||ArrayBuffer.isView(x)){if(Array.isArray(x[0])){g['uniform'+x[0].length+'fv'](u(k+'[0]')||w,x.flat());return}
@@ -62,7 +74,7 @@ addEventListener('pointermove',d=>{const r=an/innerWidth;m[0]=d.clientX*r;m[1]=(
 addEventListener('wheel',d=>{zoom=Math.min(4,Math.max(.25,zoom*Math.exp(-d.deltaY*.001)))},{passive:true});
 const cuadro=ms=>{
 requestAnimationFrame(cuadro);
-t0=t0||ms;const dt=Math.min(.1,(ms-antes)/1e3||.016);antes=ms;
+t0=t0||ms-(cada?0:(antes_?.t||0)*1e3);if(cuadros===3){/* Se espera al primer cuadro de verdad: algunas tarjetas terminan de compilar al dibujarlo. */g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(4));document.title=document.title.replace(/ ⋯$/,'');antes_?.fundir?.()}const dt=Math.min(.1,(ms-antes)/1e3||.016);antes=ms;
 if(++cuadros>5&&dt<.1){suma+=dt;if(++medidos===20){const d=suma/20;if(d>.024)escala=Math.max(.25,escala*Math.max(.6,Math.sqrt(.018/d)));else if(d<.0175&&cuadros<400)escala=Math.min(1,escala*1.12);suma=medidos=0}}
 const z=Math.min(1,1920/innerWidth)*escala,w=Math.max(2,Math.round(innerWidth*z)),h=Math.max(2,Math.round(innerHeight*z)),d=Math.min(devicePixelRatio||1,2),W=Math.round(innerWidth*d),H=Math.round(innerHeight*d);
 if(c.width!==W||c.height!==H){c.width=W;c.height=H}
@@ -70,11 +82,13 @@ if(an!==w||al!==h){an=w;al=h;g.texImage2D(g.TEXTURE_2D,0,alta?g.RGBA16F:g.RGBA8,
 g.useProgram(o);g.bindFramebuffer(g.FRAMEBUFFER,marco);g.viewport(0,0,an,al);
 if(!m[2]){giro[0]+=v[0]*=.94;giro[1]+=v[1]*=.94}
 giro[1]=Math.max(-1.4,Math.min(1.4,giro[1]));
-const t=(ms-t0)/1e3;
+t=(ms-t0)/1e3;
 g.uniform3f(u('iResolution'),an,al,1);g.uniform1f(u('iTime'),t);g.uniform1f(u('iTimeDelta'),dt);g.uniform1i(u('iFrame'),cuadros);g.uniform4fv(u('iMouse'),m);g.uniform2fv(u('giro'),giro);g.uniform1f(u('zoom'),zoom);
 if(cada)cada(da,t,dt);
-g.drawArrays(g.TRIANGLES,0,3);
-g.bindFramebuffer(g.FRAMEBUFFER,null);g.generateMipmap(g.TEXTURE_2D);g.useProgram(rev);g.viewport(0,0,W,H);g.uniform2f(tam,W,H);g.drawArrays(g.TRIANGLES,0,3)};
-requestAnimationFrame(cuadro);
+g.drawArrays(g.TRIANGLES,0,3);revela(W,H)};
+const revela=(W,H)=>{g.bindFramebuffer(g.FRAMEBUFFER,null);g.generateMipmap(g.TEXTURE_2D);g.useProgram(rev);g.viewport(0,0,W,H);g.uniform2f(tam,W,H);g.drawArrays(g.TRIANGLES,0,3)};
+addEventListener('pagehide',()=>{try{if(!an)return;revela(c.width,c.height);sessionStorage.setItem('flexDive',JSON.stringify({giro,zoom,t,foto:c.toDataURL('image/jpeg',.85)}))}catch{}});
+requestAnimationFrame(cuadro)};
+espera();
 return c};
 })()

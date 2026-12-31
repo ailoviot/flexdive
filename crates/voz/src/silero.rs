@@ -116,6 +116,8 @@ pub struct AjustesNeuronal {
     /// Una frase necesita al menos esto de voz; si no, fue un ruido y no se transcribe.
     pub minimo_voz_ms: u32,
     pub maximo_ms: u32,
+    /// …salvo si es para ella y sigues hablando tú: entonces se corta aquí.
+    pub maximo_tuya_ms: u32,
     /// Con esto de voz seguida se empieza a buscar su nombre en los últimos `sondeo_ms`, cada `sondeo_cada_ms`.
     pub sondeo_desde_ms: u32,
     pub sondeo_ms: u32,
@@ -144,6 +146,7 @@ impl Default for AjustesNeuronal {
             // «Sí», «no», «para»: palabras cortas que no pueden perderse (el ruido no llega a 5 tramos seguros).
             minimo_voz_ms: 160,
             maximo_ms: 20_000,
+            maximo_tuya_ms: 60_000,
             sondeo_desde_ms: 2_500,
             sondeo_ms: 3_500,
             // Tu voz, si suena más cerca, sale sola (`cercana`): esto es para cuando suena igual que la de fondo.
@@ -167,9 +170,23 @@ struct Frase {
     quitadas: u32,
     /// La llamaste: en qué ventana se corta aunque la voz de fondo siga.
     limite: Option<u32>,
+    /// Empezó llamándola o con una orden: puede durar más.
+    tuya: bool,
 }
 
+/// Lo que se compara al llegar a `maximo_ms` para saber si sigues hablando tú: el principio de la frase y su final.
+const MUESTRA_MS: u32 = 3_000;
+/// Si el final suena más bajo que el principio en más de esto, ya es otra voz (la tele, que no para).
+const YA_NO_ERES_TU_DB: f32 = 6.0;
+
 impl Frase {
+    /// ¿Lo último suena tan cerca como cuando empezaste?
+    fn sigues_tu(&self) -> bool {
+        let n = (tramos(MUESTRA_MS) as usize * VENTANA).min(self.audio.len());
+        let voz = |a: &[f32]| crate::cercana::voz_y_fondo(a).0;
+        voz(&self.audio[self.audio.len() - n..]) > voz(&self.audio[..n]) - YA_NO_ERES_TU_DB
+    }
+
     /// El audio tal como se transcribe: de la pausa final solo quedan 200 ms (al reconocedor no le aporta más).
     fn recortada(&self) -> &[f32] {
         let sobra = self.pausa.saturating_sub(tramos(200)) as usize * VENTANA;
@@ -258,6 +275,13 @@ impl DetectorNeuronal {
         }
     }
 
+    /// Esa frase es para ella: si la sigues diciendo tú, no se corta a los `maximo_ms`.
+    pub fn es_tuya(&mut self, frase: u64) {
+        if let Some(f) = self.frase.as_mut().filter(|_| self.frases == frase) {
+            f.tuya = true;
+        }
+    }
+
     /// Con transcripción adelantada: en cada pausa corta llega `EventoVoz::Pausa` y la frase no termina a una pausa
     /// fija, sino según lo dicho (`decidir`). Sin ella (un vídeo sonando: su audio no se transcribe de más), pausa fija.
     pub fn adelantar(&mut self, si: bool) {
@@ -328,7 +352,14 @@ impl DetectorNeuronal {
             } else {
                 f.pausa += 1;
             }
-            if f.pausa >= f.fin || f.tramos >= f.limite.unwrap_or(tramos(self.a.maximo_ms)) {
+            let muy_larga = match f.limite {
+                Some(limite) => f.tramos >= limite,
+                None => {
+                    f.tramos >= tramos(self.a.maximo_ms)
+                        && (!f.tuya || f.tramos >= tramos(self.a.maximo_tuya_ms) || !f.sigues_tu())
+                }
+            };
+            if f.pausa >= f.fin || muy_larga {
                 let f = self.frase.take().expect("frase");
                 self.cortada = f.pausa == 0;
                 self.seguidos = 0;
@@ -392,7 +423,7 @@ impl DetectorNeuronal {
             let fin = self.fin_inicial();
             self.frases += 1;
             self.cercana.otra_frase(std::mem::take(&mut self.cortada));
-            self.frase = Some(Frase { audio, tramos: n, con_voz, pausa: 0, fin, sondeada: 0, quitadas: 0, limite: None });
+            self.frase = Some(Frase { audio, tramos: n, con_voz, pausa: 0, fin, sondeada: 0, quitadas: 0, limite: None, tuya: false });
             self.seguidos = 0;
             self.recientes.clear();
             return Some(EventoVoz::Empezo);
@@ -447,6 +478,32 @@ mod pruebas {
         probs.extend(repetir(0.9, 20));
         assert_eq!(pasar(&mut d, &probs), vec![EventoVoz::Empezo]);
         assert!(d.hablando());
+    }
+
+    #[test]
+    fn una_orden_larga_no_se_corta_mientras_sigas_hablando() {
+        let dice = |d: &mut DetectorNeuronal, nivel: f32, n: usize| -> Vec<EventoVoz> {
+            (0..n).filter_map(|_| d.empujar(&vec![nivel; VENTANA], 0.9)).collect()
+        };
+        let segundos = |ev: &[EventoVoz]| match ev.last() {
+            Some(EventoVoz::Frase(a)) => a.len() / 16_000,
+            _ => 0,
+        };
+        // Nadie sabe si es para ella: 20 s, como siempre.
+        let mut d = DetectorNeuronal::nuevo(AjustesNeuronal::default());
+        assert_eq!(segundos(&dice(&mut d, 0.2, 700)[..2]), 20);
+        // Es para ella: llega entera, hasta 60 s.
+        let mut d = DetectorNeuronal::nuevo(AjustesNeuronal::default());
+        dice(&mut d, 0.2, 60);
+        d.es_tuya(d.frase_en_curso() + 1); // de otra frase: no hace nada
+        d.es_tuya(d.frase_en_curso());
+        assert!(dice(&mut d, 0.2, 1_200).is_empty());
+        assert_eq!(segundos(&dice(&mut d, 0.2, 700)[..1]), 60);
+        // Callaste y sigue la tele, más lejos: se corta a los 20 s.
+        let mut d = DetectorNeuronal::nuevo(AjustesNeuronal::default());
+        dice(&mut d, 0.2, 200);
+        d.es_tuya(d.frase_en_curso());
+        assert_eq!(segundos(&dice(&mut d, 0.05, 500)[..1]), 20);
     }
 
     #[test]

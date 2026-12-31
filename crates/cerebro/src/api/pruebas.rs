@@ -745,7 +745,7 @@ fn manos_reales_lista_y_esperar() {
     let lista = manos.herramientas().unwrap();
     eprintln!("Manos arrancadas y {} herramientas listadas en {} ms", lista.len(), t.elapsed().as_millis());
     let nombres: Vec<&str> = lista.iter().map(|h| h.nombre.as_str()).collect();
-    for n in ["hacer_pasos", "ver_pantalla", "esperar", "pulsar_control", "poner_video"] {
+    for n in ["hacer_pasos", "ver_pantalla", "esperar", "pulsar_control", "poner_video", "ver_creacion", "cambiar_creacion"] {
         assert!(nombres.contains(&n), "{nombres:?}");
     }
     assert!(!manos.instrucciones().is_empty());

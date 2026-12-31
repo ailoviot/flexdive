@@ -160,6 +160,42 @@ pub struct PonerVideo {
 }
 
 /// Va en el campo y no en la herramienta: Claude Code corta las descripciones de las herramientas a 2 048 letras.
+/// Una página que falla lo hace al empezar: se mira un momento antes de decir que está lista.
+fn fallo_al_empezar() -> anyhow::Result<Option<String>> {
+    let empezo = std::time::Instant::now();
+    let mut preparando = false;
+    // Una escena grande tarda en compilar: se espera a que se vea, para no decir «listo» antes de tiempo.
+    while empezo.elapsed().as_millis() < if preparando { 45_000 } else { 1_800 } {
+        sistema::esperar(150)?;
+        let titulo = sistema::ventana_activa().map(|v| v.titulo).unwrap_or_default();
+        preparando = crate::creaciones::preparando(&titulo);
+        if let Some(f) = crate::creaciones::fallo_en(&titulo) {
+            return Ok(Some(f.to_string()));
+        }
+    }
+    Ok(None)
+}
+
+/// Vuelve a cargar esa página en su pestaña; si ya no está abierta, la abre.
+fn recargar(titulo: &str, ruta: &std::path::Path) -> anyhow::Result<()> {
+    let esta = |v: &sistema::Ventana| sistema::es_navegador(v) && v.titulo.contains(titulo);
+    let delante = || sistema::ventana_activa().is_some_and(|v| esta(&v));
+    if !delante() {
+        match sistema::ventanas().into_iter().find(|v| esta(v)) {
+            Some(v) => drop(sistema::enfocar(v.id)?),
+            None => drop(crate::navegador::mostrar(titulo)?),
+        }
+        sistema::esperar(150)?;
+    }
+    // La tecla solo se pulsa si de verdad está delante: en otro programa haría otra cosa.
+    if !delante() {
+        sistema::abrir_nueva(&ruta.to_string_lossy(), None, true)?;
+        return Ok(());
+    }
+    let tecla = if cfg!(target_os = "macos") { "cmd+r" } else { "f5" };
+    sistema::pulsar(&parsear_combinacion(tecla).map_err(anyhow::Error::msg)?, 1)
+}
+
 const GUIA_DE_CREAR: &str = r#"La página entera, en un solo HTML con su CSS y su JavaScript dentro, entre 100 y 300 líneas. Sin bibliotecas, imágenes ni enlaces de fuera: no cargan.
 ESCENAS Y JUEGOS 3D: no crees canvas webgl, ni compiles shaders, ni hagas tu bucle; llama a shader(`código GLSL`, cada), que ya existe: monta el lienzo a pantalla completa detrás de todo, va fluido ajustando la resolución y añade resplandor, revelado de cine y viñeta. Ejemplo: <title>…</title><style>…</style><h1>…</h1><script>shader(`uniform vec3 nave; void mainImage(out vec4 c, in vec2 f){ vec2 u=(f-.5*iResolution.xy)/iResolution.y; … c=vec4(col,1.); }`, (pon,t,dt)=>{ pon('nave',[x,y,z]); });</script>
 El código es GLSL ES 3.00 como en Shadertoy. Ya están declarados, no los repitas: iResolution, iTime, iMouse, giro (vec2 en radianes: lo que han girado arrastrando), zoom (rueda, empieza en 1), rot(a) (mat2), hash, ruido y fbm (de vec2 o vec3, dan float). cada es opcional y corre en cada cuadro; pon(nombre, número o lista) llena los uniform que declares: así un juego mueve lo que pinta la GPU.
@@ -174,6 +210,25 @@ pub struct Crear {
     pub html: String,
     /// Tu respuesta final («Listo.», «Done.»…, en el idioma de la persona). Se dice en cuanto se abre, sin otra vuelta; después no respondas nada más.
     pub al_terminar: Option<String>,
+}
+
+#[derive(Deserialize, schemars::JsonSchema)]
+pub struct CambiarCreacion {
+    /// Los trozos que cambian, pocos y pequeños: solo lo que hace falta para lo que piden.
+    #[serde(default)]
+    pub cambios: Vec<CambioDeCreacion>,
+    /// true para volver a como estaba antes del último cambio («deshazlo», «como estaba»); entonces, sin cambios.
+    pub deshacer: Option<bool>,
+    /// Tu respuesta final («Listo.», «Done.»…, en el idioma de la persona). Se dice en cuanto se ve el cambio, sin otra vuelta; después no respondas nada más.
+    pub al_terminar: Option<String>,
+}
+
+#[derive(Deserialize, schemars::JsonSchema)]
+pub struct CambioDeCreacion {
+    /// Un trozo del código tal cual está, copiado letra por letra, que solo aparezca una vez: basta una línea o media.
+    pub buscar: String,
+    /// Lo que va en su lugar. Para añadir, repite el trozo y pon lo nuevo delante o detrás.
+    pub poner: String,
 }
 
 #[derive(Deserialize, schemars::JsonSchema)]
@@ -648,17 +703,48 @@ impl Manos {
         let hecho = en_hilo(move || {
             let ruta = crate::creaciones::guardar(&p.titulo, &p.html)?;
             sistema::abrir_nueva(&ruta.to_string_lossy(), None, true)?;
-            // Una página que falla lo hace al empezar: se mira un momento antes de decir que está lista.
-            let limite = std::time::Instant::now() + std::time::Duration::from_millis(1_800);
-            while std::time::Instant::now() < limite {
-                sistema::esperar(150)?;
-                let Some(v) = sistema::ventana_activa() else { continue };
-                if let Some(f) = crate::creaciones::fallo_en(&v.titulo) {
-                    let _ = std::fs::remove_file(&ruta);
-                    anyhow::bail!("la página falla: {f}. Corrígela y llama otra vez a crear con la página entera.");
-                }
+            if let Some(f) = fallo_al_empezar()? {
+                let _ = std::fs::remove_file(&ruta);
+                anyhow::bail!("la página falla: {f}. Corrígela y llama otra vez a crear con la página entera.");
             }
             Ok(format!("Creado y abierto: {}", ruta.display()))
+        });
+        match hecho.await {
+            Ok(s) => texto(s),
+            Err(e) => fallo(e),
+        }
+    }
+
+    #[tool(description = "El código de lo último que creaste con crear. Úsala sola, y justo después cambiar_creacion, cuando pidan cambiar, añadir, quitar o mejorar algo de lo que acabas de crear («ponle anillos», «que sea de noche», «más rápido»).")]
+    async fn ver_creacion(&self) -> Result<CallToolResult, ErrorData> {
+        match en_hilo(crate::creaciones::Creacion::ultima).await {
+            Ok(c) => texto(format!("«{}»:\n{}", c.titulo(), c.html)),
+            Err(e) => fallo(e),
+        }
+    }
+
+    #[tool(description = "Cambia lo último que creaste, delante de la persona: la página se queda en su pestaña y pasa de como estaba a como queda. Van construyendo contigo, así que haz lo que piden y conserva todo lo demás, con la misma calidad de cine. Que el cambio salte a la vista: lo nuevo, grande, bien iluminado y dentro del encuadre, sin quedar detrás de un rótulo; si no cabe o no luce, mueve o aleja la cámara y ajusta la luz y la niebla. Si pasa a ser un juego, la cámara va detrás de lo que se maneja. Los rótulos, al día. No llames a crear para esto. Necesitas haber visto el código con ver_creacion en esta orden (para deshacer, no).")]
+    async fn cambiar_creacion(&self, Parameters(p): Parameters<CambiarCreacion>) -> Result<CallToolResult, ErrorData> {
+        use crate::creaciones::{Cambio, Creacion};
+        crate::trabajo::olvidar();
+        let hecho = en_hilo(move || {
+            let mut c = Creacion::ultima()?;
+            let titulo = c.titulo();
+            let deshace = p.deshacer == Some(true);
+            if deshace {
+                c.deshacer()?;
+            } else {
+                let cambios: Vec<Cambio> = p.cambios.iter().map(|x| Cambio { buscar: &x.buscar, poner: &x.poner }).collect();
+                c.cambiar(&cambios)?;
+            }
+            recargar(&titulo, &c.ruta)?;
+            if let Some(f) = fallo_al_empezar()?.filter(|_| !deshace) {
+                c.deshacer()?;
+                // La pestaña se llama ahora como el fallo.
+                recargar(crate::creaciones::FALLO.trim(), &c.ruta)?;
+                anyhow::bail!("con ese cambio la página falla: {f}. La dejé como estaba: corrige el cambio y llama otra vez a cambiar_creacion.");
+            }
+            Ok(format!("Cambiado: «{}»", c.titulo()))
         });
         match hecho.await {
             Ok(s) => texto(s),

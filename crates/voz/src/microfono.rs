@@ -1,7 +1,8 @@
 //! El micrófono por defecto, en tramos de 20 ms a 16 kHz mono.
 //! Primero con cancelación de eco y de ruido ; si no arranca, el micrófono tal cual. Si cambias de micrófono o lo desconectas, se vuelve a abrir solo.
 //! Para pruebas: `FLEXDIVE_OIDO_PRUEBA` = archivos WAV (16 kHz mono, 16 bits) separados por `;` que se
-//! «dicen» en tiempo real, como si sonaran en la sala, con pausas entre uno y otro.
+//! «dicen» en tiempo real, como si sonaran en la sala, con pausas entre uno y otro (`pausa:<s>`, o
+//! `cuando:<archivo>`: en silencio hasta que ese archivo exista).
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -68,9 +69,14 @@ fn grabar_prueba(activo: &Arc<AtomicBool>, lista: &str, al_tramo: &mut impl FnMu
     // Si el oído se vuelve a abrir, la lista no se repite: solo llega silencio.
     let lista = if YA_SONO.swap(true, Ordering::SeqCst) { "" } else { lista };
     let mut marcas: Vec<(usize, String)> = Vec::new();
+    let mut citas: std::collections::VecDeque<(usize, &str)> = Default::default();
     for parte in lista.split(';').map(str::trim).filter(|p| !p.is_empty()) {
         if let Some(s) = parte.strip_prefix("pausa:") {
             audio.extend(silencio(s.parse().unwrap_or(1.0)));
+            continue;
+        }
+        if let Some(r) = parte.strip_prefix("cuando:") {
+            citas.push_back((audio.len() / TRAMO, r));
             continue;
         }
         let (pegada, ruta) = match parte.strip_prefix('+') {
@@ -96,11 +102,23 @@ fn grabar_prueba(activo: &Arc<AtomicBool>, lista: &str, al_tramo: &mut impl FnMu
     };
     let inicio = std::time::Instant::now();
     let mut enviados = 0usize;
+    // Tramos de silencio que se añadieron esperando una cita.
+    let mut esperados = 0usize;
     let mut tramo = vec![0.0f32; TRAMO];
     while activo.load(Ordering::SeqCst) {
         // Al ritmo real: un tramo cada 20 ms.
         let debidos = (inicio.elapsed().as_millis() / 20) as usize;
-        while enviados < debidos {
+        while enviados + esperados < debidos {
+            if let Some(&(_, ruta)) = citas.front().filter(|c| c.0 <= enviados) {
+                if std::path::Path::new(ruta).exists() {
+                    citas.pop_front();
+                } else {
+                    tramo.iter_mut().for_each(|m| *m = ruido());
+                    al_tramo(&tramo);
+                    esperados += 1;
+                    continue;
+                }
+            }
             if con_marcas {
                 for (fin, nombre) in &marcas {
                     if *fin / TRAMO == enviados {

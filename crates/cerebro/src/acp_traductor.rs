@@ -265,7 +265,7 @@ impl Turno {
                 }
                 let estado = u.get("status").and_then(Value::as_str).unwrap_or("");
                 // Estos agentes anuncian la herramienta y callan hasta tenerla escrita entera.
-                if tipo == "tool_call" && estado == "pending" && llamada.nombre.ends_with("__crear") {
+                if tipo == "tool_call" && estado == "pending" && ["__crear", "__cambiar_creacion"].iter().any(|n| llamada.nombre.ends_with(n)) {
                     eventos.push(EventoCerebro::EscribeLargo);
                 }
                 if !llamada.anunciada && matches!(estado, "in_progress" | "completed" | "failed") {
@@ -821,7 +821,9 @@ mod pruebas {
     #[test]
     fn crear_avisa_que_va_para_largo() {
         let u = |n: &str| json!({"sessionUpdate":"tool_call","toolCallId":"a","name":n,"status":"pending","rawInput":{}});
-        assert_eq!(Turno::nuevo().actualizar(&u("manos_crear")), vec![EventoCerebro::EscribeLargo]);
+        for n in ["manos_crear", "manos_cambiar_creacion"] {
+            assert_eq!(Turno::nuevo().actualizar(&u(n)), vec![EventoCerebro::EscribeLargo]);
+        }
         assert_eq!(Turno::nuevo().actualizar(&u("manos_esperar")), vec![]);
     }
 

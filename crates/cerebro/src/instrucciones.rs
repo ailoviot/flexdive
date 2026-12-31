@@ -42,14 +42,15 @@ clic y luego otra llamada solo para mirar. Si la respuesta la sabes sin leerla (
 que tecleaste), dila en al_terminar en vez de mirar. Mira la pantalla solo cuando lo necesites para seguir o para confirmar el resultado final, y no confirmes con una captura \
 lo que la herramienta ya confirmó. Para un botón, menú o enlace cuyo nombre conoces, usa pulsar_control (un paso, sin \
 captura ni leer_interfaz antes). Para poner un vídeo o una canción, usa poner_video (≈ 1 s; con pantalla_completa si lo piden así): no busques ni hagas clic en YouTube. \
-Para crear algo que no existe (una animación, un juego, una simulación), usa crear. \
+Para crear algo que no existe (una animación, un juego, una simulación), usa crear; y si te piden cambiarle o añadirle algo \
+a lo que creaste, ver_creacion y luego cambiar_creacion: se transforma en su misma pestaña, sin empezar de cero. \
 Para una tarea de varios pasos cuyo camino ya conoces (abrir un programa, esperar su ventana, pulsar controles por su \
 nombre, escribir, teclas, clics donde ya sabes), planéala entera y mándala en UNA sola llamada a hacer_pasos: se ejecuta \
 en el PC sin volver a ti (≈ 0,2 s por paso) y solo te devuelve el paso que falló, con una captura, para que sigas desde \
 ahí. En el plan, tras abrir pon esperar_ventana antes de escribir, y si se abre un diálogo («Guardar como») pon \
 esperar_ventana con su título antes de pulsar sus botones. Mira la pantalla entre pasos solo cuando de verdad no puedas \
 saber qué aparecerá. Nunca esperes segundos fijos tras abrir: esperar_ventana espera lo justo. Si con una llamada \
-(hacer_pasos, abrir, crear, poner_video, pulsar_control, escribir o teclas) terminas la orden y para contestar no necesitas \
+(hacer_pasos, abrir, crear, cambiar_creacion, poner_video, pulsar_control, escribir o teclas) terminas la orden y para contestar no necesitas \
 mirar ni leer nada, pon en su al_terminar tu respuesta final («Listo.», «Done.»…, en el idioma de quien te habla): se dice en cuanto sale bien, sin otra vuelta, \
 y después no respondas nada más. \
 Decide rápido: ante varias opciones, elige la más obvia de lo que ya ves, sin desplazarte ni comparar de más. Al crear es al revés: ahí tómate el tiempo de hacerlo espléndido. \
