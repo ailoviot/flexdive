@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from actualizacion import SISTEMAS, empaquetar
 sys.stdout.reconfigure(encoding="utf-8")
 AQUI = Path(__file__).resolve().parent; RAIZ = AQUI.parent
-HUELLA = RAIZ.parent / "programa/datos/voz/huella.onnx"
+HUELLA = RAIZ.parent / "modelos-voz/huella.onnx"
 if not HUELLA.is_file(): HUELLA = RAIZ.parent / "descargas/voz-propia/wespeaker_en_voxceleb_CAM++_LM.onnx"
 guion = (AQUI / "flexDive.iss").read_text(encoding="utf-8-sig")
 lugares = {"Programa": "../target/release", "Voz": "../../programa/datos/voz", "Huella": str(HUELLA), "Ligeros": "../../descargas/oidos-ligeros"}

@@ -13,7 +13,7 @@ You talk, it takes the mouse and keyboard, and it thinks with the AI you choose.
 </p>
 
 <p align="center">
-<a href="#install"><b>Download</b></a> · <a href="#see-it-work">See it work</a> · <a href="#architecture">How it works</a> · <a href="CONTRIBUTING.md">Contribute</a> · <a href="README.es.md">Español</a>
+<a href="#install"><b>Download</b></a> · <a href="#see-it-work">See it work</a> · <a href="#choose-who-does-the-thinking">Choose your AI</a> · <a href="#architecture">How it works</a> · <a href="CONTRIBUTING.md">Contribute</a> · <a href="README.es.md">Español</a>
 </p>
 
 <p align="center">
@@ -56,13 +56,60 @@ Each demo comes from a single take: you say something, flexDive does it in the r
 
 **Speak to it in any language you like.** It understands 30 languages and speaks 28 of them. It works on Windows, Mac and Linux.
 
-**The interface changes language too.** There are 30, one click away:
+## Choose who does the thinking
 
-![flexDive settings in eleven languages](docs/idiomas.gif)
+**flexDive is not tied to one model: it works with any that is available to you.** Today it can be Claude, tomorrow Gemini, a free model or one running on your own computer. flexDive is the ears, the voice and the hands; the AI you prefer does the thinking, and you change it in **Settings › AI** whenever you want, without losing your settings.
 
-**It thinks with the AI you choose.** Use a subscription you already pay for (left) or a provider key (right). You paste the key once and it is never shown again.
+There are four ways to connect one:
+
+| | Good if… | What it costs | What you need |
+|---|---|---|---|
+| **Your subscription** | You already pay for an AI | Nothing extra: it uses your plan's allowance | Sign in with your account |
+| **OpenCode** | You want to start without paying | It has free models, with limits | [OpenCode](https://opencode.ai) installed |
+| **Your API key** | You want to choose the exact model and pay for what you use | Whatever the provider charges | Paste your key once |
+| **An AI on your computer** | You don't want to depend on the internet | Nothing | [Ollama](https://ollama.com) or [LM Studio](https://lmstudio.ai), and a computer powerful enough for the model |
 
 ![AI settings: with your subscription or with your key](docs/ia.en.png)
+
+**Your subscription.** Pick yours, click **Install** if its tool is missing, and sign in on the company's own page. flexDive never sees your password.
+
+| Subscription | Plans |
+|---|---|
+| Claude | Pro, Max |
+| ChatGPT · Codex | Plus, Pro, Business |
+| Gemini · Antigravity | Google AI Pro, Ultra |
+| Copilot | Free, Pro, Pro+ |
+| Grok | SuperGrok, X Premium+ |
+| Mistral | Le Chat Pro, Team |
+| Cursor | Pro, Ultra |
+| Kimi, Qwen | Their own plans |
+
+**Your API key.** OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Mistral, xAI and Anthropic are one click away, with a link to get the key. For any other service compatible with OpenAI, choose **URL** and type its address. The key is kept in your user account or the system keyring and is never shown again.
+
+**An AI on your computer.** Your requests and screenshots go to that model instead of to a provider. It is the newest option and the least tested: it needs a model that can use tools and, ideally, see images.
+
+**Whichever you choose:**
+
+- **Automatic** picks the model with the best balance of speed, reasoning and cost. You can also choose any model yourself: in most services the list comes from the provider, so new ones appear as they come out. It shows which are free or cheap, which can see the screen, and which are not suited to controlling a computer. If yours is not listed, type its name.
+- **Measure** tells you how many seconds your model takes to reply.
+- **If one runs out of quota, the task goes on.** Another subscription you have connected, or OpenCode, picks it up where it was. This also happens if the AI on your computer stops replying. flexDive never switches to an API key by itself, so it won't spend your money without asking.
+- **Speed** goes from *Faster*, for everyday use, to *More careful*, for difficult tasks.
+
+## Make it yours
+
+Everything is changed from the settings, with one click, and is saved by itself.
+
+| | Your options |
+|---|---|
+| **Its voice** | Ten natural voices, free and offline: click one to hear it. You can also connect [Fish Audio](https://fish.audio), an online paid service, with your own key |
+| **Its name and personality** | Call it whatever you like. Friendly, formal, fun or direct, or describe it in your own words |
+| **How you call it** | By its name, with a keyboard shortcut (`Ctrl+Alt+Space`), or by clicking the microphone. You can also let it follow commands without saying its name |
+| **Who it listens to** | Everyone, or only the voices it knows. It learns yours as you talk, without storing audio, so the TV doesn't give it orders |
+| **How it answers** | Out loud or only in writing. If you can't talk, type |
+| **Your language** | 30 languages for the interface and for listening |
+| **What it remembers** | It repeats tasks that went well without using AI. You can see everything it did, and make it forget the tasks and the voices |
+
+![flexDive settings in eleven languages](docs/idiomas.gif)
 
 <sub>The settings screens are the real app, with sample data.</sub>
 
@@ -115,7 +162,7 @@ Versions 0.1.0 and 0.1.1 could not do this yet: install the current one on top, 
 **The first time**
 
 1. Pick your language, give your assistant a name and choose its voice.
-2. In **Settings › AI**, choose which AI will think: a subscription you already have, or a provider key. Some subscriptions also need [Node.js](https://nodejs.org); flexDive tells you when. Simple commands work without any AI.
+2. In **Settings › AI**, choose which AI will think: a subscription, OpenCode, your own key or an AI on your computer ([compare them](#choose-who-does-the-thinking)). Some subscriptions also need [Node.js](https://nodejs.org); flexDive tells you when. Simple commands work without any AI.
 3. Say its name and ask for something: *"Luna, open the calculator"*. You don't have to be brief: one command can last up to a minute, and it waits for you to finish.
 
 ## What makes it different
@@ -123,7 +170,7 @@ Versions 0.1.0 and 0.1.1 could not do this yet: install the current one on top, 
 | | |
 |---|---|
 | **Your voice stays home** | Speech is turned into text on your computer. The audio is never uploaded or stored. |
-| **You pick the AI** | Use a subscription or your own key: Claude, Codex, Gemini, DeepSeek and others. If one runs out of quota, another one takes over. |
+| **Any model you have** | Use a subscription, your own key or an AI on your computer: Claude, Codex, Gemini, DeepSeek and others. If one runs out of quota, another one takes over. |
 | **Simple things are instant** | "Pause", "volume up" or "open Paint" are solved on your computer, without AI. |
 | **You stay in charge** | It is told to ask before sending, buying, paying, publishing or deleting. Press Esc twice, or say "stop", and it lets go. |
 | **Speaks your language** | The interface and the listening work in 30 languages. It answers aloud in 28; Chinese and Maltese get written answers. |
