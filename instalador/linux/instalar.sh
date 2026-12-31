@@ -18,7 +18,6 @@ if [ "${1:-}" = --quitar ]; then
 fi
 
 [ "$(uname -m)" = x86_64 ] || { di "Este paquete es para PC de 64 bits (x86_64)." "This package is for 64-bit PCs (x86_64)."; exit 1; }
-{ grep -qw avx /proc/cpuinfo && grep -qw f16c /proc/cpuinfo; } || { di "flexDive necesita un procesador con AVX y F16C (casi todos desde 2012)." "flexDive needs a processor with AVX and F16C (most since 2012)."; exit 1; }
 falta=$(for p in flexdive manos ligero oido escucha boca; do LD_LIBRARY_PATH="$aqui" ldd "$aqui/$p" 2>&1 || true; done | grep -E 'not found' | sed 's/^[[:space:]]*//' | sort -u || true)
 # Las de la ventana y el sonido se abren al arrancar: ldd no las ve.
 hay=$( (ldconfig -p || /sbin/ldconfig -p) 2>/dev/null || true)

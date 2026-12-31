@@ -164,6 +164,13 @@ fn ajustes_ia(v: &Vitrina, p: &Preferencias) {
     p.set_detalle_ia("1,0".into());
     p.set_recetas(3);
     v.retratar_ajustes("18-ajustes-ia");
+    // Sin su programa: el botón que lo instala, y mientras se baja.
+    p.set_estado_opencode(1);
+    v.retratar_ajustes("18a-ajustes-ia-opencode-instalar");
+    p.set_estado_opencode(2);
+    p.set_detalle_opencode("48 / 126 MB".into());
+    v.retratar_ajustes("18a2-ajustes-ia-opencode-instalando");
+    p.set_estado_opencode(0);
     p.set_estado_ia(0);
 
     // El selector abierto; luego la rueda y la barra arrastrada (tienen que mover la lista).

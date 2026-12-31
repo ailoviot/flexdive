@@ -65,7 +65,7 @@ There are four ways to connect one:
 | | Good if… | What it costs | What you need |
 |---|---|---|---|
 | **Your subscription** | You already pay for an AI | Nothing extra: it uses your plan's allowance | Sign in with your account |
-| **OpenCode** | You want to start without paying | It has free models, with limits | [OpenCode](https://opencode.ai) installed |
+| **OpenCode** | You want to start without paying | It has free models, with limits | Click **Install** in flexDive, or already have [OpenCode](https://opencode.ai) for the terminal |
 | **Your API key** | You want to choose the exact model and pay for what you use | Whatever the provider charges | Paste your key once |
 | **An AI on your computer** | You don't want to depend on the internet | Nothing | [Ollama](https://ollama.com) or [LM Studio](https://lmstudio.ai), and a computer powerful enough for the model |
 
@@ -167,7 +167,7 @@ The voice is included. The speech recognition for your language downloads by its
 
 No internet on that computer? Use the full version, with everything included (about 0.8 GB): [Windows](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows-offline.exe) · [Linux](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux-offline.tar.xz) · [Mac](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac-offline.dmg).
 
-You need a Mac with Apple chip or a 64-bit PC with AVX and F16C (most since 2012), 2.5 GB of free disk space and, ideally, 8 GB of memory.
+You need a Mac with Apple chip or a 64-bit PC (2010 or newer), 2.5 GB of free disk space and, ideally, 8 GB of memory.
 
 **Windows**
 

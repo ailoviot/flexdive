@@ -7,7 +7,7 @@ on:
         description: Qué Mac (macos-15, macos-26)
         default: macos-15
       solo:
-        description: Solo una parte (pruebas, aplicacion, instalar, aviso); vacío, todo
+        description: Solo una parte (pruebas, aplicacion, instalar, aviso, viejo); vacío, todo
         default: ""
   push:
     branches: [main]
@@ -190,3 +190,65 @@ jobs:
           name: fotos-aviso
           path: fotos-aviso/
           if-no-files-found: ignore
+
+  # Un procesador sin AVX, emulado: los programas de la versión de prueba, y OpenCode y Claude Code puestos con el botón.
+  viejo:
+    if: inputs.solo == 'viejo'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    # Con permiso de escritura se ven los borradores: así se prueba antes de publicar (aquí no se escribe nada).
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: El emulador de Intel
+        shell: bash
+        run: |
+          curl -fsSL -A "Mozilla/5.0" -o sde.tar.xz https://downloadmirror.intel.com/924984/sde-external-10.13.1-2026-07-28-win.tar.xz || curl -fsSL -A "Mozilla/5.0" -o sde.tar.xz https://downloadmirror.intel.com/831748/sde-external-9.44.0-2024-08-22-win.tar.xz
+          sha256sum sde.tar.xz; 7z x sde.tar.xz -so | 7z x -si -ttar -osde > /dev/null; ls sde
+      - name: La versión de prueba, sus oídos y el detector viejo
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R=https://github.com/ailoviot/flexdive/releases; V=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          gh release download "v$V" -R ailoviot/flexdive -p flexDive-Windows.exe & curl -fsSL $R/download/v0.1.8/flexDive-Windows-actualizacion.tar.gz | (mkdir vieja && tar xz -C vieja) &
+          mkdir -p oidos/parakeet; for a in decoder.int8.onnx joiner.int8.onnx tokens.txt; do curl -fsSL -o oidos/parakeet/$a $R/download/oidos-1/parakeet-$a & done
+          curl -fsSL $R/download/oidos-1/parakeet-encoder.int8.onnx.gz | gunzip > oidos/parakeet/encoder.int8.onnx & curl -fsSL -o oidos/ja.tzf.gz $R/download/oidos-1/tinyasr-ja.tzf.gz & wait
+          sha256sum flexDive-Windows.exe; find vieja -name oido.exe
+      - name: Instalarla
+        shell: powershell
+        run: Start-Process .\flexDive-Windows.exe "/VERYSILENT /SUPPRESSMSGBOXES /DIR=$PWD\app" -Wait; Get-Process flexdive -ErrorAction SilentlyContinue | Stop-Process -Force; dir app
+      - name: Sin AVX
+        shell: bash
+        timeout-minutes: 15
+        run: pip install -q pillow; python -X utf8 .github/mac/probar_sin_avx.py "$(find sde -name sde.exe | head -1)" app oidos "$(find vieja -name oido.exe | head -1)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fotos-viejo
+          path: fotos-viejo/
+          if-no-files-found: ignore
+  agentes:
+    if: inputs.solo == 'viejo'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: agentes-${{ hashFiles('Cargo.lock') }}
+      - name: Instalar OpenCode y Claude Code como lo hace el botón
+        shell: bash
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1; mkdir ag
+          FLEXDIVE_AGENTES_PRUEBA="$(cygpath -w "$PWD/ag")" cargo test --locked -p flexdive --bin flexdive -- --ignored --nocapture instala_opencode_y_claude; find ag -maxdepth 3
+      - name: Y sin AVX
+        shell: bash
+        run: |
+          curl -fsSL -A "Mozilla/5.0" -o sde.tar.xz https://downloadmirror.intel.com/924984/sde-external-10.13.1-2026-07-28-win.tar.xz || curl -fsSL -A "Mozilla/5.0" -o sde.tar.xz https://downloadmirror.intel.com/831748/sde-external-9.44.0-2024-08-22-win.tar.xz
+          7z x sde.tar.xz -so | 7z x -si -ttar -osde > /dev/null; S="$(find sde -name sde.exe | head -1)"; mal=0
+          for e in $(find ag -name opencode.exe -o -name claude.exe); do echo "== $e"; timeout 200 "$S" -nhm -- "$e" --version || { echo "FALLA sin AVX: $e"; mal=1; }; done; exit $mal

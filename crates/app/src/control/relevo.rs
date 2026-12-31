@@ -12,7 +12,7 @@ use nucleo::config::Cerebro as Eleccion;
 use nucleo::relevo::{self, Relevo};
 use nucleo::{EventoCerebro, Entrada, agentes, pasos};
 
-use super::{Controlador, Tarea, armar_cerebro, buscar_ejecutable, ventana};
+use super::{Controlador, Tarea, armar_cerebro, ventana};
 
 /// Herramientas que solo miran: no hace falta contarle al que sigue que se usaron.
 const SOLO_MIRAN: &[&str] = &["ver_pantalla", "leer_interfaz", "ventanas", "esperar", "medios", "read"];
@@ -98,11 +98,11 @@ fn disponibles(c: &Controlador) -> Vec<&'static str> {
         .iter()
         .map(|a| a.id)
         .filter(|id| match *id {
-            agentes::CLAUDE => !c.relevador.claude_sin_sesion.load(Ordering::SeqCst) && buscar_ejecutable(&c.config.cerebro.ejecutable).is_some(),
+            agentes::CLAUDE => !c.relevador.claude_sin_sesion.load(Ordering::SeqCst) && crate::agentes::claude(&c.rutas.agentes, &c.config.cerebro.ejecutable).is_some(),
             id => crate::agentes::instalado(&c.rutas.agentes, id).is_some(),
         })
         .collect();
-    if cerebro::acp::buscar_opencode().is_some() {
+    if crate::agentes::opencode(&c.rutas.agentes).is_some() {
         v.push("opencode");
     }
     v
@@ -111,7 +111,7 @@ fn disponibles(c: &Controlador) -> Vec<&'static str> {
 impl Controlador {
     /// Mira, sin esperar, si Claude tiene la sesión abierta (ver `claude_sin_sesion`).
     pub(super) fn mirar_sesion_de_claude(&self) {
-        let Some(programa) = buscar_ejecutable(&self.config.cerebro.ejecutable) else { return };
+        let Some(programa) = crate::agentes::claude(&self.rutas.agentes, &self.config.cerebro.ejecutable) else { return };
         let sin_sesion = self.relevador.claude_sin_sesion.clone();
         thread::spawn(move || {
             let vencida = cerebro::claude_code::sesion_iniciada(&programa) == Some(false);

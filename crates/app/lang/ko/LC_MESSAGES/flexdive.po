@@ -623,3 +623,6 @@ msgstr "나중에"
 
 msgid "Nueva versión: {}"
 msgstr "새 버전: {}"
+
+msgid "flexDive necesita su propia copia de OpenCode (unos 130 MB), aunque ya tengas la aplicación de escritorio."
+msgstr "데스크톱 앱이 이미 있어도 flexDive에는 전용 OpenCode(약 130MB)가 필요해요."

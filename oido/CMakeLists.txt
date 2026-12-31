@@ -12,17 +12,14 @@ set(WHISPER_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(WHISPER_BUILD_SERVER OFF CACHE BOOL "" FORCE)
 set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
 if(NOT APPLE)
-    # Para PC con AVX y F16C (casi todos desde 2012), no solo para el que compila. El detector de voz va igual de rápido
-    # que con AVX2 (0,14 ms por tramo, medido el 31-12); sin F16C tarda 5 veces más.
-    foreach(i AVX2 FMA BMI2)
+    # Para cualquier PC de 64 bits con SSE4.2 (todos desde 2010 más o menos), también los Celeron y Pentium sin AVX.
+    foreach(i AVX AVX2 FMA F16C BMI2)
         set(GGML_${i} OFF CACHE BOOL "" FORCE)
     endforeach()
-    set(GGML_AVX ON CACHE BOOL "" FORCE)
+    set(GGML_SSE42 ON CACHE BOOL "" FORCE)
     if(MSVC)
-        # Visual Studio no tiene una opción para F16C: solo avisa de ella con AVX2.
-        add_compile_definitions(__F16C__)
-    else()
-        set(GGML_F16C ON CACHE BOOL "" FORCE)
+        # Visual Studio no avisa de estas a ggml, y sin ellas calcula de uno en uno.
+        add_compile_definitions(__SSE__ __SSE2__ __SSE3__ __SSSE3__)
     endif()
 endif()
 set(GGML_OPENMP OFF CACHE BOOL "" FORCE)

@@ -65,7 +65,7 @@ Hay cuatro formas de conectarla:
 | | Te conviene si… | Lo que cuesta | Lo que necesitas |
 |---|---|---|---|
 | **Tu suscripción** | Ya pagas una IA | Nada más: usa el cupo de tu plan | Entrar con tu cuenta |
-| **OpenCode** | Quieres empezar sin pagar | Tiene modelos gratis, con límites | [OpenCode](https://opencode.ai) instalado |
+| **OpenCode** | Quieres empezar sin pagar | Tiene modelos gratis, con límites | Pulsar **Instalar** en flexDive, o tener ya [OpenCode](https://opencode.ai) para la terminal |
 | **Tu clave de API** | Quieres elegir el modelo exacto y pagar solo lo que uses | Lo que cobre el proveedor | Pegar tu clave una vez |
 | **Una IA en tu equipo** | No quieres depender de internet | Nada | [Ollama](https://ollama.com) o [LM Studio](https://lmstudio.ai), y un equipo con potencia para el modelo |
 
@@ -168,7 +168,7 @@ La voz viene dentro. El oído de tu idioma se descarga solo mientras configuras 
 
 ¿Un equipo sin internet? Usa la versión completa, con todo dentro (unos 0,8 GB): [Windows](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows-offline.exe) · [Linux](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux-offline.tar.xz) · [Mac](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac-offline.dmg).
 
-Necesitas un Mac con chip de Apple o un PC de 64 bits con AVX y F16C (casi todos desde 2012), 2,5 GB libres en el disco y, mejor, 8 GB de memoria.
+Necesitas un Mac con chip de Apple o un PC de 64 bits (de 2010 o más nuevo), 2,5 GB libres en el disco y, mejor, 8 GB de memoria.
 
 **Windows**
 

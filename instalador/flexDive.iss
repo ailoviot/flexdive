@@ -63,8 +63,6 @@ Name: "uk"; MessagesFile: "compiler:Languages\Ukrainian.isl"
 Name: "zh"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
 
 [CustomMessages]
-SinAvx=flexDive needs a processor with AVX and F16C (most since 2012). This PC doesn't have them.
-es.SinAvx=flexDive necesita un procesador con AVX y F16C (casi todos desde 2012). Este PC no los tiene.
 BorrarDatos=Also delete your settings, learned tasks, known voices and activity log?
 es.BorrarDatos=¿Borrar también tu configuración, lo aprendido, las voces conocidas y el registro?
 
@@ -132,26 +130,6 @@ Type: files; Name: "{autodesktop}\flexDive.lnk"
 Filename: "{app}\flexdive.exe"; Description: "{cm:LaunchProgram,flexDive}"; Flags: nowait postinstall skipifsilent
 
 [Code]
-function IsProcessorFeaturePresent(Feature: DWORD): BOOL;
-external 'IsProcessorFeaturePresent@kernel32.dll stdcall';
-
-{ Los que tienen AVX pero no F16C: Intel de 2011 (modelos 42 y 45) y los primeros AMD FX. }
-function SinF16C(): Boolean;
-var
-  C: String;
-begin
-  Result := RegQueryStringValue(HKLM, 'HARDWARE\DESCRIPTION\System\CentralProcessor\0', 'Identifier', C) and
-    ((Pos('Intel64 Family 6 Model 42 ', C) = 1) or (Pos('Intel64 Family 6 Model 45 ', C) = 1) or
-     (Pos('AMD64 Family 21 Model 0 ', C) = 1) or (Pos('AMD64 Family 21 Model 1 ', C) = 1));
-end;
-
-function InitializeSetup(): Boolean;
-begin
-  Result := IsProcessorFeaturePresent(39) and not SinF16C();
-  if not Result then
-    SuppressibleMsgBox(CustomMessage('SinAvx'), mbError, MB_OK, IDOK);
-end;
-
 { Los datos de quien lo usa solo se borran si dice que sí (en silencio, se conservan). }
 procedure CurUninstallStepChanged(Paso: TUninstallStep);
 begin

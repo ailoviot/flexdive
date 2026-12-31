@@ -623,3 +623,6 @@ msgstr "Später"
 
 msgid "Nueva versión: {}"
 msgstr "Neue Version: {}"
+
+msgid "flexDive necesita su propia copia de OpenCode (unos 130 MB), aunque ya tengas la aplicación de escritorio."
+msgstr "flexDive braucht eine eigene Kopie von OpenCode (etwa 130 MB), auch wenn du die Desktop-App schon hast."
