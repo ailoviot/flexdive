@@ -218,6 +218,8 @@ The core knows nothing about Windows, Linux or any AI provider, so it can be tes
 
 ## Build it
 
+**For developers only.** To use flexDive, just [download it](#install).
+
 You need [Rust](https://rustup.rs). This builds the app and the hands, and runs the tests:
 
 ```
