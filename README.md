@@ -6,43 +6,39 @@
 
 flexDive is a voice assistant for your desktop. You say what you want in your own words, and it uses your mouse, your keyboard and your own apps to do it, in front of you.
 
-> "Create a black hole in 3D" · "Open YouTube and play some jazz" · "Close that tab" · "Design a 120-millimetre flange" · "Search for flights to Cartagena"
+> "Export the Gerber files for this board" · "Add a chart comparing the three products" · "Design a 120-millimetre flange" · "Open YouTube and play some jazz" · "Close that tab"
 
 ## See it work
 
-**Build something out of nothing, just by talking.** Start with an ocean. Ask for a ship. Turn it into night. Then unleash a storm. Every command changes what is already on the screen, and you can say "undo that" at any time.
+Each demo comes from a single take: you say something, flexDive does it in the real app with the mouse and keyboard, and you ask for the next thing.
 
-![flexDive creates a 3D ocean and adds a sailing ship, a full moon and a storm, one spoken command at a time](docs/build-ocean.webp)
+**A circuit board, on its way to the factory.** "Run the design rules check and tell me what it finds." "Show me the board in 3D." "Export the Gerber and drill files." flexDive drives KiCad, reads you the result, and when it hands over the files it reminds you which errors to review before manufacturing.
 
-**Or a world.** A planet, its rings, a moon and a black hole that bends the light around it. It is a live scene, not a video: drag to orbit, scroll to zoom.
+![flexDive checks a circuit board in KiCad, opens it in 3D and exports the manufacturing files, one spoken command at a time](docs/work-kicad.webp)
 
-![flexDive creates planet Earth and adds rings, a moon and a black hole, one spoken command at a time](docs/build-space.webp)
+**A year of sales in Excel.** A table for twelve months and three product lines, the best months in green and the worst in red, a chart, and next year's forecast. All with real formulas, and it tells you the total out loud.
 
-**Or a game.** A car on an empty road becomes a city, it starts to rain, and four commands later you are the one driving.
+![flexDive builds a sales table in Excel, colors it, adds a chart and a forecast, one spoken command at a time](docs/work-excel.webp)
 
-![flexDive creates a 3D sports car and turns it into a driving game in a rainy city, one spoken command at a time](docs/build-car.webp)
+**From a web page to a chart.** "Find the ten largest cities in the world on Wikipedia." "Put them in Excel with their country and population." "Sort them and add a bar chart." Two programs, no copying and pasting.
 
-**Real work: a circuit board ready for the factory.** "Export the Gerber files for manufacturing and show the board in 3D." flexDive drives KiCad, answers its warnings, and leaves the 24 manufacturing files in 32 seconds.
+![flexDive finds the largest cities on Wikipedia, puts them in Excel and adds a bar chart](docs/work-web.webp)
 
-![flexDive exports the manufacturing files of a circuit board in KiCad and opens it in 3D](docs/kicad.webp)
+**An investor pitch in PowerPoint.** It writes the slides, gives them a design, adds a sales chart and starts the presentation.
 
-**A mechanical part, from its measurements.** One spoken command on Windows 11, in Spanish, and flexDive models the flange in FreeCAD with the mouse and keyboard: nine cylinders with their dimensions, unions and cuts. A single take, 85 seconds from the command, with FreeCAD already open; the work is shown at 6×.
+![flexDive prepares an investor pitch in PowerPoint with a design and a chart, and starts the presentation](docs/work-powerpoint.webp)
 
-![flexDive designs a flange with a bored hub and six bolt holes in FreeCAD from one spoken command](docs/windows.gif)
+**A mechanical part that changes with the customer.** A disc in FreeCAD, a hub with its bore, six bolt holes. Then the customer wants eight, and flexDive changes the part.
 
-**A PowerPoint presentation.** It writes three slides and uses Designer to pick a look for each one: 36 seconds.
+![flexDive models a flange in FreeCAD and changes it from six bolt holes to eight](docs/work-freecad.webp)
 
-![flexDive prepares three PowerPoint slides about solar energy from one spoken command](docs/powerpoint.gif)
+**A proposal in Word.** Scope, schedule and prices, then a cover page and a table of contents. The client asks for 10% off, and the price table is updated.
 
-**An Excel budget.** Data, 28 formulas, formatting and a chart in 39 seconds. Excel shows it two warnings along the way; it closes them and carries on.
+![flexDive writes a solar panel proposal in Word, adds a cover page and applies a discount](docs/work-word.webp)
 
-![flexDive builds a restaurant budget in Excel with formulas and a chart](docs/excel.gif)
+<sub>Recorded on Windows 11 with Claude Opus 5.6. The commands and the results run at normal speed; the work in between is sped up, and each demo shows how long it really took. We trimmed the pauses and, in the KiCad one, the first-time setup screens that flexDive went through before the board appeared. The program or a blank document was already open at the start. The voice giving the commands is synthetic, and we added the text at the bottom because these images have no sound. We hid the account's name and initials. The menus are in Spanish because that is the language of the Office on the test computer. The AI made up the sales, prices and dates in the examples. The city figures come from [Wikipedia](https://en.wikipedia.org/wiki/List_of_largest_cities) (CC BY-SA). The board is the copy of [RoyalBlue54L Feather](https://www.crowdsupply.com/lords-boards/royalblue54l-feather) (CERN-OHL-P) that comes with KiCad as an example; the errors are from checking that copy, not the board on sale. Results depend on the AI you choose and can vary between attempts.</sub>
 
-**A Word report.** With headings and a table, in 28 seconds.
-
-![flexDive writes a Word report about Colombian coffee](docs/word.gif)
-
-<sub>The voice in the test is synthetic. We added the text at the bottom, because GIFs have no sound, and hid the account details. The Office ones are spoken in Spanish and start with a blank document already open; part of the work is sped up, as each one says. The first three are single takes made with Claude Opus 5.6: the commands and the changes run at normal speed, the wait (27 seconds to 4 minutes per command) is sped up, and we cut the seconds each scene takes to load. Lighter models answer sooner with simpler scenes. In the game, our recorder presses real keys. The board is [RoyalBlue54L Feather](https://www.crowdsupply.com/lords-boards/royalblue54l-feather), an open design (CERN-OHL-P) that comes with KiCad, already open at the start. Results depend on the AI you choose and can vary between attempts.</sub>
+**It also creates from nothing.** Ask for a 3D scene or a small game and it opens on your screen; keep talking to change it, or say "undo that".
 
 **Speak to it in any language you like.** It understands 30 languages and speaks 28 of them. It works on Windows, Mac and Linux.
 
@@ -137,17 +133,17 @@ Versions 0.1.0 and 0.1.1 could not do this yet: install the current one on top, 
 | 25 European languages | [Parakeet v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | 467 MB |
 | Arabic, Chinese, Hindi, Japanese and Korean | [TinyASR](https://github.com/dkaraush/tinyasr) | 31 to 39 MB each |
 
-**Where each piece lives:**
+**Where each piece lives.** The code is written in Spanish, so the folders have Spanish names. This is what each one is:
 
 | Folder | What it does |
 |---|---|
-| `crates/app` | The capsule, the settings, the updates and the thread that ties everything together |
-| `crates/nucleo` | The core: understands commands, keeps the conversation and decides. It has no windows, network or files |
-| `crates/cerebro` | Talks to each AI, by subscription or by key, and turns its answer into steps |
-| `crates/manos` | A separate program that moves the mouse, types and reads windows. It speaks [MCP](https://modelcontextprotocol.io) |
-| `crates/voz` | Opens the microphone, cancels the echo and coordinates the ears and the voice |
+| `crates/app` | **Capsule and settings.** The capsule, the settings, the updates and the thread that ties everything together |
+| `crates/nucleo` | **Core.** Understands commands, keeps the conversation and decides. It has no windows, network or files |
+| `crates/cerebro` | **Brain.** Talks to each AI, by subscription or by key, and turns its answer into steps |
+| `crates/manos` | **Hands.** A separate program that moves the mouse, types and reads windows. It speaks [MCP](https://modelcontextprotocol.io) |
+| `crates/voz` | **Ears and voice.** Opens the microphone, cancels the echo and coordinates the ears and the voice |
 | `oido`, `escucha`, `boca`, `crates/ligero` | The speech engines. Each one runs as its own program: if one fails, flexDive stays open and starts it again |
-| `crates/plataforma` | What changes from one system to another: network, keyring, clipboard and processes |
+| `crates/plataforma` | **Platform.** What changes from one system to another: network, keyring, clipboard and processes |
 
 The core knows nothing about Windows, Linux or any AI provider, so it can be tested on its own. Whatever depends on the system lives in `windows/`, `linux/`, `mac/` or `otros/` ("others") folders, and a test fails if it leaks out.
 
