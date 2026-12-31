@@ -125,7 +125,7 @@ Windows, in PowerShell:
 irm https://raw.githubusercontent.com/ailoviot/flexdive/main/install.ps1 | iex
 ```
 
-Linux or Mac, in the terminal:
+Linux, in the terminal (the Mac command is being tested; for now use the download below):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/ailoviot/flexdive/main/install.sh | bash
@@ -142,10 +142,10 @@ exceptions: stop and show me the message.
 <details>
 <summary>Options and how to remove it</summary>
 
-| | Windows | Linux or Mac |
+| | Windows | Linux |
 |---|---|---|
 | Another folder | `$env:FLEXDIVE_DIR = 'D:\flexDive'` before the command | Not available |
-| Do not open it when done | `$env:FLEXDIVE_NO_OPEN = '1'` before the command | Mac: add `FLEXDIVE_NO_OPEN=1` before `bash`. On Linux it never opens by itself |
+| Do not open it when done | `$env:FLEXDIVE_NO_OPEN = '1'` before the command | It never opens by itself |
 | Remove it | **Settings › Apps** | Add `-s -- --remove` after `bash` |
 | Read it first | [install.ps1](install.ps1) | [install.sh](install.sh) |
 
