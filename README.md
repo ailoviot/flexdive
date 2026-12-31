@@ -135,7 +135,8 @@ curl -fsSL https://raw.githubusercontent.com/ailoviot/flexdive/main/install.sh |
 
 ```
 Install flexDive on this computer. Read the "Install" section of https://github.com/ailoviot/flexdive first
-and use the command for my system. Ask me first if I want a desktop shortcut. If my antivirus blocks something, do not turn it off or add
+and use the command for my system. Ask me first which folder or disk to use
+and if I want a desktop shortcut. If my antivirus blocks something, do not turn it off or add
 exceptions: stop and show me the message.
 ```
 
@@ -144,13 +145,13 @@ exceptions: stop and show me the message.
 
 | | Windows | Linux or Mac |
 |---|---|---|
-| Another folder | `$env:FLEXDIVE_DIR = 'D:\flexDive'` before the command | Not available |
+| Another folder, without being asked | `$env:FLEXDIVE_DIR = 'D:\flexDive'` before the command | Not available |
 | Desktop shortcut without being asked | `$env:FLEXDIVE_DESKTOP = '1'` before the command (`'0'`: no shortcut) | Add `FLEXDIVE_DESKTOP=1` before `bash` (`0`: no shortcut) |
 | Do not open it when done | `$env:FLEXDIVE_NO_OPEN = '1'` before the command | Mac: add `FLEXDIVE_NO_OPEN=1` before `bash`. On Linux it never opens by itself |
 | Remove it | **Settings › Apps** | Add `-s -- --remove` after `bash` |
 | Read it first | [install.ps1](install.ps1) | [install.sh](install.sh) |
 
-They only ask whether you want a desktop shortcut. When an agent runs them they do not ask, or they go on by themselves after 30 seconds without one. By installing you accept the [terms of use](instalador/CONDICIONES.txt).
+They only ask whether you want a desktop shortcut and, on Windows, which folder to use. When an agent runs them they do not ask, or they go on by themselves after 30 seconds with the usual folder and no shortcut. By installing you accept the [terms of use](instalador/CONDICIONES.txt).
 
 </details>
 

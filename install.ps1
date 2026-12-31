@@ -1,8 +1,8 @@
-# Installs flexDive for the current user, without administrator rights. It only asks whether you
-# want a desktop shortcut, and does not wait for an answer when no person is at the terminal.
+# Installs flexDive for the current user, without administrator rights. It only asks for the
+# folder and whether you want a desktop shortcut, and does not wait when no person is at the terminal.
 #   irm https://raw.githubusercontent.com/ailoviot/flexdive/main/install.ps1 | iex
 # Optional, before running it:
-#   $env:FLEXDIVE_DIR = 'D:\flexDive'    another folder
+#   $env:FLEXDIVE_DIR = 'D:\flexDive'    that folder, without asking
 #   $env:FLEXDIVE_DESKTOP = '1'          desktop shortcut without asking ('0': no shortcut)
 #   $env:FLEXDIVE_NO_OPEN = '1'          do not open it when done
 # It never touches your antivirus: if the antivirus blocks a file, the installation stops and says so.
@@ -13,6 +13,27 @@
     $es = (Get-UICulture).TwoLetterISOLanguageName -eq 'es'
     function T($a, $b) { if ($es) { [regex]::Unescape($a) } else { $b } }
     function Say($a, $b) { Write-Host (T $a $b) }
+
+    # What a person types, or $null if there is nobody: no keyboard, or 30 seconds without touching a key.
+    function Ask($question) {
+        try {
+            if ([Console]::IsInputRedirected -or [Console]::IsOutputRedirected) { return $null }
+            while ([Console]::KeyAvailable) { [Console]::ReadKey($true) | Out-Null }
+        } catch { return $null } # A terminal without a keyboard, such as ISE.
+        Write-Host $question -NoNewline
+        $until = (Get-Date).AddSeconds(30); $text = ''; $touched = $false
+        while ($touched -or (Get-Date) -lt $until) {
+            if (-not [Console]::KeyAvailable) { Start-Sleep -Milliseconds 50; continue }
+            $k = [Console]::ReadKey($true); $touched = $true
+            if ($k.Key -eq 'Enter') { Write-Host ''; return $text }
+            if ($k.Key -eq 'Backspace') { if ($text) { $text = $text.Substring(0, $text.Length - 1); Write-Host "`b `b" -NoNewline } }
+            elseif (-not [char]::IsControl($k.KeyChar)) { $text += $k.KeyChar; Write-Host $k.KeyChar -NoNewline }
+        }
+        Write-Host ''; return $null
+    }
+    function Has-Others($d) {
+        (Test-Path -LiteralPath $d) -and -not (Test-Path -LiteralPath (Join-Path $d 'flexdive.exe')) -and -not (Test-Path -LiteralPath (Join-Path $d 'datos')) -and [bool](Get-ChildItem -LiteralPath $d -Force | Select-Object -First 1)
+    }
 
     $from = if ($env:FLEXDIVE_FROM) { $env:FLEXDIVE_FROM } else { 'https://github.com/ailoviot/flexdive/releases/latest/download' }
     $name = 'flexDive-Windows.zip'
@@ -30,36 +51,37 @@
     $old = Get-ItemProperty -LiteralPath $key -ErrorAction SilentlyContinue
     $dir = if ($env:FLEXDIVE_DIR) { $env:FLEXDIVE_DIR }
            elseif ($old.InstallLocation -and (Test-Path -LiteralPath (Join-Path $old.InstallLocation 'flexdive.exe'))) { $old.InstallLocation }
-           else { Join-Path $env:LOCALAPPDATA 'Programs\flexDive' }
+           else {
+               $usual = Join-Path $env:LOCALAPPDATA 'Programs\flexDive'
+               do {
+                   $free = [int][Math]::Floor((New-Object IO.DriveInfo $usual).AvailableFreeSpace / 1GB)
+                   Say "Se instalar\u00e1 en $($usual.Replace('\', '\\')) ($free GB libres)." "It will be installed in $usual ($free GB free)."
+                   $typed = Ask (T 'Pulsa Enter para seguir, o escribe otra carpeta (por ejemplo D:\\flexDive): ' 'Press Enter to continue, or type another folder (for example D:\flexDive): ')
+                   $typed = "$typed".Trim().Trim('"').Replace('/', '\')
+                   if ($typed -match '^[A-Za-z]:\\?$') { $typed = $typed.Substring(0, 2) + '\flexDive' }
+                   $good = -not $typed -or ($typed -match '^[A-Za-z]:\\.' -and (Test-Path -LiteralPath $typed.Substring(0, 3)))
+                   if (-not $good) { Say 'Esa carpeta no sirve: escr\u00edbela completa, con la letra del disco.' 'That folder does not work: type it in full, with the drive letter.' }
+               } until ($good)
+               # A folder that already holds other things gets its own subfolder.
+               if (-not $typed) { $usual } elseif (Has-Others $typed) { Join-Path $typed 'flexDive' } else { $typed }
+           }
     if ($dir -notmatch '^[A-Za-z]:\\.') { throw (T "Escribe la carpeta completa, por ejemplo D:\\flexDive" 'Use a full folder path, for example D:\flexDive') }
     $dir = [IO.Path]::GetFullPath($dir).TrimEnd('\')
     $exe = Join-Path $dir 'flexdive.exe'
-    if ((Test-Path -LiteralPath $dir) -and -not (Test-Path -LiteralPath $exe) -and -not (Test-Path -LiteralPath (Join-Path $dir 'datos')) -and (Get-ChildItem -LiteralPath $dir -Force | Select-Object -First 1)) {
+    if (Has-Others $dir) {
         throw ((T 'Esa carpeta ya tiene otras cosas; elige una nueva: ' 'That folder already has other things in it; choose a new one: ') + $dir)
     }
     if (Get-Process flexdive -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe }) {
         throw (T 'flexDive est\u00e1 abierto. Ci\u00e9rralo con su bot\u00f3n de apagar y repite el comando.' 'flexDive is open. Close it with its power button and run the command again.')
     }
 
-    # Asked before the download, so you can walk away. No key in 30 seconds means no.
+    # Asked before the download, so you can walk away.
     $desktop = Join-Path ([Environment]::GetFolderPath('Desktop')) 'flexDive.lnk'
     $onDesktop = Test-Path -LiteralPath $desktop
     if ($env:FLEXDIVE_DESKTOP) { $onDesktop = $env:FLEXDIVE_DESKTOP -eq '1' }
     elseif (-not $onDesktop) {
-        try {
-            if (-not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected) {
-                while ([Console]::KeyAvailable) { [Console]::ReadKey($true) | Out-Null }
-                Write-Host (T '\u00bfCrear un acceso directo en el escritorio? [S/n] ' 'Create a desktop shortcut? [Y/n] ') -NoNewline
-                $until = (Get-Date).AddSeconds(30); $answer = $null
-                while ($null -eq $answer -and (Get-Date) -lt $until) {
-                    if (-not [Console]::KeyAvailable) { Start-Sleep -Milliseconds 100; continue }
-                    $k = [Console]::ReadKey($true)
-                    if ($k.Key -eq 'Enter' -or $k.KeyChar -in 's', 'y') { $answer = $true } elseif ($k.Key -eq 'Escape' -or $k.KeyChar -eq 'n') { $answer = $false }
-                }
-                $onDesktop = $answer -eq $true
-                if ($onDesktop) { Say 'S\u00ed' 'Yes' } else { Write-Host 'No' }
-            }
-        } catch { $onDesktop = $false } # A terminal without a keyboard, such as ISE.
+        $answer = Ask (T '\u00bfCrear un acceso directo en el escritorio? [S/n] ' 'Create a desktop shortcut? [Y/n] ')
+        $onDesktop = $null -ne $answer -and $answer.Trim() -notmatch '^[Nn]'
     }
 
     # Next to the destination: moving inside one disk is quick and does not fill C.

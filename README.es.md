@@ -136,7 +136,8 @@ curl -fsSL https://raw.githubusercontent.com/ailoviot/flexdive/main/install.sh |
 ```
 Instala flexDive en este equipo. Lee antes la
 sección «Instalar» de https://github.com/ailoviot/flexdive/blob/main/README.es.md
-y usa el comando de mi sistema. Pregúntame antes si quiero un acceso directo en el escritorio. Si mi antivirus bloquea algo, no lo desactives ni agregues
+y usa el comando de mi sistema. Pregúntame antes en qué carpeta o disco lo quiero
+y si quiero un acceso directo en el escritorio. Si mi antivirus bloquea algo, no lo desactives ni agregues
 excepciones: detente y muéstrame el mensaje.
 ```
 
@@ -145,13 +146,13 @@ excepciones: detente y muéstrame el mensaje.
 
 | | Windows | Linux o Mac |
 |---|---|---|
-| Otra carpeta | `$env:FLEXDIVE_DIR = 'D:\flexDive'` antes del comando | No disponible |
+| Otra carpeta, sin que pregunte | `$env:FLEXDIVE_DIR = 'D:\flexDive'` antes del comando | No disponible |
 | Acceso directo en el escritorio sin que pregunte | `$env:FLEXDIVE_DESKTOP = '1'` antes del comando (`'0'`: sin acceso directo) | Pon `FLEXDIVE_DESKTOP=1` antes de `bash` (`0`: sin acceso directo) |
 | No abrirlo al terminar | `$env:FLEXDIVE_NO_OPEN = '1'` antes del comando | Mac: pon `FLEXDIVE_NO_OPEN=1` antes de `bash`. En Linux nunca se abre solo |
 | Quitarlo | **Configuración › Aplicaciones** | Agrega `-s -- --remove` después de `bash` |
 | Leerlo antes | [install.ps1](install.ps1) | [install.sh](install.sh) |
 
-Solo preguntan si quieres un acceso directo en el escritorio. Cuando los ejecuta un agente no preguntan, o siguen solos a los 30 segundos sin crearlo. Al instalar aceptas las [condiciones de uso](instalador/CONDICIONES.txt).
+Solo preguntan si quieres un acceso directo en el escritorio y, en Windows, en qué carpeta instalarlo. Cuando los ejecuta un agente no preguntan, o siguen solos a los 30 segundos con la carpeta de siempre y sin acceso directo. Al instalar aceptas las [condiciones de uso](instalador/CONDICIONES.txt).
 
 </details>
 

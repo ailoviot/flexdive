@@ -21,21 +21,33 @@ def pantalla():
     K.ReadConsoleOutputCharacterW(C.c_void_p(h), b, 120 * 25, W.DWORD(0), C.byref(n)); K.CloseHandle(C.c_void_p(h)); return ' '.join(b[:n.value].split())
 
 
-def persona(nombre, tecla, espero):
+def persona(nombre, respuestas, espero, donde=None, carpeta=False):
+    """Contesta cada pregunta cuando sale; con None no toca el teclado. `carpeta`: también tiene que preguntar dónde."""
+    global D
+    os.environ.pop('FLEXDIVE_DIR', None) if carpeta else os.environ.update(FLEXDIVE_DIR=D); D = donde or D
     si = SI(cb=C.sizeof(SI)); pi = PI(); t = time.time()
     assert K.CreateProcessW(None, C.create_unicode_buffer(f'conhost.exe powershell -NoProfile -ExecutionPolicy Bypass -Command "{ORDEN}"'), None, None, False, 0x10, None, B, C.byref(si), C.byref(pi))
-    pregunta = False
-    # conhost a propósito: si no, Windows puede abrirla en Windows Terminal, a la vista de quien usa el PC.
     hijo = subprocess.run(['powershell', '-NoProfile', '-c', f"(Get-CimInstance Win32_Process -Filter 'ParentProcessId={pi.pid}').ProcessId"], capture_output=True, text=True).stdout.split()
-    K.FreeConsole(); assert hijo and K.AttachConsole(int(hijo[0])), K.GetLastError()
-    while subprocess.run(['tasklist', '/NH', '/FI', f'PID eq {hijo[0]}'], capture_output=True).stdout.find(hijo[0].encode()) >= 0 and time.time() - t < 100:
-        if not pregunta and ('acceso directo' in (v := pantalla()) or 'shortcut' in v):
-            pregunta = v[-60:]; time.sleep(.4)
-            if tecla:
+    K.FreeConsole(); assert hijo and K.AttachConsole(int(hijo[0])), K.GetLastError(); faltan = (['another folder'] if carpeta else []) + ['shortcut?']; vistas = 0; quedan = list(respuestas or [])
+    while subprocess.run(['tasklist', '/NH', '/FI', f'PID eq {hijo[0]}'], capture_output=True).stdout.find(hijo[0].encode()) >= 0 and time.time() - t < 110:
+        v = pantalla()
+        if vistas < len(faltan) and v.count(faltan[vistas]):
+            # Una carpeta que no sirve la vuelve a preguntar.
+            time.sleep(.4)
+            if quedan:
                 h = K.CreateFileW('CONIN$', 0xC0000000, 3, None, 3, 0, None)
-                for baja in (1, 0): k = KEY(1, 0, baja, 1, tecla[0], 0, tecla[1], 0); K.WriteConsoleInputW(C.c_void_p(h), C.byref(k), 1, C.byref(W.DWORD()))
+                while quedan:
+                    texto = quedan.pop(0)
+                    for ch in texto + '\r':
+                        for baja in (1, 0): k = KEY(1, 0, baja, 1, 13 if ch == '\r' else 0, 0, ch, 0); K.WriteConsoleInputW(C.c_void_p(h), C.byref(k), 1, C.byref(W.DWORD()))
+                    if faltan[vistas] == 'shortcut?' or not quedan or not quedan[0].startswith('+'): break
+                    quedan[0] = quedan[0][1:]; time.sleep(.6)
+            vistas += 1
         time.sleep(.2)
-    K.FreeConsole(); hay = os.path.exists(LNK); salida.append(f"{'bien' if hay == espero and pregunta and os.path.exists(D + chr(92) + 'flexdive.exe') else 'MAL'} · {nombre}: preguntó {bool(pregunta)}, acceso {hay}, {time.time() - t:.0f} s")
+    ultima = pantalla(); K.FreeConsole(); hay = os.path.exists(LNK); esta = os.path.exists(D + '\\flexdive.exe')
+    destino = subprocess.run(['powershell', '-NoProfile', '-c', f"(New-Object -ComObject WScript.Shell).CreateShortcut('{LNK}').TargetPath"], capture_output=True, text=True).stdout.strip() if hay else ''
+    ok = hay == espero and vistas == len(faltan) and esta and (not hay or destino.lower() == (D + '\\flexdive.exe').lower())
+    salida.append(f"{'bien' if ok else 'MAL'} · {nombre}: {vistas} preguntas, en {D} {esta}, acceso {hay}, {time.time() - t:.0f} s" + ('' if ok else ' | ' + ultima[-600:]))
 
 
 def quitar():
@@ -50,9 +62,13 @@ def agente(nombre, valor, espero):
 
 salida = []
 try:
-    persona('contesta Enter', (13, '\r'), True); agente('encima, ya lo tenía', None, True); quitar()
-    persona('contesta n', (78, 'n'), False); agente('agente, sin decir nada', None, False); agente('agente con FLEXDIVE_DESKTOP=1', '1', True); quitar()
-    persona('no contesta', None, False); quitar()
+    persona('Enter al acceso', [''], True); agente('encima, ya lo tenía', None, True); quitar()
+    persona('n al acceso', ['n'], False); agente('agente, sin decir nada', None, False); agente('agente con FLEXDIVE_DESKTOP=1', '1', True); quitar()
+    A = os.environ['LOCALAPPDATA'] + r'\Programs\flexDive'; os.makedirs(r'C:\Mis cosas'); open(r'C:\Mis cosas\nota.txt', 'w').write('mía')
+    persona('Enter a todo: la de siempre', ['', ''], True, A, True); quitar()
+    persona('una mala y luego otra carpeta', ['nada', '+C:\\Otra carpeta', 's'], True, r'C:\Otra carpeta', True); quitar()
+    persona('una carpeta con cosas', ['C:/Mis cosas', 'n'], False, r'C:\Mis cosas\flexDive', True); quitar(); salida.append(('bien' if os.path.exists(r'C:\Mis cosas\nota.txt') else 'MAL') + ' · lo que había sigue')
+    persona('no contesta nada', None, False, A, True); quitar()
 finally:
     s.kill(); print('\n'.join(salida))
-sys.exit(len(salida) < 9 or any(l.startswith('MAL') for l in salida))
+sys.exit(len(salida) < 17 or any(l.startswith('MAL') for l in salida))
