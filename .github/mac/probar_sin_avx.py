@@ -91,13 +91,17 @@ def huella():
 def habla(): return f"{len(decir(True, 'es', 'Hola, ya abrí el navegador.')) / 16000:.1f} s de voz"
 
 
+print("\n".join(l for l in subprocess.run([sde, "-help-long"], capture_output=True, text=True).stdout.splitlines() if "chip" in l.lower())[:3000])
+
+
 @parte("flexdive.exe y manos.exe, el programa")
 def programa():
     open(app + "/datos/flexdive.toml", "w", encoding="utf8").write('idioma = "es"\nasistente = "Luna"\nnombre_elegido = true\n[voz]\nhablar = false\n')
     m = subprocess.run(SIN_AVX + [app + "/manos.exe"], input=b'{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"p","version":"1"}}}\n', capture_output=True, timeout=200)
     if b"serverInfo" not in m.stdout: raise RuntimeError(f"manos: {m.returncode} {m.stdout[:80]}")
+    # Windows ve el procesador de verdad y usa AVX en lo suyo (comctl32): aquí solo se vigila lo nuestro.
     r = app + "/datos/registro-de-acciones.txt"
-    for nombre, antes in ("con AVX", []), ("sin AVX", SIN_AVX):
+    for nombre, antes in ("con AVX", []), ("sin AVX", [sde, "-nhm", "-chip-check-exe-only", "1", "--"]):
         if os.path.exists(r): os.remove(r)
         salida = open(f"{tmp}/{nombre}.txt", "w+b"); p = subprocess.Popen(antes + [app + "/flexdive.exe"], stdout=salida, stderr=salida, cwd=app); t = time.time()
         while time.time() - t < 150 and p.poll() is None and not (os.path.exists(r) and time.time() - t > 40): time.sleep(1)
