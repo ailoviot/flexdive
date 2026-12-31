@@ -7,7 +7,7 @@ on:
         description: Qué Mac (macos-15, macos-26)
         default: macos-15
       solo:
-        description: Solo una parte (pruebas, aplicacion); vacío, todo
+        description: Solo una parte (pruebas, aplicacion, instalar); vacío, todo
         default: ""
   push:
     branches: [main]
@@ -22,7 +22,7 @@ env:
 jobs:
   # Los tres motores de voz con los modelos de la versión publicada, y la aplicación entera (.app y .dmg).
   aplicacion:
-    if: inputs.solo != 'pruebas'
+    if: inputs.solo == '' || inputs.solo == 'aplicacion'
     runs-on: ${{ inputs.donde || 'macos-15' }}
     timeout-minutes: 30
     steps:
@@ -97,7 +97,7 @@ jobs:
           path: fotos-app/
           if-no-files-found: ignore
   pruebas:
-    if: inputs.solo != 'aplicacion'
+    if: inputs.solo == '' || inputs.solo == 'pruebas'
     runs-on: ${{ inputs.donde || 'macos-15' }}
     timeout-minutes: 30
     steps:
@@ -128,3 +128,24 @@ jobs:
           name: fotos-${{ inputs.donde || 'macos-15' }}
           path: fotos/
           if-no-files-found: ignore
+
+  # Los comandos de instalar, en los tres sistemas recién estrenados y con lo publicado.
+  instalar:
+    if: inputs.solo == 'instalar'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      DE: https://github.com/ailoviot/flexdive/releases/download/v0.1.7
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux y Mac
+        if: runner.os != 'Windows'
+        run: bash .github/mac/probar_instalar.sh
+      - name: Windows
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: .github/mac/probar_instalar.ps1
