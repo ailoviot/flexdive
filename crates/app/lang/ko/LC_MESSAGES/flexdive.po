@@ -617,3 +617,9 @@ msgstr "하루에 한 번만 확인하고, 내 정보는 아무것도 보내지 
 
 msgid "Versión"
 msgstr "버전"
+
+msgid "Después"
+msgstr "나중에"
+
+msgid "Nueva versión: {}"
+msgstr "새 버전: {}"

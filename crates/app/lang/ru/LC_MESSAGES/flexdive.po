@@ -617,3 +617,9 @@ msgstr "Проверяется раз в день, ничего вашего н�
 
 msgid "Versión"
 msgstr "Версия"
+
+msgid "Después"
+msgstr "Позже"
+
+msgid "Nueva versión: {}"
+msgstr "Новая версия: {}"

@@ -617,3 +617,9 @@ msgstr "Kijkt één keer per dag, zonder iets van jou te versturen."
 
 msgid "Versión"
 msgstr "Versie"
+
+msgid "Después"
+msgstr "Later"
+
+msgid "Nueva versión: {}"
+msgstr "Nieuwe versie: {}"

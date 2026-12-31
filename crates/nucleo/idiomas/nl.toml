@@ -51,7 +51,6 @@ Saludo = "Hoi, ik ben {x}. Zeg “{x}” en wat je nodig hebt, of roep me met {y
 SinCerebro = "Ik mis nog een AI om mee te denken. Kies er een in de instellingen, op het tabblad AI. Eenvoudige dingen kan ik al."
 ConfigAplicada = "Klaar: ik gebruik de nieuwe instellingen."
 AtajoOcupado = "Een ander programma gebruikt {x} al. Wijzig de sneltoets in de instellingen."
-HayVersion = "Er is een nieuwe versie, {x}. Je installeert hem in de instellingen met één tik."
 YaActualizada = "Klaar: je hebt nu versie {x}."
 BajandoOido = "Ik download mijn gehoor: {x} %. Typ intussen naar me."
 OidoSinInternet = "Ik kan mijn gehoor niet downloaden: controleer je internet. Ik blijf het proberen; typ intussen naar me."

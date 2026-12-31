@@ -617,3 +617,9 @@ msgstr "Naponta egyszer ellenőrzi, és semmit sem küld el rólad."
 
 msgid "Versión"
 msgstr "Verzió"
+
+msgid "Después"
+msgstr "Később"
+
+msgid "Nueva versión: {}"
+msgstr "Új verzió: {}"

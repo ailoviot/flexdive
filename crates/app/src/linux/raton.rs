@@ -18,6 +18,10 @@ use crate::raton;
 
 /// Solo para pruebas automáticas (variable FLEXDIVE_RATON_PRUEBA): el ratón simulado cuenta como el tuyo.
 static SIMULADO_CUENTA: AtomicBool = AtomicBool::new(false);
+/// La cápsula recibe los clics porque tu ratón está encima.
+static RECIBIENDO: AtomicBool = AtomicBool::new(false);
+/// El último que movió el puntero fuiste tú, no las manos.
+static LO_MOVISTE_TU: AtomicBool = AtomicBool::new(false);
 
 pub fn vigilar() {
     SIMULADO_CUENTA.store(std::env::var_os("FLEXDIVE_RATON_PRUEBA").is_some(), Ordering::SeqCst);
@@ -26,20 +30,25 @@ pub fn vigilar() {
         return;
     }
     thread::spawn(|| {
-        let recibiendo = AtomicBool::new(false);
         let _ = x11::vigilar(true, |x, g| {
-            if g.que != Que::Movio || !raton::activo() {
-                recibiendo.store(false, Ordering::SeqCst);
-                return;
-            }
-            let tuyo = g.suyo || SIMULADO_CUENTA.load(Ordering::SeqCst);
-            let encima = tuyo && x.puntero().is_some_and(|(px, py)| raton::encima(px, py));
-            if encima || recibiendo.load(Ordering::SeqCst) {
-                recibe_clics(x, raton::ventana(), encima);
-                recibiendo.store(encima, Ordering::SeqCst);
+            if g.que == Que::Movio {
+                LO_MOVISTE_TU.store(g.suyo || SIMULADO_CUENTA.load(Ordering::SeqCst), Ordering::SeqCst);
+                mirar(x);
             }
         });
     });
+}
+
+/// ¿Está tu ratón sobre la cápsula? Entonces recibe los clics; si no, los deja pasar.
+fn mirar(x: &X11) {
+    if !raton::activo() {
+        RECIBIENDO.store(false, Ordering::SeqCst);
+        return;
+    }
+    let encima = LO_MOVISTE_TU.load(Ordering::SeqCst) && x.puntero().is_some_and(|(px, py)| raton::encima(px, py));
+    if RECIBIENDO.swap(encima, Ordering::SeqCst) || encima {
+        recibe_clics(x, raton::ventana(), encima);
+    }
 }
 
 /// GNOME avisa cuando tu ratón entra en la cápsula o sale de ella.
@@ -54,30 +63,32 @@ fn con_gnome(g: &Gnome) {
     });
 }
 
-/// La cápsula cambió de sitio, de tamaño o de modo: GNOME tiene que saber dónde mirar.
+/// Dónde está ahora la cápsula: se le dice a GNOME; en X11 se mira aquí si apareció debajo de tu ratón quieto.
+fn donde_quedo() {
+    if let Some(g) = gnome() {
+        let _ = g.zona(raton::zona().unwrap_or_default());
+    } else if let Ok(x) = x11() {
+        mirar(x);
+    }
+}
+
+/// La cápsula cambió de sitio, de tamaño o de modo.
 pub fn cambio() {
     static AVISAR: OnceLock<Sender<()>> = OnceLock::new();
-    if gnome().is_none() {
-        return;
-    }
     let avisar = AVISAR.get_or_init(|| {
         let (a, avisos) = channel();
         thread::spawn(move || {
             while avisos.recv().is_ok() {
                 // La ventana tarda en llegar a su sitio: se dice ya y otra vez cuando esté quieta.
                 loop {
-                    if let Some(g) = gnome() {
-                        let _ = g.zona(raton::zona().unwrap_or_default());
-                    }
+                    donde_quedo();
                     match avisos.recv_timeout(Duration::from_millis(200)) {
                         Ok(()) => {}
                         Err(RecvTimeoutError::Timeout) => break,
                         Err(RecvTimeoutError::Disconnected) => return,
                     }
                 }
-                if let Some(g) = gnome() {
-                    let _ = g.zona(raton::zona().unwrap_or_default());
-                }
+                donde_quedo();
             }
         });
         a

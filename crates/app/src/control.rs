@@ -732,6 +732,7 @@ impl Controlador {
         // Pulsar la línea de estado la abre para escribir (sin dejar de escuchar).
         ui.on_expandir(|| con_control(|c| c.abrir()));
         // El punto se abre en pastilla: la zona que recibe tus clics crece con ella.
+        ui.on_cambio_medida(|| con_control(|c| c.medir_la_linea()));
         ui.on_punto_encima(|_| con_control(|c| c.actualizar_raton()));
         ui.on_cerrar(|| con_control(|c| c.cerrar(true)));
         ui.on_alternar_ajustes(|| con_control(|c| c.alternar_ajustes()));
@@ -1283,6 +1284,8 @@ impl Controlador {
 
     fn pintar(&mut self) {
         let v = self.sesion.vista().clone();
+        // Antes de medir la línea: con el aviso cambia de alto.
+        let con_aviso = self.pintar_aviso_de_version(v.fase == Fase::Reposo);
         let (quien, texto) = match &self.nota {
             Some((q, n)) if v.texto.is_empty() && v.fase == Fase::Reposo => (*q, n.clone()),
             _ => (v.quien, v.texto.clone()),
@@ -1308,12 +1311,22 @@ impl Controlador {
         }
         self.ui.set_animar(self.modo != Modo::Punto);
         self.actualizar_raton();
-        if self.modo == Modo::Estado && v.fase == Fase::Reposo {
+        if con_aviso {
+            match self.duracion_del_aviso() {
+                Some(d) => self.plegar.start(TimerMode::SingleShot, d, || con_control(|c| c.plegar_ahora())),
+                None => self.plegar.stop(),
+            }
+        } else if self.modo == Modo::Estado && v.fase == Fase::Reposo {
             let ms = (3_000 + 55 * texto.chars().count() as u64).min(12_000);
             self.plegar.start(TimerMode::SingleShot, Duration::from_millis(ms), || con_control(|c| c.plegar_ahora()));
         } else {
             self.plegar.stop();
         }
+    }
+
+    /// Ni trabaja, ni pregunta, ni habla.
+    fn en_reposo(&self) -> bool {
+        self.sesion.vista().fase == Fase::Reposo
     }
 
     fn poner_modo(&mut self, modo: Modo) {
@@ -1374,6 +1387,14 @@ impl Controlador {
             }
             Raton::Soltar(x, y) => w.dispatch_event(Evento::PointerReleased { position: en(x, y), button: PointerEventButton::Left }),
             Raton::Salir => w.dispatch_event(Evento::PointerExited),
+        }
+    }
+
+    /// La línea de estado creció o encogió sola: la ventana y la zona donde vale tu clic van con ella.
+    fn medir_la_linea(&mut self) {
+        if self.modo == Modo::Estado {
+            self.ajustar_tamano();
+            self.actualizar_raton();
         }
     }
 

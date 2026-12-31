@@ -617,3 +617,9 @@ msgstr "Pārbauda reizi dienā, nesūtot neko no jūsu datiem."
 
 msgid "Versión"
 msgstr "Versija"
+
+msgid "Después"
+msgstr "Vēlāk"
+
+msgid "Nueva versión: {}"
+msgstr "Jauna versija: {}"

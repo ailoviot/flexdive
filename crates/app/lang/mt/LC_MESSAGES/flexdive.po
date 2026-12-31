@@ -620,3 +620,9 @@ msgstr "Jiċċekkja darba kuljum, mingħajr ma jibgħat xejn tiegħek."
 
 msgid "Versión"
 msgstr "Verżjoni"
+
+msgid "Después"
+msgstr "Aktar tard"
+
+msgid "Nueva versión: {}"
+msgstr "Verżjoni ġdida: {}"

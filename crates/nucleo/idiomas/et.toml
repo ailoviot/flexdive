@@ -51,7 +51,6 @@ Saludo = "Tere, mina olen {x}. Ütle „{x}“ ja mida vajad või kutsu mind kla
 SinCerebro = "Mul on mõtlemiseks veel tehisaru puudu. Vali see seadetes Tehisaru vahekaardil. Lihtsaid asju oskan juba teha."
 ConfigAplicada = "Valmis: uued sätted on kasutusel."
 AtajoOcupado = "Teine programm juba kasutab kiirklahvi {x}. Muuda see sätetes ära."
-HayVersion = "Ilmus uus versioon {x}. Selle saab seadetest paigaldada ühe puudutusega."
 YaActualizada = "Valmis: sul on nüüd versioon {x}."
 BajandoOido = "Laadin alla oma kuulmist: {x} %. Seni kirjuta mulle."
 OidoSinInternet = "Ma ei saa oma kuulmist alla laadida: kontrolli internetti. Proovin edasi; seni kirjuta mulle."

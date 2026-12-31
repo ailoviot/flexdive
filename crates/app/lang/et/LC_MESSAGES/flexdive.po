@@ -617,3 +617,9 @@ msgstr "Kontrollib kord päevas ega saada midagi sinu kohta."
 
 msgid "Versión"
 msgstr "Versioon"
+
+msgid "Después"
+msgstr "Hiljem"
+
+msgid "Nueva versión: {}"
+msgstr "Uus versioon: {}"

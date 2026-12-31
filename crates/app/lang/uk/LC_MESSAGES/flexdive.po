@@ -617,3 +617,9 @@ msgstr "Перевіряє раз на день і не надсилає ніч�
 
 msgid "Versión"
 msgstr "Версія"
+
+msgid "Después"
+msgstr "Пізніше"
+
+msgid "Nueva versión: {}"
+msgstr "Нова версія: {}"

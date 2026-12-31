@@ -51,7 +51,6 @@ Saludo = "Sveiki, es esmu {x}. Saki “{x}” un to, ko tev vajag, vai sauc mani
 SinCerebro = "Man vēl trūkst MI, ar ko domāt. Izvēlies to iestatījumos, cilnē MI. Vienkāršas lietas jau protu."
 ConfigAplicada = "Gatavs: jau lietoju jaunos iestatījumus."
 AtajoOcupado = "Cita programma jau izmanto {x}. Nomaini saīsni iestatījumos."
-HayVersion = "Iznākusi jauna versija {x}. To var uzstādīt iestatījumos ar vienu pieskārienu."
 YaActualizada = "Gatavs: tev tagad ir versija {x}."
 BajandoOido = "Lejupielādēju savu dzirdi: {x} %. Pa to laiku raksti man."
 OidoSinInternet = "Nevaru lejupielādēt savu dzirdi: pārbaudi internetu. Turpinu mēģināt; pa to laiku raksti man."

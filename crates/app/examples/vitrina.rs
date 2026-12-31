@@ -370,6 +370,28 @@ fn main() {
     ui.set_texto("Listo.".into());
     v.retratar("09-estado-respuesta", 680.0, 8.0 + ui.get_alto_estado() + 32.0);
 
+    // Una versión nueva: el aviso con sus botones, bajando, sin poder, y la señal que queda en la rayita y en la pastilla.
+    ui.set_version_nueva("0.1.8".into());
+    ui.set_megas_version(20);
+    ui.set_avance_version(42);
+    ui.set_aviso_version(true);
+    for (estado, nombre) in [(3, "09b-version"), (4, "09c-version-bajando"), (6, "09d-version-fallo")] {
+        ui.set_estado_version(estado);
+        v.retratar(nombre, 680.0, 8.0 + ui.get_alto_estado() + 32.0);
+    }
+    ui.set_aviso_version(false);
+    ui.set_estado_version(3);
+    ui.set_modo(0);
+    v.retratar("01b-punto-version", 300.0, 64.0);
+    v.mover(150.0, 6.0);
+    v.retratar("02b-punto-encima-version", 300.0, 64.0);
+    v.salir_raton();
+    ui.set_modo(1);
+    ui.set_rapido_abierto(true);
+    v.retratar("04e-rapidos-version", 680.0, 8.0 + 52.0 + 10.0 + ui.get_alto_rapidos() + 34.0);
+    ui.set_rapido_abierto(false);
+    ui.set_estado_version(0);
+
     // 1 · escribiendo: la píldora crece lo justo para el campo.
     ui.set_modo(1);
     ui.set_orden("abre Paint y dibuja un sol amarillo".into());

@@ -51,7 +51,6 @@ Saludo = "Salut, sunt {x}. Spune „{x}” și ce ai nevoie sau cheamă-mă cu {
 SinCerebro = "Încă îmi lipsește un AI cu care să gândesc. Alege-l în setări, în fila AI. Lucrurile simple le pot face deja."
 ConfigAplicada = "Gata: folosesc deja noile setări."
 AtajoOcupado = "Alt program folosește deja {x}. Schimbă comanda rapidă în setări."
-HayVersion = "A apărut o versiune nouă, {x}. O instalezi din setări cu o singură atingere."
 YaActualizada = "Gata: ai acum versiunea {x}."
 BajandoOido = "Îmi descarc auzul: {x} %. Între timp, scrie-mi."
 OidoSinInternet = "Nu îmi pot descărca auzul: verifică internetul. Încerc în continuare; între timp, scrie-mi."

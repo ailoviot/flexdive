@@ -51,7 +51,6 @@ Saludo = "Hej, jag heter {x}. Säg ”{x}” och vad du behöver, eller kalla p�
 SinCerebro = "Jag saknar fortfarande en AI att tänka med. Välj den i inställningarna, under AI. Enkla saker klarar jag redan."
 ConfigAplicada = "Klart: jag använder de nya inställningarna."
 AtajoOcupado = "Ett annat program använder redan {x}. Byt kortkommando i inställningarna."
-HayVersion = "Det finns en ny version, {x}. Du installerar den i inställningarna med ett tryck."
 YaActualizada = "Klart: du har nu version {x}."
 BajandoOido = "Jag laddar ner min hörsel: {x} %. Skriv till mig så länge."
 OidoSinInternet = "Jag kan inte ladda ner min hörsel: kontrollera internet. Jag fortsätter försöka; skriv till mig så länge."

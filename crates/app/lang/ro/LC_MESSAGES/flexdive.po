@@ -617,3 +617,9 @@ msgstr "Verifică o dată pe zi, fără să trimită nimic de-al tău."
 
 msgid "Versión"
 msgstr "Versiunea"
+
+msgid "Después"
+msgstr "Mai târziu"
+
+msgid "Nueva versión: {}"
+msgstr "Versiune nouă: {}"

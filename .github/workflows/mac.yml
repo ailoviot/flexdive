@@ -7,7 +7,7 @@ on:
         description: Qué Mac (macos-15, macos-26)
         default: macos-15
       solo:
-        description: Solo una parte (pruebas, aplicacion, instalar); vacío, todo
+        description: Solo una parte (pruebas, aplicacion, instalar, aviso); vacío, todo
         default: ""
   push:
     branches: [main]
@@ -149,3 +149,37 @@ jobs:
         if: runner.os == 'Windows'
         shell: powershell
         run: .github/mac/probar_instalar.ps1
+
+  # El aviso de versión nueva en un Windows limpio, con ratón de verdad.
+  aviso:
+    if: inputs.solo == 'aviso'
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: aviso-${{ hashFiles('Cargo.lock') }}
+      - name: Compilar una que se cree la 0.0.9
+        shell: bash
+        run: |
+          openssl genpkey -algorithm ed25519 -out k.pem
+          export FLEXDIVE_LLAVE_DE_PRUEBA=$(openssl pkey -in k.pem -pubout -outform DER | tail -c 32 | od -An -tx1 | tr -d ' \n')
+          sed -i 's/^version = "0\.[0-9.]*"/version = "0.0.9"/' Cargo.toml; grep -m1 '^version' Cargo.toml
+          rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1 && cargo build --release -p flexdive --bins
+          mkdir web; curl -fsSL -o web/flexDive-Windows-actualizacion.tar.gz https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows-actualizacion.tar.gz
+      - name: Instalar la publicada
+        shell: powershell
+        run: $env:FLEXDIVE_NO_OPEN = '1'; Get-Content install.ps1 -Raw | Invoke-Expression
+      - name: Avisar, posponer y actualizar
+        shell: bash
+        run: pip install -q pillow; python -X utf8 .github/mac/probar_aviso.py target/release/flexdive.exe k.pem "$(curl -fsSL https://github.com/ailoviot/flexdive/releases/latest/download/actualizacion.json | python -c 'import json,sys;print(json.load(sys.stdin)["version"])')"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fotos-aviso
+          path: fotos-aviso/
+          if-no-files-found: ignore

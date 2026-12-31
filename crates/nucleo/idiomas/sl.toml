@@ -51,7 +51,6 @@ Saludo = "Živijo, jaz sem {x}. Reci »{x}« in kaj potrebuješ ali me pokliči 
 SinCerebro = "Manjka mi še UI za razmišljanje. Izberi jo v nastavitvah, na zavihku UI. Preproste stvari že znam."
 ConfigAplicada = "Končano: že uporabljam nove nastavitve."
 AtajoOcupado = "Bližnjico {x} že uporablja drug program. Spremeni jo v nastavitvah."
-HayVersion = "Izšla je nova različica {x}. Namestiš jo v nastavitvah z enim dotikom."
 YaActualizada = "Pripravljeno: zdaj imaš različico {x}."
 BajandoOido = "Prenašam svoj sluh: {x} %. Medtem mi piši."
 OidoSinInternet = "Ne morem prenesti svojega sluha: preveri internet. Poskušam naprej; medtem mi piši."

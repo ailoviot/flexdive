@@ -617,3 +617,9 @@ msgstr "Checked once a day, without sending anything of yours."
 
 msgid "Versión"
 msgstr "Version"
+
+msgid "Después"
+msgstr "Later"
+
+msgid "Nueva versión: {}"
+msgstr "New version: {}"

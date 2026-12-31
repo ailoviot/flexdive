@@ -617,3 +617,9 @@ msgstr "Ελέγχει μία φορά την ημέρα, χωρίς να στέ
 
 msgid "Versión"
 msgstr "Έκδοση"
+
+msgid "Después"
+msgstr "Αργότερα"
+
+msgid "Nueva versión: {}"
+msgstr "Νέα έκδοση: {}"

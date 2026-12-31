@@ -617,3 +617,9 @@ msgstr "Проверява веднъж на ден, без да изпраща 
 
 msgid "Versión"
 msgstr "Версия"
+
+msgid "Después"
+msgstr "По-късно"
+
+msgid "Nueva versión: {}"
+msgstr "Нова версия: {}"

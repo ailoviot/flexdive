@@ -51,7 +51,6 @@ Saludo = "Ahoj, já jsem {x}. Řekni „{x}“ a co potřebuješ, nebo mě zavol
 SinCerebro = "Ještě mi chybí AI, která bude přemýšlet. Vyber ji v nastavení na kartě AI. Jednoduché věci už zvládnu."
 ConfigAplicada = "Hotovo: už používám nové nastavení."
 AtajoOcupado = "Zkratku {x} už používá jiný program. Změň ji v nastavení."
-HayVersion = "Vyšla nová verze {x}. Nainstaluješ ji v nastavení jedním klepnutím."
 YaActualizada = "Hotovo: už máš verzi {x}."
 BajandoOido = "Stahuju si sluch: {x} %. Zatím mi piš."
 OidoSinInternet = "Nemůžu si stáhnout sluch: zkontroluj internet. Zkouším to dál; zatím mi piš."

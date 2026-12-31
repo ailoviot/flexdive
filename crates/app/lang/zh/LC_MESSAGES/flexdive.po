@@ -617,3 +617,9 @@ msgstr "每天检查一次，不会发送你的任何信息。"
 
 msgid "Versión"
 msgstr "版本"
+
+msgid "Después"
+msgstr "以后再说"
+
+msgid "Nueva versión: {}"
+msgstr "新版本：{}"

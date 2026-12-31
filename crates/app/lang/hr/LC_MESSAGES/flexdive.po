@@ -617,3 +617,9 @@ msgstr "Provjerava jednom dnevno, bez slanja ičega vašeg."
 
 msgid "Versión"
 msgstr "Verzija"
+
+msgid "Después"
+msgstr "Kasnije"
+
+msgid "Nueva versión: {}"
+msgstr "Nova verzija: {}"
