@@ -10,17 +10,17 @@ flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con 
 
 ## Míralo trabajar
 
-**Pídele algo que todavía no existe.** «Create a black hole in 3D» («crea un agujero negro en 3D»). Diez segundos después está en pantalla y en tiempo real: arrastra para girarlo y usa la rueda para acercarte.
+**Construye algo de la nada, solo hablando.** Empieza con un océano. Pide un barco. Haz que sea de noche. Y desata una tormenta. Cada orden cambia lo que ya está en pantalla, y puedes decir «deshazlo» en cualquier momento.
 
-![flexDive crea un agujero negro en 3D y en tiempo real a partir de una orden por voz](docs/blackhole.webp)
+![flexDive crea un océano en 3D y le agrega un velero, la luna llena y una tormenta, orden a orden](docs/build-ocean.webp)
 
-**O un mar de tormenta al atardecer.** 15 segundos.
+**O un mundo.** Un planeta, sus anillos, una luna y un agujero negro que curva la luz a su alrededor. Es una escena viva, no un vídeo: arrastra para girarla y usa la rueda para acercarte.
 
-![flexDive crea un mar en 3D al atardecer a partir de una orden por voz](docs/ocean.webp)
+![flexDive crea la Tierra y le agrega anillos, una luna y un agujero negro, orden a orden](docs/build-space.webp)
 
-**O un juego entero.** Una frase, un minuto, y ya estás volando.
+**O un juego.** Un coche en una carretera vacía acaba en una ciudad, empieza a llover y, cuatro órdenes después, conduces tú.
 
-![flexDive crea un juego de asteroides en 3D a partir de una orden por voz](docs/game.webp)
+![flexDive crea un deportivo en 3D y lo convierte en un juego de conducir en una ciudad lluviosa, orden a orden](docs/build-car.webp)
 
 **Trabajo de verdad: una placa electrónica lista para fábrica.** «Exporta los archivos Gerber para fabricación y muestra la placa en 3D». flexDive maneja KiCad, responde a sus avisos y deja los 24 archivos de fabricación en 32 segundos.
 
@@ -42,7 +42,7 @@ flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con 
 
 ![flexDive escribe en Word un informe sobre el café de Colombia](docs/word.es.gif)
 
-<sub>La voz de la prueba es sintética. El texto de abajo lo añadimos nosotros, porque los GIF no tienen sonido, y tapamos los datos de la cuenta. Las de Office empiezan con un documento en blanco ya abierto y parte del trabajo se ve acelerado, como dice cada una. Las cuatro primeras están grabadas en inglés; en español funciona igual. En las del mar y el juego también cortamos unos segundos entre el trabajo y el resultado, y en el juego nuestra grabadora pulsa teclas de verdad. La placa es [RoyalBlue54L Feather](https://www.crowdsupply.com/lords-boards/royalblue54l-feather), un diseño abierto (CERN-OHL-P) que viene con KiCad, ya abierta al empezar. El resultado depende de la IA que elijas y puede cambiar de un intento a otro.</sub>
+<sub>La voz de la prueba es sintética. El texto de abajo lo añadimos nosotros, porque los GIF no tienen sonido, y tapamos los datos de la cuenta. Las de Office empiezan con un documento en blanco ya abierto y parte del trabajo se ve acelerado, como dice cada una. Las cuatro primeras están grabadas en inglés; en español funciona igual. Las tres primeras son de una sola toma, hechas con Claude Opus 5.6: las órdenes y los cambios van a velocidad normal, la espera (de 27 segundos a 4 minutos por orden) va acelerada y cortamos los segundos que tarda en cargar cada escena. Los modelos más ligeros responden antes, con escenas más sencillas. En el juego, nuestra grabadora pulsa teclas de verdad. La placa es [RoyalBlue54L Feather](https://www.crowdsupply.com/lords-boards/royalblue54l-feather), un diseño abierto (CERN-OHL-P) que viene con KiCad, ya abierta al empezar. El resultado depende de la IA que elijas y puede cambiar de un intento a otro.</sub>
 
 **Le hablas en el idioma que quieras.** Entiende 30 idiomas y responde en voz alta en 28. Funciona en Windows, Mac y Linux.
 

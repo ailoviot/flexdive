@@ -10,17 +10,17 @@ flexDive is a voice assistant for your desktop. You say what you want in your ow
 
 ## See it work
 
-**Ask for something that doesn't exist yet.** "Create a black hole in 3D." Ten seconds later it is on screen, in real time: drag to orbit, scroll to zoom.
+**Build something out of nothing, just by talking.** Start with an ocean. Ask for a ship. Turn it into night. Then unleash a storm. Every command changes what is already on the screen, and you can say "undo that" at any time.
 
-![flexDive creates a real-time 3D black hole from one spoken command](docs/blackhole.webp)
+![flexDive creates a 3D ocean and adds a sailing ship, a full moon and a storm, one spoken command at a time](docs/build-ocean.webp)
 
-**Or a stormy ocean at sunset.** 15 seconds.
+**Or a world.** A planet, its rings, a moon and a black hole that bends the light around it. It is a live scene, not a video: drag to orbit, scroll to zoom.
 
-![flexDive creates a moving 3D ocean at sunset from one spoken command](docs/ocean.webp)
+![flexDive creates planet Earth and adds rings, a moon and a black hole, one spoken command at a time](docs/build-space.webp)
 
-**Or a whole game.** One sentence, one minute, and you are flying.
+**Or a game.** A car on an empty road becomes a city, it starts to rain, and four commands later you are the one driving.
 
-![flexDive creates a playable 3D asteroid game from one spoken command](docs/game.webp)
+![flexDive creates a 3D sports car and turns it into a driving game in a rainy city, one spoken command at a time](docs/build-car.webp)
 
 **Real work: a circuit board ready for the factory.** "Export the Gerber files for manufacturing and show the board in 3D." flexDive drives KiCad, answers its warnings, and leaves the 24 manufacturing files in 32 seconds.
 
@@ -42,7 +42,7 @@ flexDive is a voice assistant for your desktop. You say what you want in your ow
 
 ![flexDive writes a Word report about Colombian coffee](docs/word.gif)
 
-<sub>The voice in the test is synthetic. We added the text at the bottom, because GIFs have no sound, and hid the account details. The Office ones are spoken in Spanish and start with a blank document already open; part of the work is sped up, as each one says. In the ocean and game clips we also cut a few seconds between the work and the result, and in the game our recorder presses real keys. The board is [RoyalBlue54L Feather](https://www.crowdsupply.com/lords-boards/royalblue54l-feather), an open design (CERN-OHL-P) that comes with KiCad, already open at the start. Results depend on the AI you choose and can vary between attempts.</sub>
+<sub>The voice in the test is synthetic. We added the text at the bottom, because GIFs have no sound, and hid the account details. The Office ones are spoken in Spanish and start with a blank document already open; part of the work is sped up, as each one says. The first three are single takes made with Claude Opus 5.6: the commands and the changes run at normal speed, the wait (27 seconds to 4 minutes per command) is sped up, and we cut the seconds each scene takes to load. Lighter models answer sooner with simpler scenes. In the game, our recorder presses real keys. The board is [RoyalBlue54L Feather](https://www.crowdsupply.com/lords-boards/royalblue54l-feather), an open design (CERN-OHL-P) that comes with KiCad, already open at the start. Results depend on the AI you choose and can vary between attempts.</sub>
 
 **Speak to it in any language you like.** It understands 30 languages and speaks 28 of them. It works on Windows, Mac and Linux.
 
