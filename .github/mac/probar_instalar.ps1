@@ -5,7 +5,7 @@ $p = "$PWD\publicado"; mkdir $p, x | Out-Null
 foreach ($a in 'flexDive-Windows-actualizacion.tar.gz', 'flexDive-Linux.tar.xz', 'flexDive-Windows.exe') { Invoke-WebRequest "$env:DE/$a" -UseBasicParsing -OutFile $a }
 tar -xzf flexDive-Windows-actualizacion.tar.gz -C x
 & 'C:\Program Files\7-Zip\7z.exe' x flexDive-Linux.tar.xz -y | Out-Null; & 'C:\Program Files\7-Zip\7z.exe' x flexDive-Linux.tar 'flexDive\datos' -y | Out-Null
-python -X utf8 instalador/paquete.py x flexDive/datos/voz 0.1.7 "$p\flexDive-Windows.zip"; python -X utf8 instalador/paquete.py sumas $p
+python -X utf8 instalador/paquete.py x flexDive/datos/voz 9.9.9 "$p\flexDive-Windows.zip"; python -X utf8 instalador/paquete.py sumas $p
 $srv = Start-Process python "-m http.server 8767 --bind 127.0.0.1 --directory `"$p`"" -PassThru -WindowStyle Hidden; Start-Sleep 2
 $env:FLEXDIVE_FROM = 'http://127.0.0.1:8767'
 Get-Content install.ps1 -Raw | Invoke-Expression

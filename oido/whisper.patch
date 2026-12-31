@@ -62,3 +62,142 @@
  
      vctx->probs.resize(n_chunks);
      WHISPER_LOG_INFO("%s: props size: %u\n", __func__, n_chunks);
+--- a/ggml/src/ggml-cpu/simd-mappings.h
++++ b/ggml/src/ggml-cpu/simd-mappings.h
+@@ -858,15 +858,19 @@
+ #define GGML_F16_STEP 32
+ #define GGML_F16_EPR  4
+ 
++// ControDesk: cuatro a la vez (el original va de uno en uno por una tabla): asi no hace falta F16C.
+ static inline __m128 __sse_f16x4_load(const ggml_fp16_t * x) {
+-    float tmp[4];
+-
+-    tmp[0] = GGML_CPU_FP16_TO_FP32(x[0]);
+-    tmp[1] = GGML_CPU_FP16_TO_FP32(x[1]);
+-    tmp[2] = GGML_CPU_FP16_TO_FP32(x[2]);
+-    tmp[3] = GGML_CPU_FP16_TO_FP32(x[3]);
+-
+-    return _mm_loadu_ps(tmp);
++    const __m128i h    = _mm_unpacklo_epi16(_mm_loadl_epi64((const __m128i *) x), _mm_setzero_si128());
++    const __m128i em   = _mm_slli_epi32(_mm_and_si128(h, _mm_set1_epi32(0x7fff)), 13);
++    const __m128i sign = _mm_slli_epi32(_mm_and_si128(h, _mm_set1_epi32(0x8000)), 16);
++    const __m128i k    = _mm_set1_epi32(112 << 23);
++    const __m128i inf  = _mm_and_si128(_mm_cmpgt_epi32(em, _mm_set1_epi32(0x0f7fffff)), k);
++    const __m128i norm = _mm_add_epi32(_mm_add_epi32(em, k), inf);
++    // Los diminutos (exponente 0), restando: multiplicarlos seria muy lento en los procesadores Intel.
++    const __m128i tiny = _mm_cmpgt_epi32(_mm_set1_epi32(1 << 23), em);
++    const __m128  sub  = _mm_sub_ps(_mm_castsi128_ps(_mm_add_epi32(norm, _mm_set1_epi32(1 << 23))), _mm_castsi128_ps(_mm_set1_epi32(113 << 23)));
++    const __m128i v    = _mm_or_si128(_mm_andnot_si128(tiny, norm), _mm_and_si128(tiny, _mm_castps_si128(sub)));
++    return _mm_castsi128_ps(_mm_or_si128(sign, v));
+ }
+ 
+ static inline void __sse_f16x4_store(ggml_fp16_t * x, __m128 y) {
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -3287,6 +3287,24 @@
+         __m128i y_vec = _mm_cvtps_ph(x_vec, _MM_FROUND_TO_NEAREST_INT);
+         _mm_storel_epi64((__m128i *)(y + i), y_vec);
+     }
++#elif defined(__SSE3__)
++    // ControDesk: lo mismo que ggml_compute_fp32_to_fp16, cuatro a la vez (procesadores sin F16C).
++    for (; i + 3 < n; i += 4) {
++        const __m128  f    = _mm_loadu_ps(x + i);
++        const __m128i w    = _mm_castps_si128(f);
++        const __m128i abs  = _mm_and_si128(w, _mm_set1_epi32(0x7fffffff));
++        const __m128  big  = _mm_mul_ps(_mm_castsi128_ps(abs), _mm_castsi128_ps(_mm_set1_epi32(0x77800000))); // 2^112
++        const __m128  base = _mm_mul_ps(big, _mm_castsi128_ps(_mm_set1_epi32(0x08800000)));                   // 2^-110
++        __m128i bias = _mm_and_si128(w, _mm_set1_epi32(0x7f800000));
++        const __m128i low  = _mm_cmpgt_epi32(_mm_set1_epi32(0x38800000), bias);
++        bias = _mm_or_si128(_mm_andnot_si128(low, bias), _mm_and_si128(low, _mm_set1_epi32(0x38800000)));
++        const __m128i bits = _mm_castps_si128(_mm_add_ps(_mm_castsi128_ps(_mm_add_epi32(bias, _mm_set1_epi32(0x07800000))), base));
++        const __m128i num  = _mm_add_epi32(_mm_and_si128(_mm_srli_epi32(bits, 13), _mm_set1_epi32(0x7c00)), _mm_and_si128(bits, _mm_set1_epi32(0x0fff)));
++        const __m128i nan  = _mm_cmpgt_epi32(abs, _mm_set1_epi32(0x7f800000));
++        __m128i h = _mm_or_si128(_mm_andnot_si128(nan, num), _mm_and_si128(nan, _mm_set1_epi32(0x7e00)));
++        h = _mm_or_si128(_mm_slli_epi32(h, 16), _mm_and_si128(w, _mm_set1_epi32((int) 0x80000000)));
++        _mm_storel_epi64((__m128i *)(y + i), _mm_packs_epi32(_mm_srai_epi32(h, 16), _mm_setzero_si128()));
++    }
+ #elif defined(__riscv_zvfh)
+     for (int vl; i < n; i += vl) {
+         vl = __riscv_vsetvl_e32m2(n - i);
+--- a/ggml/src/ggml-cpu/ops.cpp
++++ b/ggml/src/ggml-cpu/ops.cpp
+@@ -6176,6 +6176,13 @@
+                         const float * const src_data = (float *)((char *) src1->data + in*ofs0 + iic*ofs1); // [IH, IW]
+ 
+                         for (int64_t ikh = 0; ikh < KH; ikh++) {  // 1
++                            // ControDesk: una fila seguida que cabe entera se convierte de golpe.
++                            const int64_t iiw0 = iow*s0 - p0;
++                            const int64_t iih0 = ioh*s1 + ikh*d1 - p1;
++                            if (d0 == 1 && iih0 >= 0 && iih0 < IH && iiw0 >= 0 && iiw0 + KW <= IW) {
++                                ggml_cpu_fp32_to_fp16(src_data + iih0*IW + iiw0, dst_data + iic*(KH*KW) + ikh*KW, KW);
++                                continue;
++                            }
+                             for (int64_t ikw = 0; ikw < KW; ikw++) {
+                                 const int64_t iiw = iow*s0 + ikw*d0 - p0;
+                                 const int64_t iih = ioh*s1 + ikh*d1 - p1;
+--- a/ggml/src/ggml-cpu/vec.cpp
++++ b/ggml/src/ggml-cpu/vec.cpp
+@@ -244,6 +244,44 @@
+     *s = sumf;
+ }
+ 
++#if defined(__SSE3__) && !defined(__F16C__) && (defined(__x86_64__) || defined(_M_X64))
++// ControDesk: el programa sirve sin AVX, pero donde lo hay (con F16C) esta cuenta, la que mas pesa, lo usa.
++#if defined(_MSC_VER) && !defined(__clang__)
++#include <intrin.h>
++#define CD_AVX
++static bool cd_hay_avx_f16c() {
++    int r[4];
++    __cpuid(r, 1);
++    const int hace_falta = (1 << 27) | (1 << 28) | (1 << 29); // OSXSAVE, AVX y F16C
++    return (r[2] & hace_falta) == hace_falta && (_xgetbv(0) & 6) == 6;
++}
++#else
++#define CD_AVX __attribute__((target("avx,f16c")))
++static bool cd_hay_avx_f16c() {
++    __builtin_cpu_init();
++    return __builtin_cpu_supports("avx") && __builtin_cpu_supports("f16c");
++}
++#endif
++
++CD_AVX static float cd_dot_f16_avx(int n, const ggml_fp16_t * x, const ggml_fp16_t * y) {
++    __m256 s[4] = { _mm256_setzero_ps(), _mm256_setzero_ps(), _mm256_setzero_ps(), _mm256_setzero_ps() };
++    for (int i = 0; i < n; i += 32) {
++        for (int j = 0; j < 4; j++) {
++            const __m256 a = _mm256_cvtph_ps(_mm_loadu_si128((const __m128i *) (x + i + j*8)));
++            const __m256 b = _mm256_cvtph_ps(_mm_loadu_si128((const __m128i *) (y + i + j*8)));
++            s[j] = _mm256_add_ps(s[j], _mm256_mul_ps(a, b));
++        }
++    }
++    const __m256 t = _mm256_add_ps(_mm256_add_ps(s[0], s[2]), _mm256_add_ps(s[1], s[3]));
++    const __m128 h = _mm_add_ps(_mm256_castps256_ps128(t), _mm256_extractf128_ps(t, 1));
++    const __m128 u = _mm_hadd_ps(h, h);
++    const float r = _mm_cvtss_f32(_mm_hadd_ps(u, u));
++    _mm256_zeroupper();
++    return r;
++}
++#define CD_DOT_F16_AVX
++#endif
++
+ void ggml_vec_dot_f16(int n, float * GGML_RESTRICT s, size_t bs, ggml_fp16_t * GGML_RESTRICT x, size_t bx, ggml_fp16_t * GGML_RESTRICT y, size_t by, int nrc) {
+     assert(nrc == 1);
+     GGML_UNUSED(nrc);
+@@ -253,6 +291,18 @@
+ 
+     ggml_float sumf = 0.0;
+ 
++#if defined(CD_DOT_F16_AVX)
++    static const bool con_avx = cd_hay_avx_f16c();
++    if (con_avx) {
++        const int m = n & ~31;
++        sumf = cd_dot_f16_avx(m, x, y);
++        for (int i = m; i < n; ++i) {
++            sumf += (ggml_float)(GGML_CPU_FP16_TO_FP32(x[i])*GGML_CPU_FP16_TO_FP32(y[i]));
++        }
++        *s = sumf;
++        return;
++    }
++#endif
+ 
+ #if defined(GGML_SIMD)
+     #if defined(__ARM_FEATURE_SVE)

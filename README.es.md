@@ -65,7 +65,7 @@ Hay cuatro formas de conectarla:
 | | Te conviene si… | Lo que cuesta | Lo que necesitas |
 |---|---|---|---|
 | **Tu suscripción** | Ya pagas una IA | Nada más: usa el cupo de tu plan | Entrar con tu cuenta |
-| **OpenCode** | Quieres empezar sin pagar | Tiene modelos gratis, con límites | [OpenCode](https://opencode.ai) instalado |
+| **OpenCode** | Quieres empezar sin pagar | Tiene modelos gratis, con límites | Pulsar **Instalar** en flexDive, o tener ya [OpenCode](https://opencode.ai) para la terminal |
 | **Tu clave de API** | Quieres elegir el modelo exacto y pagar solo lo que uses | Lo que cobre el proveedor | Pegar tu clave una vez |
 | **Una IA en tu equipo** | No quieres depender de internet | Nada | [Ollama](https://ollama.com) o [LM Studio](https://lmstudio.ai), y un equipo con potencia para el modelo |
 
@@ -136,7 +136,8 @@ curl -fsSL https://raw.githubusercontent.com/ailoviot/flexdive/main/install.sh |
 ```
 Instala flexDive en este equipo. Lee antes la
 sección «Instalar» de https://github.com/ailoviot/flexdive/blob/main/README.es.md
-y usa el comando de mi sistema. Si mi antivirus bloquea algo, no lo desactives ni agregues
+y usa el comando de mi sistema. Pregúntame antes en qué carpeta o disco lo quiero
+y si quiero un acceso directo en el escritorio. Si mi antivirus bloquea algo, no lo desactives ni agregues
 excepciones: detente y muéstrame el mensaje.
 ```
 
@@ -145,12 +146,13 @@ excepciones: detente y muéstrame el mensaje.
 
 | | Windows | Linux o Mac |
 |---|---|---|
-| Otra carpeta | `$env:FLEXDIVE_DIR = 'D:\flexDive'` antes del comando | No disponible |
+| Otra carpeta, sin que pregunte | `$env:FLEXDIVE_DIR = 'D:\flexDive'` antes del comando | No disponible |
+| Acceso directo en el escritorio sin que pregunte | `$env:FLEXDIVE_DESKTOP = '1'` antes del comando (`'0'`: sin acceso directo) | Pon `FLEXDIVE_DESKTOP=1` antes de `bash` (`0`: sin acceso directo) |
 | No abrirlo al terminar | `$env:FLEXDIVE_NO_OPEN = '1'` antes del comando | Mac: pon `FLEXDIVE_NO_OPEN=1` antes de `bash`. En Linux nunca se abre solo |
 | Quitarlo | **Configuración › Aplicaciones** | Agrega `-s -- --remove` después de `bash` |
 | Leerlo antes | [install.ps1](install.ps1) | [install.sh](install.sh) |
 
-No hacen preguntas, así que un agente puede ejecutarlos. Al instalar aceptas las [condiciones de uso](instalador/CONDICIONES.txt).
+Solo preguntan si quieres un acceso directo en el escritorio y, en Windows, en qué carpeta instalarlo. Cuando los ejecuta un agente no preguntan, o siguen solos a los 30 segundos con la carpeta de siempre y sin acceso directo. Al instalar aceptas las [condiciones de uso](instalador/CONDICIONES.txt).
 
 </details>
 
@@ -166,13 +168,13 @@ La voz viene dentro. El oído de tu idioma se descarga solo mientras configuras 
 
 ¿Un equipo sin internet? Usa la versión completa, con todo dentro (unos 0,8 GB): [Windows](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows-offline.exe) · [Linux](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux-offline.tar.xz) · [Mac](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac-offline.dmg).
 
-Necesitas un Mac con chip de Apple o un PC de 64 bits con AVX2 (Intel desde 2013, AMD desde 2015), 2,5 GB libres en el disco y, mejor, 8 GB de memoria.
+Necesitas un Mac con chip de Apple o un PC de 64 bits (de 2010 o más nuevo), 2,5 GB libres en el disco y, mejor, 8 GB de memoria.
 
 **Windows**
 
 1. Descarga el archivo y ábrelo.
 2. Si sale «Windows protegió su PC», pulsa **Más información › Ejecutar de todas formas**. Aparece porque el instalador todavía no tiene firma digital.
-3. Sigue los pasos. No pide permisos de administrador.
+3. Sigue los pasos. Puedes elegir la carpeta y un acceso directo en el escritorio, y no pide permisos de administrador.
 
 ¿Tu antivirus lo bloqueó? El instalador es nuevo y todavía no tiene firma, así que algunos antivirus desconfían. No desactives el tuyo: [cuéntanos cuál es y qué dijo](https://github.com/ailoviot/flexdive/issues), o prueba el comando de arriba, que no usa el instalador.
 

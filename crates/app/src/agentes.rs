@@ -71,6 +71,33 @@ fn ruta_de_aqui(ruta: &str) -> String {
     ruta.trim_start_matches("./").replace('/', std::path::MAIN_SEPARATOR_STR)
 }
 
+/// Un programa bajado suelto llega sin permiso para ejecutarse (en Windows no hace falta).
+fn hacer_ejecutable(ruta: &Path) -> Result<(), String> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(ruta, std::fs::Permissions::from_mode(0o755)).map_err(|e| e.to_string())?;
+    }
+    let _ = ruta;
+    Ok(())
+}
+
+/// El programa de un agente que puso flexDive.
+fn propio(base: &Path, id: &str) -> Option<PathBuf> {
+    instalado(base, id).map(|i| PathBuf::from(i.programa))
+}
+
+/// OpenCode: el que ya tengas para la terminal o, si no, el que puso flexDive. La aplicación de escritorio de
+/// OpenCode no sirve: no trae el programa con el que se habla (31-12).
+pub fn opencode(base: &Path) -> Option<PathBuf> {
+    cerebro::acp::buscar_opencode().or_else(|| propio(base, agentes::OPENCODE))
+}
+
+/// Claude Code: el tuyo o, si no, el que puso flexDive (la aplicación de escritorio de Claude tampoco lo trae).
+pub fn claude(base: &Path, configurado: &str) -> Option<PathBuf> {
+    cerebro::claude_code::buscar_ejecutable(configurado).or_else(|| propio(base, agentes::CLAUDE))
+}
+
 /// Con qué se arranca lo instalado: el programa, sus argumentos y su entorno.
 pub fn comando(i: &Instalado) -> Result<(PathBuf, Vec<String>, Vec<(String, String)>), String> {
     let entorno: Vec<(String, String)> = i.entorno.iter().map(|(k, v)| (k.clone(), v.clone())).collect();
@@ -84,13 +111,23 @@ pub fn comando(i: &Instalado) -> Result<(PathBuf, Vec<String>, Vec<(String, Stri
     }
 }
 
+/// La última versión de un agente para este sistema: Claude Code, de su página oficial; los demás, del registro de ACP.
+fn disponible(id: &str) -> Result<(String, Distribucion), String> {
+    let leer = |url: &str| -> Result<Value, String> { serde_json::from_slice(&traer(url)?).map_err(|e| format!("no se entiende {url}: {e}")) };
+    if id == agentes::CLAUDE {
+        let base = agentes::DESCARGAS_DE_CLAUDE;
+        let version = String::from_utf8_lossy(&traer(&format!("{base}/latest"))?).trim().to_string();
+        let m = leer(&format!("{base}/{version}/manifest.json"))?;
+        return agentes::distribucion_de_claude(&m, std::env::consts::OS, std::env::consts::ARCH).ok_or_else(|| "no hay Claude Code para este sistema".into());
+    }
+    agentes::distribucion(&leer(agentes::REGISTRO)?, id, &agentes::plataforma()).ok_or_else(|| format!("el registro de ACP no trae {id} para este sistema"))
+}
+
 /// Instala la última versión de un agente (o la deja como está si ya es esa) y dice cómo arrancarlo. Bloquea:
 /// llamarlo en su propio hilo.
 pub fn instalar(base: &Path, id: &str, avance: &dyn Fn(Paso)) -> Result<Instalado, Fallo> {
     avance(Paso::Registro);
-    let registro: Value = serde_json::from_slice(&traer(agentes::REGISTRO)?).map_err(|e| format!("el registro de ACP no se entiende: {e}"))?;
-    let (version, d) = agentes::distribucion(&registro, id, &agentes::plataforma())
-        .ok_or_else(|| format!("el registro de ACP no trae {id} para este sistema"))?;
+    let (version, d) = disponible(id)?;
     if let Some(ya) = instalado(base, id).filter(|i| i.version == version) {
         return Ok(ya);
     }
@@ -120,6 +157,8 @@ pub fn instalar(base: &Path, id: &str, avance: &dyn Fn(Paso)) -> Result<Instalad
                 let r = descomprimir(&destino, &dir);
                 let _ = std::fs::remove_file(&destino);
                 r?;
+            } else {
+                hacer_ejecutable(&destino)?;
             }
             let ruta = dir.join(&relativo);
             if !ruta.is_file() {
@@ -186,6 +225,29 @@ pub fn instalar(base: &Path, id: &str, avance: &dyn Fn(Paso)) -> Result<Instalad
 #[cfg(test)]
 mod pruebas {
     use super::*;
+
+    /// Sale a internet: solo a mano.
+    #[test]
+    #[ignore]
+    fn hay_opencode_y_claude_para_este_sistema() {
+        for id in [agentes::OPENCODE, agentes::CLAUDE] {
+            let (v, d) = disponible(id).unwrap();
+            println!("{id} {v}: {d:?}");
+        }
+    }
+
+    /// Los baja y los instala de verdad en FLEXDIVE_AGENTES_PRUEBA (unos 450 MB): solo a mano.
+    #[test]
+    #[ignore]
+    fn instala_opencode_y_claude() {
+        let base = PathBuf::from(std::env::var("FLEXDIVE_AGENTES_PRUEBA").unwrap());
+        for id in [agentes::OPENCODE, agentes::CLAUDE] {
+            let i = instalar(&base, id, &|_| {}).unwrap();
+            let o = Command::new(propio(&base, id).unwrap()).arg("--version").output().unwrap();
+            println!("{id} {}: responde {}", i.version, String::from_utf8_lossy(&o.stdout).trim());
+            assert!(o.status.success());
+        }
+    }
 
     /// Sale a internet: solo a mano.
     #[test]

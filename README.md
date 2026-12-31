@@ -65,7 +65,7 @@ There are four ways to connect one:
 | | Good if… | What it costs | What you need |
 |---|---|---|---|
 | **Your subscription** | You already pay for an AI | Nothing extra: it uses your plan's allowance | Sign in with your account |
-| **OpenCode** | You want to start without paying | It has free models, with limits | [OpenCode](https://opencode.ai) installed |
+| **OpenCode** | You want to start without paying | It has free models, with limits | Click **Install** in flexDive, or already have [OpenCode](https://opencode.ai) for the terminal |
 | **Your API key** | You want to choose the exact model and pay for what you use | Whatever the provider charges | Paste your key once |
 | **An AI on your computer** | You don't want to depend on the internet | Nothing | [Ollama](https://ollama.com) or [LM Studio](https://lmstudio.ai), and a computer powerful enough for the model |
 
@@ -135,7 +135,8 @@ curl -fsSL https://raw.githubusercontent.com/ailoviot/flexdive/main/install.sh |
 
 ```
 Install flexDive on this computer. Read the "Install" section of https://github.com/ailoviot/flexdive first
-and use the command for my system. If my antivirus blocks something, do not turn it off or add
+and use the command for my system. Ask me first which folder or disk to use
+and if I want a desktop shortcut. If my antivirus blocks something, do not turn it off or add
 exceptions: stop and show me the message.
 ```
 
@@ -144,12 +145,13 @@ exceptions: stop and show me the message.
 
 | | Windows | Linux or Mac |
 |---|---|---|
-| Another folder | `$env:FLEXDIVE_DIR = 'D:\flexDive'` before the command | Not available |
+| Another folder, without being asked | `$env:FLEXDIVE_DIR = 'D:\flexDive'` before the command | Not available |
+| Desktop shortcut without being asked | `$env:FLEXDIVE_DESKTOP = '1'` before the command (`'0'`: no shortcut) | Add `FLEXDIVE_DESKTOP=1` before `bash` (`0`: no shortcut) |
 | Do not open it when done | `$env:FLEXDIVE_NO_OPEN = '1'` before the command | Mac: add `FLEXDIVE_NO_OPEN=1` before `bash`. On Linux it never opens by itself |
 | Remove it | **Settings › Apps** | Add `-s -- --remove` after `bash` |
 | Read it first | [install.ps1](install.ps1) | [install.sh](install.sh) |
 
-They ask no questions, so an agent can run them. By installing you accept the [terms of use](instalador/CONDICIONES.txt).
+They only ask whether you want a desktop shortcut and, on Windows, which folder to use. When an agent runs them they do not ask, or they go on by themselves after 30 seconds with the usual folder and no shortcut. By installing you accept the [terms of use](instalador/CONDICIONES.txt).
 
 </details>
 
@@ -165,13 +167,13 @@ The voice is included. The speech recognition for your language downloads by its
 
 No internet on that computer? Use the full version, with everything included (about 0.8 GB): [Windows](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows-offline.exe) · [Linux](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Linux-offline.tar.xz) · [Mac](https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Mac-offline.dmg).
 
-You need a Mac with Apple chip or a 64-bit PC with AVX2 (Intel since 2013, AMD since 2015), 2.5 GB of free disk space and, ideally, 8 GB of memory.
+You need a Mac with Apple chip or a 64-bit PC (2010 or newer), 2.5 GB of free disk space and, ideally, 8 GB of memory.
 
 **Windows**
 
 1. Download the file and open it.
 2. If you see "Windows protected your PC", click **More info › Run anyway**. It appears because the installer is not digitally signed yet.
-3. Follow the steps. It does not ask for administrator rights.
+3. Follow the steps. You can choose the folder and a desktop shortcut, and it does not ask for administrator rights.
 
 Did your antivirus block it? The installer is new and not signed yet, so some antivirus programs distrust it. Do not turn yours off: [tell us which one and what it said](https://github.com/ailoviot/flexdive/issues), or try the command above, which does not use the installer.
 

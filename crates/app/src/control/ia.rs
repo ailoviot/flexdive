@@ -80,9 +80,8 @@ pub(super) fn clave_api(url: &str) -> Option<String> {
 }
 
 /// Los modelos de OpenCode («proveedor/modelo»): los gratis y los de las cuentas en que hayas entrado.
-fn modelos_opencode() -> Result<Vec<String>, String> {
+fn modelos_opencode(exe: &Path) -> Result<Vec<String>, String> {
     use plataforma::procesos::Consola;
-    let exe = cerebro::acp::buscar_opencode().ok_or("no encuentro OpenCode en este PC")?;
     let salida = std::process::Command::new(exe)
         .arg("models")
         .sin_ventana()
@@ -98,10 +97,9 @@ fn modelos_opencode() -> Result<Vec<String>, String> {
 }
 
 /// La lista de OpenCode con sus datos (su catálogo) más los de tus cuentas que no estén en él (sin datos).
-fn catalogo_opencode(carpeta: &Path) -> Result<Vec<Modelo>, String> {
-    let exe = cerebro::acp::buscar_opencode().ok_or("no encuentro OpenCode en este PC")?;
-    let mut lista = cerebro::acp::catalogo_opencode_modelos(&exe, carpeta).unwrap_or_default();
-    if let Ok(ids) = modelos_opencode() {
+fn catalogo_opencode(exe: &Path, carpeta: &Path) -> Result<Vec<Modelo>, String> {
+    let mut lista = cerebro::acp::catalogo_opencode_modelos(exe, carpeta).unwrap_or_default();
+    if let Ok(ids) = modelos_opencode(exe) {
         for id in ids {
             if !lista.iter().any(|m| m.id == id) {
                 lista.push(Modelo { nombre: id.clone(), id, ..Default::default() });
@@ -269,6 +267,7 @@ impl Controlador {
         // Claude no pide lista (es fija): su recomendado se calcula ya.
         enviar(|c| c.actualizar_recomendado());
         self.llenar_suscripcion();
+        self.llenar_opencode();
     }
 
     /// Al arrancar, en «Automático»: trae la lista y recalcula el recomendado (y mide a los mejores nuevos).
@@ -416,6 +415,11 @@ impl Controlador {
         if tipo == "api" && url.is_empty() {
             return;
         }
+        let exe = crate::agentes::opencode(&self.rutas.agentes);
+        if tipo == "opencode" && exe.is_none() {
+            // Falta su programa: la pestaña ofrece instalarlo y, al terminar, vuelve a pedir la lista.
+            return;
+        }
         match TRAYENDO.lock() {
             Ok(mut t) if !t.contains(&de) => t.push(de.clone()),
             _ => return,
@@ -423,8 +427,8 @@ impl Controlador {
         self.prefs().set_lista_ia(lista::TRAYENDO);
         let carpeta = self.rutas.cerebro.join("opencode");
         thread::spawn(move || {
-            let traida = if tipo == "opencode" {
-                catalogo_opencode(&carpeta)
+            let traida = if let Some(exe) = exe.filter(|_| tipo == "opencode") {
+                catalogo_opencode(&exe, &carpeta)
             } else {
                 cerebro::api::catalogo(&url, clave_api(&url).as_deref()).map_err(|e| e.to_string())
             };

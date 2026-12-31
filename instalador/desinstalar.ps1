@@ -25,6 +25,8 @@ foreach ($d in 'licencias', 'datos', '') {
     $p = if ($d) { Join-Path $dir $d } else { $dir }
     if ((Test-Path -LiteralPath $p) -and -not (Get-ChildItem -LiteralPath $p -Force | Select-Object -First 1)) { Remove-Item -LiteralPath $p -Force }
 }
-$link = Join-Path ([Environment]::GetFolderPath('Programs')) 'flexDive.lnk'
-if (Test-Path -LiteralPath $link) { Remove-Item -LiteralPath $link -Force }
+foreach ($d in 'Programs', 'Desktop') {
+    $link = Join-Path ([Environment]::GetFolderPath($d)) 'flexDive.lnk'
+    if (Test-Path -LiteralPath $link) { Remove-Item -LiteralPath $link -Force }
+}
 Remove-Item -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{6B0B0E0C-6C1B-4E57-9B0E-5B8C1D0A7C11}_is1' -Recurse -Force -ErrorAction SilentlyContinue

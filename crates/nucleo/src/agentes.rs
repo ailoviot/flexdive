@@ -17,6 +17,12 @@ pub const REGISTRO: &str = "https://cdn.agentclientprotocol.com/registry/v1/late
 /// Claude Code, el primero de la lista: su cerebro propio, no ACP.
 pub const CLAUDE: &str = "claude-code";
 
+/// OpenCode: va aparte de las suscripciones (modelos gratis y tus cuentas), pero se instala igual.
+pub const OPENCODE: &str = "opencode";
+
+/// La página oficial de descargas de Claude Code (la misma de su instalador): no está en el registro de ACP.
+pub const DESCARGAS_DE_CLAUDE: &str = "https://downloads.claude.ai/claude-code-releases";
+
 /// Un agente que usa la suscripción de su empresa.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Agente {
@@ -139,6 +145,30 @@ pub fn distribucion(registro: &Value, id: &str, plataforma: &str) -> Option<(Str
     ))
 }
 
+/// Claude Code según el manifiesto oficial de su versión: un solo programa, con su SHA-256. `so` y `arch`, los de Rust.
+pub fn distribucion_de_claude(manifiesto: &Value, so: &str, arch: &str) -> Option<(String, Distribucion)> {
+    let so = match so {
+        "windows" => "win32",
+        "macos" => "darwin",
+        otro => otro,
+    };
+    let sistema = format!("{so}-{}", if arch == "aarch64" { "arm64" } else { "x64" });
+    let version = manifiesto.get("version")?.as_str().filter(|v| v.starts_with(|c: char| c.is_ascii_digit()) && !v.contains(['/', '\\']))?;
+    let p = manifiesto.get("platforms")?.get(&sistema)?;
+    let programa = p.get("binary")?.as_str().filter(|b| matches!(*b, "claude" | "claude.exe"))?;
+    Some((
+        version.to_string(),
+        Distribucion::Binario {
+            url: format!("{DESCARGAS_DE_CLAUDE}/{version}/{sistema}/{programa}"),
+            programa: programa.to_string(),
+            argumentos: Vec::new(),
+            entorno: Vec::new(),
+            // Sin su suma no se instala.
+            sha256: Some(p.get("checksum")?.as_str()?.to_lowercase()),
+        },
+    ))
+}
+
 /// El nombre de un paquete sin su versión («@github/copilot@1.0.129» → «@github/copilot»).
 pub fn nombre_de_paquete(paquete: &str) -> &str {
     match paquete.rfind('@') {
@@ -195,6 +225,22 @@ pub struct Instalado {
 mod pruebas {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn claude_code_de_su_manifiesto() {
+        let m = json!({ "version": "2.1.358", "platforms": {
+            "win32-x64": { "binary": "claude.exe", "checksum": "AB12" }, "darwin-arm64": { "binary": "claude", "checksum": "cd34" },
+            "linux-x64": { "binary": "../otro", "checksum": "ef56" } } });
+        let (v, d) = distribucion_de_claude(&m, "windows", "x86_64").unwrap();
+        assert_eq!(v, "2.1.358");
+        let Distribucion::Binario { url, programa, sha256, .. } = d else { panic!("no es un programa") };
+        assert_eq!(url, "https://downloads.claude.ai/claude-code-releases/2.1.358/win32-x64/claude.exe");
+        assert_eq!((programa.as_str(), sha256.as_deref()), ("claude.exe", Some("ab12")));
+        assert!(distribucion_de_claude(&m, "macos", "aarch64").is_some());
+        // Un nombre raro o un sistema que no está: no se instala.
+        assert!(distribucion_de_claude(&m, "linux", "x86_64").is_none());
+        assert!(distribucion_de_claude(&m, "windows", "aarch64").is_none());
+    }
 
     #[test]
     fn etiquetas_con_su_herramienta() {

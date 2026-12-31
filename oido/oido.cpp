@@ -21,6 +21,9 @@
 #include <string>
 #include <vector>
 
+#if defined(__x86_64__) || defined(_M_X64)
+#include <xmmintrin.h>
+#endif
 #ifdef _WIN32
 #include <fcntl.h>
 #include <io.h>
@@ -33,6 +36,10 @@ static bool leer(void * destino, size_t bytes) {
 // Silero (red neuronal pequeña): distingue la voz de golpes, ropa, música o ventiladores. El estado sigue de un
 // tramo al siguiente, como en una escucha continua.
 static int detector(const char * modelo) {
+#if defined(__x86_64__) || defined(_M_X64)
+    // En silencio la red da números diminutos, muy lentos en los procesadores Intel: cuentan como cero.
+    _mm_setcsr(_mm_getcsr() | _MM_FLUSH_ZERO_ON);
+#endif
 #ifdef _WIN32
     _setmode(_fileno(stdout), _O_BINARY);
 #endif

@@ -91,6 +91,9 @@ export global Preferencias {
     in property <string> enlace-agente;
     in property <bool> enlace-copiado;
     in-out property <string> codigo-agente;
+    // El programa de OpenCode: 0 está · 1 falta · 2 instalando (`detalle-opencode` = «12 / 126 MB») · 3 no funcionó
+    in property <int> estado-opencode;
+    in property <string> detalle-opencode;
     // El servicio elegido (posición en la lista) y sus nombres en tres filas; el último es «URL».
     in property <int> servicio;
     in property <[string]> servicios-1;
@@ -127,6 +130,7 @@ export global Preferencias {
     // Tareas aprendidas que ya repite sin IA.
     in property <int> recetas;
 
+    callback instalar-opencode();
     callback elegir-motor(int);
     callback elegir-voz(int);
     callback elegir-velocidad(int);

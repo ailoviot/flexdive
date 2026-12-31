@@ -623,3 +623,6 @@ msgstr "以后再说"
 
 msgid "Nueva versión: {}"
 msgstr "新版本：{}"
+
+msgid "flexDive necesita su propia copia de OpenCode (unos 130 MB), aunque ya tengas la aplicación de escritorio."
+msgstr "即使你已有桌面应用，flexDive 也需要自己的 OpenCode 副本（约 130 MB）。"

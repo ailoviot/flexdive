@@ -63,8 +63,6 @@ Name: "uk"; MessagesFile: "compiler:Languages\Ukrainian.isl"
 Name: "zh"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
 
 [CustomMessages]
-SinAvx2=flexDive needs a processor with AVX2 (Intel since 2013, AMD since 2015). This PC doesn't have it.
-es.SinAvx2=flexDive necesita un procesador con AVX2 (Intel desde 2013, AMD desde 2015). Este PC no lo tiene.
 BorrarDatos=Also delete your settings, learned tasks, known voices and activity log?
 es.BorrarDatos=¿Borrar también tu configuración, lo aprendido, las voces conocidas y el registro?
 
@@ -124,20 +122,14 @@ Source: "{#Voz}\natural\LICENSE"; DestDir: "{app}\datos\voz\natural"; Flags: ign
 Name: "{autoprograms}\flexDive"; Filename: "{app}\flexdive.exe"
 Name: "{autodesktop}\flexDive"; Filename: "{app}\flexdive.exe"; Tasks: escritorio
 
+; El que creó install.ps1 encima de esta instalación.
+[UninstallDelete]
+Type: files; Name: "{autodesktop}\flexDive.lnk"
+
 [Run]
 Filename: "{app}\flexdive.exe"; Description: "{cm:LaunchProgram,flexDive}"; Flags: nowait postinstall skipifsilent
 
 [Code]
-function IsProcessorFeaturePresent(Feature: DWORD): BOOL;
-external 'IsProcessorFeaturePresent@kernel32.dll stdcall';
-
-function InitializeSetup(): Boolean;
-begin
-  Result := IsProcessorFeaturePresent(40);
-  if not Result then
-    SuppressibleMsgBox(CustomMessage('SinAvx2'), mbError, MB_OK, IDOK);
-end;
-
 { Los datos de quien lo usa solo se borran si dice que sí (en silencio, se conservan). }
 procedure CurUninstallStepChanged(Paso: TUninstallStep);
 begin

@@ -84,11 +84,32 @@ fn soltar_entrada() {
 /// Agentes ya revisados en esta sesión con su resultado (no se arranca uno cada vez que abres la pestaña).
 static REVISADOS: Mutex<Vec<(&'static str, i32, String)>> = Mutex::new(Vec::new());
 
-fn ocupado() -> Option<&'static str> {
+/// Aparta el turno para instalar o entrar (de a uno). `false` si ya hay otro en ello.
+pub(super) fn ocupar(id: &'static str) -> bool {
+    match OCUPADO.lock() {
+        Ok(mut o) if o.is_none() => {
+            *o = Some(id);
+            true
+        }
+        _ => false,
+    }
+}
+
+/// Cómo se cuenta en la pestaña el avance de una instalación: «12 / 80 MB» o «40 s».
+pub(super) fn detalle_de(paso: &Paso) -> String {
+    match paso {
+        Paso::Registro | Paso::Verificando | Paso::Descomprimiendo => String::new(),
+        Paso::Descargando { megas, total: Some(t) } => format!("{megas:.0} / {t:.0} MB"),
+        Paso::Descargando { megas, total: None } => format!("{megas:.0} MB"),
+        Paso::Npm { segundos } => format!("{segundos} s"),
+    }
+}
+
+pub(super) fn ocupado() -> Option<&'static str> {
     OCUPADO.lock().ok().and_then(|o| *o)
 }
 
-fn soltar() {
+pub(super) fn soltar() {
     if let Ok(mut o) = OCUPADO.lock() {
         *o = None;
     }
@@ -149,8 +170,8 @@ impl Controlador {
 
     /// Claude: si está su programa y su sesión sigue abierta (el 24-12 había vencido y aquí decía «Listo»).
     fn revisar_claude(&self, n: u64) {
-        let Some(programa) = cerebro::claude_code::buscar_ejecutable(&self.config.cerebro.ejecutable) else {
-            self.poner_estado(estado::FALLO, "no encuentro Claude Code en este PC");
+        let Some(programa) = crate::agentes::claude(&self.rutas.agentes, &self.config.cerebro.ejecutable) else {
+            self.poner_estado(estado::FALTA_INSTALAR, "");
             return;
         };
         self.poner_estado(estado::REVISANDO, "");
@@ -272,17 +293,19 @@ impl Controlador {
                 manos::sistema::abrir_pagina(NODE);
             }
             estado::FALTA_SESION | estado::CODIGO_MALO => self.entrar_agente(a),
-            _ if a.id != CLAUDE && crate::agentes::instalado(&self.rutas.agentes, a.id).is_none() => self.instalar_agente(a),
+            _ if self.falta_agente(a) => self.instalar_agente(a),
             _ => self.revisar_agente(true),
         }
     }
 
+    fn falta_agente(&self, a: &Agente) -> bool {
+        let base = &self.rutas.agentes;
+        if a.id == CLAUDE { crate::agentes::claude(base, &self.config.cerebro.ejecutable).is_none() } else { crate::agentes::instalado(base, a.id).is_none() }
+    }
+
     fn instalar_agente(&mut self, a: &'static Agente) {
-        if let Ok(mut o) = OCUPADO.lock() {
-            if o.is_some() {
-                return;
-            }
-            *o = Some(a.id);
+        if !ocupar(a.id) {
+            return;
         }
         manos::sistema::anotar("AJUSTES", &format!("instalando {} ({})", a.herramienta, a.id));
         self.poner_estado(estado::INSTALANDO, "");
@@ -294,14 +317,7 @@ impl Controlador {
                     if c.agente_elegido().id != id {
                         return;
                     }
-                    let coma = |x: f64| format!("{x:.0}");
-                    let detalle = match paso {
-                        Paso::Registro | Paso::Verificando | Paso::Descomprimiendo => String::new(),
-                        Paso::Descargando { megas, total: Some(t) } => format!("{} / {} MB", coma(megas), coma(t)),
-                        Paso::Descargando { megas, total: None } => format!("{} MB", coma(megas)),
-                        Paso::Npm { segundos } => format!("{segundos} s"),
-                    };
-                    c.poner_estado(estado::INSTALANDO, &detalle);
+                    c.poner_estado(estado::INSTALANDO, &detalle_de(&paso));
                 });
             };
             let r = crate::agentes::instalar(&base, id, &avance);
@@ -337,7 +353,7 @@ impl Controlador {
 
     fn entrar_agente(&mut self, a: &'static Agente) {
         // Claude tiene su propio programa; los demás hablan ACP.
-        let claude = (a.id == CLAUDE).then(|| cerebro::claude_code::buscar_ejecutable(&self.config.cerebro.ejecutable)).flatten();
+        let claude = (a.id == CLAUDE).then(|| crate::agentes::claude(&self.rutas.agentes, &self.config.cerebro.ejecutable)).flatten();
         let ajustes = match &claude {
             Some(_) => None,
             None => match super::ajustes_de_agente(&self.config, &self.rutas, a.id, false) {
@@ -348,11 +364,8 @@ impl Controlador {
                 }
             },
         };
-        if let Ok(mut o) = OCUPADO.lock() {
-            if o.is_some() {
-                return;
-            }
-            *o = Some(a.id);
+        if !ocupar(a.id) {
+            return;
         }
         manos::sistema::anotar("AJUSTES", &format!("entrando con tu cuenta de {} ({})", a.empresa, a.id));
         soltar_entrada();

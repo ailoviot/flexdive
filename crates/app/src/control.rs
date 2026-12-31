@@ -9,7 +9,7 @@ use std::sync::mpsc::{self, Sender};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime};
 
-use cerebro::claude_code::{Ajustes, ClaudeCode, buscar_ejecutable};
+use cerebro::claude_code::{Ajustes, ClaudeCode};
 use cerebro::{AlEvento, Captura, Cerebro, Pedido};
 use manos::medios::{self, AccionMedio, Volumen};
 use nucleo::conversacion::{self, Dicho};
@@ -36,6 +36,7 @@ mod dibujo;
 mod gestos;
 mod ia;
 mod oidos;
+mod opencode;
 mod preferencias;
 mod suscripcion;
 mod recetas;
@@ -318,7 +319,7 @@ fn armar_con(c: &Config, rutas: &Rutas, instrucciones: String) -> Result<Arc<dyn
     let modelo = nucleo::ajustes::modelo_vigente(&c.cerebro);
     match c.cerebro.tipo.trim() {
         "opencode" => {
-            let exe = cerebro::acp::buscar_opencode().ok_or("no encuentro OpenCode en este PC (se instala con «npm i -g opencode-ai»)")?;
+            let exe = crate::agentes::opencode(&rutas.agentes).ok_or("falta instalar OpenCode: pulsa «Instalar» en la pestaña IA de los ajustes")?;
             let mut a = cerebro::acp::Ajustes::opencode(
                 exe,
                 rutas.manos.clone(),
@@ -373,7 +374,7 @@ fn armar_con(c: &Config, rutas: &Rutas, instrucciones: String) -> Result<Arc<dyn
             })))
         }
         _ => {
-            let ejecutable = buscar_ejecutable(&c.cerebro.ejecutable).ok_or_else(|| t(c.idioma, Clave::SinCerebro).to_string())?;
+            let ejecutable = crate::agentes::claude(&rutas.agentes, &c.cerebro.ejecutable).ok_or_else(|| t(c.idioma, Clave::SinCerebro).to_string())?;
             Ok(Arc::new(ClaudeCode::nuevo(Ajustes {
                 ejecutable,
                 manos: rutas.manos.clone(),
@@ -762,6 +763,7 @@ impl Controlador {
         self.conectar_preferencias();
         self.conectar_ia();
         self.conectar_suscripcion();
+        self.conectar_opencode();
         self.conectar_actualizacion();
     }
 

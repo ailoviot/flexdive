@@ -709,6 +709,26 @@ component PestanaIA inherits VerticalLayout {
             }
         }
     }
+    if Preferencias.cerebro == 1 && Preferencias.estado-opencode != 0: HorizontalLayout {
+        vertical-stretch: 0;
+        spacing: 10px;
+        min-height: 32px;
+        Text {
+            horizontal-stretch: 1;
+            font-size: 12px;
+            wrap: word-wrap;
+            vertical-alignment: center;
+            color: Preferencias.estado-opencode == 3 ? Tema.peligro : Tema.texto2;
+            text: Preferencias.estado-opencode == 1 ? @tr("flexDive necesita su propia copia de OpenCode (unos 130 MB), aunque ya tengas la aplicación de escritorio.")
+                : Preferencias.estado-opencode == 2 ? @tr("Instalando {}… {}", "OpenCode", Preferencias.detalle-opencode)
+                : @tr("No funcionó: {}", Preferencias.detalle-opencode);
+        }
+        if Preferencias.estado-opencode != 2: BotonTexto {
+            principal: Preferencias.estado-opencode == 1;
+            texto: Preferencias.estado-opencode == 1 ? @tr("Instalar") : @tr("Reintentar");
+            pulsado => { Preferencias.instalar-opencode(); }
+        }
+    }
     if Preferencias.cerebro == 2: VerticalLayout {
         vertical-stretch: 0;
         spacing: 6px;
