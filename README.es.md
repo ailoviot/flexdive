@@ -218,6 +218,8 @@ El núcleo no sabe nada de Windows, de Linux ni de ninguna IA, así que se prueb
 
 ## Compilarlo
 
+**Solo para programadores.** Para usar flexDive, basta con [descargarlo](#instalar).
+
 Necesitas [Rust](https://rustup.rs). Esto compila la app y las manos, y pasa las pruebas:
 
 ```
