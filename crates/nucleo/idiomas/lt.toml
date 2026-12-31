@@ -51,7 +51,6 @@ Saludo = "Labas, aš {x}. Sakyk „{x}“ ir ko tau reikia arba pakviesk mane kl
 SinCerebro = "Man dar trūksta DI, kuris mąstytų. Pasirink jį nustatymuose, DI skirtuke. Paprastus dalykus jau moku."
 ConfigAplicada = "Atlikta: jau naudoju naujus nustatymus."
 AtajoOcupado = "Kita programa jau naudoja {x}. Pakeisk spartųjį klavišą nustatymuose."
-HayVersion = "Išleista nauja versija {x}. Ją įdiegsi nustatymuose vienu palietimu."
 YaActualizada = "Paruošta: jau turi versiją {x}."
 BajandoOido = "Atsisiunčiu savo klausą: {x} %. Kol kas rašyk man."
 OidoSinInternet = "Negaliu atsisiųsti savo klausos: patikrink internetą. Bandau toliau; kol kas rašyk man."

@@ -51,7 +51,6 @@ Saludo = "Szia, {x} vagyok. Mondd, hogy „{x}”, és amit szeretnél, vagy hí
 SinCerebro = "Még hiányzik egy MI, amivel gondolkodhatok. Válaszd ki a beállításokban, az MI lapon. Az egyszerű dolgok már mennek."
 ConfigAplicada = "Kész: már az új beállításokat használom."
 AtajoOcupado = "Ezt már egy másik program használja: {x}. Állíts be másik gyorsbillentyűt a beállításokban."
-HayVersion = "Megjelent az új verzió: {x}. A beállításokból egy érintéssel telepíthető."
 YaActualizada = "Kész: már a(z) {x} verziód van."
 BajandoOido = "Letöltöm a hallásomat: {x} %. Addig írj nekem."
 OidoSinInternet = "Nem tudom letölteni a hallásomat: ellenőrizd az internetet. Tovább próbálom; addig írj nekem."

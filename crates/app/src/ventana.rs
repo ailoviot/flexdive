@@ -1,5 +1,7 @@
 //! Tamaño, lugar y comportamiento de la ventana según el modo. Siempre arriba al centro de la pantalla.
 
+use std::sync::atomic::{AtomicBool, Ordering};
+
 use slint::winit_030::WinitWindowAccessor;
 use slint::{ComponentHandle, LogicalSize, PhysicalPosition};
 
@@ -92,6 +94,9 @@ pub fn arrastrar(v: &slint::Window) {
     });
 }
 
+/// Si la última vez se pidió que los clics atravesaran la ventana.
+static ATRAVESABA: AtomicBool = AtomicBool::new(false);
+
 /// Cómo se comporta la ventana en cada modo:
 /// - punto y estado: los clics la atraviesan (no estorba a las manos ni a ti); los tuyos sobre la cápsula le
 ///   llegan por el gancho de ratón. Al pedir permiso, en cambio, recibe los clics directamente;
@@ -100,7 +105,11 @@ pub fn arrastrar(v: &slint::Window) {
 pub fn comportamiento(ui: &Principal, modo: Modo, permiso: bool) {
     let atraviesan = modo == Modo::Punto || (modo == Modo::Estado && !permiso);
     ui.window().with_winit_window(|w| {
-        let _ = w.set_cursor_hittest(!atraviesan);
+        // En Linux, repetirlo al redibujar le quitaría los clics con tu ratón quieto encima (`linux/raton.rs` se los da).
+        let ya = ATRAVESABA.swap(atraviesan, Ordering::SeqCst) && atraviesan;
+        if !(cfg!(target_os = "linux") && ya) {
+            let _ = w.set_cursor_hittest(!atraviesan);
+        }
         so::sin_sombra_del_sistema(w);
     });
     // winit recalcula los estilos al cambiar lo anterior: este va después.

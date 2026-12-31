@@ -617,3 +617,9 @@ msgstr "Preverja enkrat na dan in ne pošilja ničesar vašega."
 
 msgid "Versión"
 msgstr "Različica"
+
+msgid "Después"
+msgstr "Pozneje"
+
+msgid "Nueva versión: {}"
+msgstr "Nova različica: {}"

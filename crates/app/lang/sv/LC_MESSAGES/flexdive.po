@@ -617,3 +617,9 @@ msgstr "Kollar en gång om dagen utan att skicka något om dig."
 
 msgid "Versión"
 msgstr "Version"
+
+msgid "Después"
+msgstr "Senare"
+
+msgid "Nueva versión: {}"
+msgstr "Ny version: {}"

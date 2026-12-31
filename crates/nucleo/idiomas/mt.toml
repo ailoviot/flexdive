@@ -51,7 +51,6 @@ Saludo = "Hello, jien {x}. Għid “{x}” u x’għandek bżonn, jew sejjaħli 
 SinCerebro = "Għad jonqosni AI biex naħseb. Agħżilha fis-settings, fit-tab AI. L-affarijiet sempliċi diġà nista' nagħmilhom."
 ConfigAplicada = "Kollox sew: qed nuża s-settings il-ġodda."
 AtajoOcupado = "Programm ieħor diġà juża {x}. Ibdel ix-shortcut fis-settings."
-HayVersion = "Ħarġet verżjoni ġdida, {x}. Tinstallaha mis-settings b'tokk wieħed."
 YaActualizada = "Lest: issa għandek il-verżjoni {x}."
 BajandoOido = "Qed inniżżel is-smigħ tiegħi: {x} %. Sadanittant, iktibli."
 OidoSinInternet = "Ma nistax inniżżel is-smigħ tiegħi: iċċekkja l-internet. Se nkompli nipprova; sadanittant, iktibli."

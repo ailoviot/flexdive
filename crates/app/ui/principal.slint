@@ -134,6 +134,9 @@ component TarjetaRapida inherits Rectangle {
     in property <string> modelo;
     // 0-4 mujer, 5-9 hombre; -1 = Fish Audio.
     in property <int> voz;
+    // Vacía, no hay versión por instalar.
+    in property <string> version-nueva;
+    callback actualizar();
     callback alternar-voz();
     callback alternar-atento();
     callback elegir-rapidez(int);
@@ -152,6 +155,18 @@ component TarjetaRapida inherits Rectangle {
     contenido := VerticalLayout {
         padding: 10px;
         spacing: 8px;
+        if root.version-nueva != "": Grupo {
+            Fila {
+                trazo: Trazos.rayo;
+                titulo: @tr("Nueva versión: {}", root.version-nueva);
+                separador: false;
+                BotonTexto {
+                    principal: true;
+                    texto: @tr("Actualizar");
+                    pulsado => { root.actualizar(); }
+                }
+            }
+        }
         Grupo {
             Fila {
                 trazo: Trazos.parlante;
@@ -276,6 +291,13 @@ export component Principal inherits Window {
     in property <bool> modelo-automatico: true;
     in property <string> modelo-rapido;
     in property <int> voz-rapida;
+    // Una versión nueva: cómo va (los números de `Preferencias.estado-version`) y si su aviso está a la vista en
+    // la línea de estado. Mientras no la instales queda una señal quieta: la última luz de la rayita, en ámbar.
+    in property <int> estado-version;
+    in property <string> version-nueva;
+    in property <int> megas-version;
+    in property <int> avance-version;
+    in property <bool> aviso-version;
 
     callback enviar(string);
     callback hablar();
@@ -297,6 +319,9 @@ export component Principal inherits Window {
     callback abrir-privacidad();
     callback salir();
     callback detener();
+    callback actualizar();
+    callback posponer-version();
+    callback cambio-medida();
     // El ratón entra o sale del punto (Rust agranda la zona que recibe tus clics).
     callback punto-encima(bool);
 
@@ -306,6 +331,9 @@ export component Principal inherits Window {
     out property <length> ancho-capsula: root.modo == 0 ? toque.width : root.modo == 1 ? root.ancho-entrada : root.ancho-estado;
     out property <length> alto-capsula: root.modo == 0 ? toque.height : root.modo == 1 ? root.alto-entrada : root.alto-estado;
     out property <length> y-capsula: root.modo == 0 ? 0px : 8px;
+    // Los botones de una pregunta o de un aviso aparecen un instante después del texto: la ventana se mide otra vez.
+    changed ancho-capsula => { root.cambio-medida(); }
+    changed alto-capsula => { root.cambio-medida(); }
     // El nombre del botón que está bajo el ratón (se muestra bajo la cápsula).
     property <string> pista: "";
 
@@ -316,6 +344,13 @@ export component Principal inherits Window {
     // Tu orden en gris; los pasos y la respuesta en claro; los avisos en ámbar.
     property <color> color-texto: root.quien == 1 ? Tema.texto2 : root.quien == 4 ? Tema.ambar : Tema.texto;
     property <color> tono: Tema.tono(root.fase);
+    property <bool> version-pendiente: root.version-nueva != "" && (root.estado-version == 3 || root.estado-version == 6);
+    // Con botones propios, los de siempre dejan sitio.
+    property <bool> aviso-con-botones: root.aviso-version && root.version-pendiente;
+    property <string> texto-version: root.estado-version == 3 ? @tr("Nueva versión: {}", "flexDive " + root.version-nueva) + " · " + root.megas-version + " MB"
+        : root.estado-version == 4 ? @tr("Descargando: {} %", root.avance-version)
+        : root.estado-version == 5 ? @tr("Instalando: se vuelve a abrir sola.")
+        : @tr("No se pudo. Vuelve a intentarlo en un momento.");
     property <bool> con-panel: root.modo == 1 && root.rapido-abierto;
 
     // Al escribir, la píldora crece lo justo (no de lado a lado de la pantalla).
@@ -359,7 +394,7 @@ export component Principal inherits Window {
                 width: 8.8px;
                 height: 3px;
                 border-radius: 0.5px;
-                background: root.sordo ? Tema.linea-apagada : Tema.acento;
+                background: i == 4 && root.version-pendiente ? Tema.ambar : root.sordo ? Tema.linea-apagada : Tema.acento;
             }
         }
 
@@ -496,7 +531,7 @@ export component Principal inherits Window {
             visible: root.modo == 2;
             // Pulsar la línea (fuera de sus botones) la abre para escribir, sin dejar de escuchar.
             linea-zona := TouchArea {
-                enabled: root.modo == 2 && !root.pregunta;
+                enabled: root.modo == 2 && !root.pregunta && !root.aviso-version;
                 mouse-cursor: pointer;
                 clicked => { root.expandir(); }
                 changed has-hover => { root.pista = self.has-hover ? @tr("Pulsa para escribir o ver más") : ""; }
@@ -522,8 +557,8 @@ export component Principal inherits Window {
                     spacing: 9px;
                     alignment: center;
                     Text {
-                        text: root.texto;
-                        color: root.color-texto;
+                        text: root.aviso-version ? root.texto-version : root.texto;
+                        color: root.aviso-version ? Tema.texto : root.color-texto;
                         font-size: 14.5px;
                         wrap: word-wrap;
                         overflow: elide;
@@ -547,6 +582,19 @@ export component Principal inherits Window {
                             pulsado => { root.responder(false); }
                         }
                     }
+                    if root.aviso-con-botones: HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        Boton {
+                            texto: root.estado-version == 3 ? @tr("Actualizar") : @tr("Reintentar");
+                            principal: true;
+                            pulsado => { root.actualizar(); }
+                        }
+                        Boton {
+                            texto: @tr("Después");
+                            pulsado => { root.posponer-version(); }
+                        }
+                    }
                 }
                 if root.viendo: VerticalLayout {
                     alignment: center;
@@ -568,7 +616,7 @@ export component Principal inherits Window {
                     }
                 }
                 // Escribir: la abre para teclear (lo mismo que pulsar la línea).
-                if !root.pregunta: VerticalLayout {
+                if !root.pregunta && !root.aviso-version: VerticalLayout {
                     alignment: center;
                     BotonIcono {
                         lado: 30px;
@@ -578,7 +626,7 @@ export component Principal inherits Window {
                         changed encima => { root.pista = self.encima ? self.etiqueta : ""; }
                     }
                 }
-                VerticalLayout {
+                if !root.aviso-con-botones: VerticalLayout {
                     alignment: center;
                     Rectangle {
                         width: root.escuchando ? 46px : 30px;
@@ -614,7 +662,7 @@ export component Principal inherits Window {
                         }
                     }
                 }
-                VerticalLayout {
+                if !root.aviso-con-botones: VerticalLayout {
                     alignment: center;
                     BotonIcono {
                         lado: 30px;
@@ -625,7 +673,7 @@ export component Principal inherits Window {
                         changed encima => { root.pista = self.encima ? self.etiqueta : ""; }
                     }
                 }
-                VerticalLayout {
+                if !root.aviso-con-botones: VerticalLayout {
                     alignment: center;
                     BotonIcono {
                         lado: 30px;
@@ -675,8 +723,8 @@ export component Principal inherits Window {
                     overflow: elide;
                 }
                 Text {
-                    text: @tr("o escríbeme lo que necesites");
-                    color: Tema.apagado;
+                    text: root.version-pendiente ? @tr("Nueva versión: {}", root.version-nueva) : @tr("o escríbeme lo que necesites");
+                    color: root.version-pendiente ? Tema.ambar : Tema.apagado;
                     font-size: 11px;
                     overflow: elide;
                 }
@@ -745,6 +793,8 @@ export component Principal inherits Window {
         automatico: root.modelo-automatico;
         modelo: root.modelo-rapido;
         voz: root.voz-rapida;
+        version-nueva: root.version-pendiente ? root.version-nueva : "";
+        actualizar => { root.actualizar(); }
         alternar-voz => { root.alternar-voz(); }
         alternar-atento => { root.alternar-atento(); }
         elegir-rapidez(i) => { root.elegir-rapidez(i); }

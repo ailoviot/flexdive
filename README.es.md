@@ -198,7 +198,7 @@ Después busca flexDive en tus aplicaciones. No usa `sudo`, y si falta una bibli
 
 **Versiones nuevas**
 
-flexDive se actualiza solo, en los tres sistemas. Mira una vez al día si hay una versión nueva y te avisa. Ve a **Ajustes › Versión** y pulsa **Actualizar**: descarga solo lo que cambió, se vuelve a abrir y conserva tu configuración. Si algo falla, vuelve a la versión que tenías. Cada versión va firmada, y flexDive rechaza las que no son nuestras. En el Mac, macOS puede pedirte otra vez los permisos después de actualizar.
+flexDive se actualiza solo, en los tres sistemas. Mira una vez al día si hay una versión nueva y te lo dice con un pequeño aviso arriba de la pantalla, nunca en plena conversación ni encima de un programa a pantalla completa. Pulsa **Actualizar** y descarga solo lo que cambió, se vuelve a abrir y conserva tu configuración. Pulsa **Después** y te lo recuerda una luz ámbar; el botón también queda en los ajustes rápidos y en **Ajustes › Versión**. Si algo falla, vuelve a la versión que tenías. Cada versión va firmada, y flexDive rechaza las que no son nuestras. En el Mac, macOS puede pedirte otra vez los permisos después de actualizar.
 
 Las versiones 0.1.0 y 0.1.1 todavía no sabían hacerlo: instala la actual encima, por última vez.
 

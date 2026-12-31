@@ -617,3 +617,9 @@ msgstr "1日に1回だけ確認します。あなたの情報は送りません�
 
 msgid "Versión"
 msgstr "バージョン"
+
+msgid "Después"
+msgstr "あとで"
+
+msgid "Nueva versión: {}"
+msgstr "新しいバージョン：{}"

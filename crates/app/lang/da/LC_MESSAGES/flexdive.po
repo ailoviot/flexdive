@@ -617,3 +617,9 @@ msgstr "Tjekkes én gang om dagen uden at sende noget om dig."
 
 msgid "Versión"
 msgstr "Version"
+
+msgid "Después"
+msgstr "Senere"
+
+msgid "Nueva versión: {}"
+msgstr "Ny version: {}"

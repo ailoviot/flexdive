@@ -617,3 +617,9 @@ msgstr "Sprawdza raz dziennie, nie wysyłając niczego Twojego."
 
 msgid "Versión"
 msgstr "Wersja"
+
+msgid "Después"
+msgstr "Później"
+
+msgid "Nueva versión: {}"
+msgstr "Nowa wersja: {}"

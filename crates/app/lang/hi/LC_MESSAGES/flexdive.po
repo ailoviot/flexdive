@@ -617,3 +617,9 @@ msgstr "दिन में एक बार देखता है, आपक�
 
 msgid "Versión"
 msgstr "संस्करण"
+
+msgid "Después"
+msgstr "बाद में"
+
+msgid "Nueva versión: {}"
+msgstr "नया संस्करण: {}"

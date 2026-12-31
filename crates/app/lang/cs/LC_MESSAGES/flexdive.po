@@ -617,3 +617,9 @@ msgstr "Kontroluje se jednou denně a nic vašeho se neodesílá."
 
 msgid "Versión"
 msgstr "Verze"
+
+msgid "Después"
+msgstr "Později"
+
+msgid "Nueva versión: {}"
+msgstr "Nová verze: {}"

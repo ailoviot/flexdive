@@ -617,3 +617,9 @@ msgstr "يتحقق مرة واحدة يوميًا دون إرسال أي شيء 
 
 msgid "Versión"
 msgstr "الإصدار"
+
+msgid "Después"
+msgstr "لاحقًا"
+
+msgid "Nueva versión: {}"
+msgstr "إصدار جديد: {}"

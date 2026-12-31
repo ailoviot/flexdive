@@ -617,3 +617,9 @@ msgstr "Kontroluje sa raz denne a nič vaše sa neodosiela."
 
 msgid "Versión"
 msgstr "Verzia"
+
+msgid "Después"
+msgstr "Neskôr"
+
+msgid "Nueva versión: {}"
+msgstr "Nová verzia: {}"

@@ -617,3 +617,9 @@ msgstr "Tarkistetaan kerran päivässä lähettämättä mitään tietojasi."
 
 msgid "Versión"
 msgstr "Versio"
+
+msgid "Después"
+msgstr "Myöhemmin"
+
+msgid "Nueva versión: {}"
+msgstr "Uusi versio: {}"

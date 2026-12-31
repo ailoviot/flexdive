@@ -197,7 +197,7 @@ Then look for flexDive in your applications. It does not use `sudo`, and if a sy
 
 **Updates**
 
-flexDive updates itself, on all three systems. It checks for a new version once a day and tells you. Go to **Settings › Version** and click **Update**: it downloads only what changed, reopens and keeps your settings. If something fails, it goes back to the version you had. Every update is signed, and flexDive rejects any that is not ours. On a Mac, macOS may ask for the permissions again after updating.
+flexDive updates itself, on all three systems. It checks for a new version once a day and tells you with a small notice at the top of the screen, never in the middle of a conversation or over a full-screen program. Click **Update** and it downloads only what changed, reopens and keeps your settings. Click **Later** and an amber light reminds you; the button also stays in the quick settings and in **Settings › Version**. If something fails, it goes back to the version you had. Every update is signed, and flexDive rejects any that is not ours. On a Mac, macOS may ask for the permissions again after updating.
 
 Versions 0.1.0 and 0.1.1 could not do this yet: install the current one on top, one last time.
 
