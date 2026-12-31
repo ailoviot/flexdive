@@ -1,10 +1,24 @@
-<p align="center"><img src="crates/app/assets/flexdive.svg" width="120" alt="flexDive logo: a folded manta ray shaped like a cursor"></p>
+<p align="center"><img src="crates/app/assets/flexdive.svg" width="150" alt="flexDive logo: a folded manta ray shaped like a cursor"></p>
 <h1 align="center">flexDive</h1>
-<p align="center"><b>Talk to your computer. It does the work.</b></p>
-<p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
-<p align="center"><b><a href="#install">⬇ Download for Windows, Mac and Linux</a></b></p>
 
-flexDive is a voice assistant for your desktop. You say what you want in your own words, and it uses your mouse, your keyboard and your own apps to do it, in front of you.
+<p align="center">
+A manta ray for your desktop.<br>
+It rests at the top of your screen, listens when you call it,<br>
+and dives into your own apps to do the work while you watch.
+</p>
+
+<p align="center">
+<b>An open-source alternative to OpenAI's Skydive</b> for Windows, Mac and Linux.<br>
+You talk, it takes the mouse and keyboard, and it thinks with the AI you choose.
+</p>
+
+<p align="center">
+<a href="#install"><b>Download</b></a> · <a href="#see-it-work">See it work</a> · <a href="#architecture">How it works</a> · <a href="CONTRIBUTING.md">Contribute</a> · <a href="README.es.md">Español</a>
+</p>
+
+<p align="center">
+<b>Windows</b> (Linux and Mac in early versions) · Claude, Codex, Gemini, DeepSeek and others · 30 languages · AGPL-3.0
+</p>
 
 > "Export the Gerber files for this board" · "Add a chart comparing the three products" · "Design a 120-millimetre flange" · "Open YouTube and play some jazz" · "Close that tab"
 
@@ -188,3 +202,5 @@ flexDive is **open source** under the [GNU AGPL v3](LICENSE). You can use it, st
 **Want to put it in a closed product?** That needs a [paid commercial license](LICENSING.md). It is what supports the project.
 
 Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). The code and its comments are written in Spanish.
+
+flexDive is an independent project, not affiliated with OpenAI. Skydive and the other names mentioned here belong to their owners.
