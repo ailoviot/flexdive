@@ -1,10 +1,24 @@
-<p align="center"><img src="crates/app/assets/flexdive.svg" width="120" alt="Logo de flexDive: una mantarraya plegada en forma de cursor"></p>
+<p align="center"><img src="crates/app/assets/flexdive.svg" width="150" alt="Logo de flexDive: una mantarraya plegada en forma de cursor"></p>
 <h1 align="center">flexDive</h1>
-<p align="center"><b>Háblale a tu computador. Él hace el trabajo.</b></p>
-<p align="center"><a href="README.md">English</a> · <b>Español</b></p>
-<p align="center"><b><a href="#instalar">⬇ Descargar para Windows, Mac y Linux</a></b></p>
 
-flexDive es un asistente de voz para tu escritorio. Le dices lo que quieres con tus palabras y lo hace con tu ratón, tu teclado y tus propios programas, delante de ti.
+<p align="center">
+Una mantarraya para tu escritorio.<br>
+Descansa en lo alto de la pantalla, te escucha cuando la llamas<br>
+y se sumerge en tus programas para hacer el trabajo delante de ti.
+</p>
+
+<p align="center">
+<b>Una alternativa de código abierto a Skydive, de OpenAI,</b> para Windows, Mac y Linux.<br>
+Tú hablas, ella toma el ratón y el teclado, y piensa con la IA que elijas.
+</p>
+
+<p align="center">
+<a href="#instalar"><b>Descargar</b></a> · <a href="#míralo-trabajar">Míralo trabajar</a> · <a href="#arquitectura">Cómo funciona</a> · <a href="CONTRIBUTING.md">Colaborar</a> · <a href="README.md">English</a>
+</p>
+
+<p align="center">
+<b>Windows</b> (Linux y Mac en versiones tempranas) · Claude, Codex, Gemini, DeepSeek y otras · 30 idiomas · AGPL-3.0
+</p>
 
 > «Exporta los Gerber de esta placa» · «Agrega un gráfico que compare los tres productos» · «Diseña una brida de 120 milímetros» · «Abre YouTube y pon algo de jazz» · «Cierra esa pestaña»
 
@@ -188,3 +202,5 @@ flexDive es **código abierto** con la licencia [GNU AGPL v3](LICENSE). Puedes u
 **¿Quieres usarlo en un producto cerrado?** Para eso hace falta una [licencia comercial de pago](LICENSING.md). Es lo que sostiene el proyecto.
 
 Las contribuciones son bienvenidas: mira [CONTRIBUTING.md](CONTRIBUTING.md).
+
+flexDive es un proyecto independiente, sin relación con OpenAI. Skydive y los demás nombres que se mencionan aquí son de sus dueños.
