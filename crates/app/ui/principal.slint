@@ -12,6 +12,7 @@
 
 import { Tema, Icono, Trazos } from "tema.slint";
 import { Visor } from "visor.slint";
+import { Escritura } from "escritura.slint";
 import { Preferencias, ModeloIA } from "preferencias.slint";
 import { Onda, Interruptor, Segmentos, Grupo, Fila, BotonTexto } from "piezas.slint";
 
@@ -355,7 +356,10 @@ export component Principal inherits Window {
 
     // Al escribir, la píldora crece lo justo (no de lado a lado de la pantalla).
     property <length> ancho-entrada: 540px;
-    property <length> alto-entrada: 52px;
+    property <length> aire-entrada: 10px;
+    // Lo que ocupa la orden escrita: la píldora crece con ella hasta unas cinco líneas; después se desplaza.
+    property <length> alto-escrito;
+    out property <length> alto-entrada: root.orden == "" ? 52px : clamp(root.alto-escrito + 2 * root.aire-entrada, 52px, 124px);
     // Rust lo lee para dar a la ventana el alto justo con la tarjeta rápida abierta.
     out property <length> alto-rapidos: rapidos.preferred-height;
     property <length> ancho-estado: clamp(estado.preferred-width, 240px, 620px);
@@ -434,20 +438,23 @@ export component Principal inherits Window {
                 }
                 Rectangle {
                     horizontal-stretch: 1;
-                    entrada := TextInput {
+                    Escritura {
                         x: 6px;
+                        y: root.aire-entrada;
                         width: parent.width - 12px;
-                        height: parent.height;
-                        text <=> root.orden;
-                        single-line: true;
-                        color: Tema.texto;
-                        font-size: 15px;
-                        vertical-alignment: center;
-                        horizontal-alignment: root.rtl ? right : left;
-                        accessible-label: @tr("Orden");
-                        init => { self.focus(); }
-                        accepted => { root.enviar(self.text); }
-                        edited => { root.escribiendo(); }
+                        height: parent.height - 2 * root.aire-entrada;
+                        texto <=> root.orden;
+                        una-linea: false;
+                        enter-envia: true;
+                        centrado: true;
+                        letra: 15px;
+                        alineado: root.rtl ? right : left;
+                        etiqueta: @tr("Orden");
+                        enfocar: true;
+                        init => { root.alto-escrito = self.alto-texto; }
+                        changed alto-texto => { root.alto-escrito = self.alto-texto; }
+                        aceptado(t) => { root.enviar(t); }
+                        editado => { root.escribiendo(); }
                     }
                     if root.orden == "": Text {
                         x: 6px;

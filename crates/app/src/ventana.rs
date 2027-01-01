@@ -32,14 +32,15 @@ impl Modo {
 pub const ANCHO: f32 = 680.0;
 /// El punto: cabe la pastilla «Hablar con …» que sale al pasar el ratón (los clics fuera de ella la atraviesan).
 pub const PUNTO: (f32, f32) = (300.0, 64.0);
-pub const ENTRADA: f32 = 92.0;
-pub const ENTRADA_CON_AYUDA: f32 = 130.0;
+/// Lo que la ventana mide de más que la píldora donde escribes.
+pub const AIRE: f32 = 40.0;
+pub const AIRE_CON_AYUDA: f32 = 78.0;
 /// La ventana de ajustes (y de la bienvenida): el panel y el aire de su sombra, centrada en la pantalla.
 pub const AJUSTES: (f32, f32) = (800.0, 620.0);
 
-/// Alto de la ventana con la tarjeta de ajustes rápidos abierta bajo la píldora (de `alto` lógico).
-pub fn alto_con_rapidos(alto: f32) -> f32 {
-    8.0 + 52.0 + 10.0 + alto + 34.0
+/// Lo mismo con la tarjeta de ajustes rápidos (de `alto` lógico) abierta bajo la píldora.
+pub fn aire_con_rapidos(alto: f32) -> f32 {
+    8.0 + 10.0 + alto + 34.0
 }
 
 /// Alto de la ventana para una cápsula de estado de `alto` lógico (con sitio para el nombre de cada botón).

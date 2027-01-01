@@ -1,0 +1,94 @@
+// Donde se escribe, en toda la aplicación: lo escrito nunca se pierde de vista. Si no cabe, se desplaza solo
+// para seguir al cursor, y también con la rueda del ratón.
+
+import { Tema } from "tema.slint";
+
+export component Escritura inherits Rectangle {
+    in-out property <string> texto <=> entrada.text;
+    in property <bool> una-linea: true;
+    // Enter envía y Mayús+Enter baja de línea (con una sola línea, Enter siempre envía).
+    in property <bool> enter-envia;
+    in property <bool> centrado;
+    in property <bool> enfocar;
+    in property <InputType> tipo <=> entrada.input-type;
+    in property <length> letra <=> entrada.font-size;
+    in property <int> grosor <=> entrada.font-weight;
+    in property <TextHorizontalAlignment> alineado <=> entrada.horizontal-alignment;
+    in property <string> etiqueta;
+    out property <bool> con-foco: entrada.has-focus;
+    // Lo que ocupa todo lo escrito, se vea o no.
+    out property <length> alto-texto: entrada.preferred-height;
+    callback editado(string);
+    callback aceptado(string);
+
+    property <length> renglon: root.letra * 1.4;
+    // Sitio para que el cursor se vea al final de la línea.
+    property <length> margen: 2px;
+    property <length> cursor-x;
+    property <length> cursor-y;
+    property <bool> desborda: !root.una-linea && vista.content-height > vista.height + 1px;
+
+    // Mueve lo justo para que el cursor quede a la vista.
+    function seguir() {
+        vista.content-x = clamp(vista.content-x, min(0px, vista.width - root.margen - root.cursor-x), -root.cursor-x);
+        vista.content-x = clamp(vista.content-x, min(0px, vista.width - vista.content-width), 0px);
+        vista.content-y = clamp(vista.content-y, min(0px, vista.height - root.renglon - root.cursor-y), -root.cursor-y);
+        vista.content-y = clamp(vista.content-y, min(0px, vista.height - vista.content-height), 0px);
+    }
+
+    clip: true;
+    forward-focus: entrada;
+    vista := Flickable {
+        width: parent.width;
+        height: parent.height;
+        // Arrastrar selecciona texto; se desplaza con la rueda.
+        interactive: false;
+        content-width: root.una-linea ? max(self.width, entrada.preferred-width + root.margen) : self.width;
+        content-height: root.una-linea ? self.height : max(self.height, entrada.preferred-height);
+        // La caja creció, encogió o cambió lo escrito: el cursor sigue a la vista.
+        changed width => { root.seguir(); }
+        changed height => { root.seguir(); }
+        changed content-width => { root.seguir(); }
+        changed content-height => { root.seguir(); }
+        entrada := TextInput {
+            x: 0px;
+            // Con varias líneas, a la derecha queda sitio para la raya.
+            width: vista.content-width - (root.una-linea ? 0px : 9px);
+            height: vista.content-height;
+            page-height: vista.height;
+            single-line: root.una-linea;
+            wrap: root.una-linea ? TextWrap.no-wrap : TextWrap.word-wrap;
+            color: Tema.texto;
+            vertical-alignment: root.una-linea || root.centrado ? TextVerticalAlignment.center : TextVerticalAlignment.top;
+            accessible-label: root.etiqueta;
+            init => {
+                if (root.enfocar) {
+                    self.focus();
+                }
+            }
+            key-pressed(e) => {
+                if (root.enter-envia && e.text == Key.Return && !e.modifiers.shift) {
+                    root.aceptado(self.text);
+                    return accept;
+                }
+                return reject;
+            }
+            edited => { root.editado(self.text); }
+            accepted => { root.aceptado(self.text); }
+            cursor-position-changed(p) => {
+                root.cursor-x = p.x;
+                root.cursor-y = p.y;
+                root.seguir();
+            }
+        }
+    }
+    // Hay más arriba o abajo: una raya fina dice por dónde vas.
+    if root.desborda: Rectangle {
+        x: parent.width - self.width;
+        width: 3px;
+        height: max(12px, parent.height * (vista.height / vista.content-height));
+        y: (parent.height - self.height) * clamp(-vista.content-y / (vista.content-height - vista.height), 0, 1);
+        border-radius: 1.5px;
+        background: Tema.linea-fuerte;
+    }
+}
