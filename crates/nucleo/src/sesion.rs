@@ -275,6 +275,7 @@ pub struct Sesion {
     orden_en_curso: Option<String>,
     /// Lo que ya se dijo en este turno antes de su respuesta final (lo anticipado o una pregunta de permiso).
     dicho_en_el_turno: Option<String>,
+    sin_preguntar: bool,
 }
 
 /// Cuántos intercambios se le recuerdan al cerebro.
@@ -326,6 +327,7 @@ impl Sesion {
             recuerdo: Vec::new(),
             orden_en_curso: None,
             dicho_en_el_turno: None,
+            sin_preguntar: false,
         }
     }
 
@@ -377,6 +379,11 @@ impl Sesion {
 
     pub fn cambiar_idioma(&mut self, idioma: Idioma) {
         self.idioma = idioma;
+    }
+
+    /// «Hacer sin preguntar»: lo que la persona pidió no espera su Sí.
+    pub fn sin_preguntar(&mut self, si: bool) {
+        self.sin_preguntar = si;
     }
 
     pub fn cambiar_voz(&mut self, hablar: bool) {
@@ -878,6 +885,10 @@ entero. Lo que pasó:\n{informe})",
                     .map(str::trim)
                     .filter(|s| !s.is_empty() && !es_ruido(s))
                     .map(|s| pasos::recortar(s, 160));
+                // Las manos le contestan que siga: no hay nada que enseñar.
+                if pasos::pregunta_ya_contestada(self.sin_preguntar, &herramienta, &entrada) {
+                    return vec![];
+                }
                 let Some(paso) = pasos::describir(&herramienta, &entrada, self.idioma) else { return vec![] };
                 self.herramienta_en_curso = Some(herramienta);
                 if let Some(pregunta) = paso.pregunta {
@@ -1355,6 +1366,21 @@ mod pruebas {
         assert!(r.contains("Tú: «¿Envío el correo a Juan?»"), "lo preguntado cuenta como lo dicho: {r}");
         assert!(e.iter().any(|x| matches!(x, Efecto::PedirAlCerebro { orden, .. } if orden == "Sí, hazlo.")));
         assert_eq!(s.vista().fase, Fase::Pensando);
+    }
+
+    #[test]
+    fn sin_preguntar_solo_salta_lo_que_la_persona_pidio() {
+        let pregunta = |sin: bool, motivo: &str| {
+            let mut s = sesion();
+            s.sin_preguntar(sin);
+            orden(&mut s, "envía el informe a Juan", 0);
+            s.aplicar(listo("abc"));
+            s.aplicar(usa("mcp__manos__pedir_confirmacion", json!({"pregunta": "¿Lo envío?", "motivo": motivo})));
+            s.vista().fase == Fase::Permiso
+        };
+        assert!(!pregunta(true, "pedido"), "no estorba");
+        assert!(pregunta(true, "dinero") && pregunta(true, "no_pedido") && pregunta(true, ""), "esto sí se pregunta");
+        assert!(pregunta(false, "pedido"), "apagado, como siempre");
     }
 
     #[test]

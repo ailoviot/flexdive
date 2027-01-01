@@ -1,4 +1,4 @@
-//! Tamaño, lugar y comportamiento de la ventana según el modo. Siempre arriba al centro de la pantalla.
+//! Tamaño, lugar y comportamiento de la ventana según el modo. Arriba al centro, o donde la hayas dejado.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -57,20 +57,73 @@ pub struct Area {
     pub alto: i32,
 }
 
-/// Pone la ventana de `ancho` × `alto` lógicos arriba al centro del área útil.
-pub fn colocar(ui: &Principal, ancho: f32, alto: f32) {
-    let ventana = ui.window();
-    // La escala real la sabe la ventana de Windows; la de Slint puede llegar tarde al arrancar.
-    let escala = ventana.with_winit_window(|w| w.scale_factor() as f32).unwrap_or_else(|| ventana.scale_factor());
-    ventana.set_size(LogicalSize::new(ancho, alto));
-    let area = so::area_de_trabajo(ventana);
-    let pw = (ancho * escala) as i32;
-    ventana.set_position(PhysicalPosition::new(area.x + (area.ancho - pw) / 2, area.y));
+/// Dónde la dejaste: el centro a lo ancho y el borde de arriba, de 0 a 1 sobre el área útil. `None`: arriba al centro.
+pub type Lugar = Option<(f32, f32)>;
+
+/// Lo que mide una ventana en píxeles reales; a los lados de la cápsula solo hay aire.
+#[derive(Clone, Copy, Debug)]
+pub struct Medida {
+    pub ancho: i32,
+    pub alto: i32,
+    pub aire: i32,
+}
+
+/// La escala real la sabe la ventana del sistema; la de Slint puede llegar tarde al arrancar.
+pub fn escala(ui: &Principal) -> f32 {
+    ui.window().with_winit_window(|w| w.scale_factor() as f32).unwrap_or_else(|| ui.window().scale_factor())
+}
+
+pub fn medida((ancho, alto): (f32, f32), escala: f32) -> Medida {
+    // 30 a cada lado: de 680 a la cápsula más ancha (620) y de 300 a la pastilla (238).
+    Medida { ancho: (ancho * escala) as i32, alto: (alto * escala) as i32, aire: (30.0 * escala) as i32 }
+}
+
+/// La esquina de la ventana para ese lugar, sin que la cápsula se salga del área útil.
+pub fn esquina(area: Area, lugar: Lugar, m: Medida) -> (i32, i32) {
+    let Some((fx, fy)) = lugar else { return (area.x + (area.ancho - m.ancho) / 2, area.y) };
+    let x = area.x + (fx * area.ancho as f32).round() as i32 - m.ancho / 2;
+    let y = area.y + (fy * area.alto as f32).round() as i32;
+    // `max` al final: en una pantalla más pequeña que la ventana manda la esquina de arriba.
+    (
+        x.min(area.x + area.ancho - m.ancho + m.aire).max(area.x - m.aire),
+        y.min(area.y + area.alto - m.alto).max(area.y),
+    )
+}
+
+/// El lugar de una ventana con esa esquina. Cerca de su sitio de siempre vuelve a él.
+pub fn lugar_de(area: Area, (x, y): (i32, i32), m: Medida, iman: i32) -> Lugar {
+    let (cx, cy) = esquina(area, None, m);
+    if (x - cx).abs() <= iman && y - cy <= iman {
+        return None;
+    }
+    let en = |(x, y): (i32, i32)| {
+        ((x + m.ancho / 2 - area.x) as f32 / area.ancho.max(1) as f32, (y - area.y) as f32 / area.alto.max(1) as f32)
+    };
+    Some(en(esquina(area, Some(en((x, y))), m)))
+}
+
+pub fn area(ui: &Principal) -> Area {
+    so::area_de_trabajo(ui.window())
+}
+
+/// Pone la ventana de `ancho` × `alto` lógicos en su lugar del área útil.
+pub fn colocar(ui: &Principal, ancho: f32, alto: f32, lugar: Lugar) {
+    ui.window().set_size(LogicalSize::new(ancho, alto));
+    llevar(ui, esquina(area(ui), lugar, medida((ancho, alto), escala(ui))));
+}
+
+pub fn llevar(ui: &Principal, (x, y): (i32, i32)) {
+    ui.window().set_position(PhysicalPosition::new(x, y));
+}
+
+/// Dónde está ahora, en píxeles reales.
+pub fn donde(ui: &Principal) -> Option<(i32, i32)> {
+    ui.window().with_winit_window(|w| w.outer_position().ok()).flatten().map(|p| (p.x, p.y))
 }
 
 /// Centra una ventana de `ancho` × `alto` lógicos en el área útil (con la escala real, la de la cápsula).
 pub fn centrar(v: &slint::Window, ui: &Principal, ancho: f32, alto: f32) {
-    let escala = ui.window().with_winit_window(|w| w.scale_factor() as f32).unwrap_or_else(|| ui.window().scale_factor());
+    let escala = escala(ui);
     v.set_size(LogicalSize::new(ancho, alto));
     let area = so::area_de_trabajo(ui.window());
     let (pw, ph) = ((ancho * escala) as i32, (alto * escala) as i32);
@@ -163,4 +216,52 @@ pub fn oculta_en_capturas(ui: &Principal, si: bool) {
 
 pub fn identificador(ui: &Principal) -> Option<isize> {
     ui.window().with_winit_window(so::identificador).flatten()
+}
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+
+    const AREA: Area = Area { x: 0, y: 30, ancho: 1900, alto: 1000 };
+
+    fn capsula() -> Medida {
+        medida((ANCHO, 92.0), 1.25)
+    }
+
+    #[test]
+    fn sin_moverla_va_arriba_al_centro() {
+        assert_eq!(esquina(AREA, None, capsula()), ((1900 - 850) / 2, 30));
+    }
+
+    #[test]
+    fn se_queda_donde_la_dejas_con_cualquier_tamano() {
+        let lugar = lugar_de(AREA, (300, 400), capsula(), 20);
+        assert_eq!(esquina(AREA, lugar, capsula()), (300, 400));
+        // La rayita queda en el mismo centro y a la misma altura.
+        let punto = medida(PUNTO, 1.25);
+        let (x, y) = esquina(AREA, lugar, punto);
+        assert!((x + punto.ancho / 2 - (300 + capsula().ancho / 2)).abs() <= 1 && y == 400);
+    }
+
+    #[test]
+    fn la_capsula_nunca_se_sale() {
+        let m = capsula();
+        for (x, y) in [(-5000, -5000), (5000, 5000), (-5000, 5000), (5000, 400)] {
+            let (x, y) = esquina(AREA, lugar_de(AREA, (x, y), m, 20), m);
+            assert!(x + m.aire >= AREA.x && x + m.ancho - m.aire <= AREA.x + AREA.ancho, "{x}");
+            assert!(y >= AREA.y && y + m.alto <= AREA.y + AREA.alto, "{y}");
+        }
+        // Al crecer pegada abajo, sube lo justo.
+        let alta = medida((ANCHO, 400.0), 1.25);
+        let abajo = lugar_de(AREA, (300, 5000), m, 20);
+        assert_eq!(esquina(AREA, abajo, alta).1 + alta.alto, AREA.y + AREA.alto);
+    }
+
+    #[test]
+    fn cerca_de_su_sitio_vuelve_a_el() {
+        let m = capsula();
+        let (x, y) = esquina(AREA, None, m);
+        assert_eq!(lugar_de(AREA, (x + 15, y + 12), m, 20), None);
+        assert!(lugar_de(AREA, (x + 15, y + 60), m, 20).is_some());
+    }
 }

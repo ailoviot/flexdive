@@ -25,6 +25,12 @@ pub struct Config {
     pub avisar_versiones: bool,
     /// La última versión nueva de la que ya se avisó.
     pub version_avisada: String,
+    /// Hacer lo que le pides (enviar, publicar, borrar) sin pedir confirmación. Pagar, y lo que no pediste tú, lo pregunta.
+    pub sin_preguntar: bool,
+    /// Dónde dejaste la barra: su centro a lo ancho y su borde de arriba, de 0 a 1 sobre la pantalla sin la barra de
+    /// tareas. Sin nada, arriba al centro.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lugar: Option<(f32, f32)>,
     pub voz: Voz,
     pub cerebro: Cerebro,
 }
@@ -111,6 +117,8 @@ impl Default for Config {
             atajo: "ctrl+alt+espacio".into(),
             avisar_versiones: true,
             version_avisada: String::new(),
+            sin_preguntar: false,
+            lugar: None,
             voz: Voz::default(),
             cerebro: Cerebro::default(),
         }
@@ -180,6 +188,8 @@ mod pruebas {
     fn ida_y_vuelta() {
         let c = Config::default();
         assert_eq!(Config::desde_toml(&c.a_toml()).unwrap(), c);
+        let movida = Config { lugar: Some((0.25, 0.5)), ..c };
+        assert_eq!(Config::desde_toml(&movida.a_toml()).unwrap(), movida);
     }
 
     #[test]

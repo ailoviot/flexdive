@@ -629,3 +629,15 @@ msgstr "Verżjoni ġdida: {}"
 
 msgid "flexDive necesita su propia copia de OpenCode (unos 130 MB), aunque ya tengas la aplicación de escritorio."
 msgstr "flexDive jeħtieġ il-kopja tiegħu ta’ OpenCode (madwar 130 MB), anke jekk diġà għandek l-app tad-desktop."
+
+msgid "Hacerla pequeña"
+msgstr "Ċekkinha"
+
+msgid "Arrástrala para moverla"
+msgstr "Iġbed biex tmexxi"
+
+msgid "Hacer sin preguntar"
+msgstr "Agixxi bla ma tistaqsi"
+
+msgid "Salvo pagos y lo que no pediste tú."
+msgstr "Ħlief ħlasijiet u dak li ma tlabtx int."

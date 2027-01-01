@@ -24,7 +24,7 @@ jobs:
   aplicacion:
     if: inputs.solo == '' || inputs.solo == 'aplicacion'
     runs-on: ${{ inputs.donde || 'macos-15' }}
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -180,7 +180,10 @@ jobs:
           mkdir web; curl -fsSL -o web/flexDive-Windows-actualizacion.tar.gz https://github.com/ailoviot/flexdive/releases/latest/download/flexDive-Windows-actualizacion.tar.gz
       - name: Instalar la publicada
         shell: powershell
-        run: $env:FLEXDIVE_NO_OPEN = '1'; Get-Content install.ps1 -Raw | Invoke-Expression
+        run: $env:FLEXDIVE_NO_OPEN = '1'; $env:FLEXDIVE_DIR = "$env:LOCALAPPDATA\Programs\flexDive"; Get-Content install.ps1 -Raw | Invoke-Expression
+      - name: Mover y encoger la barra
+        shell: bash
+        run: python -X utf8 .github/mac/probar_arrastre.py target/release/flexdive.exe
       - name: Avisar, posponer y actualizar
         shell: bash
         run: pip install -q pillow; python -X utf8 .github/mac/probar_aviso.py target/release/flexdive.exe k.pem "$(curl -fsSL https://github.com/ailoviot/flexdive/releases/latest/download/actualizacion.json | python -c 'import json,sys;print(json.load(sys.stdin)["version"])')"

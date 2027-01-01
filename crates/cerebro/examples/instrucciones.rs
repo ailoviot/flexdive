@@ -1,5 +1,6 @@
-//! Las instrucciones que recibe el cerebro con la configuración por defecto (para probarlas aparte).
+//! Las instrucciones completas del cerebro y las manos, para las pruebas con una IA real. Uso: instrucciones [si: sin preguntar]
 fn main() {
-    let c = nucleo::Config { asistente: "Luna".into(), ..Default::default() };
-    print!("{}", cerebro::instrucciones::para(&c));
+    let sin_preguntar = std::env::args().nth(1).as_deref() == Some("si");
+    let c = nucleo::Config { asistente: "Luna".into(), sin_preguntar, ..Default::default() };
+    println!("{}", cerebro::instrucciones::para(&c));
 }

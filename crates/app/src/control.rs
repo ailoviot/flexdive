@@ -32,6 +32,7 @@ use crate::rutas::Rutas;
 use crate::ventana::{self, Modo};
 
 mod actualizacion;
+mod barra;
 mod dibujo;
 mod gestos;
 mod ia;
@@ -241,6 +242,7 @@ pub struct Controlador {
     previa: Option<isize>,
     plegar: Timer,
     encoger: Timer,
+    barra: barra::Barra,
     /// Tras un rato sin órdenes, el cerebro se apaga (y olvida la conversación) para no ocupar memoria.
     descanso: Timer,
     vigia: Timer,
@@ -300,6 +302,7 @@ const SIN_SENALES_HERRAMIENTA: Duration = Duration::from_secs(120);
 
 fn nueva_sesion(c: &Config) -> Sesion {
     let mut s = Sesion::nueva(c.idioma, &c.asistente, c.voz.hablar, c.cerebro.minutos_de_memoria);
+    s.sin_preguntar(c.sin_preguntar);
     s.aguantar_ruidos(if c.voz.atento_al_nombre && c.voz.sin_nombre { 4 } else { 2 });
     s
 }
@@ -714,6 +717,7 @@ impl Controlador {
             relevador: relevo::Relevador::default(),
             actualizacion: actualizacion::Actualizacion::default(),
             oidos: oidos::Oidos::default(),
+            barra: barra::Barra::default(),
         };
         c.poner_cerebro();
         c.boca.al_avisar(|m| manos::sistema::anotar("VOZ", &m));
@@ -729,15 +733,13 @@ impl Controlador {
         ui.on_hablar(|| con_control(|c| c.alternar_escucha()));
         ui.on_escribiendo(|| con_control(|c| c.escribiendo()));
         ui.on_responder(|si| con_control(move |c| c.responder(si)));
-        ui.on_abrir(|| con_control(|c| c.abrir()));
-        // Pulsar la línea de estado la abre para escribir (sin dejar de escuchar).
-        ui.on_expandir(|| con_control(|c| c.abrir()));
         // El punto se abre en pastilla: la zona que recibe tus clics crece con ella.
         ui.on_cambio_medida(|| con_control(|c| c.medir_la_linea()));
         ui.on_punto_encima(|_| con_control(|c| c.actualizar_raton()));
         ui.on_cerrar(|| con_control(|c| c.cerrar(true)));
         ui.on_alternar_ajustes(|| con_control(|c| c.alternar_ajustes()));
         ui.on_alternar_atento(|| con_control(|c| c.alternar_atento()));
+        ui.on_alternar_sin_preguntar(|| con_control(|c| c.alternar_sin_preguntar()));
         ui.on_elegir_rapidez(|i| con_control(move |c| c.elegir_rapidez(i)));
         ui.on_abrir_ajustes(|i| con_control(move |c| c.abrir_ajustes_en(i)));
         // La ventana de ajustes: lo mismo que antes hacía el panel bajo la cápsula.
@@ -760,6 +762,7 @@ impl Controlador {
         ui.on_abrir_privacidad(|| con_control(|c| c.abrir_privacidad()));
         ui.on_salir(|| con_control(|c| c.salir("botón Cerrar flexDive")));
         ui.on_detener(|| con_control(|c| c.detener()));
+        self.conectar_barra();
         self.conectar_preferencias();
         self.conectar_ia();
         self.conectar_suscripcion();
@@ -1303,10 +1306,9 @@ impl Controlador {
         // Mientras trabaja, la ventana no sale en las capturas: el cerebro ve tu pantalla, no a flexDive.
         // (Al pedir permiso ya terminó su turno: la pregunta se ve en todas partes.)
         ventana::oculta_en_capturas(ui, self.sesion.ocupada());
-        // Si trabaja, pregunta o habla y estaba en punto, se despliega una línea de estado.
-        let activo = self.sesion.ocupada() || matches!(v.fase, Fase::Permiso | Fase::Hablando);
-        if self.modo == Modo::Punto && activo {
-            self.poner_modo(Modo::Estado);
+        // Si trabaja, pregunta o habla y estaba en punto, se despliega una línea de estado (salvo que la encogieras).
+        if let Some(forma) = self.forma_al_pintar(quien, !texto.is_empty()) {
+            self.poner_modo(forma);
         } else {
             ventana::comportamiento(&self.ui, self.modo, v.fase == Fase::Permiso);
             self.ajustar_tamano();
@@ -1332,6 +1334,12 @@ impl Controlador {
     }
 
     fn poner_modo(&mut self, modo: Modo) {
+        if modo != self.modo {
+            self.soltar_barra();
+        }
+        if modo == Modo::Entrada {
+            self.barra.recogida = false;
+        }
         self.modo = modo;
         // La tarjeta rápida es de la píldora abierta: al cambiar de forma se pliega (los ajustes tienen su ventana).
         self.ui.set_rapido_abierto(false);
@@ -1418,7 +1426,7 @@ impl Controlador {
         };
         if self.tamano != Some((w, h)) {
             self.tamano = Some((w, h));
-            ventana::colocar(&self.ui, w, h);
+            ventana::colocar(&self.ui, w, h, self.config.lugar);
         }
     }
 
@@ -1428,7 +1436,9 @@ impl Controlador {
             // En plena conversación no se pliega: vuelve a «Te escucho…».
             if self.conversando {
                 self.aplicar(Entrada::EmpezoAEscuchar);
-                return;
+                if !self.barra.recogida {
+                    return;
+                }
             }
             self.poner_modo(Modo::Punto);
             self.pintar();
@@ -1457,7 +1467,7 @@ impl Controlador {
             self.cerrar(true);
             return;
         }
-        if por_atajo && self.conversando {
+        if por_atajo && self.conversando && !self.barra.recogida {
             self.terminar_conversacion(true);
             return;
         }
@@ -1504,10 +1514,9 @@ impl Controlador {
     fn cerrar(&mut self, devolver_foco: bool) {
         self.terminar_conversacion(false);
         self.ui.set_orden("".into());
-        let fase = self.sesion.vista().fase;
-        let sigue = self.sesion.ocupada() || matches!(fase, Fase::Permiso | Fase::Hablando);
+        let sigue = self.trabaja_o_habla();
         self.nota = None;
-        self.poner_modo(if sigue { Modo::Estado } else { Modo::Punto });
+        self.poner_modo(if sigue { self.modo_de_trabajo() } else { Modo::Punto });
         if devolver_foco {
             if let Some(p) = self.previa {
                 ventana::devolver_foco(p);
@@ -1559,7 +1568,7 @@ impl Controlador {
         manos::sistema::rearmar();
         // Solo si el foco lo tiene flexDive: en plena conversación el foco ya está donde trabaja.
         let tenia_el_foco = self.modo == Modo::Entrada;
-        self.poner_modo(Modo::Estado);
+        self.poner_modo(self.modo_de_trabajo());
         if tenia_el_foco {
             if let Some(p) = self.previa {
                 ventana::devolver_foco(p);
@@ -1842,7 +1851,7 @@ impl Controlador {
                 self.seguir_hablando();
                 self.decir_lo_pendiente();
                 // Era su dueño: callar parece que dejó de oír. Se enseña, sin decirlo en voz alta.
-                if de_quien == quien::Quien::Conocida && !hablaba && !self.sesion.ocupada() && !self.suena_ahora() {
+                if de_quien == quien::Quien::Conocida && !hablaba && !self.sesion.ocupada() && !self.suena_ahora() && !self.barra.recogida {
                     let aviso = t(self.sesion.idioma(), Clave::NoOi).to_string();
                     self.avisar(Quien::Aviso, aviso);
                 }
@@ -2293,7 +2302,7 @@ impl Controlador {
         self.atento = false;
         self.plegar.stop();
         if self.modo == Modo::Punto {
-            self.poner_modo(Modo::Estado);
+            self.poner_modo(self.modo_de_trabajo());
         }
         self.empezar_conversacion();
     }
@@ -2483,11 +2492,13 @@ impl Controlador {
             || nueva.idioma != self.config.idioma
             || nueva.asistente != self.config.asistente
             || nueva.persona != self.config.persona
-            || nueva.personalidad != self.config.personalidad;
+            || nueva.personalidad != self.config.personalidad
+            || nueva.sin_preguntar != self.config.sin_preguntar;
         self.config = nueva;
         if self.sesion.ocupada() {
             self.sesion.cambiar_idioma(self.config.idioma);
             self.sesion.cambiar_voz(self.config.voz.hablar);
+            self.sesion.sin_preguntar(self.config.sin_preguntar);
         } else {
             self.renovar_sesion();
         }
@@ -2513,6 +2524,11 @@ impl Controlador {
 
     /// Un mensaje propio de la app en la línea de estado (se pliega sola).
     fn avisar(&mut self, quien: Quien, texto: String) {
+        // Encogida, lo que solo informa no la abre.
+        if self.barra.recogida && quien != Quien::Aviso {
+            self.pintar();
+            return;
+        }
         self.nota = Some((quien, texto));
         if self.modo == Modo::Punto {
             self.poner_modo(Modo::Estado);

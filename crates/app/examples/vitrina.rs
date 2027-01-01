@@ -347,6 +347,64 @@ fn escribir_largo(v: &Vitrina, ui: &Principal) {
     v.salir_raton();
 }
 
+/// Se agarra por donde no hay botones en sus tres formas, y cada pulsación termina soltándola.
+fn agarrarla(v: &Vitrina, ui: &Principal) {
+    let cuenta: Rc<RefCell<Vec<&'static str>>> = Rc::default();
+    let anotar = |que: &'static str| {
+        let c = cuenta.clone();
+        move || c.borrow_mut().push(que)
+    };
+    let agarrada = anotar("agarrar");
+    ui.on_agarrar(move |x, y| {
+        assert!((8.0..60.0).contains(&y) && x > 90.0 || y < 16.0, "dónde, en la ventana: {x}, {y}");
+        agarrada()
+    });
+    ui.on_soltar(anotar("soltar"));
+    ui.on_abrir(anotar("abrir"));
+    ui.on_expandir(anotar("expandir"));
+    ui.on_encoger(anotar("encoger"));
+    let pulsar = |x: f32, y: f32| {
+        cuenta.borrow_mut().clear();
+        let (position, button) = (LogicalPosition::new(x, y), slint::platform::PointerEventButton::Left);
+        v.mover(x, y);
+        v.ventana.dispatch_event(WindowEvent::PointerPressed { position, button });
+        avanzar(40);
+        v.ventana.dispatch_event(WindowEvent::PointerReleased { position, button });
+        avanzar(40);
+        let mut c = cuenta.borrow().clone();
+        c.sort();
+        c
+    };
+    ui.set_orden("".into());
+    ui.set_escuchando(false);
+    ui.set_fase(0);
+    ui.set_modo(1);
+    v.retratar("05b-entrada-encoger", 680.0, 92.0);
+    assert_eq!(pulsar(95.0, 34.0), ["agarrar", "soltar"], "por el visor");
+    assert_eq!(pulsar(250.0, 34.0), ["agarrar", "soltar"], "por el campo vacío");
+    v.mover(95.0, 34.0);
+    v.retratar("05c-entrada-se-mueve", 680.0, 92.0);
+    // El penúltimo botón, antes de «Cerrar flexDive»: a la derecha quedan 10 de borde, 34 del último y 6 de aire.
+    assert_eq!(pulsar(610.0 - 10.0 - 34.0 - 6.0 - 17.0, 34.0), ["encoger"]);
+    ui.set_orden("hola".into());
+    avanzar(300);
+    assert!(pulsar(250.0, 34.0).is_empty(), "con algo escrito, ahí se selecciona texto");
+    ui.set_orden("".into());
+    ui.set_modo(2);
+    ui.set_texto("Listo, ya está.".into());
+    avanzar(600);
+    let izquierda = 340.0 - ui.get_ancho_capsula() / 2.0;
+    assert_eq!(pulsar(izquierda + 20.0, 30.0), ["agarrar", "expandir", "soltar"]);
+    ui.set_modo(0);
+    v.salir_raton();
+    for fase in [3, 5] {
+        ui.set_fase(fase);
+        v.retratar(&format!("01c-punto-fase-{fase}"), 300.0, 64.0);
+    }
+    assert_eq!(pulsar(150.0, 6.0), ["abrir", "agarrar", "soltar"]);
+    v.salir_raton();
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let carpeta = PathBuf::from(args.get(1).map(String::as_str).unwrap_or("resultados/vitrina"));
@@ -468,6 +526,7 @@ fn main() {
     ui.set_atento_al_nombre(false);
     ui.set_voz_activa(false);
     ui.set_rapidez(2);
+    ui.set_sin_preguntar(true);
     v.retratar("04d-rapidos-cambiados", 680.0, alto_rapidos);
     ui.set_voz_activa(true);
     ui.set_rapido_abierto(false);
@@ -551,4 +610,5 @@ fn main() {
     p.set_pestana(0);
     v.retratar_ajustes("19-ajustes-sin-oido");
     let _ = Path::new(".");
+    agarrarla(&v, &ui);
 }

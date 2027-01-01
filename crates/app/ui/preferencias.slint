@@ -50,6 +50,8 @@ export global Preferencias {
     in property <int> forma: -1;
     // 0 = más rápido, 1 = equilibrado, 2 = más cuidadoso.
     in property <int> rapidez: 0;
+    // Hace lo que le pides sin pedir confirmación (salvo pagar o lo que no pediste).
+    in property <bool> sin-preguntar;
     // Atenta a su nombre desde el arranque (General).
     in property <bool> atento-al-nombre: true;
     // Cumple lo que suena a orden sin decir su nombre (solo si atiende a su nombre).
@@ -146,6 +148,7 @@ export global Preferencias {
     callback alternar-atento();
     callback alternar-sin-nombre();
     callback alternar-solo-conocidas();
+    callback alternar-sin-preguntar();
     callback olvidar-voces();
     // Buscar, instalar o reintentar, según `estado-version`.
     callback accion-version();

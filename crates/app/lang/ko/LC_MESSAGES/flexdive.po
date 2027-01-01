@@ -626,3 +626,15 @@ msgstr "새 버전: {}"
 
 msgid "flexDive necesita su propia copia de OpenCode (unos 130 MB), aunque ya tengas la aplicación de escritorio."
 msgstr "데스크톱 앱이 이미 있어도 flexDive에는 전용 OpenCode(약 130MB)가 필요해요."
+
+msgid "Hacerla pequeña"
+msgstr "작게 만들기"
+
+msgid "Arrástrala para moverla"
+msgstr "끌어서 옮기기"
+
+msgid "Hacer sin preguntar"
+msgstr "묻지 않고 실행"
+
+msgid "Salvo pagos y lo que no pediste tú."
+msgstr "결제와 요청하지 않은 일은 제외해요."

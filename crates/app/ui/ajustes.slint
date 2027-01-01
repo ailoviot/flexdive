@@ -926,6 +926,16 @@ component PestanaGeneral inherits VerticalLayout {
             }
         }
         Fila {
+            trazo: Trazos.listo;
+            titulo: @tr("Hacer sin preguntar");
+            detalle: @tr("Salvo pagos y lo que no pediste tú.");
+            Interruptor {
+                etiqueta: @tr("Hacer sin preguntar");
+                activo: Preferencias.sin-preguntar;
+                cambiado => { Preferencias.alternar-sin-preguntar(); }
+            }
+        }
+        Fila {
             trazo: Trazos.microfono;
             titulo: @tr("Atender al oír su nombre");
             separador: Preferencias.atento-al-nombre;

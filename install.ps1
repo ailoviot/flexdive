@@ -1,6 +1,7 @@
 # Installs flexDive for the current user, without administrator rights. It only asks for the
 # folder and whether you want a desktop shortcut, and does not wait when no person is at the terminal.
 #   irm https://raw.githubusercontent.com/ailoviot/flexdive/main/install.ps1 | iex
+# If the terminal is on another disk (D:), it proposes that disk: D:\flexDive.
 # Optional, before running it:
 #   $env:FLEXDIVE_DIR = 'D:\flexDive'    that folder, without asking
 #   $env:FLEXDIVE_DESKTOP = '1'          desktop shortcut without asking ('0': no shortcut)
@@ -35,6 +36,17 @@
         (Test-Path -LiteralPath $d) -and -not (Test-Path -LiteralPath (Join-Path $d 'flexdive.exe')) -and -not (Test-Path -LiteralPath (Join-Path $d 'datos')) -and [bool](Get-ChildItem -LiteralPath $d -Force | Select-Object -First 1)
     }
 
+    # The usual folder or, if the terminal is on another internal disk with room, a folder on that disk.
+    function Get-Proposed {
+        $usual = Join-Path $env:LOCALAPPDATA 'Programs\flexDive'
+        $here = (Get-Location -PSProvider FileSystem).ProviderPath
+        if ($here -notmatch '^[A-Za-z]:' -or $here[0] -eq $usual[0]) { return $usual }
+        $disk = New-Object IO.DriveInfo $here.Substring(0, 1)
+        if ($disk.DriveType -ne 'Fixed' -or -not $disk.IsReady -or $disk.AvailableFreeSpace -lt 3GB) { return $usual }
+        $there = $disk.Name + 'flexDive'
+        if (Has-Others $there) { Join-Path $there 'flexDive' } else { $there }
+    }
+
     $from = if ($env:FLEXDIVE_FROM) { $env:FLEXDIVE_FROM } else { 'https://github.com/ailoviot/flexdive/releases/latest/download' }
     $name = 'flexDive-Windows.zip'
     # The same key as the .exe installer, so either one can update or replace the other.
@@ -48,7 +60,7 @@
     $dir = if ($env:FLEXDIVE_DIR) { $env:FLEXDIVE_DIR }
            elseif ($old.InstallLocation -and (Test-Path -LiteralPath (Join-Path $old.InstallLocation 'flexdive.exe'))) { $old.InstallLocation }
            else {
-               $usual = Join-Path $env:LOCALAPPDATA 'Programs\flexDive'
+               $usual = Get-Proposed
                do {
                    $free = [int][Math]::Floor((New-Object IO.DriveInfo $usual).AvailableFreeSpace / 1GB)
                    Say "Se instalar\u00e1 en $($usual.Replace('\', '\\')) ($free GB libres)." "It will be installed in $usual ($free GB free)."

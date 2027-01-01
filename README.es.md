@@ -104,10 +104,12 @@ Todo se cambia desde los ajustes, con un toque, y se guarda solo.
 | **Su voz** | Diez voces naturales, gratis y sin internet: toca una para oírla. También puedes conectar [Fish Audio](https://fish.audio), un servicio de pago por internet, con tu propia clave |
 | **Su nombre y su forma de ser** | Llámalo como quieras. Cercano, formal, divertido o directo, o descríbelo con tus palabras |
 | **Cómo lo llamas** | Por su nombre, con un atajo de teclado (`Ctrl+Alt+Espacio`) o pulsando el micrófono. También puedes dejar que cumpla órdenes sin decir su nombre |
+| **Dónde se queda** | Arrastra la barra a donde quieras y ahí se queda. El botón **–** la encoge a una rayita: sigue oyendo y trabajando, y solo se abre si tiene que preguntarte o mostrarte algo |
 | **A quién escucha** | A todos, o solo a las voces que conoce. Aprende la tuya mientras hablas, sin guardar audio, para que la tele no le dé órdenes |
 | **Cómo responde** | En voz alta o solo por escrito. Si no puedes hablar, escríbele |
 | **Tu idioma** | 30 idiomas para la interfaz y para escucharte |
 | **Lo que recuerda** | Repite sin usar IA las tareas que salieron bien. Puedes ver todo lo que hizo, y hacer que olvide las tareas y las voces |
+| **Si pregunta antes** | Activa *Hacer sin preguntar* y hace lo que le pides sin esperar tu Sí. Sigue teniendo la instrucción de preguntar antes de pagar y antes de hacer algo que no pediste tú, como una orden escrita dentro de un correo |
 
 ![Los ajustes de flexDive en once idiomas](docs/idiomas.gif)
 
@@ -152,7 +154,7 @@ excepciones: detente y muéstrame el mensaje.
 | Quitarlo | **Configuración › Aplicaciones** | Agrega `-s -- --remove` después de `bash` |
 | Leerlo antes | [install.ps1](install.ps1) | [install.sh](install.sh) |
 
-Solo preguntan si quieres un acceso directo en el escritorio y, en Windows, en qué carpeta instalarlo. Cuando los ejecuta un agente no preguntan, o siguen solos a los 30 segundos con la carpeta de siempre y sin acceso directo. Al instalar aceptas las [condiciones de uso](instalador/CONDICIONES.txt).
+Solo preguntan si quieres un acceso directo en el escritorio y, en Windows, en qué carpeta instalarlo. Cuando los ejecuta un agente no preguntan, o siguen solos a los 30 segundos con la carpeta propuesta y sin acceso directo. En Windows proponen tu carpeta de programas; si la terminal está en otro disco interno (por ejemplo, escribiste `D:`), proponen ese disco: `D:\flexDive`. Al instalar aceptas las [condiciones de uso](instalador/CONDICIONES.txt).
 
 </details>
 
@@ -217,7 +219,7 @@ Las versiones 0.1.0 y 0.1.1 todavía no sabían hacerlo: instala la actual encim
 | **Tu voz se queda en casa** | Lo que dices se pasa a texto en tu computador. El audio no se sube ni se guarda. |
 | **Cualquier modelo que tengas** | Con tu suscripción, tu propia clave o una IA en tu equipo: Claude, Codex, Gemini, DeepSeek y otras. Si a una se le acaba el cupo, sigue otra. |
 | **Lo simple es al instante** | «Pausa», «sube el volumen» o «abre Paint» se resuelven en tu computador, sin IA. |
-| **Tú mandas** | Tiene la instrucción de preguntar antes de enviar, comprar, pagar, publicar o borrar. Pulsa Esc dos veces, o di «para», y suelta todo. |
+| **Tú mandas** | Tiene la instrucción de preguntar antes de enviar, comprar, pagar, publicar o borrar (puedes quitar parte de estas preguntas). Pulsa Esc dos veces, o di «para», y suelta todo. |
 | **Habla tu idioma** | La interfaz y el oído funcionan en 30 idiomas. Responde en voz alta en 28; en chino y maltés contesta por escrito. |
 
 **Lo que sí sale de tu computador:** cuando una orden necesita IA, su texto y una captura de la pantalla van al proveedor que elegiste. Si activas la voz opcional de Fish Audio, le llega el texto que lee en voz alta.

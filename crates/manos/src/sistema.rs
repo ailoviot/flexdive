@@ -37,6 +37,15 @@ pub fn activar_dpi() {
     escritorio::pixeles_reales();
 }
 
+/// ¿Está puesto «Hacer sin preguntar»? Se lee al momento de la configuración, que está junto al registro: vale en cuanto
+/// la persona pulsa el interruptor. Si no se puede leer, no.
+pub fn sin_preguntar() -> bool {
+    std::env::var_os("MANOS_REGISTRO")
+        .and_then(|r| std::fs::read_to_string(std::path::Path::new(&r).with_file_name("flexdive.toml")).ok())
+        .and_then(|t| nucleo::Config::desde_toml(&t).ok())
+        .is_some_and(|c| c.sin_preguntar)
+}
+
 /// Deja constancia de cada acción en el archivo de `MANOS_REGISTRO` (si está definido).
 pub fn anotar(accion: &str, detalle: &str) {
     let Some(ruta) = std::env::var_os("MANOS_REGISTRO") else { return };

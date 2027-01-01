@@ -35,3 +35,10 @@ pub fn esquina(ventana: isize) -> Option<(i32, i32)> {
     let en_pixeles = |v: i32| (v as f32 * raton::escala()) as i32;
     Some((en_pixeles(x), en_pixeles(y)))
 }
+
+/// Dónde está el ratón, en píxeles.
+pub fn puntero() -> Option<(i32, i32)> {
+    let (x, y) = ventanas::puntero()?;
+    let en_pixeles = |v: i32| (v as f32 * raton::escala()) as i32;
+    Some((en_pixeles(x), en_pixeles(y)))
+}

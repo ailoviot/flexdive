@@ -47,6 +47,7 @@ impl Controlador {
         p.on_elegir_forma(|i| con_control(move |c| c.elegir_forma(i)));
         p.on_elegir_rapidez(|i| con_control(move |c| c.elegir_rapidez(i)));
         p.on_alternar_atento(|| con_control(|c| c.alternar_atento()));
+        p.on_alternar_sin_preguntar(|| con_control(|c| c.alternar_sin_preguntar()));
         p.on_alternar_solo_conocidas(|| con_control(|c| c.alternar_solo_conocidas()));
         p.on_olvidar_voces(|| con_control(|c| c.olvidar_voces()));
         p.on_alternar_sin_nombre(|| con_control(|c| c.alternar_sin_nombre()));
@@ -109,6 +110,7 @@ impl Controlador {
         let ui = &self.ui;
         let c = &self.config;
         ui.set_atento_al_nombre(c.voz.atento_al_nombre);
+        ui.set_sin_preguntar(c.sin_preguntar);
         ui.set_rapidez(ajustes::indice_de_rapidez(&c.cerebro.esfuerzo) as i32);
         ui.set_modelo_automatico(ajustes::es_automatico(&c.cerebro));
         ui.set_modelo_rapido(self.nombre_del_modelo().into());
@@ -313,6 +315,7 @@ impl Controlador {
         p.set_forma(ajustes::indice_de_personalidad(&self.config.personalidad).map_or(-1, |i| i as i32));
         p.set_rapidez(ajustes::indice_de_rapidez(&self.config.cerebro.esfuerzo) as i32);
         p.set_atento_al_nombre(self.config.voz.atento_al_nombre);
+        p.set_sin_preguntar(self.config.sin_preguntar);
         p.set_sin_nombre(self.config.voz.sin_nombre);
         self.mostrar_voces();
         self.mostrar_version();
@@ -584,6 +587,22 @@ impl Controlador {
         self.con_nombre_hasta = None;
         self.sesion.aguantar_ruidos(if self.config.voz.sin_nombre { 4 } else { 2 });
         self.ajustar_modo_nombre();
+    }
+
+    /// «Hacer sin preguntar». Mientras trabaja solo se puede quitar: así, lo que lea en una página no puede llevarla a
+    /// pulsar ella misma el interruptor para saltarse la pregunta que le tocaba hacer.
+    pub(super) fn alternar_sin_preguntar(&mut self) {
+        if !self.config.sin_preguntar && self.sesion.ocupada() {
+            return;
+        }
+        let si = !self.config.sin_preguntar;
+        self.config.sin_preguntar = si;
+        manos::sistema::anotar("AJUSTES", &format!("hacer sin preguntar: {}", if si { "sí" } else { "no" }));
+        self.preferencias().set_sin_preguntar(si);
+        self.ui.set_sin_preguntar(si);
+        self.sesion.sin_preguntar(si);
+        self.guardar_config();
+        self.cambiar_cerebro();
     }
 
     pub(super) fn elegir_rapidez(&mut self, i: i32) {
