@@ -24,7 +24,7 @@ jobs:
   aplicacion:
     if: inputs.solo == '' || inputs.solo == 'aplicacion'
     runs-on: ${{ inputs.donde || 'macos-15' }}
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
