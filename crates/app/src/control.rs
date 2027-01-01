@@ -1392,9 +1392,9 @@ impl Controlador {
         }
     }
 
-    /// La línea de estado creció o encogió sola: la ventana y la zona donde vale tu clic van con ella.
+    /// La línea de estado (o la orden que escribes) creció o encogió sola: la ventana y la zona donde vale tu clic van con ella.
     fn medir_la_linea(&mut self) {
-        if self.modo == Modo::Estado {
+        if self.modo != Modo::Punto {
             self.ajustar_tamano();
             self.actualizar_raton();
         }
@@ -1405,13 +1405,14 @@ impl Controlador {
             Modo::Punto => ventana::PUNTO,
             Modo::Entrada => (
                 ventana::ANCHO,
-                if self.ui.get_rapido_abierto() {
-                    ventana::alto_con_rapidos(self.ui.get_alto_rapidos())
-                } else if self.ui.get_ayuda_privacidad() {
-                    ventana::ENTRADA_CON_AYUDA
-                } else {
-                    ventana::ENTRADA
-                },
+                self.ui.get_alto_entrada()
+                    + if self.ui.get_rapido_abierto() {
+                        ventana::aire_con_rapidos(self.ui.get_alto_rapidos())
+                    } else if self.ui.get_ayuda_privacidad() {
+                        ventana::AIRE_CON_AYUDA
+                    } else {
+                        ventana::AIRE
+                    },
             ),
             Modo::Estado => (ventana::ANCHO, ventana::alto_estado(self.ui.get_alto_estado())),
         };

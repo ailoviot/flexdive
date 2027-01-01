@@ -91,6 +91,9 @@ mod pruebas {
         assert_eq!(novedad(&a, "0.10.0", "windows-x86_64"), Ok(None));
         assert_eq!(novedad(&a, "0.11.0", "windows-x86_64"), Ok(None));
         assert_eq!(novedad(&a, "0.9.9", "linux-x86_64"), Ok(None));
+        // Se comparan números, no letras: después de la 0.1.9 va la 0.1.10.
+        assert!(novedad(&aviso("0.1.10", "x.tar.gz"), "0.1.9", "windows-x86_64").unwrap().is_some());
+        assert_eq!(novedad(&aviso("0.1.9", "x.tar.gz"), "0.1.10", "windows-x86_64"), Ok(None));
     }
 
     #[test]

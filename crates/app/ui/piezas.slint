@@ -3,6 +3,7 @@
 
 import { Tema, Icono, Trazos } from "tema.slint";
 import { Preferencias } from "preferencias.slint";
+import { Escritura } from "escritura.slint";
 
 export component Etiqueta inherits Text {
     color: Tema.texto;
@@ -145,29 +146,22 @@ export component CampoTexto inherits Rectangle {
     border-radius: 7px;
     background: Tema.campo;
     border-width: root.grande ? 1.5px : 1px;
-    border-color: entrada.has-focus ? Tema.texto2 : Tema.linea-fuerte;
-    entrada := TextInput {
+    border-color: entrada.con-foco ? Tema.texto2 : Tema.linea-fuerte;
+    entrada := Escritura {
         x: 14px;
         y: root.varias-lineas ? 9px : 0px;
         width: parent.width - 28px;
         height: root.varias-lineas ? parent.height - 18px : parent.height;
-        text <=> root.texto;
-        single-line: !root.varias-lineas;
-        wrap: root.varias-lineas ? TextWrap.word-wrap : TextWrap.no-wrap;
-        input-type: root.secreto ? InputType.password : InputType.text;
-        color: Tema.texto;
-        font-size: root.grande ? 21px : 13.5px;
-        font-weight: root.grande ? 600 : 400;
-        horizontal-alignment: root.grande ? TextHorizontalAlignment.center : TextHorizontalAlignment.left;
-        vertical-alignment: root.varias-lineas ? TextVerticalAlignment.top : TextVerticalAlignment.center;
-        accessible-label: root.marcador;
-        init => {
-            if (root.enfocar) {
-                self.focus();
-            }
-        }
-        edited => { root.editado(self.text); }
-        accepted => { root.aceptado(self.text); }
+        texto <=> root.texto;
+        una-linea: !root.varias-lineas;
+        tipo: root.secreto ? InputType.password : InputType.text;
+        letra: root.grande ? 21px : 13.5px;
+        grosor: root.grande ? 600 : 400;
+        alineado: root.grande ? TextHorizontalAlignment.center : TextHorizontalAlignment.left;
+        etiqueta: root.marcador;
+        enfocar: root.enfocar;
+        editado(t) => { root.editado(t); }
+        aceptado(t) => { root.aceptado(t); }
     }
     if root.texto == "": Text {
         x: 14px;

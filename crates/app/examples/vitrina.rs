@@ -300,6 +300,53 @@ fn lista_textos(v: &[slint::SharedString]) -> slint::ModelRc<slint::SharedString
     std::rc::Rc::new(slint::VecModel::from(v.to_vec())).into()
 }
 
+/// Escribe una orden larga tecla a tecla: la píldora crece, después se desplaza, y la rueda sube y baja.
+fn escribir_largo(v: &Vitrina, ui: &Principal) {
+    use slint::platform::Key;
+    let tecla = |t: slint::SharedString| {
+        v.ventana.dispatch_event(WindowEvent::KeyPressed { text: t.clone() });
+        v.ventana.dispatch_event(WindowEvent::KeyReleased { text: t });
+        avanzar(16);
+    };
+    let teclear = |t: &str| t.chars().for_each(|c| tecla(c.into()));
+    let retratar = |nombre: &str| v.retratar(nombre, 680.0, ui.get_alto_entrada() + 40.0);
+    let enviada = Rc::new(RefCell::new(String::new()));
+    ui.on_enviar({
+        let enviada = enviada.clone();
+        move |t| *enviada.borrow_mut() = t.to_string()
+    });
+    ui.set_orden("".into());
+    v.ventana.dispatch_event(WindowEvent::WindowActiveChanged(true));
+    avanzar(16);
+    teclear("uno dos tres cuatro cinco seis siete ocho nueve diez");
+    retratar("04f-escribiendo-dos-lineas");
+    let dos = ui.get_alto_entrada();
+    assert!(dos > 52.0 && dos < 90.0, "dos líneas: {dos}");
+    tecla(Key::Shift.into());
+    v.ventana.dispatch_event(WindowEvent::KeyPressed { text: Key::Shift.into() });
+    tecla(Key::Return.into());
+    v.ventana.dispatch_event(WindowEvent::KeyReleased { text: Key::Shift.into() });
+    assert!(ui.get_orden().ends_with('\n') && enviada.borrow().is_empty(), "Mayús+Enter baja de línea");
+    for i in 1..=12 {
+        teclear(&format!("renglón número {i} de una orden larga, "));
+    }
+    teclear("FIN");
+    retratar("04g-escribiendo-largo");
+    assert_eq!(ui.get_alto_entrada(), 124.0, "no crece más");
+    for _ in 0..40 {
+        v.ventana.dispatch_event(WindowEvent::PointerScrolled { position: LogicalPosition::new(200.0, 60.0), delta_x: 0.0, delta_y: 60.0 });
+    }
+    retratar("04h-escribiendo-rueda-arriba");
+    teclear(".");
+    retratar("04i-escribiendo-vuelve-al-cursor");
+    tecla(Key::Return.into());
+    assert!(enviada.borrow().ends_with("FIN."), "Enter envía");
+    ui.set_orden("".into());
+    avanzar(16);
+    assert_eq!(ui.get_alto_entrada(), 52.0, "vacía vuelve a su alto");
+    v.salir_raton();
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let carpeta = PathBuf::from(args.get(1).map(String::as_str).unwrap_or("resultados/vitrina"));
@@ -403,6 +450,7 @@ fn main() {
     ui.set_modo(1);
     ui.set_orden("abre Paint y dibuja un sol amarillo".into());
     v.retratar("04b-entrada-escribiendo", 680.0, 92.0);
+    escribir_largo(&v, ui);
     ui.set_orden("".into());
 
     // 1 · la tarjeta de ajustes rápidos bajo la píldora; con el ratón sobre «Modelo» y luego con lo elegido a mano.
@@ -441,6 +489,24 @@ fn main() {
         p.set_pestana(i as i32);
         v.retratar_ajustes(n);
     }
+    // Un texto más largo que su campo, en una línea y en varias: se ve el final, donde está el cursor.
+    p.set_pestana(1);
+    v.retratar_ajustes("11b-ajustes-texto-largo");
+    v.va.dispatch_event(WindowEvent::WindowActiveChanged(true));
+    for y in [114.0, 365.0] {
+        let position = LogicalPosition::new(480.0, y);
+        let button = slint::platform::PointerEventButton::Left;
+        v.va.dispatch_event(WindowEvent::PointerPressed { position, button });
+        v.va.dispatch_event(WindowEvent::PointerReleased { position, button });
+        v.va.dispatch_event(WindowEvent::KeyPressed { text: slint::platform::Key::End.into() });
+        for c in (1..=14).flat_map(|i| format!(" palabra larga {i}").chars().collect::<Vec<_>>()).chain("FIN".chars()) {
+            v.va.dispatch_event(WindowEvent::KeyPressed { text: c.into() });
+            avanzar(16);
+        }
+        assert!([p.get_nombre(), p.get_personalidad()].iter().any(|t| t.ends_with("FIN")), "se escribió en el campo");
+    }
+    v.retratar_ajustes("11b-ajustes-texto-largo");
+    p.set_nombre("Luna".into());
     p.set_version("0.1.2".into());
     p.set_version_nueva("0.1.4".into());
     p.set_megas_version(18);

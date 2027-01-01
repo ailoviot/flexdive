@@ -44,6 +44,8 @@ pub fn anotar(accion: &str, detalle: &str) {
         // Hora del reloj (no tiempo desde el arranque): la app y las manos son procesos distintos y así sus
         // líneas se comparan directamente (de tu frase a la primera acción).
         let (h, m, s, ms) = escritorio::hora_local();
+        // Un registro, una línea: una orden escrita puede traer varias.
+        let detalle = detalle.replace(['\r', '\n'], " ");
         let _ = writeln!(f, "{h:02}:{m:02}:{s:02}.{ms:03}  {accion:<14} {detalle}");
     }
 }
