@@ -7,8 +7,8 @@ tar -xzf flexDive-Windows-actualizacion.tar.gz -C x
 & 'C:\Program Files\7-Zip\7z.exe' x flexDive-Linux.tar.xz -y | Out-Null; & 'C:\Program Files\7-Zip\7z.exe' x flexDive-Linux.tar 'flexDive\datos' -y | Out-Null
 python -X utf8 instalador/paquete.py x flexDive/datos/voz 9.9.9 "$p\flexDive-Windows.zip"; python -X utf8 instalador/paquete.py sumas $p
 $srv = Start-Process python "-m http.server 8767 --bind 127.0.0.1 --directory `"$p`"" -PassThru -WindowStyle Hidden; Start-Sleep 2
-$env:FLEXDIVE_FROM = 'http://127.0.0.1:8767'
-Get-Content install.ps1 -Raw | Invoke-Expression
+$env:FLEXDIVE_FROM = 'http://127.0.0.1:8767'; $guion = Get-Content install.ps1 -Raw
+Push-Location C:\; Invoke-Expression $guion; Pop-Location
 $d = "$env:LOCALAPPDATA\Programs\flexDive"; $k = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{6B0B0E0C-6C1B-4E57-9B0E-5B8C1D0A7C11}_is1'
 Get-ItemProperty $k | Format-List Display*, *Location, Quiet*
 Start-Sleep 12; $v = Get-Process flexdive; "abierto: $($v.Path)"

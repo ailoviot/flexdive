@@ -104,10 +104,12 @@ Everything is changed from the settings, with one click, and is saved by itself.
 | **Its voice** | Ten natural voices, free and offline: click one to hear it. You can also connect [Fish Audio](https://fish.audio), an online paid service, with your own key |
 | **Its name and personality** | Call it whatever you like. Friendly, formal, fun or direct, or describe it in your own words |
 | **How you call it** | By its name, with a keyboard shortcut (`Ctrl+Alt+Space`), or by clicking the microphone. You can also let it follow commands without saying its name |
+| **Where it sits** | Drag the bar anywhere and it stays there. The **–** button shrinks it to a thin line: it keeps listening and working, and only opens if it has to ask or show you something |
 | **Who it listens to** | Everyone, or only the voices it knows. It learns yours as you talk, without storing audio, so the TV doesn't give it orders |
 | **How it answers** | Out loud or only in writing. If you can't talk, type |
 | **Your language** | 30 languages for the interface and for listening |
 | **What it remembers** | It repeats tasks that went well without using AI. You can see everything it did, and make it forget the tasks and the voices |
+| **Whether it asks first** | Turn on *Act without asking* and it does what you ask for without waiting for your Yes. It is still told to ask before paying, and before anything you didn't ask for yourself, such as an instruction inside an email |
 
 ![flexDive settings in eleven languages](docs/idiomas.gif)
 
@@ -151,7 +153,7 @@ exceptions: stop and show me the message.
 | Remove it | **Settings › Apps** | Add `-s -- --remove` after `bash` |
 | Read it first | [install.ps1](install.ps1) | [install.sh](install.sh) |
 
-They only ask whether you want a desktop shortcut and, on Windows, which folder to use. When an agent runs them they do not ask, or they go on by themselves after 30 seconds with the usual folder and no shortcut. By installing you accept the [terms of use](instalador/CONDICIONES.txt).
+They only ask whether you want a desktop shortcut and, on Windows, which folder to use. When an agent runs them they do not ask, or they go on by themselves after 30 seconds with the proposed folder and no shortcut. On Windows they propose your programs folder; if the terminal is on another internal disk (say you typed `D:`), they propose that disk: `D:\flexDive`. By installing you accept the [terms of use](instalador/CONDICIONES.txt).
 
 </details>
 
@@ -216,7 +218,7 @@ Versions 0.1.0 and 0.1.1 could not do this yet: install the current one on top, 
 | **Your voice stays home** | Speech is turned into text on your computer. The audio is never uploaded or stored. |
 | **Any model you have** | Use a subscription, your own key or an AI on your computer: Claude, Codex, Gemini, DeepSeek and others. If one runs out of quota, another one takes over. |
 | **Simple things are instant** | "Pause", "volume up" or "open Paint" are solved on your computer, without AI. |
-| **You stay in charge** | It is told to ask before sending, buying, paying, publishing or deleting. Press Esc twice, or say "stop", and it lets go. |
+| **You stay in charge** | It is told to ask before sending, buying, paying, publishing or deleting (you can turn part of this off). Press Esc twice, or say "stop", and it lets go. |
 | **Speaks your language** | The interface and the listening work in 30 languages. It answers aloud in 28; Chinese and Maltese get written answers. |
 
 **What does leave your computer:** when a request needs AI, the text of your request and a screenshot go to the AI provider you chose. If you turn on the optional Fish Audio voice, the text it reads aloud goes there.

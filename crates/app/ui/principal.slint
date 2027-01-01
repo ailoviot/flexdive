@@ -1,4 +1,4 @@
-// La ventana de flexDive: una cápsula arriba al centro, que solo crece cuando la llamas.
+// La ventana de flexDive: una cápsula arriba al centro (o donde la arrastres), que solo crece cuando la llamas.
 //   0 · punto: una rayita de luces pegada al borde de arriba. Al pasar el ratón se abre en una pastilla
 //       «Hablar con …» (con los ajustes a un toque); al pulsarla te escucha. Los clics fuera la atraviesan.
 //   1 · entrada: la píldora crece un poco y escucha; también puedes escribir. Enter envía, Esc cierra.
@@ -50,6 +50,20 @@ component Boton inherits Rectangle {
     ta := TouchArea {
         mouse-cursor: pointer;
         clicked => { root.pulsado(); }
+    }
+}
+
+// Por donde se agarra la barra para moverla (Rust la lleva tras el ratón).
+component Asa inherits TouchArea {
+    // Dónde, en la ventana.
+    callback agarrar(length, length);
+    callback soltar();
+    pointer-event(e) => {
+        if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
+            root.agarrar(self.absolute-position.x + self.mouse-x, self.absolute-position.y + self.mouse-y);
+        } else if (e.kind == PointerEventKind.cancel || (e.kind == PointerEventKind.up && e.button == PointerEventButton.left)) {
+            root.soltar();
+        }
     }
 }
 
@@ -129,6 +143,7 @@ component BotonDetener inherits Rectangle {
 component TarjetaRapida inherits Rectangle {
     in property <bool> voz-activa;
     in property <bool> atento;
+    in property <bool> sin-preguntar;
     in property <string> nombre;
     in property <int> rapidez;
     in property <bool> automatico;
@@ -140,6 +155,7 @@ component TarjetaRapida inherits Rectangle {
     callback actualizar();
     callback alternar-voz();
     callback alternar-atento();
+    callback alternar-sin-preguntar();
     callback elegir-rapidez(int);
     callback abrir-ajustes(int);
     width: 400px;
@@ -176,6 +192,16 @@ component TarjetaRapida inherits Rectangle {
                     etiqueta: @tr("Responder en voz alta");
                     activo: root.voz-activa;
                     cambiado => { root.alternar-voz(); }
+                }
+            }
+            Fila {
+                trazo: Trazos.listo;
+                titulo: @tr("Hacer sin preguntar");
+                detalle: @tr("Salvo pagos y lo que no pediste tú.");
+                Interruptor {
+                    etiqueta: @tr("Hacer sin preguntar");
+                    activo: root.sin-preguntar;
+                    cambiado => { root.alternar-sin-preguntar(); }
                 }
             }
             Fila {
@@ -288,6 +314,7 @@ export component Principal inherits Window {
     // La tarjeta de ajustes rápidos, abierta bajo la píldora, y lo que muestra.
     in property <bool> rapido-abierto;
     in property <bool> atento-al-nombre: true;
+    in property <bool> sin-preguntar;
     in property <int> rapidez;
     in property <bool> modelo-automatico: true;
     in property <string> modelo-rapido;
@@ -307,9 +334,14 @@ export component Principal inherits Window {
     callback abrir();
     callback expandir();
     callback cerrar();
+    // La barra se agarra por donde no hay botones y se lleva a cualquier sitio; «Hacerla pequeña» la deja en rayita.
+    callback agarrar(length, length);
+    callback soltar();
+    callback encoger();
     // El botón de ajustes: abre o cierra la tarjeta rápida.
     callback alternar-ajustes();
     callback alternar-atento();
+    callback alternar-sin-preguntar();
     callback elegir-rapidez(int);
     // «Todos los ajustes» (-1) o una sección (0 voz, 4 IA), en su ventana.
     callback abrir-ajustes(int);
@@ -352,6 +384,7 @@ export component Principal inherits Window {
         : root.estado-version == 4 ? @tr("Descargando: {} %", root.avance-version)
         : root.estado-version == 5 ? @tr("Instalando: se vuelve a abrir sola.")
         : @tr("No se pudo. Vuelve a intentarlo en un momento.");
+    property <string> como-moverla: @tr("Arrástrala para moverla");
     property <bool> con-panel: root.modo == 1 && root.rapido-abierto;
 
     // Al escribir, la píldora crece lo justo (no de lado a lado de la pantalla).
@@ -398,7 +431,9 @@ export component Principal inherits Window {
                 width: 8.8px;
                 height: 3px;
                 border-radius: 0.5px;
-                background: i == 4 && root.version-pendiente ? Tema.ambar : root.sordo ? Tema.linea-apagada : Tema.acento;
+                background: i == 4 && root.version-pendiente ? Tema.ambar
+                    // Encogida mientras trabaja o habla: su color lo dice.
+                    : root.fase >= 2 ? Tema.tono(root.fase) : root.sordo ? Tema.linea-apagada : Tema.acento;
             }
         }
 
@@ -419,6 +454,12 @@ export component Principal inherits Window {
                 }
                 return reject;
             }
+            Asa {
+                mouse-cursor: move;
+                agarrar(x, y) => { root.agarrar(x, y); }
+                soltar => { root.soltar(); }
+                changed has-hover => { root.pista = self.has-hover ? root.como-moverla : ""; }
+            }
             HorizontalLayout {
                 padding-left: 9px;
                 padding-right: 10px;
@@ -438,7 +479,7 @@ export component Principal inherits Window {
                 }
                 Rectangle {
                     horizontal-stretch: 1;
-                    Escritura {
+                    escrito := Escritura {
                         x: 6px;
                         y: root.aire-entrada;
                         width: parent.width - 12px;
@@ -468,6 +509,12 @@ export component Principal inherits Window {
                         font-size: 14px;
                         vertical-alignment: center;
                         horizontal-alignment: root.rtl ? right : left;
+                    }
+                    // Sin nada escrito, también se agarra por aquí.
+                    if root.orden == "": Asa {
+                        agarrar(x, y) => { root.agarrar(x, y); }
+                        soltar => { root.soltar(); }
+                        clicked => { escrito.focus(); }
                     }
                 }
                 if root.orden != "" && !root.escuchando: BotonIcono {
@@ -519,6 +566,13 @@ export component Principal inherits Window {
                 }
                 BotonIcono {
                     y: (parent.height - self.height) / 2;
+                    trazo: Trazos.encoger;
+                    etiqueta: @tr("Hacerla pequeña");
+                    pulsado => { root.encoger(); }
+                    changed encima => { root.pista = self.encima ? self.etiqueta : ""; }
+                }
+                BotonIcono {
+                    y: (parent.height - self.height) / 2;
                     trazo: Trazos.apagar;
                     etiqueta: @tr("Cerrar flexDive");
                     tinta: Tema.peligro;
@@ -537,11 +591,20 @@ export component Principal inherits Window {
             y: 0;
             visible: root.modo == 2;
             // Pulsar la línea (fuera de sus botones) la abre para escribir, sin dejar de escuchar.
-            linea-zona := TouchArea {
-                enabled: root.modo == 2 && !root.pregunta && !root.aviso-version;
-                mouse-cursor: pointer;
-                clicked => { root.expandir(); }
-                changed has-hover => { root.pista = self.has-hover ? @tr("Pulsa para escribir o ver más") : ""; }
+            linea-zona := Asa {
+                property <bool> se-abre: !root.pregunta && !root.aviso-version;
+                enabled: root.modo == 2;
+                mouse-cursor: self.se-abre ? pointer : move;
+                agarrar(x, y) => { root.agarrar(x, y); }
+                soltar => { root.soltar(); }
+                clicked => {
+                    if (self.se-abre) {
+                        root.expandir();
+                    }
+                }
+                changed has-hover => {
+                    root.pista = !self.has-hover ? "" : self.se-abre ? @tr("Pulsa para escribir o ver más") + " · " + root.como-moverla : root.como-moverla;
+                }
             }
             estado := HorizontalLayout {
                 padding-left: 9px;
@@ -680,6 +743,16 @@ export component Principal inherits Window {
                         changed encima => { root.pista = self.encima ? self.etiqueta : ""; }
                     }
                 }
+                if !root.pregunta && !root.aviso-con-botones: VerticalLayout {
+                    alignment: center;
+                    BotonIcono {
+                        lado: 30px;
+                        trazo: Trazos.encoger;
+                        etiqueta: @tr("Hacerla pequeña");
+                        pulsado => { root.encoger(); }
+                        changed encima => { root.pista = self.encima ? self.etiqueta : ""; }
+                    }
+                }
                 if !root.aviso-con-botones: VerticalLayout {
                     alignment: center;
                     BotonIcono {
@@ -696,13 +769,15 @@ export component Principal inherits Window {
     }
 
     // ───────────── 0 · el punto: al pasar el ratón se abre en pastilla ─────────────
-    toque := TouchArea {
+    toque := Asa {
         enabled: root.modo == 0;
         x: (root.width - self.width) / 2;
         y: 0;
         width: root.modo == 0 && self.has-hover ? 250px : 70px;
         height: root.modo == 0 && self.has-hover ? 56px : 16px;
         mouse-cursor: pointer;
+        agarrar(x, y) => { root.agarrar(x, y); }
+        soltar => { root.soltar(); }
         clicked => { root.abrir(); }
         changed has-hover => { root.punto-encima(self.has-hover); }
         if root.punto-abierto: HorizontalLayout {
@@ -795,6 +870,7 @@ export component Principal inherits Window {
         y: 8px + root.alto-entrada + 10px;
         voz-activa: root.voz-activa;
         atento: root.atento-al-nombre;
+        sin-preguntar: root.sin-preguntar;
         nombre: root.nombre;
         rapidez: root.rapidez;
         automatico: root.modelo-automatico;
@@ -804,6 +880,7 @@ export component Principal inherits Window {
         actualizar => { root.actualizar(); }
         alternar-voz => { root.alternar-voz(); }
         alternar-atento => { root.alternar-atento(); }
+        alternar-sin-preguntar => { root.alternar-sin-preguntar(); }
         elegir-rapidez(i) => { root.elegir-rapidez(i); }
         abrir-ajustes(i) => { root.abrir-ajustes(i); }
     }

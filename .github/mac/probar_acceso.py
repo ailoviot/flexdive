@@ -21,12 +21,12 @@ def pantalla():
     K.ReadConsoleOutputCharacterW(C.c_void_p(h), b, 120 * 25, W.DWORD(0), C.byref(n)); K.CloseHandle(C.c_void_p(h)); return ' '.join(b[:n.value].split())
 
 
-def persona(nombre, respuestas, espero, donde=None, carpeta=False):
+def persona(nombre, respuestas, espero, donde=None, carpeta=False, desde='C:\\'):
     """Contesta cada pregunta cuando sale; con None no toca el teclado. `carpeta`: también tiene que preguntar dónde."""
     global D
     os.environ.pop('FLEXDIVE_DIR', None) if carpeta else os.environ.update(FLEXDIVE_DIR=D); D = donde or D
     si = SI(cb=C.sizeof(SI)); pi = PI(); t = time.time()
-    assert K.CreateProcessW(None, C.create_unicode_buffer(f'conhost.exe powershell -NoProfile -ExecutionPolicy Bypass -Command "{ORDEN}"'), None, None, False, 0x10, None, B, C.byref(si), C.byref(pi))
+    assert K.CreateProcessW(None, C.create_unicode_buffer(f'conhost.exe powershell -NoProfile -ExecutionPolicy Bypass -Command "{ORDEN}"'), None, None, False, 0x10, None, desde, C.byref(si), C.byref(pi))
     hijo = subprocess.run(['powershell', '-NoProfile', '-c', f"(Get-CimInstance Win32_Process -Filter 'ParentProcessId={pi.pid}').ProcessId"], capture_output=True, text=True).stdout.split()
     K.FreeConsole(); assert hijo and K.AttachConsole(int(hijo[0])), K.GetLastError(); faltan = (['another folder'] if carpeta else []) + ['shortcut?']; vistas = 0; quedan = list(respuestas or [])
     while subprocess.run(['tasklist', '/NH', '/FI', f'PID eq {hijo[0]}'], capture_output=True).stdout.find(hijo[0].encode()) >= 0 and time.time() - t < 110:
@@ -54,10 +54,10 @@ def quitar():
     subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', D + r'\desinstalar.ps1', '-Quiet'], capture_output=True); salida.append(f"{'MAL' if os.path.exists(LNK) or os.path.exists(D + chr(92) + 'flexdive.exe') else 'bien'} · quitado, sin acceso")
 
 
-def agente(nombre, valor, espero):
+def agente(nombre, valor, espero, desde='C:\\'):
     t = time.time(); e = dict(os.environ, **({'FLEXDIVE_DESKTOP': valor} if valor else {}))
-    r = subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', ORDEN], env=e, capture_output=True, stdin=subprocess.DEVNULL, timeout=60); hay = os.path.exists(LNK)
-    salida.append(f"{'bien' if hay == espero and not r.returncode else 'MAL'} · {nombre}: acceso {hay}, {time.time() - t:.0f} s" + ('' if not r.returncode else r.stderr.decode('cp850')[:300]))
+    r = subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', ORDEN], env=e, cwd=desde, capture_output=True, stdin=subprocess.DEVNULL, timeout=60); hay = os.path.exists(LNK); esta = os.path.exists(D + '\\flexdive.exe')
+    salida.append(f"{'bien' if hay == espero and esta and not r.returncode else 'MAL'} · {nombre}: en {D} {esta}, acceso {hay}, {time.time() - t:.0f} s" + ('' if not r.returncode else r.stderr.decode('cp850')[:300]))
 
 
 salida = []
@@ -69,6 +69,11 @@ try:
     persona('una mala y luego otra carpeta', ['nada', '+C:\\Otra carpeta', 's'], True, r'C:\Otra carpeta', True); quitar()
     persona('una carpeta con cosas', ['C:/Mis cosas', 'n'], False, r'C:\Mis cosas\flexDive', True); quitar(); salida.append(('bien' if os.path.exists(r'C:\Mis cosas\nota.txt') else 'MAL') + ' · lo que había sigue')
     persona('no contesta nada', None, False, A, True); quitar()
+    os.makedirs(r'C:\otro disco\mi proyecto'); subprocess.run(['subst', 'W:', r'C:\otro disco'], check=True); W2 = r'W:\flexDive'
+    persona('parado en otro disco: Enter a todo', ['', ''], True, W2, True, 'W:\\'); quitar()
+    agente('agente parado en otro disco', None, False, r'W:\mi proyecto'); quitar()
+    shutil.rmtree(W2, True); os.makedirs(W2); open(W2 + r'\nota.txt', 'w').write('mía')
+    persona('otro disco, con cosas en flexDive', ['', 'n'], False, W2 + r'\flexDive', True, 'W:\\'); quitar(); salida.append(('bien' if os.path.exists(W2 + r'\nota.txt') else 'MAL') + ' · lo que había en el otro disco sigue')
 finally:
     s.kill(); print('\n'.join(salida))
-sys.exit(len(salida) != 16 or any(l.startswith('MAL') for l in salida))
+sys.exit(len(salida) != 23 or any(l.startswith('MAL') for l in salida))

@@ -626,3 +626,15 @@ msgstr "Ny version: {}"
 
 msgid "flexDive necesita su propia copia de OpenCode (unos 130 MB), aunque ya tengas la aplicación de escritorio."
 msgstr "flexDive har brug for sin egen kopi af OpenCode (ca. 130 MB), også selvom du allerede har skrivebordsappen."
+
+msgid "Hacerla pequeña"
+msgstr "Gør lille"
+
+msgid "Arrástrala para moverla"
+msgstr "Træk for at flytte"
+
+msgid "Hacer sin preguntar"
+msgstr "Gør det uden at spørge"
+
+msgid "Salvo pagos y lo que no pediste tú."
+msgstr "Undtagen betalinger og det, du ikke bad om."

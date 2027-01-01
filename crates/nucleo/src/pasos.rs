@@ -62,12 +62,26 @@ pub fn describir(herramienta: &str, entrada: &Value, idioma: Idioma) -> Option<P
             };
             paso(t(idioma, clave).into())
         }
-        "pedir_confirmacion" => {
+        PEDIR_CONFIRMACION => {
             let pregunta = cadena(entrada, "pregunta").unwrap_or("¿?").to_string();
             Some(Paso { texto: pregunta.clone(), ve_pantalla: false, pregunta: Some(pregunta) })
         }
         _ => None,
     }
+}
+
+const PEDIR_CONFIRMACION: &str = "pedir_confirmacion";
+/// El motivo que no necesita pregunta con «Hacer sin preguntar»: la persona pidió justo eso y no cuesta dinero.
+pub const PEDIDO: &str = "pedido";
+
+/// ¿Es una pregunta que la persona dio por contestada con «Hacer sin preguntar»? Sin motivo, se pregunta.
+pub fn no_hace_falta_preguntar(sin_preguntar: bool, motivo: Option<&str>) -> bool {
+    sin_preguntar && motivo.is_some_and(|m| m.trim().eq_ignore_ascii_case(PEDIDO))
+}
+
+/// Lo mismo, con la llamada entera.
+pub fn pregunta_ya_contestada(sin_preguntar: bool, herramienta: &str, entrada: &Value) -> bool {
+    nombre_corto(herramienta) == PEDIR_CONFIRMACION && no_hace_falta_preguntar(sin_preguntar, cadena(entrada, "motivo"))
 }
 
 /// Lo que se ve tras un clic por número: "Clic en [3] Button «Reproducir»." → "Clic en «Reproducir»".

@@ -110,3 +110,11 @@ pub fn esquina(ventana: isize) -> Option<(i32, i32)> {
     let (x, y, ..) = x11().ok()?.interior(u32::try_from(ventana).ok()?)?;
     Some((x, y))
 }
+
+/// Dónde está el ratón, en píxeles de la pantalla.
+pub fn puntero() -> Option<(i32, i32)> {
+    match gnome() {
+        Some(g) => g.puntero(),
+        None => x11().ok()?.puntero(),
+    }
+}

@@ -626,3 +626,15 @@ msgstr "新しいバージョン：{}"
 
 msgid "flexDive necesita su propia copia de OpenCode (unos 130 MB), aunque ya tengas la aplicación de escritorio."
 msgstr "デスクトップアプリがあっても、flexDive には専用の OpenCode（約 130 MB）が必要です。"
+
+msgid "Hacerla pequeña"
+msgstr "小さくする"
+
+msgid "Arrástrala para moverla"
+msgstr "ドラッグして移動"
+
+msgid "Hacer sin preguntar"
+msgstr "確認せずに実行"
+
+msgid "Salvo pagos y lo que no pediste tú."
+msgstr "支払いと、頼んでいないことは除きます。"

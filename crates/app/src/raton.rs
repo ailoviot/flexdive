@@ -55,8 +55,11 @@ pub fn poner(ventana: Option<isize>, activo: bool, escala: f32, capsula: (f32, f
         c.store((v * 10.0) as i32, Ordering::SeqCst);
     }
     let antes = ACTIVO.swap(activo, Ordering::SeqCst);
-    if antes && !activo && DENTRO.swap(false, Ordering::SeqCst) {
-        avisar(Raton::Salir);
+    if antes && !activo {
+        PULSADO.store(false, Ordering::SeqCst);
+        if DENTRO.swap(false, Ordering::SeqCst) {
+            avisar(Raton::Salir);
+        }
     }
     #[cfg(target_os = "linux")]
     so::cambio();
@@ -73,16 +76,20 @@ pub fn activo() -> bool {
     ACTIVO.load(Ordering::SeqCst)
 }
 
-/// El punto (en píxeles reales de la pantalla) dentro de la cápsula, en coordenadas lógicas de la ventana.
-fn sobre_la_capsula(x: i32, y: i32) -> Option<(f32, f32)> {
+/// Un punto de la pantalla (en píxeles reales) en coordenadas lógicas de la ventana.
+fn en_la_ventana(x: i32, y: i32) -> Option<(f32, f32)> {
     let ventana = VENTANA.load(Ordering::SeqCst);
     if ventana == 0 {
         return None;
     }
     let (izquierda, arriba) = so::esquina(ventana)?;
     let escala = ESCALA.load(Ordering::SeqCst) as f32 / 1000.0;
-    let lx = (x - izquierda) as f32 / escala;
-    let ly = (y - arriba) as f32 / escala;
+    Some(((x - izquierda) as f32 / escala, (y - arriba) as f32 / escala))
+}
+
+/// Lo mismo, solo si cae dentro de la cápsula.
+fn sobre_la_capsula(x: i32, y: i32) -> Option<(f32, f32)> {
+    let (lx, ly) = en_la_ventana(x, y)?;
     let c: Vec<f32> = CAPSULA.iter().map(|v| v.load(Ordering::SeqCst) as f32 / 10.0).collect();
     (lx >= c[0] && lx <= c[2] && ly >= c[1] && ly <= c[3]).then_some((lx, ly))
 }
@@ -120,6 +127,13 @@ pub fn ventana() -> isize {
 pub fn recibir(gesto: Gesto, x: i32, y: i32) -> bool {
     let punto = sobre_la_capsula(x, y);
     match (gesto, punto) {
+        // Arrastrándola, el ratón puede adelantarse un instante a la cápsula: el gesto sigue siendo suyo.
+        (Gesto::Mover, None) if PULSADO.load(Ordering::SeqCst) => {
+            if let Some((x, y)) = en_la_ventana(x, y) {
+                avisar(Raton::Mover(x, y));
+            }
+            false
+        }
         (Gesto::Mover, Some((x, y))) => {
             DENTRO.store(true, Ordering::SeqCst);
             avisar(Raton::Mover(x, y));
@@ -142,6 +156,9 @@ pub fn recibir(gesto: Gesto, x: i32, y: i32) -> bool {
             if era {
                 let (x, y) = punto.unwrap_or((-1.0, -1.0));
                 avisar(Raton::Soltar(x, y));
+                if punto.is_none() && DENTRO.swap(false, Ordering::SeqCst) {
+                    avisar(Raton::Salir);
+                }
             }
             era
         }

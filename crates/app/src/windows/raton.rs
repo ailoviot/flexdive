@@ -3,10 +3,10 @@
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
 
-use windows::Win32::Foundation::{HINSTANCE, HWND, LPARAM, LRESULT, RECT, WPARAM};
+use windows::Win32::Foundation::{HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::WindowsAndMessaging::{
-    CallNextHookEx, GetMessageW, GetWindowRect, LLMHF_INJECTED, MSG, MSLLHOOKSTRUCT, SetWindowsHookExW, WH_MOUSE_LL,
+    CallNextHookEx, GetCursorPos, GetMessageW, GetWindowRect, LLMHF_INJECTED, MSG, MSLLHOOKSTRUCT, SetWindowsHookExW, WH_MOUSE_LL,
     WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MOUSEMOVE,
 };
 use windows::core::PCWSTR;
@@ -36,6 +36,14 @@ pub fn esquina(ventana: isize) -> Option<(i32, i32)> {
     // SAFETY: si la ventana ya no existe, Windows devuelve un error.
     unsafe { GetWindowRect(HWND(ventana as *mut core::ffi::c_void), &mut r) }.ok()?;
     Some((r.left, r.top))
+}
+
+/// Dónde está el ratón, en píxeles de la pantalla.
+pub fn puntero() -> Option<(i32, i32)> {
+    let mut p = POINT::default();
+    // SAFETY: Windows escribe un POINT en `p`.
+    unsafe { GetCursorPos(&mut p) }.ok()?;
+    Some((p.x, p.y))
 }
 
 unsafe extern "system" fn gancho(codigo: i32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
